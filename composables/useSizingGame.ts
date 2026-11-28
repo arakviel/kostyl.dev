@@ -1,0 +1,615 @@
+import { PAPER_BASE, type QuestLevel } from './useCssQuestEngine'
+
+export const SIZING_LEVELS: QuestLevel[] = [
+  // 1. Відсотки проти фіксованих px
+  {
+    id: 1,
+    slug: 'percent-vs-px',
+    title: 'Гнучка ширина (%)',
+    category: '% vs px',
+    difficulty: 'Базовий',
+    story:
+      'Картка має фіксовану ширину 620px — на вузькому екрані вона виходить за межі контейнера. Потягніть повзунок ширини екрана праворуч, щоб побачити проблему!',
+    task: 'Замініть фіксовану ширину .box на гнучку у відсотках (наприклад, 80% або 100%).',
+    selectorMode: { before: '.box {', after: '}', targetSelector: '.box' },
+    initialCode: '  width: 620px;',
+    solution: '  width: 85%;',
+    hints: [
+      'Відсотки рахуються від ширини батьківського контейнера.',
+      'Напишіть width: 85%; (будь-яке значення від 60% до 100%).',
+    ],
+    control: 'viewport-width',
+    liveMetric: (doc) => {
+      const el = doc.querySelector('.box')
+      return el ? `.box = ${Math.round(el.getBoundingClientRect().width)}px` : ''
+    },
+    html: `
+      <div class="sheet">
+        <span class="label">Адаптивна картка</span>
+        <div class="box">Гнучкий блок, що підлаштовується під батька</div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .box {
+        padding: 18px;
+        background: #ecfdf5;
+        border: 2px solid #10b981;
+        border-radius: 10px;
+        font-weight: 600;
+        color: #065f46;
+      }
+    `,
+    check: ({ getProp }) => {
+      const val = (getProp('.box', 'width') || '').trim()
+      const isPct = /^\d+(\.\d+)?%$/.test(val)
+      const num = parseFloat(val)
+      return [
+        { label: 'Використано відносну одиницю %', passed: isPct },
+        { label: 'Значення у діапазоні 50% – 100%', passed: isPct && num >= 50 && num <= 100 },
+      ]
+    },
+  },
+
+  // 2. Еластичні відступи в em
+  {
+    id: 2,
+    slug: 'em-button-padding',
+    title: 'Еластичні відступи (em)',
+    category: 'em',
+    difficulty: 'Базовий',
+    story:
+      'У нас є маленька і велика кнопка. Якщо задати padding в em, відступи автоматично масштабуватимуться разом із font-size кожної кнопки!',
+    task: 'Задайте для .btn відступи padding у em (наприклад, padding: 0.6em 1.2em;).',
+    selectorMode: { before: '.btn {', after: '}', targetSelector: '.btn' },
+    initialCode: '  padding: 6px 10px;',
+    solution: '  padding: 0.6em 1.2em;',
+    hints: [
+      'Для padding та margin всередині компонента одиниця em береться від font-size самого елемента.',
+      'Наприклад: padding: 0.6em 1.2em;',
+    ],
+    html: `
+      <div class="sheet" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <button class="btn sm" type="button">Мала (12px)</button>
+        <button class="btn md" type="button">Звичайна (16px)</button>
+        <button class="btn lg" type="button">Велика (24px)</button>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .btn {
+        background: #1c1917;
+        color: #faf8f5;
+        border: none;
+        border-radius: 0.5em;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .sm { font-size: 12px; }
+      .md { font-size: 16px; }
+      .lg { font-size: 24px; }
+    `,
+    check: ({ getProp }) => {
+      const val = (getProp('.btn', 'padding') || '').trim()
+      const hasEm = /\d*\.?\d+em\b/i.test(val) && !/rem/i.test(val) && !/px/i.test(val)
+      return [
+        { label: 'padding задано в одиницях em (без px і rem)', passed: hasEm },
+      ]
+    },
+  },
+
+  // 3. ch та lh
+  {
+    id: 3,
+    slug: 'ch-and-lh',
+    title: 'Символи (ch) та рядки (lh)',
+    category: 'ch / lh',
+    difficulty: 'Базовий',
+    story:
+      'Одиниця ch дорівнює ширині символу «0», а сучасна одиниця lh дорівнює висоті одного рядка тексту (line-height). Разом вони створюють ідеальний ритм статті.',
+    task: 'Для .note-p обмежте ширину через max-width у ch (50ch–70ch) і задайте нижній відступ margin-bottom в одиницях lh (наприклад, 1lh).',
+    selectorMode: { before: '.note-p {', after: '}', targetSelector: '.note-p' },
+    initialCode: '  ',
+    solution: '  max-width: 60ch;\n  margin-bottom: 1lh;',
+    hints: [
+      'max-width: 60ch; обмежує довжину рядка ~60 символами.',
+      'margin-bottom: 1lh; створює відступ рівно в один рядок тексту.',
+    ],
+    html: `
+      <div class="sheet">
+        <span class="label">Ритм у ch та lh</span>
+        <p class="note-p">Перший абзац тексту, ширина якого має бути комфортною для читання, а відступ знизу дорівнювати висоті одного рядка.</p>
+        <p class="note-p">Другий абзац автоматично підтримує вертикальний ритм сторінки.</p>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .note-p {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #292524;
+      }
+    `,
+    check: ({ getProp }) => {
+      const mw = (getProp('.note-p', 'max-width') || '').trim()
+      const mb = (getProp('.note-p', 'margin-bottom') || '').trim()
+      const mwOk = /^\d+(\.\d+)?ch$/i.test(mw) && parseFloat(mw) >= 45 && parseFloat(mw) <= 75
+      const mbOk = /^\d*\.?\d+r?lh$/i.test(mb)
+      return [
+        { label: 'max-width задано у ch (45ch – 75ch)', passed: mwOk },
+        { label: 'margin-bottom задано в lh (наприклад, 1lh)', passed: mbOk },
+      ]
+    },
+  },
+
+  // 4. dvh vs vh (Мобільний адрес-бар)
+  {
+    id: 4,
+    slug: 'dvh-mobile',
+    title: 'Мобільний адрес-бар (dvh)',
+    category: 'dvh / svh',
+    difficulty: 'Середній',
+    story:
+      'На смартфонах 100vh ігнорує висоту адресного рядка браузера, тому нижня кнопка «Почати» ховається за краєм екрана! Поклікайте кнопку «Адрес-бар» на прев’ю.',
+    task: 'Замініть min-height: 100vh на 100dvh (або 100svh), щоб hero-секція коректно вміщувалася у видимий мобільний екран.',
+    selectorMode: { before: '.mobile-hero {', after: '}', targetSelector: '.mobile-hero' },
+    initialCode: '  min-height: 100vh;',
+    solution: '  min-height: 100dvh;',
+    hints: [
+      'dvh (Dynamic Viewport Height) динамічно враховує появу/зникнення адрес-бару.',
+      'Напишіть min-height: 100dvh; (або 100svh).',
+    ],
+    control: 'mobile-bar',
+    html: `
+      <div class="phone-frame">
+        <div class="sim-mobile-bar">kostyl.dev/app</div>
+        <div class="phone-viewport">
+          <div class="mobile-hero">
+            <div style="font-weight:800;font-size:1.25rem;">Мобільний Hero</div>
+            <div class="hero-cta">Кнопка внизу екрана</div>
+          </div>
+        </div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .phone-frame {
+        width: 280px;
+        height: 420px;
+        border: 8px solid #1c1917;
+        border-radius: 28px;
+        overflow: hidden;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+      }
+      .sim-mobile-bar {
+        background: #292524;
+        color: #d6d3d1;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        overflow: hidden;
+        transition: height 0.25s ease, opacity 0.2s ease;
+      }
+      .phone-viewport {
+        flex: 1;
+        overflow: hidden;
+        position: relative;
+      }
+      .mobile-hero {
+        padding: 20px;
+        background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: var(--sim-vh-height, 420px);
+      }
+      .hero-cta {
+        background: #059669;
+        color: #fff;
+        padding: 10px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+    `,
+    check: ({ getProp, doc }) => {
+      const val = (getProp('.mobile-hero', 'min-height') || getProp('.mobile-hero', 'height') || '').trim().toLowerCase()
+      const usesModern = val === '100dvh' || val === '100svh'
+      // Візуальна синхронізація висоти у симуляторі
+      const hero = doc?.querySelector('.mobile-hero') as HTMLElement | null
+      if (hero) {
+        hero.style.height = usesModern ? 'var(--sim-dvh-height, 352px)' : 'var(--sim-vh-height, 420px)'
+      }
+      return [
+        { label: 'Використано 100dvh або 100svh замість 100vh', passed: usesModern },
+      ]
+    },
+  },
+
+  // 5. min-content
+  {
+    id: 5,
+    slug: 'min-content',
+    title: 'Мінімум без втрат (min-content)',
+    category: 'min-content',
+    difficulty: 'Середній',
+    story:
+      'Підпис до фотографії має стиснутися до ширини найдовшого слова, не обрізаючи жодної літери.',
+    task: 'Задайте для .caption ширину width: min-content;',
+    selectorMode: { before: '.caption {', after: '}', targetSelector: '.caption' },
+    initialCode: '  ',
+    solution: '  width: min-content;',
+    hints: [
+      'Ключове слово min-content стискає блок до ширини найширшого неподільного елемента (слова).',
+      'Напишіть: width: min-content;',
+    ],
+    html: `
+      <div class="sheet">
+        <span class="label">Підпис із min-content</span>
+        <div class="caption">Архітектура сучасного веб-інтерфейсу</div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .caption {
+        padding: 14px 16px;
+        background: #ecfdf5;
+        border: 2px solid #10b981;
+        border-radius: 8px;
+        font-weight: 600;
+        line-height: 1.45;
+      }
+    `,
+    check: ({ getProp }) => [
+      {
+        label: 'width: min-content',
+        passed: (getProp('.caption', 'width') || '').trim().toLowerCase() === 'min-content',
+      },
+    ],
+  },
+
+  // 6. max-content
+  {
+    id: 6,
+    slug: 'max-content',
+    title: 'Без переносів (max-content)',
+    category: 'max-content',
+    difficulty: 'Середній',
+    story:
+      'У вузькій бічній колонці бейдж статусу розірвало на два рядки. Ключове слово max-content розгорне його рівно по всій довжині тексту без переносів.',
+    task: 'Задайте для .status-tag ширину width: max-content;',
+    selectorMode: { before: '.status-tag {', after: '}', targetSelector: '.status-tag' },
+    initialCode: '  ',
+    solution: '  width: max-content;',
+    hints: ['Напишіть: width: max-content;'],
+    html: `
+      <div class="sheet" style="max-width:220px;">
+        <span class="label">Вузький контейнер</span>
+        <div class="status-tag">● Онлайн зараз</div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .status-tag {
+        padding: 6px 12px;
+        background: #065f46;
+        color: #ecfdf5;
+        border-radius: 99px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+    `,
+    check: ({ getProp }) => [
+      {
+        label: 'width: max-content',
+        passed: (getProp('.status-tag', 'width') || '').trim().toLowerCase() === 'max-content',
+      },
+    ],
+  },
+
+  // 7. fit-content
+  {
+    id: 7,
+    slug: 'fit-content',
+    title: 'Розумна обгортка (fit-content)',
+    category: 'fit-content',
+    difficulty: 'Середній',
+    story:
+      'Блоковий елемент <div> розтягнувся на 100% ширини, хоча тексту в ньому зовсім мало. fit-content облягає короткий текст, але чемно переносить довгий, якщо не вистачає місця.',
+    task: 'Задайте для .chat-bubble ширину width: fit-content; (і за бажанням max-width).',
+    selectorMode: { before: '.chat-bubble {', after: '}', targetSelector: '.chat-bubble' },
+    initialCode: '  ',
+    solution: '  width: fit-content;',
+    hints: ['Використовуйте width: fit-content;'],
+    html: `
+      <div class="sheet" style="display:flex;flex-direction:column;gap:10px;">
+        <span class="label">Повідомлення чату</span>
+        <div class="chat-bubble">Привіт!</div>
+        <div class="chat-bubble">Як справи з CSS-розмірами? Сьогодні розбираємо fit-content та intrinsic sizing.</div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .chat-bubble {
+        padding: 10px 14px;
+        background: #d1fae5;
+        color: #064e3b;
+        border-radius: 12px;
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+    `,
+    check: ({ getProp }) => {
+      const w = (getProp('.chat-bubble', 'width') || '').trim().toLowerCase()
+      return [
+        { label: 'width: fit-content', passed: w.startsWith('fit-content') },
+      ]
+    },
+  },
+
+  // 8. calc()
+  {
+    id: 8,
+    slug: 'calc-layout',
+    title: 'Арифметика одиниць (calc)',
+    category: 'calc()',
+    difficulty: 'Середній',
+    story:
+      'Сайдбар має фіксовану ширину 160px, а основна панель має займати рівно всю решту ширини контейнера, незалежно від розміру екрана.',
+    task: 'Задайте для .content ширину width: calc(100% - 160px); (не забудьте пробіли навколо знака «-»!).',
+    selectorMode: { before: '.content {', after: '}', targetSelector: '.content' },
+    initialCode: '  width: 300px;',
+    solution: '  width: calc(100% - 160px);',
+    hints: [
+      'У calc() навколо знаків + і - обов’язково мають бути пробіли!',
+      'Напишіть: width: calc(100% - 160px);',
+    ],
+    control: 'viewport-width',
+    html: `
+      <div class="sheet" style="padding:16px;">
+        <span class="label">Макет: sidebar (160px) + content</span>
+        <div style="display:flex;">
+          <aside class="sidebar">Sidebar<br/>160px</aside>
+          <div class="content">Основний контент</div>
+        </div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .sidebar {
+        width: 160px;
+        flex-shrink: 0;
+        padding: 18px;
+        background: #1c1917;
+        color: #faf8f5;
+        border-radius: 8px 0 0 8px;
+        font-weight: 600;
+      }
+      .content {
+        padding: 18px;
+        background: #ecfdf5;
+        border: 1px solid #10b981;
+        border-radius: 0 8px 8px 0;
+        font-weight: 600;
+      }
+    `,
+    check: ({ getProp }) => {
+      const val = (getProp('.content', 'width') || '').trim().toLowerCase()
+      const ok = /^calc\(\s*100%\s+-\s+160px\s*\)$/.test(val)
+      return [
+        { label: 'Використано calc(100% - 160px) із пробілами навколо мінуса', passed: ok },
+      ]
+    },
+  },
+
+  // 9. min() — Fluid Container
+  {
+    id: 9,
+    slug: 'min-fluid-container',
+    title: 'Fluid-контейнер через min()',
+    category: 'min()',
+    difficulty: 'Просунутий',
+    story:
+      'Замість двох рядків width: 90%; max-width: 560px; сучасний CSS дозволяє записати це однією функцією min().',
+    task: 'Задайте для .container ширину через min(90%, 560px) (або інший ліміт 480px–640px) та відцентруйте через margin-inline: auto.',
+    selectorMode: { before: '.container {', after: '}', targetSelector: '.container' },
+    initialCode: '  width: 90%;\n  max-width: 560px;\n  margin: 0 auto;',
+    solution: '  width: min(90%, 560px);\n  margin-inline: auto;',
+    hints: [
+      'min(90%, 560px) бере менше з двох значень: на вузькому екрані 90%, на широкому — не більше 560px.',
+      'Замініть width і max-width на один рядок: width: min(90%, 560px);',
+    ],
+    control: 'viewport-width',
+    liveMetric: (doc) => {
+      const el = doc.querySelector('.container')
+      return el ? `.container = ${Math.round(el.getBoundingClientRect().width)}px` : ''
+    },
+    html: `
+      <div class="sheet" style="padding:18px;">
+        <span class="label">Сучасний контейнер в 1 рядок</span>
+        <div class="container">Fluid Container — потягніть повзунок ширини екрана!</div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .container {
+        padding: 20px;
+        background: #ecfdf5;
+        border: 2px solid #059669;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: 600;
+      }
+    `,
+    check: ({ getProp }) => {
+      const w = (getProp('.container', 'width') || '').trim().toLowerCase()
+      const hasMin = /^min\(\s*\d+%\s*,\s*\d+px\s*\)$/.test(w) || /^min\(\s*\d+px\s*,\s*\d+%\s*\)$/.test(w)
+      const noMaxW = !getProp('.container', 'max-width')
+      return [
+        { label: 'Використано width: min(%, px)', passed: hasMin },
+        { label: 'Прибрано зайвий max-width', passed: noMaxW },
+      ]
+    },
+  },
+
+  // 10. aspect-ratio
+  {
+    id: 10,
+    slug: 'aspect-ratio',
+    title: 'Ідеальні пропорції (aspect-ratio)',
+    category: 'aspect-ratio',
+    difficulty: 'Середній',
+    story:
+      'Раніше для відеоплеєра 16:9 доводилося використовувати хак із padding-bottom: 56.25%. Тепер достатньо однієї властивості aspect-ratio.',
+    task: 'Задайте для .video-box співвідношення 16 / 9, а для .thumb — ідеальний квадрат 1 / 1.',
+    initialCode: `.video-box {\n  \n}\n\n.thumb {\n  \n}`,
+    solution: `.video-box {\n  aspect-ratio: 16 / 9;\n}\n\n.thumb {\n  aspect-ratio: 1 / 1;\n}`,
+    hints: [
+      'Синтаксис: aspect-ratio: 16 / 9; та aspect-ratio: 1 / 1; (або просто 1).',
+    ],
+    html: `
+      <div class="sheet" style="display:flex;gap:16px;align-items:flex-start;">
+        <div class="video-box">▶ Відео 16:9</div>
+        <div class="thumb">1:1</div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .video-box {
+        width: 240px;
+        background: #0f172a;
+        color: #f8fafc;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+      }
+      .thumb {
+        width: 110px;
+        background: #10b981;
+        color: #052e16;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+      }
+    `,
+    check: ({ doc }) => {
+      const v = doc?.querySelector('.video-box')?.getBoundingClientRect()
+      const t = doc?.querySelector('.thumb')?.getBoundingClientRect()
+      const vOk = Boolean(v && v.height > 0 && Math.abs(v.width / v.height - 16 / 9) < 0.08)
+      const tOk = Boolean(t && t.height > 0 && Math.abs(t.width / t.height - 1) < 0.05)
+      return [
+        { label: '.video-box має пропорцію 16 / 9', passed: vOk },
+        { label: '.thumb має пропорцію 1 / 1 (квадрат)', passed: tOk },
+      ]
+    },
+  },
+
+  // 11. Container Query Units (cqw)
+  {
+    id: 11,
+    slug: 'container-units-cqw',
+    title: 'Контейнерні одиниці (cqw)',
+    category: 'container-type / cqw',
+    difficulty: 'Просунутий',
+    story:
+      'Одиниця vw залежить від ширини всього вікна. Але якщо картка стоїть у вузькому сайдбарі, її заголовок має масштабуватися від ширини САМОЇ картки — через cqw! Потягніть повзунок ширини картки праворуч.',
+    task: 'Оголосіть .sim-resizable-container контейнером (container-type: inline-size), а для .cq-title задайте font-size в одиницях cqw (наприклад, clamp(1rem, 6cqw, 2.2rem) або 7cqw).',
+    initialCode: `.sim-resizable-container {\n  \n}\n\n.cq-title {\n  \n}`,
+    solution: `.sim-resizable-container {\n  container-type: inline-size;\n}\n\n.cq-title {\n  font-size: clamp(1.1rem, 6cqw, 2.2rem);\n}`,
+    hints: [
+      'Без container-type: inline-size на батькові одиниця cqw не знатиме, від чого рахуватися.',
+      'Для .cq-title використайте 6cqw або clamp(1.1rem, 6cqw, 2.2rem).',
+    ],
+    control: 'container-width',
+    liveMetric: (doc, win) => {
+      const h = doc.querySelector('.cq-title')
+      return h ? `title = ${Math.round(parseFloat(win.getComputedStyle(h).fontSize))}px` : ''
+    },
+    html: `
+      <div class="sim-resizable-container sheet">
+        <span class="label">Компонент-контейнер</span>
+        <h2 class="cq-title">Адаптуюсь до картки</h2>
+        <p style="margin:0;color:#57534e;line-height:1.5;">Змінюйте повзунок ширини картки — заголовок реагує саме на розмір контейнера.</p>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .sim-resizable-container {
+        max-width: 100%;
+      }
+      .cq-title {
+        margin: 0 0 8px;
+        font-family: Georgia, serif;
+        line-height: 1.2;
+      }
+    `,
+    check: ({ getProp }) => {
+      const ct = (getProp('.sim-resizable-container', 'container-type') || '').trim().toLowerCase()
+      const fs = (getProp('.cq-title', 'font-size') || '').trim().toLowerCase()
+      return [
+        { label: '.sim-resizable-container має container-type: inline-size', passed: ct === 'inline-size' },
+        { label: '.cq-title використовує контейнерні одиниці (cqw або cqi)', passed: /cq[wi]/i.test(fs) },
+      ]
+    },
+  },
+
+  // 12. Фінальний бос: Логічні властивості + fr
+  {
+    id: 12,
+    slug: 'logical-and-fr',
+    title: 'Фінальний бос: Логічні властивості + fr',
+    category: 'inline-size / fr',
+    difficulty: 'Просунутий',
+    story:
+      'Сучасна інтернаціональна верстка використовує логічні властивості (inline-size, margin-inline) замість width/margin-left, а CSS Grid ділить простір на дробові частини fr.',
+    task: 'Для .grid-card задайте inline-size: min(100%, 560px) та margin-inline: auto, а також grid-template-columns: 1fr 2fr;',
+    selectorMode: { before: '.grid-card {', after: '}', targetSelector: '.grid-card' },
+    initialCode: '  display: grid;\n  gap: 16px;\n  ',
+    solution:
+      '  display: grid;\n  gap: 16px;\n  inline-size: min(100%, 560px);\n  margin-inline: auto;\n  grid-template-columns: 1fr 2fr;',
+    hints: [
+      'inline-size — це логічний аналог width, margin-inline: auto центрує блок по осі рядка.',
+      'grid-template-columns: 1fr 2fr; ділить сітку у співвідношенні 1 до 2.',
+    ],
+    control: 'viewport-width',
+    html: `
+      <div class="sheet" style="padding:18px;">
+        <span class="label">Логічна Grid-картка</span>
+        <div class="grid-card">
+          <div class="pane pane-1">1fr<br/>Меню</div>
+          <div class="pane pane-2">2fr<br/>Основна область контенту</div>
+        </div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .pane {
+        padding: 18px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+      .pane-1 { background: #1c1917; color: #faf8f5; }
+      .pane-2 { background: #ecfdf5; border: 1px solid #10b981; color: #064e3b; }
+    `,
+    check: ({ getProp }) => {
+      const is = (getProp('.grid-card', 'inline-size') || '').trim()
+      const mi = (getProp('.grid-card', 'margin-inline') || '').trim().toLowerCase()
+      const cols = (getProp('.grid-card', 'grid-template-columns') || '').trim().toLowerCase()
+      return [
+        { label: 'Використано логічну властивість inline-size', passed: Boolean(is) },
+        { label: 'Використано margin-inline: auto', passed: mi === 'auto' },
+        { label: 'Сітка розділена у пропорції 1fr 2fr', passed: /\b1fr\s+2fr\b/.test(cols) },
+      ]
+    },
+  },
+]

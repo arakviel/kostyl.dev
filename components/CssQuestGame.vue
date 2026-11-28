@@ -1,0 +1,1788 @@
+<script setup lang="ts">
+import { ref, computed, watch, onMounted, nextTick } from 'vue'
+import {
+  CSS_QUEST_GAMES,
+  createCssInspector,
+  highlightCss,
+  type CheckCriterion,
+  type QuestGameMeta,
+  type QuestLevel,
+} from '~/composables/useCssQuestEngine'
+
+const props = defineProps<{
+  game: QuestGameMeta
+  levels: QuestLevel[]
+  victoryTitle: string
+  victoryDescription: string
+}>()
+
+const currentIdx = ref(0)
+const userCodes = ref<Record<number, string>>({})
+const completedIds = ref<number[]>([])
+const revealedHints = ref(0)
+const showSolutionMode = ref(false)
+const showVictoryModal = ref(false)
+const showLevelDrawer = ref(false)
+const showGameSwitcher = ref(false)
+const allGamesProgress = ref<Record<string, number>>({})
+
+// Інтерактивні контролери прев'ю
+const simRootFontSize = ref(16)
+const simViewportWidth = ref(640)
+const simContainerWidth = ref(420)
+const boxXrayEnabled = ref(false)
+const mobileBarVisible = ref(true)
+const liveMetricText = ref('')
+
+const previewIframe = ref<HTMLIFrameElement | null>(null)
+const criteria = ref<CheckCriterion[]>([])
+
+const level = computed(() => props.levels[currentIdx.value])
+
+const currentCode = computed({
+  get() {
+    const id = level.value.id
+    return userCodes.value[id] ?? level.value.initialCode
+  },
+  set(val: string) {
+    userCodes.value[level.value.id] = val
+    saveProgress()
+  },
+})
+
+const allPassed = computed(
+  () => criteria.value.length > 0 && criteria.value.every((c) => c.passed),
+)
+
+const isCurrentCompleted = computed(() => completedIds.value.includes(level.value.id))
+
+const progressPercent = computed(() =>
+  Math.round((completedIds.value.length / props.levels.length) * 100),
+)
+
+const lineCount = computed(() => Math.max(4, currentCode.value.split('\n').length))
+
+const highlightedCode = computed(() =>
+  highlightCss(currentCode.value, Boolean(level.value.selectorOnlyMode)),
+)
+
+function buildUserCss(code: string): string {
+  if (level.value.selectorOnlyMode) {
+    const sel = code.trim()
+    if (!sel) return ''
+    const decl =
+      level.value.selectorOnlyMode.highlightDeclaration ??
+      'outline: 3px solid #10b981 !important; outline-offset: 2px !important; background-color: rgba(16, 185, 129, 0.16) !important;'
+    return `${sel} { ${decl} }`
+  }
+  if (level.value.selectorMode) {
+    return `${level.value.selectorMode.targetSelector} {\n${code}\n}`
+  }
+  return code
+}
+
+function buildDynamicOverrideCss(): string {
+  const parts: string[] = [`:root { --sim-root-size: ${simRootFontSize.value}px; }`]
+
+  if (level.value.control === 'container-width') {
+    parts.push(`.sim-resizable-container { width: ${simContainerWidth.value}px !important; }`)
+  }
+
+  if (level.value.control === 'mobile-bar') {
+    parts.push(
+      `.sim-mobile-bar { height: ${mobileBarVisible.value ? '68px' : '0px'} !important; opacity: ${mobileBarVisible.value ? '1' : '0'} !important; }`,
+    )
+    parts.push(
+      `:root { --sim-dvh-height: ${mobileBarVisible.value ? '352px' : '420px'}; --sim-vh-height: 420px; }`,
+    )
+  }
+
+  if (level.value.control === 'box-xray' && boxXrayEnabled.value) {
+    parts.push(`
+      .xray-target, .box, .card, .btn, .badge, .pill, .avatar, .item, .panel, .box-a, .box-b {
+        outline: 1px dashed rgba(249, 115, 22, 0.85) !important;
+        box-shadow: inset 0 0 0 1000px rgba(34, 197, 94, 0.12) !important;
+        position: relative;
+      }
+    `)
+  }
+
+  if (level.value.selectorOnlyMode) {
+    parts.push(`
+      @keyframes tqPulse {
+        0%, 100% { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.75); }
+        50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.25); }
+      }
+      ${level.value.selectorOnlyMode.targetMatchSelector} {
+        animation: tqPulse 1.6s ease-in-out infinite;
+      }
+    `)
+  }
+
+  return parts.join('\n')
+}
+
+function initIframe() {
+  const iframe = previewIframe.value
+  if (!iframe) return
+  const doc = iframe.contentDocument
+  if (!doc) return
+
+  const activeCss = showSolutionMode.value
+    ? buildUserCss(level.value.solution)
+    : buildUserCss(currentCode.value)
+
+  doc.open()
+  doc.write(`<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<style id="base-css">${level.value.baseCss}</style>
+<style id="dyn-override">${buildDynamicOverrideCss()}</style>
+<style id="user-css">${activeCss}</style>
+</head>
+<body>${level.value.html}</body>
+</html>`)
+  doc.close()
+
+  nextTick(() => {
+    runCheck()
+  })
+}
+
+function updateUserStyleOnly() {
+  const iframe = previewIframe.value
+  const doc = iframe?.contentDocument
+  if (!doc) {
+    initIframe()
+    return
+  }
+  const styleEl = doc.getElementById('user-css')
+  const dynEl = doc.getElementById('dyn-override')
+  if (!styleEl || !dynEl) {
+    initIframe()
+    return
+  }
+
+  dynEl.textContent = buildDynamicOverrideCss()
+  styleEl.textContent = showSolutionMode.value
+    ? buildUserCss(level.value.solution)
+    : buildUserCss(currentCode.value)
+
+  runCheck()
+}
+
+function runCheck() {
+  const iframe = previewIframe.value
+  const doc = iframe?.contentDocument ?? null
+  const win = iframe?.contentWindow ?? null
+
+  if (doc && win && level.value.liveMetric) {
+    try {
+      liveMetricText.value = level.value.liveMetric(doc, win)
+    } catch {
+      liveMetricText.value = ''
+    }
+  } else {
+    liveMetricText.value = ''
+  }
+
+  if (showSolutionMode.value) return
+
+  const inspector = createCssInspector(
+    currentCode.value,
+    level.value.selectorMode?.targetSelector,
+  )
+
+  const results = level.value.check({
+    rawCss: currentCode.value,
+    doc,
+    win,
+    getProp: inspector.getProp,
+    getAllProps: inspector.getAllProps,
+  })
+
+  criteria.value = results
+
+  if (results.length > 0 && results.every((r) => r.passed)) {
+    if (!completedIds.value.includes(level.value.id)) {
+      completedIds.value = [...completedIds.value, level.value.id]
+      saveProgress()
+      refreshAllGamesProgress()
+    }
+  }
+}
+
+function goToLevel(index: number) {
+  if (index < 0 || index >= props.levels.length) return
+  currentIdx.value = index
+  revealedHints.value = 0
+  showSolutionMode.value = false
+  showLevelDrawer.value = false
+  simRootFontSize.value = 16
+  simViewportWidth.value = 640
+  simContainerWidth.value = 420
+  boxXrayEnabled.value = false
+  mobileBarVisible.value = true
+  saveProgress()
+  nextTick(() => initIframe())
+}
+
+function nextLevel() {
+  if (currentIdx.value < props.levels.length - 1) {
+    goToLevel(currentIdx.value + 1)
+  } else {
+    showVictoryModal.value = true
+  }
+}
+
+function prevLevel() {
+  if (currentIdx.value > 0) {
+    goToLevel(currentIdx.value - 1)
+  }
+}
+
+function revealNextHint() {
+  if (revealedHints.value < level.value.hints.length) {
+    revealedHints.value++
+  }
+}
+
+function applySolution() {
+  currentCode.value = level.value.solution
+  showSolutionMode.value = false
+  nextTick(() => updateUserStyleOnly())
+}
+
+function resetLevelCode() {
+  currentCode.value = level.value.initialCode
+  showSolutionMode.value = false
+  nextTick(() => updateUserStyleOnly())
+}
+
+function resetAllProgress() {
+  completedIds.value = []
+  userCodes.value = {}
+  showVictoryModal.value = false
+  goToLevel(0)
+  if (typeof window !== 'undefined') {
+    window.localStorage.removeItem(props.game.storageKey)
+  }
+  refreshAllGamesProgress()
+}
+
+function handleEditorKeydown(e: KeyboardEvent) {
+  if (e.key === 'Tab') {
+    e.preventDefault()
+    const target = e.target as HTMLTextAreaElement
+    const start = target.selectionStart
+    const end = target.selectionEnd
+    const val = currentCode.value
+    currentCode.value = val.slice(0, start) + '  ' + val.slice(end)
+    nextTick(() => {
+      target.selectionStart = target.selectionEnd = start + 2
+    })
+  }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && allPassed.value) {
+    e.preventDefault()
+    nextLevel()
+  }
+}
+
+function saveProgress() {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.setItem(
+      props.game.storageKey,
+      JSON.stringify({
+        currentIdx: currentIdx.value,
+        completedIds: completedIds.value,
+        userCodes: userCodes.value,
+      }),
+    )
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function loadProgress() {
+  if (typeof window === 'undefined') return
+  try {
+    const raw = window.localStorage.getItem(props.game.storageKey)
+    if (!raw) return
+    const data = JSON.parse(raw)
+    if (Array.isArray(data.completedIds)) completedIds.value = data.completedIds
+    if (data.userCodes && typeof data.userCodes === 'object') userCodes.value = data.userCodes
+    if (
+      typeof data.currentIdx === 'number' &&
+      data.currentIdx >= 0 &&
+      data.currentIdx < props.levels.length
+    ) {
+      currentIdx.value = data.currentIdx
+    }
+  } catch {
+    // ignore malformed storage
+  }
+}
+
+function refreshAllGamesProgress() {
+  if (typeof window === 'undefined') return
+  const map: Record<string, number> = {}
+  for (const g of CSS_QUEST_GAMES) {
+    try {
+      const raw = window.localStorage.getItem(g.storageKey)
+      if (raw) {
+        const parsed = JSON.parse(raw)
+        map[g.id] = Array.isArray(parsed.completedIds) ? parsed.completedIds.length : 0
+      } else {
+        map[g.id] = 0
+      }
+    } catch {
+      map[g.id] = 0
+    }
+  }
+  allGamesProgress.value = map
+}
+
+watch(currentCode, () => {
+  if (showSolutionMode.value) showSolutionMode.value = false
+  updateUserStyleOnly()
+})
+
+watch([showSolutionMode, simRootFontSize, simContainerWidth, boxXrayEnabled, mobileBarVisible], () => {
+  updateUserStyleOnly()
+})
+
+watch(simViewportWidth, () => {
+  nextTick(() => {
+    setTimeout(() => runCheck(), 40)
+  })
+})
+
+onMounted(() => {
+  loadProgress()
+  refreshAllGamesProgress()
+  nextTick(() => initIframe())
+})
+</script>
+
+<template>
+  <div class="tq-root" :style="{ '--tq-accent': game.accent }">
+    <!-- Top Editorial Header -->
+    <header class="tq-header">
+      <div class="tq-header-left">
+        <NuxtLink :to="game.lessonRoute" class="tq-back-link">
+          <span class="tq-arrow">←</span>
+          <span>До лекції</span>
+        </NuxtLink>
+        <div class="tq-divider" />
+
+        <!-- Game Switcher -->
+        <div class="tq-switcher-wrap">
+          <button
+            type="button"
+            class="tq-brand-btn"
+            @click="showGameSwitcher = !showGameSwitcher; showLevelDrawer = false"
+          >
+            <span class="tq-brand-mark">{{ game.mark }}</span>
+            <span class="tq-brand-name">{{ game.name }}</span>
+            <span class="tq-brand-sub">{{ game.subtitle }}</span>
+            <span class="tq-chevron">▾</span>
+          </button>
+
+          <div
+            v-if="showGameSwitcher"
+            class="tq-switcher-menu"
+            @click.stop
+          >
+            <div class="tq-switcher-head">CSS-ігри kostyl.dev</div>
+            <NuxtLink
+              v-for="g in CSS_QUEST_GAMES"
+              :key="g.id"
+              :to="g.route"
+              class="tq-switcher-item"
+              :class="{ active: g.id === game.id }"
+              @click="showGameSwitcher = false"
+            >
+              <span class="tq-sw-mark" :style="{ background: g.accent }">{{ g.mark }}</span>
+              <span class="tq-sw-info">
+                <span class="tq-sw-name">{{ g.name }}</span>
+                <span class="tq-sw-sub">{{ g.subtitle }}</span>
+              </span>
+              <span class="tq-sw-prog">
+                {{ allGamesProgress[g.id] ?? 0 }}/{{ g.totalLevels }}
+              </span>
+            </NuxtLink>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Navigator -->
+      <div class="tq-header-center">
+        <button
+          type="button"
+          class="tq-nav-btn"
+          :disabled="currentIdx === 0"
+          title="Попередній рівень"
+          @click="prevLevel"
+        >
+          ‹
+        </button>
+
+        <button
+          type="button"
+          class="tq-level-pill"
+          @click="showLevelDrawer = !showLevelDrawer; showGameSwitcher = false"
+        >
+          <span class="tq-level-num">Рівень {{ level.id }} / {{ levels.length }}</span>
+          <span class="tq-level-sep">·</span>
+          <span class="tq-level-name">{{ level.title }}</span>
+          <span class="tq-chevron">▾</span>
+        </button>
+
+        <button
+          type="button"
+          class="tq-nav-btn"
+          :disabled="currentIdx === levels.length - 1"
+          title="Наступний рівень"
+          @click="goToLevel(currentIdx + 1)"
+        >
+          ›
+        </button>
+      </div>
+
+      <!-- Progress -->
+      <div class="tq-header-right">
+        <div
+          class="tq-progress-wrap"
+          :title="`Пройдено ${completedIds.length} з ${levels.length}`"
+        >
+          <span class="tq-progress-text">{{ completedIds.length }}/{{ levels.length }}</span>
+          <div class="tq-progress-bar">
+            <div class="tq-progress-fill" :style="{ width: `${progressPercent}%` }" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Backdrop for Game Switcher -->
+    <div
+      v-if="showGameSwitcher"
+      class="tq-click-away"
+      @click="showGameSwitcher = false"
+    />
+
+    <!-- Level Map Dropdown -->
+    <div v-if="showLevelDrawer" class="tq-drawer-backdrop" @click="showLevelDrawer = false">
+      <div class="tq-drawer" @click.stop>
+        <div class="tq-drawer-head">
+          <h3>Карта рівнів — {{ game.name }}</h3>
+          <button type="button" class="tq-reset-all" @click="resetAllProgress">
+            Скинути прогрес
+          </button>
+        </div>
+        <div class="tq-level-grid">
+          <button
+            v-for="(lvl, idx) in levels"
+            :key="lvl.id"
+            type="button"
+            class="tq-level-card"
+            :class="{
+              active: idx === currentIdx,
+              done: completedIds.includes(lvl.id),
+            }"
+            @click="goToLevel(idx)"
+          >
+            <div class="tq-level-card-top">
+              <span class="tq-lc-num">{{ lvl.id }}</span>
+              <span v-if="completedIds.includes(lvl.id)" class="tq-lc-check">✓</span>
+            </div>
+            <div class="tq-lc-title">{{ lvl.title }}</div>
+            <div class="tq-lc-cat">{{ lvl.category }}</div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Split Workspace -->
+    <main class="tq-main">
+      <!-- LEFT: Dark Editorial Console & CSS Editor -->
+      <section class="tq-left">
+        <div class="tq-left-scroll">
+          <div class="tq-meta-row">
+            <span class="tq-badge-cat">{{ level.category }}</span>
+            <span class="tq-badge-diff">{{ level.difficulty }}</span>
+            <span v-if="isCurrentCompleted" class="tq-badge-done">✓ Пройдено</span>
+          </div>
+
+          <h1 class="tq-title">{{ level.id }}. {{ level.title }}</h1>
+          <p class="tq-story">{{ level.story }}</p>
+
+          <div class="tq-task-box">
+            <div class="tq-task-label">Завдання</div>
+            <p class="tq-task-text">{{ level.task }}</p>
+          </div>
+
+          <!-- Optional HTML Structure Peek (great for SelectorQuest) -->
+          <div v-if="level.htmlPreviewCode" class="tq-html-peek">
+            <div class="tq-html-peek-bar">HTML-структура сцени</div>
+            <pre class="tq-html-peek-code"><code>{{ level.htmlPreviewCode }}</code></pre>
+          </div>
+
+          <!-- CSS Editor -->
+          <div class="tq-editor-card">
+            <div class="tq-editor-bar">
+              <span class="tq-editor-file">
+                {{ level.selectorOnlyMode ? 'selector.css' : 'styles.css' }}
+              </span>
+              <div class="tq-editor-actions">
+                <button type="button" class="tq-mini-btn" @click="resetLevelCode">
+                  Скинути
+                </button>
+                <button
+                  v-if="revealedHints < level.hints.length"
+                  type="button"
+                  class="tq-mini-btn tq-hint-btn"
+                  @click="revealNextHint"
+                >
+                  Підказка ({{ revealedHints }}/{{ level.hints.length }})
+                </button>
+                <button
+                  v-else
+                  type="button"
+                  class="tq-mini-btn tq-sol-btn"
+                  @click="applySolution"
+                >
+                  Вставити рішення
+                </button>
+              </div>
+            </div>
+
+            <div class="tq-editor-body">
+              <div v-if="level.selectorMode" class="tq-locked-line">
+                <span class="tq-ln">1</span>
+                <code>{{ level.selectorMode.before }}</code>
+              </div>
+
+              <div class="tq-code-row">
+                <div class="tq-gutter" aria-hidden="true">
+                  <span
+                    v-for="n in lineCount"
+                    :key="n"
+                    class="tq-ln"
+                  >{{ level.selectorMode ? n + 1 : n }}</span>
+                </div>
+                <div class="tq-editor-stack">
+                  <pre
+                    class="tq-highlight"
+                    aria-hidden="true"
+                    v-html="highlightedCode"
+                  />
+                  <textarea
+                    v-model="currentCode"
+                    class="tq-textarea"
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    :rows="Math.max(4, lineCount)"
+                    :placeholder="
+                      level.selectorOnlyMode?.placeholder || 'Пишіть CSS тут...'
+                    "
+                    @keydown="handleEditorKeydown"
+                  />
+                </div>
+              </div>
+
+              <div v-if="level.selectorMode" class="tq-locked-line">
+                <span class="tq-ln">{{ lineCount + 2 }}</span>
+                <code>{{ level.selectorMode.after }}</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hints -->
+          <div v-if="revealedHints > 0" class="tq-hints-box">
+            <div class="tq-hints-title">Підказки</div>
+            <ul class="tq-hints-list">
+              <li v-for="(h, i) in level.hints.slice(0, revealedHints)" :key="i">
+                {{ h }}
+              </li>
+            </ul>
+          </div>
+
+          <!-- Live Criteria Checklist -->
+          <div class="tq-checks-box">
+            <div class="tq-checks-head">
+              <span>Перевірка критеріїв</span>
+              <span v-if="allPassed" class="tq-checks-ok">Усе вірно!</span>
+            </div>
+            <ul class="tq-checks-list">
+              <li
+                v-for="(c, i) in criteria"
+                :key="i"
+                :class="{ passed: c.passed }"
+              >
+                <span class="tq-check-icon">{{ c.passed ? '✓' : '○' }}</span>
+                <span>{{ c.label }}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="tq-left-footer">
+          <div class="tq-shortcut-hint">
+            <span v-if="allPassed">Готово! Натисніть <code>Ctrl/⌘ + Enter</code></span>
+            <span v-else>Зміни застосовуються миттєво</span>
+          </div>
+          <button
+            type="button"
+            class="tq-next-btn"
+            :class="{ ready: allPassed }"
+            :disabled="!allPassed"
+            @click="nextLevel"
+          >
+            {{
+              currentIdx === levels.length - 1
+                ? 'Завершити квест →'
+                : 'Наступний рівень →'
+            }}
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT: Paper Preview Stage -->
+      <section class="tq-right">
+        <div class="tq-stage-toolbar">
+          <div class="tq-mode-switch">
+            <button
+              type="button"
+              class="tq-mode-btn"
+              :class="{ active: !showSolutionMode }"
+              @click="showSolutionMode = false"
+            >
+              Ваш результат
+            </button>
+            <button
+              type="button"
+              class="tq-mode-btn"
+              :class="{ active: showSolutionMode }"
+              @click="showSolutionMode = true"
+            >
+              Еталон
+            </button>
+          </div>
+
+          <!-- Control: Root Font Size -->
+          <div v-if="level.control === 'root-font-size'" class="tq-sim-control">
+            <span class="tq-sim-label">Шрифт браузера (html):</span>
+            <div class="tq-seg-group">
+              <button
+                v-for="sz in [16, 20, 24]"
+                :key="sz"
+                type="button"
+                class="tq-seg-btn"
+                :class="{ active: simRootFontSize === sz }"
+                @click="simRootFontSize = sz"
+              >
+                {{ sz }}px
+              </button>
+            </div>
+          </div>
+
+          <!-- Control: Viewport Width -->
+          <div v-if="level.control === 'viewport-width'" class="tq-sim-control">
+            <span class="tq-sim-label">Екран: <strong>{{ simViewportWidth }}px</strong></span>
+            <input
+              v-model.number="simViewportWidth"
+              type="range"
+              min="340"
+              max="860"
+              step="10"
+              class="tq-range"
+            />
+            <span v-if="liveMetricText" class="tq-fluid-badge">{{ liveMetricText }}</span>
+          </div>
+
+          <!-- Control: Container Width (cqw) -->
+          <div v-if="level.control === 'container-width'" class="tq-sim-control">
+            <span class="tq-sim-label">Картка: <strong>{{ simContainerWidth }}px</strong></span>
+            <input
+              v-model.number="simContainerWidth"
+              type="range"
+              min="240"
+              max="620"
+              step="10"
+              class="tq-range"
+            />
+            <span v-if="liveMetricText" class="tq-fluid-badge">{{ liveMetricText }}</span>
+          </div>
+
+          <!-- Control: Box Model X-Ray -->
+          <div v-if="level.control === 'box-xray'" class="tq-sim-control">
+            <button
+              type="button"
+              class="tq-xray-btn"
+              :class="{ active: boxXrayEnabled }"
+              @click="boxXrayEnabled = !boxXrayEnabled"
+            >
+              {{ boxXrayEnabled ? '● Рентген DevTools: УВІМК' : '○ Рентген DevTools' }}
+            </button>
+            <span v-if="liveMetricText" class="tq-fluid-badge">{{ liveMetricText }}</span>
+          </div>
+
+          <!-- Control: Mobile Address Bar (dvh) -->
+          <div v-if="level.control === 'mobile-bar'" class="tq-sim-control">
+            <button
+              type="button"
+              class="tq-xray-btn"
+              :class="{ active: mobileBarVisible }"
+              @click="mobileBarVisible = !mobileBarVisible"
+            >
+              {{ mobileBarVisible ? '📱 Адрес-бар: видимий' : '📱 Адрес-бар: прихований' }}
+            </button>
+          </div>
+
+          <!-- Generic Live Metric if no other control printed it -->
+          <span
+            v-if="
+              liveMetricText &&
+              level.control !== 'viewport-width' &&
+              level.control !== 'container-width' &&
+              level.control !== 'box-xray'
+            "
+            class="tq-fluid-badge"
+          >
+            {{ liveMetricText }}
+          </span>
+        </div>
+
+        <div class="tq-stage-canvas">
+          <div
+            class="tq-frame-shell"
+            :style="
+              level.control === 'viewport-width'
+                ? { width: `${simViewportWidth}px`, maxWidth: '100%' }
+                : { width: '100%', maxWidth: '760px' }
+            "
+          >
+            <div v-if="showSolutionMode" class="tq-ref-banner">
+              Режим перегляду еталону — перемкніться на «Ваш результат», щоб продовжити
+            </div>
+            <iframe
+              ref="previewIframe"
+              class="tq-iframe"
+              :title="`Прев'ю ${game.name}`"
+              sandbox="allow-same-origin allow-scripts"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Victory Modal -->
+    <div v-if="showVictoryModal" class="tq-modal-backdrop" @click="showVictoryModal = false">
+      <div class="tq-modal" @click.stop>
+        <div class="tq-modal-badge">{{ levels.length }} / {{ levels.length }} рівнів пройдено</div>
+        <h2>{{ victoryTitle }}</h2>
+        <p>{{ victoryDescription }}</p>
+        <div class="tq-modal-actions">
+          <NuxtLink :to="game.lessonRoute" class="tq-modal-primary">
+            Повернутися до лекції
+          </NuxtLink>
+          <button type="button" class="tq-modal-secondary" @click="resetAllProgress">
+            Пройти ще раз
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.tq-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: #141210;
+  color: #f5f2eb;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Header */
+.tq-header {
+  height: 54px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: #1c1917;
+  border-bottom: 1px solid #2e2a26;
+  gap: 16px;
+  position: relative;
+  z-index: 45;
+}
+
+.tq-header-left,
+.tq-header-center,
+.tq-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tq-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a8a29e;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+.tq-back-link:hover {
+  color: #faf8f5;
+  background: #292524;
+}
+
+.tq-divider {
+  width: 1px;
+  height: 20px;
+  background: #2e2a26;
+}
+
+/* Switcher */
+.tq-switcher-wrap {
+  position: relative;
+}
+.tq-brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: #f5f2eb;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.tq-brand-btn:hover {
+  background: #24201d;
+  border-color: #332e2a;
+}
+.tq-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--tq-accent, #d97706);
+  color: #141210;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.tq-brand-name {
+  font-weight: 700;
+  font-size: 0.94rem;
+  letter-spacing: -0.01em;
+}
+.tq-brand-sub {
+  font-size: 0.78rem;
+  color: #a8a29e;
+  display: none;
+}
+@media (min-width: 1120px) {
+  .tq-brand-sub {
+    display: inline;
+  }
+}
+
+.tq-click-away {
+  position: fixed;
+  inset: 0;
+  z-index: 42;
+}
+.tq-switcher-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 310px;
+  background: #1c1917;
+  border: 1px solid #332e2a;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  z-index: 50;
+}
+.tq-switcher-head {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #78716c;
+  padding: 6px 10px 8px;
+  font-weight: 700;
+}
+.tq-switcher-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #e7e5e4;
+  transition: background 0.15s;
+}
+.tq-switcher-item:hover {
+  background: #292524;
+}
+.tq-switcher-item.active {
+  background: #24201d;
+  outline: 1px solid #44403c;
+}
+.tq-sw-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #141210;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+.tq-sw-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.tq-sw-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.tq-sw-sub {
+  font-size: 0.74rem;
+  color: #a8a29e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tq-sw-prog {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  color: #a8a29e;
+  background: #141210;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.tq-nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid #332e2a;
+  background: #24201d;
+  color: #e7e5e4;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+.tq-nav-btn:hover:not(:disabled) {
+  background: #2e2a26;
+  border-color: #57534e;
+}
+.tq-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.tq-level-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  border: 1px solid #332e2a;
+  background: #24201d;
+  color: #f5f2eb;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.tq-level-pill:hover {
+  border-color: var(--tq-accent, #d97706);
+  background: #292524;
+}
+.tq-level-num {
+  color: #f59e0b;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+}
+.tq-level-sep {
+  color: #57534e;
+}
+.tq-level-name {
+  font-weight: 500;
+  max-width: 210px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tq-chevron {
+  color: #a8a29e;
+  font-size: 0.75rem;
+}
+
+.tq-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tq-progress-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: #a8a29e;
+}
+.tq-progress-bar {
+  width: 84px;
+  height: 6px;
+  background: #292524;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.tq-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--tq-accent, #d97706), #10b981);
+  transition: width 0.3s ease;
+}
+
+/* Level Drawer */
+.tq-drawer-backdrop {
+  position: fixed;
+  inset: 54px 0 0 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+}
+.tq-drawer {
+  width: 100%;
+  max-width: 780px;
+  background: #1c1917;
+  border: 1px solid #332e2a;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.tq-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.tq-drawer-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.tq-reset-all {
+  background: transparent;
+  border: 1px solid #44403c;
+  color: #a8a29e;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.tq-reset-all:hover {
+  color: #ef4444;
+  border-color: #ef4444;
+}
+.tq-level-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+.tq-level-card {
+  text-align: left;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #2e2a26;
+  background: #141210;
+  color: #e7e5e4;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.12s;
+}
+.tq-level-card:hover {
+  border-color: #78716c;
+  transform: translateY(-1px);
+}
+.tq-level-card.active {
+  border-color: #f59e0b;
+  background: #241f19;
+}
+.tq-level-card.done {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+.tq-level-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.tq-lc-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  color: #a8a29e;
+}
+.tq-lc-check {
+  color: #10b981;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.tq-lc-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.tq-lc-cat {
+  font-size: 0.74rem;
+  color: #a8a29e;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Main Split */
+.tq-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(390px, 46%) 1fr;
+  min-height: 0;
+}
+@media (max-width: 900px) {
+  .tq-main {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+}
+
+/* Left Panel */
+.tq-left {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #161412;
+  border-right: 1px solid #2e2a26;
+}
+.tq-left-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+.tq-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.tq-badge-cat {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(217, 119, 6, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(217, 119, 6, 0.3);
+}
+.tq-badge-diff {
+  font-size: 0.74rem;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #24201d;
+  color: #a8a29e;
+  border: 1px solid #332e2a;
+}
+.tq-badge-done {
+  font-size: 0.74rem;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.tq-title {
+  margin: 0 0 10px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #faf8f5;
+}
+.tq-story {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #d6d3d1;
+}
+
+.tq-task-box {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #1f1c19;
+  border-left: 3px solid var(--tq-accent, #d97706);
+  margin-bottom: 14px;
+}
+.tq-task-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #f59e0b;
+  margin-bottom: 4px;
+}
+.tq-task-text {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: #f5f2eb;
+}
+
+/* HTML Peek */
+.tq-html-peek {
+  border-radius: 8px;
+  border: 1px solid #2e2a26;
+  background: #12100f;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.tq-html-peek-bar {
+  padding: 5px 12px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #a8a29e;
+  background: #1c1917;
+  border-bottom: 1px solid #2e2a26;
+}
+.tq-html-peek-code {
+  margin: 0;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  overflow-x: auto;
+}
+
+/* Editor */
+.tq-editor-card {
+  border-radius: 10px;
+  border: 1px solid #332e2a;
+  background: #0f0e0d;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.tq-editor-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #1c1917;
+  border-bottom: 1px solid #2e2a26;
+}
+.tq-editor-file {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: #a8a29e;
+}
+.tq-editor-actions {
+  display: flex;
+  gap: 6px;
+}
+.tq-mini-btn {
+  font-size: 0.74rem;
+  padding: 4px 9px;
+  border-radius: 5px;
+  border: 1px solid #3a3530;
+  background: #24201d;
+  color: #d6d3d1;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.tq-mini-btn:hover {
+  background: #332e2a;
+  color: #fff;
+}
+.tq-hint-btn {
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #fbbf24;
+}
+.tq-sol-btn {
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+
+.tq-editor-body {
+  padding: 10px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+.tq-locked-line {
+  display: flex;
+  align-items: center;
+  padding: 0 14px 0 0;
+  color: #a8a29e;
+  user-select: none;
+}
+.tq-locked-line code {
+  color: #fbbf24;
+  font-family: inherit;
+}
+.tq-code-row {
+  display: flex;
+  align-items: stretch;
+}
+.tq-gutter {
+  display: flex;
+  flex-direction: column;
+  padding-top: 2px;
+  user-select: none;
+}
+.tq-ln {
+  display: inline-block;
+  width: 38px;
+  text-align: right;
+  padding-right: 12px;
+  color: #57534e;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+.tq-editor-stack {
+  flex: 1;
+  display: grid;
+  position: relative;
+  min-width: 0;
+}
+.tq-highlight,
+.tq-textarea {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: 2px 14px 2px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  tab-size: 2;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  letter-spacing: normal;
+}
+.tq-highlight {
+  pointer-events: none;
+  color: #f5f2eb;
+  user-select: none;
+  min-height: calc(4 * 1.65em + 4px);
+}
+.tq-textarea {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: transparent;
+  caret-color: #fbbf24;
+  resize: none;
+  overflow: hidden;
+}
+.tq-textarea::placeholder {
+  color: #57534e;
+}
+.tq-textarea::selection {
+  background: rgba(245, 158, 11, 0.28);
+  color: transparent;
+}
+
+/* CSS Syntax Highlighting Tokens */
+.tq-highlight :deep(.hl-comment) {
+  color: #78716c;
+  font-style: italic;
+}
+.tq-highlight :deep(.hl-sel) {
+  color: #fbbf24;
+  font-weight: 600;
+}
+.tq-highlight :deep(.hl-prop) {
+  color: #7dd3fc;
+}
+.tq-highlight :deep(.hl-val) {
+  color: #f5f2eb;
+}
+.tq-highlight :deep(.hl-num) {
+  color: #6ee7b7;
+}
+.tq-highlight :deep(.hl-str) {
+  color: #fdba74;
+}
+.tq-highlight :deep(.hl-fn) {
+  color: #c4b5fd;
+}
+.tq-highlight :deep(.hl-var) {
+  color: #f9a8d4;
+}
+.tq-highlight :deep(.hl-hex) {
+  color: #fda4af;
+}
+.tq-highlight :deep(.hl-punct) {
+  color: #a8a29e;
+}
+
+/* Hints */
+.tq-hints-box {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  margin-bottom: 14px;
+}
+.tq-hints-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: #fbbf24;
+  margin-bottom: 6px;
+}
+.tq-hints-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #fde68a;
+}
+.tq-hints-list li + li {
+  margin-top: 4px;
+}
+
+/* Criteria */
+.tq-checks-box {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #1c1917;
+  border: 1px solid #2e2a26;
+}
+.tq-checks-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #a8a29e;
+  margin-bottom: 8px;
+}
+.tq-checks-ok {
+  color: #34d399;
+  font-weight: 700;
+}
+.tq-checks-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tq-checks-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: #a8a29e;
+  transition: color 0.15s;
+}
+.tq-checks-list li.passed {
+  color: #d1fae5;
+}
+.tq-check-icon {
+  font-weight: 700;
+  color: #57534e;
+  flex-shrink: 0;
+}
+.tq-checks-list li.passed .tq-check-icon {
+  color: #10b981;
+}
+
+/* Left Footer */
+.tq-left-footer {
+  flex-shrink: 0;
+  padding: 14px 24px;
+  background: #1c1917;
+  border-top: 1px solid #2e2a26;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tq-shortcut-hint {
+  font-size: 0.78rem;
+  color: #a8a29e;
+}
+.tq-shortcut-hint code {
+  background: #292524;
+  padding: 2px 5px;
+  border-radius: 4px;
+  color: #e7e5e4;
+}
+.tq-next-btn {
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid #332e2a;
+  background: #292524;
+  color: #78716c;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: not-allowed;
+  transition: all 0.2s ease;
+}
+.tq-next-btn.ready {
+  background: #10b981;
+  border-color: #10b981;
+  color: #052e16;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+}
+.tq-next-btn.ready:hover {
+  background: #34d399;
+}
+
+/* Right Panel — Paper Desk */
+.tq-right {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background-color: #efeae2;
+  background-image: radial-gradient(#d6cfc2 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.tq-stage-toolbar {
+  flex-shrink: 0;
+  min-height: 48px;
+  padding: 8px 18px;
+  background: #f7f4ef;
+  border-bottom: 1px solid #dfd8cd;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #292524;
+}
+.tq-mode-switch {
+  display: inline-flex;
+  background: #e7e1d7;
+  padding: 3px;
+  border-radius: 8px;
+}
+.tq-mode-btn {
+  border: none;
+  background: transparent;
+  color: #57534e;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tq-mode-btn.active {
+  background: #ffffff;
+  color: #1c1917;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.tq-sim-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: #44403c;
+}
+.tq-seg-group {
+  display: inline-flex;
+  border: 1px solid #d6cfc2;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.tq-seg-btn {
+  border: none;
+  background: #fff;
+  color: #57534e;
+  padding: 4px 9px;
+  font-size: 0.76rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+}
+.tq-seg-btn + .tq-seg-btn {
+  border-left: 1px solid #d6cfc2;
+}
+.tq-seg-btn.active {
+  background: #1c1917;
+  color: #faf8f5;
+}
+.tq-range {
+  width: 130px;
+  accent-color: var(--tq-accent, #d97706);
+}
+.tq-fluid-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  background: #1c1917;
+  color: #fbbf24;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.tq-xray-btn {
+  border: 1px solid #d6cfc2;
+  background: #ffffff;
+  color: #44403c;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tq-xray-btn.active {
+  background: #1c1917;
+  border-color: #1c1917;
+  color: #fbbf24;
+}
+
+.tq-stage-canvas {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 24px;
+}
+.tq-frame-shell {
+  display: flex;
+  flex-direction: column;
+  background: #faf8f5;
+  border-radius: 14px;
+  border: 1px solid #d8d0c4;
+  box-shadow: 0 16px 40px rgba(28, 25, 23, 0.1);
+  overflow: hidden;
+  transition: width 0.15s ease;
+}
+.tq-ref-banner {
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  text-align: center;
+  border-bottom: 1px solid #fde68a;
+}
+.tq-iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 360px;
+  border: none;
+  background: #faf8f5;
+}
+
+/* Victory Modal */
+.tq-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 20px;
+}
+.tq-modal {
+  max-width: 460px;
+  width: 100%;
+  background: #1c1917;
+  border: 1px solid #332e2a;
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.tq-modal-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.tq-modal h2 {
+  margin: 0 0 10px;
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  color: #faf8f5;
+}
+.tq-modal p {
+  margin: 0 0 22px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #d6d3d1;
+}
+.tq-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tq-modal-primary {
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--tq-accent, #d97706);
+  color: #141210;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+.tq-modal-secondary {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid #44403c;
+  background: transparent;
+  color: #e7e5e4;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.tq-modal-secondary:hover {
+  background: #292524;
+}
+</style>

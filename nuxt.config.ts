@@ -44,7 +44,12 @@ export default defineNuxtConfig({
   nitro: {
     preset: 'github-pages',
     prerender: {
-      routes: [],
+      routes: [
+        '/games/css-selectors',
+        '/games/css-box-model',
+        '/games/css-sizing',
+        '/games/css-typography',
+      ],
     },
   },
 

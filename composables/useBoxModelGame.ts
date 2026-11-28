@@ -1,0 +1,676 @@
+import { PAPER_BASE, type QuestLevel } from './useCssQuestEngine'
+
+export const BOX_MODEL_LEVELS: QuestLevel[] = [
+  // 1. Padding
+  {
+    id: 1,
+    slug: 'padding-breathing',
+    title: 'Внутрішній відступ (padding)',
+    category: 'padding',
+    difficulty: 'Базовий',
+    story:
+      'Текст кнопки впирається прямо в її краї — натискати на неї незручно. Внутрішній простір між контентом і рамкою створює padding. Спробуйте увімкнути «Рентген DevTools» на прев’ю!',
+    task: 'Задайте для .btn вертикальний padding не менше 10px і горизонтальний не менше 20px (наприклад, padding: 12px 24px;).',
+    selectorMode: { before: '.btn {', after: '}', targetSelector: '.btn' },
+    initialCode: '  padding: 0;',
+    solution: '  padding: 12px 24px;',
+    hints: [
+      'Скорочений запис: padding: <зверху/знизу> <зліва/справа>;',
+      'Наприклад: padding: 12px 24px;',
+    ],
+    control: 'box-xray',
+    liveMetric: (doc, win) => {
+      const el = doc.querySelector('.btn') as HTMLElement | null
+      if (!el) return ''
+      const st = win.getComputedStyle(el)
+      return `padding: ${st.paddingTop} ${st.paddingRight}`
+    },
+    html: `
+      <div class="sheet" style="text-align:center;">
+        <span class="label">Кнопка без повітря</span>
+        <button class="btn" type="button">Замовити зараз</button>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .btn {
+        background: #0284c7;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0;
+      }
+    `,
+    check: ({ doc, win }) => {
+      const el = doc?.querySelector('.btn')
+      const st = el && win ? win.getComputedStyle(el) : null
+      const pt = st ? parseFloat(st.paddingTop) : 0
+      const pb = st ? parseFloat(st.paddingBottom) : 0
+      const pl = st ? parseFloat(st.paddingLeft) : 0
+      const pr = st ? parseFloat(st.paddingRight) : 0
+      return [
+        { label: 'Вертикальний padding ≥ 10px (зверху та знизу)', passed: pt >= 10 && pb >= 10 },
+        { label: 'Горизонтальний padding ≥ 20px (зліва та справа)', passed: pl >= 20 && pr >= 20 },
+      ]
+    },
+  },
+
+  // 2. Border
+  {
+    id: 2,
+    slug: 'border-accent',
+    title: 'Рамка та акцент (border)',
+    category: 'border',
+    difficulty: 'Базовий',
+    story:
+      'Блок попередження зливається з фоном. Додамо йому тонку рамку навколо та товстий акцентний border-left.',
+    task: 'Задайте для .callout рамку border (наприклад, 1px solid #e2e8f0) та товсту ліву рамку border-left товщиною ≥ 4px.',
+    selectorMode: { before: '.callout {', after: '}', targetSelector: '.callout' },
+    initialCode: '  ',
+    solution: '  border: 1px solid #cbd5e1;\n  border-left: 4px solid #0ea5e9;',
+    hints: [
+      'Синтаксис border: <товщина> <стиль> <колір>; — наприклад 1px solid #cbd5e1;',
+      'Окрему сторону перекрийте через border-left: 4px solid #0ea5e9;',
+    ],
+    control: 'box-xray',
+    html: `
+      <div class="sheet">
+        <span class="label">Інформаційний блок</span>
+        <div class="callout">
+          <strong>Порада:</strong> Рамка (border) завжди знаходиться між padding та margin.
+        </div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .callout {
+        padding: 16px 18px;
+        background: #f8fafc;
+        border-radius: 6px;
+        line-height: 1.55;
+      }
+    `,
+    check: ({ doc, win }) => {
+      const el = doc?.querySelector('.callout')
+      const st = el && win ? win.getComputedStyle(el) : null
+      const bt = st ? parseFloat(st.borderTopWidth) : 0
+      const bl = st ? parseFloat(st.borderLeftWidth) : 0
+      return [
+        { label: 'Є видима рамка навколо (border ≥ 1px)', passed: bt >= 1 && st?.borderTopStyle !== 'none' },
+        { label: 'Товста акцентна ліва рамка (border-left ≥ 4px)', passed: bl >= 4 && st?.borderLeftStyle !== 'none' },
+      ]
+    },
+  },
+
+  // 3. Border-radius
+  {
+    id: 3,
+    slug: 'border-radius-shapes',
+    title: 'Коло та пілюля (border-radius)',
+    category: 'border-radius',
+    difficulty: 'Базовий',
+    story:
+      'Квадратний аватар і гострий бейдж виглядають грубо. За допомогою border-radius у % та великих px можна створити ідеальне коло й пілюлю.',
+    task: 'Зробіть .avatar ідеальним колом (border-radius: 50%), а .pill — кнопкою-пілюлею (border-radius: 9999px або ≥ 20px).',
+    initialCode: `.avatar {\n  \n}\n\n.pill {\n  \n}`,
+    solution: `.avatar {\n  border-radius: 50%;\n}\n\n.pill {\n  border-radius: 9999px;\n}`,
+    hints: [
+      'Для квадратного елемента border-radius: 50% робить ідеальне коло.',
+      'Для прямокутної пілюлі використовуйте border-radius: 9999px; (не 50%, бо 50% зробить овал!).',
+    ],
+    control: 'box-xray',
+    html: `
+      <div class="sheet" style="display:flex;align-items:center;gap:18px;">
+        <div class="avatar">AK</div>
+        <div>
+          <div style="font-weight:700;margin-bottom:6px;">Андрій Коваль</div>
+          <span class="pill">Frontend Mentor</span>
+        </div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .avatar {
+        width: 64px;
+        height: 64px;
+        background: #0284c7;
+        color: #fff;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+      }
+      .pill {
+        display: inline-block;
+        padding: 6px 16px;
+        background: #e0f2fe;
+        color: #0369a1;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+    `,
+    check: ({ getProp, doc, win }) => {
+      const avRaw = (getProp('.avatar', 'border-radius') || '').trim()
+      const pEl = doc?.querySelector('.pill')
+      const pRad = pEl && win ? parseFloat(win.getComputedStyle(pEl).borderTopLeftRadius) : 0
+      const pRaw = (getProp('.pill', 'border-radius') || '').trim()
+
+      return [
+        { label: '.avatar має border-radius: 50%', passed: avRaw === '50%' },
+        {
+          label: '.pill має заокруглення пілюлі (у px ≥ 20px, не 50%)',
+          passed: !pRaw.includes('%') && pRad >= 20,
+        },
+      ]
+    },
+  },
+
+  // 4. Margin
+  {
+    id: 4,
+    slug: 'margin-spacing',
+    title: 'Зовнішні відступи (margin)',
+    category: 'margin',
+    difficulty: 'Базовий',
+    story:
+      'Три повідомлення у стрічці злиплися впритул одне до одного. Зовнішній простір між сусідніми блоками створює margin.',
+    task: 'Додайте нижній відступ margin-bottom від 12px до 24px для елементів .item.',
+    selectorMode: { before: '.item {', after: '}', targetSelector: '.item' },
+    initialCode: '  ',
+    solution: '  margin-bottom: 16px;',
+    hints: [
+      'Використовуйте margin-bottom: 16px; (або shorthand margin: 0 0 16px;).',
+    ],
+    control: 'box-xray',
+    html: `
+      <div class="sheet">
+        <span class="label">Стрічка повідомлень</span>
+        <div class="item">Повідомлення #1 — Новий коміт у main</div>
+        <div class="item">Повідомлення #2 — Деплой завершено</div>
+        <div class="item">Повідомлення #3 — Усі тести зелені</div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .item {
+        padding: 12px 16px;
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 0.92rem;
+      }
+    `,
+    check: ({ doc, win }) => {
+      const el = doc?.querySelector('.item')
+      const mb = el && win ? parseFloat(win.getComputedStyle(el).marginBottom) : 0
+      return [
+        { label: 'Задано margin-bottom у діапазоні 12px – 24px', passed: mb >= 12 && mb <= 24 },
+      ]
+    },
+  },
+
+  // 5. Центрування margin: auto
+  {
+    id: 5,
+    slug: 'margin-auto-center',
+    title: 'Центрування через margin: auto',
+    category: 'margin: auto',
+    difficulty: 'Базовий',
+    story:
+      'Класичний прийом центрування блокового елемента з обмеженою шириною — автоматичні горизонтальні марджини.',
+    task: 'Відцентруйте .card горизонтально всередині контейнера за допомогою margin-left: auto та margin-right: auto (або margin: 0 auto;).',
+    selectorMode: { before: '.card {', after: '}', targetSelector: '.card' },
+    initialCode: '  width: 300px;\n  ',
+    solution: '  width: 300px;\n  margin: 0 auto;',
+    hints: [
+      'Горизонтальне центрування блоку: margin: 0 auto; або margin-inline: auto;',
+    ],
+    control: 'box-xray',
+    html: `
+      <div class="sheet">
+        <span class="label">Контейнер (620px)</span>
+        <div class="card">
+          <strong>Центрована картка</strong><br />
+          width: 300px
+        </div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .card {
+        width: 300px;
+        padding: 20px;
+        background: #f0f9ff;
+        border: 1px solid #7dd3fc;
+        border-radius: 10px;
+        text-align: center;
+      }
+    `,
+    check: ({ getProp, doc }) => {
+      const m = (getProp('.card', 'margin') || '').toLowerCase()
+      const mi = (getProp('.card', 'margin-inline') || '').toLowerCase()
+      const ml = (getProp('.card', 'margin-left') || '').toLowerCase()
+      const mr = (getProp('.card', 'margin-right') || '').toLowerCase()
+      const hasAuto =
+        m.includes('auto') || mi.includes('auto') || (ml === 'auto' && mr === 'auto')
+
+      const el = doc?.querySelector('.card') as HTMLElement | null
+      const parent = el?.parentElement
+      let centered = false
+      if (el && parent) {
+        const er = el.getBoundingClientRect()
+        const pr = parent.getBoundingClientRect()
+        const leftGap = er.left - pr.left
+        const rightGap = pr.right - er.right
+        centered = Math.abs(leftGap - rightGap) < 4 && leftGap > 10
+      }
+
+      return [
+        { label: 'Використано auto для горизонтальних марджинів', passed: hasAuto },
+        { label: 'Блок візуально відцентровано всередині контейнера', passed: centered },
+      ]
+    },
+  },
+
+  // 6. Box-sizing: border-box
+  {
+    id: 6,
+    slug: 'box-sizing-trap',
+    title: 'Пастка 240px (box-sizing)',
+    category: 'box-sizing',
+    difficulty: 'Базовий',
+    story:
+      'Дві колонки мають width: 50% плюс padding: 20px і border: 4px. Через стандартний content-box кожна колонка виходить ширшою за половину — і друга злітає вниз!',
+    task: 'Додайте box-sizing: border-box для .col, щоб padding і border увійшли всередину 50% і колонки стали в один рядок.',
+    selectorMode: { before: '.col {', after: '}', targetSelector: '.col' },
+    initialCode: '  width: 50%;\n  padding: 20px;\n  border: 4px solid #0284c7;\n  ',
+    solution: '  width: 50%;\n  padding: 20px;\n  border: 4px solid #0284c7;\n  box-sizing: border-box;',
+    hints: [
+      'За замовчуванням у цьому рівні стоїть box-sizing: content-box (50% + 40px + 8px > 50%).',
+      'Додайте рядок: box-sizing: border-box;',
+    ],
+    control: 'box-xray',
+    liveMetric: (doc) => {
+      const cols = doc.querySelectorAll('.col') as NodeListOf<HTMLElement>
+      if (cols.length < 2) return ''
+      const sameRow = Math.abs(cols[0].getBoundingClientRect().top - cols[1].getBoundingClientRect().top) < 2
+      return sameRow ? '✓ В одному рядку' : '✗ Злетіла вниз!'
+    },
+    html: `
+      <div class="sheet">
+        <span class="label">Рядок із двох колонок по 50%</span>
+        <div class="row">
+          <div class="col">Колонка 1 (50%)</div><div class="col">Колонка 2 (50%)</div>
+        </div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .col {
+        box-sizing: content-box;
+        display: inline-block;
+        vertical-align: top;
+        width: 50%;
+        padding: 20px;
+        border: 4px solid #0284c7;
+        background: #f0f9ff;
+        font-weight: 600;
+        text-align: center;
+      }
+    `,
+    check: ({ doc, win }) => {
+      const cols = doc?.querySelectorAll('.col')
+      const st = cols?.[0] && win ? win.getComputedStyle(cols[0]) : null
+      let sameRow = false
+      if (cols && cols.length === 2) {
+        sameRow =
+          Math.abs(
+            cols[0].getBoundingClientRect().top - cols[1].getBoundingClientRect().top,
+          ) < 2
+      }
+      return [
+        { label: 'Задано box-sizing: border-box', passed: st?.boxSizing === 'border-box' },
+        { label: 'Обидві колонки стали в один рядок', passed: sameRow },
+      ]
+    },
+  },
+
+  // 7. Margin Collapse
+  {
+    id: 7,
+    slug: 'margin-collapse',
+    title: 'Колапс марджинів',
+    category: 'Margin Collapse',
+    difficulty: 'Середній',
+    story:
+      'Верхня картка має margin-bottom: 30px, а нижня margin-top: 20px. Через колапс вертикальних марджинів реальна відстань між ними лише 30px, а не 50px!',
+    task: 'Нам потрібен реальний проміжок між .box-a і .box-b рівно 50px. Змініть margin-bottom у .box-a на 50px (або приберіть колапс через flex/grid-gap).',
+    selectorMode: { before: '.box-a {', after: '}', targetSelector: '.box-a' },
+    initialCode: '  margin-bottom: 30px;',
+    solution: '  margin-bottom: 50px;',
+    hints: [
+      'При колапсі двох сусідніх вертикальних марджинів виграє БІЛЬШИЙ із них: max(30px, 20px) = 30px.',
+      'Щоб відстань стала 50px, збільште margin-bottom у .box-a до 50px.',
+    ],
+    control: 'box-xray',
+    liveMetric: (doc) => {
+      const a = doc.querySelector('.box-a')
+      const b = doc.querySelector('.box-b')
+      if (!a || !b) return ''
+      const gap = Math.round(b.getBoundingClientRect().top - a.getBoundingClientRect().bottom)
+      return `Проміжок: ${gap}px`
+    },
+    html: `
+      <div class="sheet">
+        <span class="label">Сусідні блоки (ціль: проміжок 50px)</span>
+        <div class="box-a">Блок A (margin-bottom)</div>
+        <div class="box-b">Блок B (margin-top: 20px)</div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .box-a, .box-b {
+        padding: 14px 18px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+      .box-a { background: #e0f2fe; border: 1px solid #38bdf8; margin-bottom: 30px; }
+      .box-b { background: #fef3c7; border: 1px solid #f59e0b; margin-top: 20px; }
+    `,
+    check: ({ doc }) => {
+      const a = doc?.querySelector('.box-a')
+      const b = doc?.querySelector('.box-b')
+      const gap = a && b ? Math.round(b.getBoundingClientRect().top - a.getBoundingClientRect().bottom) : 0
+      return [
+        { label: 'Реальний проміжок між Блоком A і Блоком B дорівнює 50px', passed: Math.abs(gap - 50) <= 1 },
+      ]
+    },
+  },
+
+  // 8. display: inline-block
+  {
+    id: 8,
+    slug: 'display-inline-block',
+    title: 'Впертий <span> (inline-block)',
+    category: 'display: inline-block',
+    difficulty: 'Середній',
+    story:
+      'Тег <span> за замовчуванням є inline — тому він ігнорує width: 140px і height: 44px! Щоб бейджі залишалися в одному рядку, але слухалися розмірів, потрібен inline-block.',
+    task: 'Задайте для .badge властивість display: inline-block;',
+    selectorMode: { before: '.badge {', after: '}', targetSelector: '.badge' },
+    initialCode: '  width: 140px;\n  height: 44px;\n  ',
+    solution: '  width: 140px;\n  height: 44px;\n  display: inline-block;',
+    hints: [
+      'Inline-елементи ігнорують width і height. Блокові переносяться на новий рядок.',
+      'Гібрид — display: inline-block;',
+    ],
+    control: 'box-xray',
+    liveMetric: (doc) => {
+      const el = doc.querySelector('.badge') as HTMLElement | null
+      if (!el) return ''
+      return `${Math.round(el.getBoundingClientRect().width)} × ${Math.round(el.getBoundingClientRect().height)}px`
+    },
+    html: `
+      <div class="sheet">
+        <span class="label">Два <span>-бейджі в рядку</span>
+        <span class="badge">HTML5</span>
+        <span class="badge">CSS3</span>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .badge {
+        background: #0f172a;
+        color: #f8fafc;
+        border-radius: 8px;
+        text-align: center;
+        line-height: 44px;
+        font-weight: 700;
+        margin-right: 10px;
+      }
+    `,
+    check: ({ doc, win }) => {
+      const el = doc?.querySelector('.badge')
+      const st = el && win ? win.getComputedStyle(el) : null
+      const rect = el?.getBoundingClientRect()
+      return [
+        { label: 'display: inline-block', passed: st?.display === 'inline-block' },
+        {
+          label: 'Бейдж реально має ширину 140px і висоту 44px',
+          passed: Boolean(rect && Math.abs(rect.width - 140) < 2 && Math.abs(rect.height - 44) < 2),
+        },
+      ]
+    },
+  },
+
+  // 9. display: block
+  {
+    id: 9,
+    slug: 'display-block-nav',
+    title: 'Вертикальне меню (display: block)',
+    category: 'display: block',
+    difficulty: 'Середній',
+    story:
+      'Посилання <a> є рядковими (inline) і туляться в один рядок. Для бічного меню вони мають ставати одне під одним на всю ширину.',
+    task: 'Перетворіть .side-link на блокові елементи (display: block) та додайте margin-bottom: 8px.',
+    selectorMode: { before: '.side-link {', after: '}', targetSelector: '.side-link' },
+    initialCode: '  ',
+    solution: '  display: block;\n  margin-bottom: 8px;',
+    hints: [
+      'display: block змушує кожне посилання зайняти весь рядок шириною 100%.',
+      'Додайте також margin-bottom: 8px;',
+    ],
+    control: 'box-xray',
+    html: `
+      <div class="sheet" style="max-width:340px;">
+        <span class="label">Бічна навігація</span>
+        <nav>
+          <a href="#" class="side-link" onclick="return false;">Профіль</a>
+          <a href="#" class="side-link" onclick="return false;">Налаштування</a>
+          <a href="#" class="side-link" onclick="return false;">Безпека</a>
+        </nav>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .side-link {
+        padding: 10px 14px;
+        background: #f1f5f9;
+        color: #0f172a;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+      }
+    `,
+    check: ({ doc, win }) => {
+      const links = doc?.querySelectorAll('.side-link')
+      const st = links?.[0] && win ? win.getComputedStyle(links[0]) : null
+      const mb = st ? parseFloat(st.marginBottom) : 0
+      return [
+        { label: 'display: block', passed: st?.display === 'block' },
+        { label: 'Задано вертикальний проміжок (margin-bottom ≥ 6px)', passed: mb >= 6 },
+      ]
+    },
+  },
+
+  // 10. Overflow
+  {
+    id: 10,
+    slug: 'overflow-control',
+    title: 'Контроль переповнення (overflow)',
+    category: 'overflow',
+    difficulty: 'Середній',
+    story:
+      'Вміст обох контейнерів виліз за їхні межі! У вікні логів має з’явитися прокрутка, а на картці-банері зайве має бути акуратно обрізане.',
+    task: 'Для .log-box задайте overflow: auto (або scroll), а для .banner-clip — overflow: hidden.',
+    initialCode: `.log-box {\n  \n}\n\n.banner-clip {\n  \n}`,
+    solution: `.log-box {\n  overflow: auto;\n}\n\n.banner-clip {\n  overflow: hidden;\n}`,
+    hints: [
+      'overflow: auto додає скролбар лише тоді, коли текст не вміщується.',
+      'overflow: hidden обрізає все, що виходить за межі блоку (включно з гострими кутами).',
+    ],
+    control: 'box-xray',
+    html: `
+      <div class="sheet" style="display:grid;gap:20px;">
+        <div>
+          <span class="label">Вікно логів (height: 90px)</span>
+          <div class="log-box">
+            [INFO] Server started on :3000<br/>
+            [INFO] Connected to database<br/>
+            [WARN] Cache miss for /api/users<br/>
+            [INFO] Compiled 42 modules in 180ms<br/>
+            [INFO] Ready for incoming requests
+          </div>
+        </div>
+        <div>
+          <span class="label">Картка із заокругленням</span>
+          <div class="banner-clip">
+            <div class="banner-ribbon">НОВИЙ РЕЛІЗ 2.0 — CSS BOX MODEL</div>
+          </div>
+        </div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .log-box {
+        height: 84px;
+        padding: 10px 12px;
+        background: #0f172a;
+        color: #38bdf8;
+        font-family: ui-monospace, monospace;
+        font-size: 0.8rem;
+        line-height: 1.6;
+        border-radius: 8px;
+      }
+      .banner-clip {
+        height: 54px;
+        border-radius: 14px;
+        border: 2px solid #0284c7;
+        background: #f0f9ff;
+        position: relative;
+      }
+      .banner-ribbon {
+        background: #0284c7;
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.8rem;
+        padding: 18px 20px;
+        width: 120%;
+        margin-left: -10%;
+      }
+    `,
+    check: ({ doc, win }) => {
+      const log = doc?.querySelector('.log-box')
+      const clip = doc?.querySelector('.banner-clip')
+      const logOv = log && win ? win.getComputedStyle(log).overflowY : ''
+      const clipOv = clip && win ? win.getComputedStyle(clip).overflow : ''
+      return [
+        { label: '.log-box має прокрутку (overflow: auto або scroll)', passed: logOv === 'auto' || logOv === 'scroll' },
+        { label: '.banner-clip обрізає зайве (overflow: hidden)', passed: clipOv === 'hidden' },
+      ]
+    },
+  },
+
+  // 11. visibility: hidden vs display: none
+  {
+    id: 11,
+    slug: 'visibility-vs-display',
+    title: 'Невидимка без зсуву',
+    category: 'visibility vs display',
+    difficulty: 'Просунутий',
+    story:
+      'У сітці з 3 кроків потрібно тимчасово сховати Крок 2 так, щоб Крок 3 залишився на своєму місці (не зсунувся вліво). display: none тут зламає позицію!',
+    task: 'Сховайте .step-2 за допомогою visibility: hidden, щоб його місце в макеті збереглося.',
+    selectorMode: { before: '.step-2 {', after: '}', targetSelector: '.step-2' },
+    initialCode: '  display: none;',
+    solution: '  visibility: hidden;',
+    hints: [
+      'display: none повністю видаляє елемент із потоку — сусід зсувається на його місце.',
+      'Замініть display: none на visibility: hidden;',
+    ],
+    control: 'box-xray',
+    html: `
+      <div class="sheet">
+        <span class="label">Кроки оформлення (Крок 3 не має зсунутись)</span>
+        <div style="display:flex;gap:12px;">
+          <div class="step">Крок 1</div>
+          <div class="step step-2">Крок 2</div>
+          <div class="step step-3">Крок 3</div>
+        </div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .step {
+        width: 110px;
+        padding: 16px;
+        border-radius: 8px;
+        background: #f0f9ff;
+        border: 1px solid #38bdf8;
+        text-align: center;
+        font-weight: 700;
+      }
+    `,
+    check: ({ doc, win }) => {
+      const s2 = doc?.querySelector('.step-2')
+      const st = s2 && win ? win.getComputedStyle(s2) : null
+      return [
+        { label: 'Елемент залишається в потоці (display !== none)', passed: st?.display !== 'none' },
+        { label: 'Елемент невидимий (visibility: hidden)', passed: st?.visibility === 'hidden' },
+      ]
+    },
+  },
+
+  // 12. Фінальний бос: outline vs border
+  {
+    id: 12,
+    slug: 'outline-focus',
+    title: 'Фінальний бос: outline без стрибка',
+    category: 'outline / outline-offset',
+    difficulty: 'Просунутий',
+    story:
+      'Якщо додавати фокусній кнопці товстий border, сусідні елементи «підстрибують»! Властивість outline малюється поверх макета і не займає місця в блокові моделі.',
+    task: 'Для .focus-btn задайте зовнішній контур outline (наприклад, 3px solid #0ea5e9) та відступ від кнопки outline-offset ≥ 3px.',
+    selectorMode: { before: '.focus-btn {', after: '}', targetSelector: '.focus-btn' },
+    initialCode: '  ',
+    solution: '  outline: 3px solid #0ea5e9;\n  outline-offset: 4px;',
+    hints: [
+      'Синтаксис outline такий самий, як у border: outline: 3px solid #0ea5e9;',
+      'Щоб контур не прилипав до кнопки, додайте outline-offset: 4px;',
+    ],
+    control: 'box-xray',
+    html: `
+      <div class="sheet" style="display:flex;gap:14px;justify-content:center;align-items:center;">
+        <button class="plain-btn" type="button">Скасувати</button>
+        <button class="focus-btn" type="button">Підтвердити (Focus)</button>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .plain-btn, .focus-btn {
+        padding: 12px 22px;
+        border-radius: 8px;
+        border: none;
+        font-size: 0.92rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .plain-btn { background: #e7e5e4; color: #292524; }
+      .focus-btn { background: #1c1917; color: #faf8f5; }
+    `,
+    check: ({ doc, win }) => {
+      const btn = doc?.querySelector('.focus-btn')
+      const st = btn && win ? win.getComputedStyle(btn) : null
+      const ow = st ? parseFloat(st.outlineWidth) : 0
+      const oo = st ? parseFloat(st.outlineOffset) : 0
+      return [
+        { label: 'Задано видимий outline (товщина ≥ 2px)', passed: ow >= 2 && st?.outlineStyle !== 'none' },
+        { label: 'Задано відступ outline-offset ≥ 3px', passed: oo >= 3 },
+      ]
+    },
+  },
+]

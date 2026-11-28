@@ -1,0 +1,311 @@
+export interface CheckCriterion {
+  label: string
+  passed: boolean
+}
+
+export interface CheckContext {
+  rawCss: string
+  doc: Document | null
+  win: Window | null
+  getProp: (selector: string | null, prop: string) => string | null
+  getAllProps: (prop: string) => string[]
+}
+
+export type QuestControlType =
+  | 'root-font-size'
+  | 'viewport-width'
+  | 'box-xray'
+  | 'container-width'
+  | 'mobile-bar'
+
+export interface QuestLevel {
+  id: number
+  slug: string
+  title: string
+  category: string
+  difficulty: 'Базовий' | 'Середній' | 'Просунутий'
+  story: string
+  task: string
+  /** Режим редагування декларацій всередині одного селектора */
+  selectorMode?: {
+    before: string
+    after: string
+    targetSelector: string
+  }
+  /** Режим DOM-снайпера: студент вводить лише CSS-селектор */
+  selectorOnlyMode?: {
+    /** Текст-приклад або підказка формату селектора */
+    placeholder?: string
+    /** Селектор, який позначає цільові елементи на сцені (для пульсації) */
+    targetMatchSelector: string
+    /** Декларація, що застосовується до вибраних студентом елементів */
+    highlightDeclaration?: string
+  }
+  /** Опціональний компактний HTML-снипет, щоб бачити класи/теги прямо в консолі */
+  htmlPreviewCode?: string
+  /** Початковий код у редакторі */
+  initialCode: string
+  /** Еталонне рішення */
+  solution: string
+  /** Покрокові підказки */
+  hints: string[]
+  /** HTML-розмітка сцени */
+  html: string
+  /** Базові стилі сцени (ізольовані в iframe) */
+  baseCss: string
+  /** Спеціальний інтерактивний контролер на прев'ю */
+  control?: QuestControlType
+  /** Текст для живого індикатора (опціонально) */
+  liveMetric?: (doc: Document, win: Window) => string
+  /** Перевірка рішення */
+  check: (ctx: CheckContext) => CheckCriterion[]
+}
+
+export interface QuestGameMeta {
+  id: string
+  mark: string
+  name: string
+  subtitle: string
+  route: string
+  lessonRoute: string
+  storageKey: string
+  accent: string
+  totalLevels: number
+}
+
+export const CSS_QUEST_GAMES: QuestGameMeta[] = [
+  {
+    id: 'selectors',
+    mark: 'S#',
+    name: 'SelectorQuest',
+    subtitle: 'Селектори та специфічність',
+    route: '/games/css-selectors',
+    lessonRoute: '/html-css/css-intro-selectors',
+    storageKey: 'kostyl-selectorquest-v1',
+    accent: '#8b5cf6',
+    totalLevels: 12,
+  },
+  {
+    id: 'box-model',
+    mark: '[]',
+    name: 'BoxQuest',
+    subtitle: 'Блокова модель та Box Sizing',
+    route: '/games/css-box-model',
+    lessonRoute: '/html-css/css-box-model',
+    storageKey: 'kostyl-boxquest-v1',
+    accent: '#0ea5e9',
+    totalLevels: 12,
+  },
+  {
+    id: 'sizing',
+    mark: '↔',
+    name: 'SizeQuest',
+    subtitle: 'Одиниці та функції розмірів',
+    route: '/games/css-sizing',
+    lessonRoute: '/html-css/10a.css-sizing',
+    storageKey: 'kostyl-sizequest-v1',
+    accent: '#10b981',
+    totalLevels: 12,
+  },
+  {
+    id: 'typography',
+    mark: 'Aa',
+    name: 'TypoQuest',
+    subtitle: 'CSS Типографіка',
+    route: '/games/css-typography',
+    lessonRoute: '/html-css/css-typography',
+    storageKey: 'kostyl-typoquest-v1',
+    accent: '#d97706',
+    totalLevels: 12,
+  },
+]
+
+export const PAPER_BASE = `
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-size: var(--sim-root-size, 16px); }
+  body {
+    margin: 0;
+    padding: 28px;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: #1c1917;
+    background: #faf8f5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: font-size 0.2s ease;
+  }
+  .sheet {
+    width: 100%;
+    max-width: 680px;
+    background: #ffffff;
+    border: 1px solid #e7e2da;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+  }
+  .label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #a8a29e;
+    margin-bottom: 12px;
+    display: block;
+  }
+`
+
+export function stripCssComments(css: string): string {
+  return css.replace(/\/\*[\s\S]*?\*\//g, '')
+}
+
+export function createCssInspector(rawCss: string, targetSelector?: string) {
+  const clean = stripCssComments(rawCss)
+  const fullCss = targetSelector ? `${targetSelector} {\n${clean}\n}` : clean
+
+  const blocks: Array<{ selector: string; props: Map<string, string> }> = []
+  const blockRegex = /([^{}]+)\{([^{}]*)\}/g
+  let match: RegExpExecArray | null
+
+  while ((match = blockRegex.exec(fullCss)) !== null) {
+    const selector = match[1].trim().replace(/\s+/g, ' ')
+    const body = match[2]
+    const props = new Map<string, string>()
+
+    for (const decl of body.split(';')) {
+      const colonIdx = decl.indexOf(':')
+      if (colonIdx === -1) continue
+      const key = decl.slice(0, colonIdx).trim().toLowerCase()
+      const val = decl.slice(colonIdx + 1).trim().replace(/!important/gi, '').trim()
+      if (key && val) {
+        props.set(key, val)
+      }
+    }
+    blocks.push({ selector, props })
+  }
+
+  function getProp(selector: string | null, prop: string): string | null {
+    const p = prop.toLowerCase()
+    if (!selector) {
+      for (let i = blocks.length - 1; i >= 0; i--) {
+        if (blocks[i].props.has(p)) {
+          return blocks[i].props.get(p) ?? null
+        }
+      }
+      return null
+    }
+    const normTarget = selector.trim().replace(/\s+/g, ' ')
+    for (let i = blocks.length - 1; i >= 0; i--) {
+      const sels = blocks[i].selector.split(',').map((s) => s.trim())
+      if (sels.includes(normTarget) && blocks[i].props.has(p)) {
+        return blocks[i].props.get(p) ?? null
+      }
+    }
+    return null
+  }
+
+  function getAllProps(prop: string): string[] {
+    const p = prop.toLowerCase()
+    const res: string[] = []
+    for (const b of blocks) {
+      const v = b.props.get(p)
+      if (v) res.push(v)
+    }
+    return res
+  }
+
+  return { getProp, getAllProps }
+}
+
+export function escapeHtml(str: string): string {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+}
+
+function highlightCssValue(val: string): string {
+  const tokenRegex =
+    /('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|(\b(?:var|clamp|calc|min|max|fit-content|minmax|repeat|rgb|rgba|hsl|hsla|url)\b(?=\())|(#[0-9a-fA-F]{3,8}\b)|(--[a-zA-Z0-9_-]+)|(-?\d*\.?\d+(?:rem|em|px|ch|lh|rlh|vw|vh|dvh|svh|lvh|cqw|cqh|cqi|fr|%|deg|s|ms)?\b)|([(),/])/g
+
+  let out = ''
+  let lastIdx = 0
+  let m: RegExpExecArray | null
+
+  while ((m = tokenRegex.exec(val)) !== null) {
+    if (m.index > lastIdx) {
+      out += `<span class="hl-val">${escapeHtml(val.slice(lastIdx, m.index))}</span>`
+    }
+    const [full, strTok, fnTok, hexTok, varTok, numTok, punctTok] = m
+    if (strTok) out += `<span class="hl-str">${escapeHtml(full)}</span>`
+    else if (fnTok) out += `<span class="hl-fn">${escapeHtml(full)}</span>`
+    else if (hexTok) out += `<span class="hl-hex">${escapeHtml(full)}</span>`
+    else if (varTok) out += `<span class="hl-var">${escapeHtml(full)}</span>`
+    else if (numTok) out += `<span class="hl-num">${escapeHtml(full)}</span>`
+    else if (punctTok) out += `<span class="hl-punct">${escapeHtml(full)}</span>`
+    lastIdx = m.index + full.length
+  }
+
+  if (lastIdx < val.length) {
+    out += `<span class="hl-val">${escapeHtml(val.slice(lastIdx))}</span>`
+  }
+  return out
+}
+
+export function highlightCss(code: string, selectorOnly = false): string {
+  if (selectorOnly) {
+    const out = code
+      .split('\n')
+      .map((line) => `<span class="hl-sel">${escapeHtml(line)}</span>`)
+      .join('\n')
+    return code.endsWith('\n') ? `${out} ` : out
+  }
+
+  const commentRegex = /\/\*[\s\S]*?\*\//g
+  let result = ''
+  let lastIndex = 0
+  let match: RegExpExecArray | null
+
+  const highlightSegment = (seg: string): string => {
+    return seg
+      .split('\n')
+      .map((line) => {
+        const openBraceIdx = line.indexOf('{')
+        if (openBraceIdx !== -1) {
+          const before = line.slice(0, openBraceIdx)
+          const after = line.slice(openBraceIdx + 1)
+          return `<span class="hl-sel">${escapeHtml(before)}</span><span class="hl-punct">{</span>${escapeHtml(after)}`
+        }
+        if (line.trim() === '}') {
+          return `<span class="hl-punct">${escapeHtml(line)}</span>`
+        }
+
+        const declMatch = line.match(/^(\s*)(--?[a-zA-Z-][a-zA-Z0-9-]*)(\s*:\s*)(.*?)(;?\s*)$/)
+        if (declMatch) {
+          const [, indent, prop, colon, val, semi] = declMatch
+          const propClass = prop.startsWith('--') ? 'hl-var' : 'hl-prop'
+          return (
+            escapeHtml(indent) +
+            `<span class="${propClass}">${escapeHtml(prop)}</span>` +
+            `<span class="hl-punct">${escapeHtml(colon)}</span>` +
+            highlightCssValue(val) +
+            `<span class="hl-punct">${escapeHtml(semi)}</span>`
+          )
+        }
+
+        return escapeHtml(line)
+      })
+      .join('\n')
+  }
+
+  while ((match = commentRegex.exec(code)) !== null) {
+    if (match.index > lastIndex) {
+      result += highlightSegment(code.slice(lastIndex, match.index))
+    }
+    result += `<span class="hl-comment">${escapeHtml(match[0])}</span>`
+    lastIndex = match.index + match[0].length
+  }
+
+  if (lastIndex < code.length) {
+    result += highlightSegment(code.slice(lastIndex))
+  }
+
+  return code.endsWith('\n') ? `${result} ` : result
+}
