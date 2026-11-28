@@ -1,0 +1,130 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #070b14; font-family: "Inter", sans-serif; color: #e8eef7; overflow: hidden; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    .hdr { position: absolute; left: 110px; top: 68px; width: 1700px; display: flex; justify-content: space-between; align-items: center; }
+    .tag { font-size: 32px; font-weight: 700; color: #22d3ee; letter-spacing: 0.04em; text-transform: uppercase; }
+    .badge { font-size: 32px; font-weight: 700; padding: 10px 24px; border-radius: 12px; background: #0f172a; border: 2px solid #334155; color: #9fb2cf; }
+
+    /* Stage 1: Tuple concept */
+    #stage-tuple { position: absolute; left: 110px; top: 205px; width: 1700px; height: 740px; }
+    .q-box { background: #0f172a; border: 2px solid #334155; border-radius: 22px; padding: 36px 44px; margin-bottom: 44px; }
+    .q-title { font-size: 46px; font-weight: 800; color: #e8eef7; margin-bottom: 14px; }
+    .q-sub { font-size: 34px; color: #9fb2cf; }
+
+    #tuple-card { background: #0f172a; border: 3px solid #22d3ee; border-radius: 24px; padding: 40px 44px; opacity: 0; }
+    .tc-label { font-size: 32px; font-weight: 700; color: #22d3ee; margin-bottom: 24px; }
+    .tc-parts { display: flex; gap: 24px; align-items: center; }
+    .part { flex: 1; padding: 26px 28px; border-radius: 16px; background: #1e293b; text-align: center; }
+    .p-cap { font-size: 32px; color: #9fb2cf; margin-bottom: 10px; }
+    .p-val { font-size: 40px; font-weight: 800; }
+    .c-res { color: #22d3ee; }
+    .c-rel { color: #fbbf24; }
+    .c-sub { color: #34d399; }
+
+    /* Stage 2: Graph traversal + sharing */
+    #stage-graph { position: absolute; left: 110px; top: 195px; width: 1700px; height: 760px; opacity: 0; }
+    .row-card { display: flex; align-items: center; gap: 28px; background: #0f172a; border: 2px solid #334155; border-radius: 22px; padding: 30px 36px; margin-bottom: 34px; opacity: 0; }
+    .node { padding: 18px 26px; border-radius: 14px; background: #1e293b; border: 2px solid #475569; font-size: 32px; font-weight: 800; white-space: nowrap; }
+    .n-cyan { border-color: #22d3ee; color: #22d3ee; }
+    .n-amber { border-color: #fbbf24; color: #fbbf24; }
+    .n-green { border-color: #34d399; color: #34d399; }
+    .arrow-txt { font-size: 32px; font-weight: 700; color: #9fb2cf; white-space: nowrap; }
+    .st-pill { margin-left: auto; padding: 14px 26px; border-radius: 12px; font-size: 34px; font-weight: 800; white-space: nowrap; }
+    .ok-pill { background: #07261f; border: 2px solid #34d399; color: #a7f3d0; }
+    .bad-pill { background: #3b0d18; border: 2px solid #fb7185; color: #fecdd3; }
+    #row-share { border-color: #34d399; background: #07261f; }
+  </style>
+
+  <div id="root" data-composition-id="world" data-width="1920" data-height="1080">
+    <div id="hdr" class="hdr">
+      <div class="tag">ASP.NET Core • ReBAC (Граф відносин)</div>
+      <div class="badge mono">AuthorizationTuple</div>
+    </div>
+
+    <div id="stage-tuple">
+      <div id="q-box" class="q-box">
+        <div class="q-title">Як працює кнопка «Поділитися» у Google Docs?</div>
+        <div class="q-sub">Створити окрему роль під кожну папку й документ неможливо.</div>
+      </div>
+
+      <div id="tuple-card">
+        <div class="tc-label mono">Кортеж Zanzibar: resource # relation @ subject</div>
+        <div class="tc-parts">
+          <div class="part">
+            <div class="p-cap">Ресурс</div>
+            <div class="p-val c-res mono">document:1</div>
+          </div>
+          <div class="part">
+            <div class="p-cap">Відношення</div>
+            <div class="p-val c-rel mono">viewer</div>
+          </div>
+          <div class="part">
+            <div class="p-cap">Суб'єкт</div>
+            <div class="p-val c-sub mono">team:engineering</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="stage-graph">
+      <div id="row-dave" class="row-card">
+        <div class="node n-cyan mono">user:dave</div>
+        <div class="arrow-txt mono">--member--></div>
+        <div class="node n-amber mono">team:engineering</div>
+        <div class="arrow-txt mono">--viewer--></div>
+        <div class="node n-green mono">document:1</div>
+        <div class="st-pill ok-pill mono">200 OK</div>
+      </div>
+
+      <div id="row-carol-no" class="row-card">
+        <div class="node mono">user:carol</div>
+        <div class="arrow-txt">немає шляху до document:1</div>
+        <div class="st-pill bad-pill mono">403 Forbidden</div>
+      </div>
+
+      <div id="row-share" class="row-card">
+        <div class="node n-green mono">POST /share</div>
+        <div class="arrow-txt mono">document:1#viewer@user:carol</div>
+        <div class="st-pill ok-pill mono">201 -> 200 OK</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // t=0: q-box вже видимий
+    tl.to("#q-box", { scale: 1.015, duration: 2.0, ease: "sine.inOut" }, 0.8);
+    tl.to("#q-box", { scale: 1.0, duration: 2.0, ease: "sine.inOut" }, 2.8);
+    tl.to("#q-box", { scale: 1.015, duration: 1.6, ease: "sine.inOut" }, 5.4);
+    tl.to("#q-box", { scale: 1.0, duration: 1.4, ease: "sine.inOut" }, 7.0);
+
+    // l2 (8.8..16.36): з'являється кортеж
+    tl.to("#tuple-card", { opacity: 1, duration: 0.45, ease: "power3.out" }, 8.9);
+    tl.to("#tuple-card", { scale: 1.02, duration: 1.8, ease: "sine.inOut" }, 10.6);
+    tl.to("#tuple-card", { scale: 1.0, duration: 1.8, ease: "sine.inOut" }, 12.4);
+    tl.to("#tuple-card", { scale: 1.015, duration: 1.2, ease: "sine.inOut" }, 14.5);
+
+    // Перехід на граф (l3: 16.95..25.33)
+    tl.to("#stage-tuple", { opacity: 0, duration: 0.35 }, 16.5);
+    tl.to("#stage-graph", { opacity: 1, duration: 0.4 }, 16.95);
+    tl.to("#row-dave", { opacity: 1, duration: 0.45 }, 17.5);
+    tl.to("#row-dave", { scale: 1.02, duration: 1.6, ease: "sine.inOut" }, 19.6);
+    tl.to("#row-dave", { scale: 1.0, duration: 1.6, ease: "sine.inOut" }, 21.2);
+    tl.to("#row-dave", { scale: 1.015, duration: 1.4, ease: "sine.inOut" }, 23.2);
+
+    // l4 (25.95..36.71): Керол 403 -> POST /share -> 200 OK
+    tl.to("#row-carol-no", { opacity: 1, duration: 0.45 }, 26.4);
+    tl.to("#row-carol-no", { scale: 1.02, duration: 1.5, ease: "sine.inOut" }, 28.2);
+    tl.to("#row-carol-no", { scale: 1.0, duration: 1.3, ease: "sine.inOut" }, 29.7);
+    tl.to("#row-share", { opacity: 1, duration: 0.45 }, 32.0);
+    tl.to("#row-share", { scale: 1.025, duration: 1.6, ease: "sine.inOut" }, 33.4);
+    tl.to("#row-share", { scale: 1.0, duration: 1.4, ease: "sine.inOut" }, 35.0);
+
+    // Перед фінальною карткою (l5: 37.3..42.98)
+    tl.to(["#stage-graph", "#hdr"], { opacity: 0, duration: 0.35 }, 36.8);
+
+    window.__timelines["world"] = tl;
+  </script>
+</template>

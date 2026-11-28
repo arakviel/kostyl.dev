@@ -1,0 +1,64 @@
+@baseUrl = http://localhost:5150
+
+### 1. RBAC: Боб (editor) може створювати документи -> 200
+POST {{baseUrl}}/api/rbac/documents
+X-Demo-User: bob@corp.local
+
+### 2. RBAC: Боб (editor) не має Permission:DocumentDelete -> 403
+DELETE {{baseUrl}}/api/rbac/documents/1
+X-Demo-User: bob@corp.local
+
+### 3. RBAC: Аліса (admin) має Permission:DocumentDelete -> 200
+DELETE {{baseUrl}}/api/rbac/documents/1
+X-Demo-User: alice@corp.local
+
+### 4. ABAC: Боб (власник, draft) редагує документ #1 -> 200
+PUT {{baseUrl}}/api/abac/documents/1
+X-Demo-User: bob@corp.local
+Content-Type: application/json
+
+{
+  "title": "Архітектура API v2",
+  "content": "Оновлена чернетка."
+}
+
+### 5. ABAC: Боб намагається редагувати опублікований документ #2 -> 403 (статус published)
+PUT {{baseUrl}}/api/abac/documents/2
+X-Demo-User: bob@corp.local
+Content-Type: application/json
+
+{
+  "title": "Спроба зміни",
+  "content": "Не має пройти."
+}
+
+### 6. ABAC: Дейв (engineering) намагається читати конфіденційний документ #3 (finance) -> 403
+GET {{baseUrl}}/api/abac/documents/3
+X-Demo-User: dave@corp.local
+
+### 7. ABAC: Дейв (public) намагається читати секретний документ #4 -> 403
+GET {{baseUrl}}/api/abac/documents/4
+X-Demo-User: dave@corp.local
+
+### 8. ReBAC: Дейв читає документ #1 через групу team:engineering#member -> 200
+GET {{baseUrl}}/api/rebac/documents/1
+X-Demo-User: dave@corp.local
+
+### 9. ReBAC: Керол (не в команді) намагається читати документ #1 -> 403
+GET {{baseUrl}}/api/rebac/documents/1
+X-Demo-User: carol@corp.local
+
+### 10. ReBAC: Боб (owner) ділиться документом #1 з Керол -> 201
+POST {{baseUrl}}/api/rebac/documents/1/share
+X-Demo-User: bob@corp.local
+Content-Type: application/json
+
+{
+  "subjectType": "user",
+  "subjectId": "carol",
+  "relation": "viewer"
+}
+
+### 11. ReBAC: Тепер Керол може читати документ #1 -> 200
+GET {{baseUrl}}/api/rebac/documents/1
+X-Demo-User: carol@corp.local

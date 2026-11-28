@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #e8eef7; display: flex; align-items: center; justify-content: center; }
+    #card { width: 1520px; padding: 72px 84px; border-radius: 28px; background: #0f172a; border: 3px solid #34d399; text-align: center; opacity: 0; }
+    .kicker { font-size: 34px; font-weight: 700; color: #22d3ee; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 24px; }
+    .claim { font-size: 62px; font-weight: 800; line-height: 1.22; color: #e8eef7; margin-bottom: 30px; }
+    .sub { font-family: "JetBrains Mono", monospace; font-size: 36px; color: #34d399; }
+  </style>
+  <div id="root" data-composition-id="lines" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"claim","type":"string","label":"Claim","default":"Для спільного доступу, команд і папок обирайте ReBAC"}]'>
+    <div id="card" class="clip" data-start="37.3" data-duration="8.3">
+      <div class="kicker">Висновок</div>
+      <div class="claim" data-var-text="claim">Для спільного доступу, команд і папок обирайте ReBAC</div>
+      <div class="sub">AuthorizationTuple • RebacService • OpenFGA</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#card", { opacity: 1, duration: 0.45, ease: "power3.out" }, 37.3);
+    tl.to("#card", { scale: 1.02, duration: 2.5, ease: "sine.inOut" }, 39.0);
+    tl.to("#card", { scale: 1.0, duration: 2.5, ease: "sine.inOut" }, 41.5);
+    window.__timelines["lines"] = tl;
+  </script>
+</template>

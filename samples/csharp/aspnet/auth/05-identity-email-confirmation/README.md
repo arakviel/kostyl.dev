@@ -8,4 +8,4 @@
 dotnet run
 ```
 
-Сервер використовує EF Core InMemory та виводить посилання підтвердження, посилання скидання пароля й SMS-коди у консоль (`DevEmailSender` / `DevSmsSender`).
+Сервер використовує EF Core + SQLite (`identity-email-demo.db` створюється автоматично при старті) та виводить посилання підтвердження, посилання скидання пароля й SMS-коди у консоль (`DevEmailSender` / `DevSmsSender`).

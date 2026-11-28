@@ -1,0 +1,136 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #070b14; font-family: "Inter", sans-serif; color: #e8eef7; overflow: hidden; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    .hdr { position: absolute; left: 110px; top: 68px; width: 1700px; display: flex; justify-content: space-between; align-items: center; }
+    .tag { font-size: 32px; font-weight: 700; color: #22d3ee; letter-spacing: 0.04em; text-transform: uppercase; }
+    .badge { font-size: 32px; font-weight: 700; padding: 10px 24px; border-radius: 12px; background: #0f172a; border: 2px solid #334155; color: #9fb2cf; }
+
+    /* Stage 1: Why [Authorize] is blind */
+    #stage-blind { position: absolute; left: 110px; top: 195px; width: 1700px; height: 760px; }
+    .docs-row { display: flex; gap: 40px; margin-bottom: 44px; }
+    .doc-card { flex: 1; background: #0f172a; border: 2px solid #334155; border-radius: 22px; padding: 32px 36px; }
+    .d-head { font-size: 36px; font-weight: 800; color: #e8eef7; margin-bottom: 16px; }
+    .d-meta { font-size: 32px; color: #9fb2cf; line-height: 1.5; margin-bottom: 20px; }
+    .pill { display: inline-block; padding: 10px 24px; border-radius: 12px; font-size: 34px; font-weight: 800; }
+    .pill-ok { background: #07261f; border: 2px solid #34d399; color: #a7f3d0; }
+    .pill-bad { background: #3b0d18; border: 2px solid #fb7185; color: #fecdd3; }
+    #doc2-res { opacity: 0; }
+
+    #blind-box { background: #0f172a; border: 3px solid #fbbf24; border-radius: 22px; padding: 32px 40px; opacity: 0; }
+    .bb-t { font-size: 36px; font-weight: 800; color: #fbbf24; margin-bottom: 14px; }
+    .bb-d { font-size: 34px; color: #e8eef7; }
+
+    /* Stage 2: Resource-based ABAC flow */
+    #stage-flow { position: absolute; left: 110px; top: 195px; width: 1700px; height: 760px; opacity: 0; }
+    .steps-row { display: flex; gap: 28px; margin-bottom: 44px; }
+    .step-box { flex: 1; background: #0f172a; border: 2px solid #22d3ee; border-radius: 20px; padding: 28px 30px; opacity: 0; }
+    .st-num { font-size: 32px; font-weight: 800; color: #22d3ee; margin-bottom: 12px; }
+    .st-code { font-size: 32px; font-weight: 700; color: #e8eef7; line-height: 1.4; }
+
+    .verdicts { display: flex; gap: 36px; }
+    .v-card { flex: 1; border-radius: 20px; padding: 30px 36px; opacity: 0; }
+    .v-ok { background: #07261f; border: 3px solid #34d399; }
+    .v-bad { background: #3b0d18; border: 3px solid #fb7185; }
+    .v-title { font-size: 36px; font-weight: 800; margin-bottom: 12px; }
+    .v-ok .v-title { color: #34d399; }
+    .v-bad .v-title { color: #fb7185; }
+    .v-body { font-size: 32px; color: #e8eef7; line-height: 1.4; }
+  </style>
+
+  <div id="root" data-composition-id="world" data-width="1920" data-height="1080">
+    <div id="hdr" class="hdr">
+      <div class="tag">ASP.NET Core • ABAC (Resource-based)</div>
+      <div class="badge mono">IAuthorizationService</div>
+    </div>
+
+    <div id="stage-blind">
+      <div class="docs-row">
+        <div id="doc1" class="doc-card">
+          <div class="d-head mono">PUT /api/abac/documents/1</div>
+          <div class="d-meta mono">OwnerId = "bob" • Status = "draft"</div>
+          <div class="pill pill-ok mono">HTTP 200 OK</div>
+        </div>
+        <div id="doc2" class="doc-card">
+          <div class="d-head mono">PUT /api/abac/documents/2</div>
+          <div class="d-meta mono">OwnerId = "bob" • Status = "published"</div>
+          <div id="doc2-res" class="pill pill-bad mono">HTTP 403 Forbidden</div>
+        </div>
+      </div>
+
+      <div id="blind-box">
+        <div class="bb-t mono">[Authorize(Roles = "editor")] спрацьовує ДО запиту в БД</div>
+        <div class="bb-d">Middleware бачить лише claims токена — він не знає ані OwnerId, ані Status документа.</div>
+      </div>
+    </div>
+
+    <div id="stage-flow">
+      <div class="steps-row">
+        <div id="st1" class="step-box">
+          <div class="st-num">1. Завантажити з SQLite</div>
+          <div class="st-code mono">var doc = await db.Documents.FindAsync(id);</div>
+        </div>
+        <div id="st2" class="step-box">
+          <div class="st-num">2. Передати в сервіс</div>
+          <div class="st-code mono">authService.AuthorizeAsync(User, doc, Edit)</div>
+        </div>
+        <div id="st3" class="step-box">
+          <div class="st-num">3. Перевірити атрибути</div>
+          <div class="st-code mono">isOwner &amp;&amp; Status is "draft" or "review"</div>
+        </div>
+      </div>
+
+      <div class="verdicts">
+        <div id="v-draft" class="v-card v-ok">
+          <div class="v-title mono">Документ #1 (draft) -> 200 OK</div>
+          <div class="v-body mono">context.Succeed(requirement)</div>
+        </div>
+        <div id="v-pub" class="v-card v-bad">
+          <div class="v-title mono">Документ #2 (published) -> 403</div>
+          <div class="v-body">Причина: «Неможливо редагувати документ у статусі 'published'.»</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // t=0: doc1 і doc2 видимі
+    tl.to("#doc1", { scale: 1.02, duration: 1.3, ease: "sine.inOut" }, 0.6);
+    tl.to("#doc1", { scale: 1.0, duration: 1.3, ease: "sine.inOut" }, 1.9);
+    tl.to("#doc2-res", { opacity: 1, duration: 0.4, ease: "power3.out" }, 3.5);
+    tl.to("#doc2", { scale: 1.02, duration: 1.4, ease: "sine.inOut" }, 4.6);
+    tl.to("#doc2", { scale: 1.0, duration: 1.4, ease: "sine.inOut" }, 6.0);
+
+    // l2 (7.95..16.11): пояснюємо, чому [Authorize] сліпий до БД
+    tl.to("#blind-box", { opacity: 1, duration: 0.45, ease: "power3.out" }, 8.2);
+    tl.to("#blind-box", { scale: 1.02, duration: 1.8, ease: "sine.inOut" }, 10.2);
+    tl.to("#blind-box", { scale: 1.0, duration: 1.8, ease: "sine.inOut" }, 12.0);
+    tl.to("#blind-box", { scale: 1.015, duration: 1.2, ease: "sine.inOut" }, 14.0);
+
+    // Перехід на Resource-based ABAC flow (l3: 16.7..27.3)
+    tl.to("#stage-blind", { opacity: 0, duration: 0.35 }, 16.25);
+    tl.to("#stage-flow", { opacity: 1, duration: 0.4 }, 16.7);
+    tl.to("#st1", { opacity: 1, duration: 0.45 }, 18.2);
+    tl.to("#st1", { scale: 1.02, duration: 1.0, ease: "sine.inOut" }, 19.6);
+    tl.to("#st1", { scale: 1.0, duration: 1.0, ease: "sine.inOut" }, 20.6);
+    tl.to("#st2", { opacity: 1, duration: 0.45 }, 21.8);
+    tl.to("#st3", { opacity: 1, duration: 0.45 }, 25.0);
+
+    // l4 (27.9..38.78): результати handler для #1 і #2
+    tl.to("#st3", { scale: 1.025, duration: 1.1, ease: "sine.inOut" }, 28.0);
+    tl.to("#st3", { scale: 1.0, duration: 1.0, ease: "sine.inOut" }, 29.1);
+    tl.to("#v-draft", { opacity: 1, duration: 0.45 }, 30.8);
+    tl.to("#v-draft", { scale: 1.02, duration: 1.2, ease: "sine.inOut" }, 32.0);
+    tl.to("#v-draft", { scale: 1.0, duration: 1.0, ease: "sine.inOut" }, 33.2);
+    tl.to("#v-pub", { opacity: 1, duration: 0.45 }, 34.4);
+    tl.to("#v-pub", { scale: 1.02, duration: 1.5, ease: "sine.inOut" }, 35.8);
+    tl.to("#v-pub", { scale: 1.0, duration: 1.2, ease: "sine.inOut" }, 37.3);
+
+    // Перед фінальною карткою (l5: 39.4..45.04)
+    tl.to(["#stage-flow", "#hdr"], { opacity: 0, duration: 0.35 }, 38.9);
+
+    window.__timelines["world"] = tl;
+  </script>
+</template>

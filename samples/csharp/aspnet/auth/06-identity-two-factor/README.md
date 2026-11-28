@@ -8,4 +8,4 @@
 dotnet run
 ```
 
-Проєкт використовує EF Core InMemory, вбудовані провайдери 2FA (`Authenticator`, `Email`, `Phone`), резервні коди та нативний API Passkeys (.NET 10, `IdentitySchemaVersions.Version3`).
+Проєкт використовує EF Core + SQLite (`identity-2fa-demo.db` створюється автоматично при старті), вбудовані провайдери 2FA (`Authenticator`, `Email`, `Phone`), резервні коди та нативний API Passkeys (.NET 10, `IdentitySchemaVersions.Version3`).

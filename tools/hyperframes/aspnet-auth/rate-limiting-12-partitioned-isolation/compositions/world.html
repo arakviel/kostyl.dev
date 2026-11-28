@@ -1,0 +1,125 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #070b14; font-family: "Inter", sans-serif; color: #e8eef7; overflow: hidden; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    .hdr { position: absolute; left: 110px; top: 68px; width: 1700px; display: flex; justify-content: space-between; align-items: center; }
+    .tag { font-size: 32px; font-weight: 700; color: #22d3ee; letter-spacing: 0.04em; text-transform: uppercase; }
+    .badge { font-size: 32px; font-weight: 700; padding: 10px 24px; border-radius: 12px; background: #0f172a; border: 2px solid #334155; color: #9fb2cf; }
+
+    /* Stage 1: Shared counter problem */
+    #stage-shared { position: absolute; left: 110px; top: 195px; width: 1700px; height: 760px; }
+    .grid2 { display: flex; gap: 48px; align-items: center; }
+    .col-left { width: 540px; display: flex; flex-direction: column; gap: 36px; }
+    .client { background: #0f172a; border: 2px solid #334155; border-radius: 20px; padding: 30px 34px; }
+    .c-name { font-size: 36px; font-weight: 800; margin-bottom: 10px; }
+    .c-sub { font-size: 32px; color: #9fb2cf; }
+    #c-bot { border-color: #fb7185; }
+    #c-bot .c-name { color: #fb7185; }
+    #c-user { border-color: #22d3ee; }
+    #c-user .c-name { color: #22d3ee; }
+
+    .shared-box { flex: 1; background: #0f172a; border: 3px solid #fbbf24; border-radius: 24px; padding: 40px 48px; }
+    .sb-title { font-size: 38px; font-weight: 800; color: #fbbf24; margin-bottom: 24px; }
+    .sb-meter { height: 48px; border-radius: 12px; background: #1e293b; overflow: hidden; margin-bottom: 24px; }
+    #sb-fill { width: 100%; height: 100%; background: #fb7185; transform-origin: left center; }
+    .sb-num { font-size: 56px; font-weight: 800; color: #e8eef7; margin-bottom: 24px; }
+    #sb-alert { padding: 20px 26px; border-radius: 14px; background: #3b0d18; border: 2px solid #fb7185; font-size: 34px; font-weight: 700; color: #fecdd3; opacity: 0; }
+
+    /* Stage 2: Partitioned isolation */
+    #stage-part { position: absolute; left: 110px; top: 195px; width: 1700px; height: 760px; opacity: 0; }
+    .p-head { font-size: 40px; font-weight: 800; color: #34d399; margin-bottom: 36px; }
+    .lanes { display: flex; flex-direction: column; gap: 30px; }
+    .lane { display: flex; align-items: center; gap: 32px; background: #0f172a; border: 2px solid #334155; border-radius: 20px; padding: 28px 36px; opacity: 0; }
+    .l-key { width: 420px; font-size: 36px; font-weight: 800; color: #22d3ee; }
+    .l-desc { flex: 1; font-size: 34px; color: #e8eef7; }
+    .l-res { width: 320px; text-align: center; padding: 14px 20px; border-radius: 12px; font-size: 34px; font-weight: 800; }
+    .res-bad { background: #3b0d18; border: 2px solid #fb7185; color: #fecdd3; }
+    .res-ok { background: #07261f; border: 2px solid #34d399; color: #a7f3d0; }
+  </style>
+
+  <div id="root" data-composition-id="world" data-width="1920" data-height="1080">
+    <div id="hdr" class="hdr">
+      <div class="tag">ASP.NET Core • Partitioned Rate Limiting</div>
+      <div class="badge mono">RateLimitPartition</div>
+    </div>
+
+    <div id="stage-shared">
+      <div class="grid2">
+        <div class="col-left">
+          <div id="c-bot" class="client">
+            <div class="c-name">Скрипт / Бот</div>
+            <div class="c-sub mono">100 запитів / хв</div>
+          </div>
+          <div id="c-user" class="client">
+            <div class="c-name">Звичайний користувач</div>
+            <div class="c-sub mono">1 запит</div>
+          </div>
+        </div>
+        <div id="shared-box" class="shared-box">
+          <div class="sb-title">Один спільний лічильник на сервер</div>
+          <div class="sb-meter"><div id="sb-fill"></div></div>
+          <div id="sb-num" class="sb-num mono">100 / 100</div>
+          <div id="sb-alert">Клієнт B отримав 429 через чужий трафік!</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="stage-part">
+      <div class="p-head">Окрема партиція на кожного клієнта (результат RateLimitingDemo)</div>
+      <div class="lanes">
+        <div id="lane1" class="lane">
+          <div class="l-key mono">anon:::1</div>
+          <div class="l-desc">Анонімний клієнт (ліміт 3 / 15 с) — 4-й запит</div>
+          <div class="l-res res-bad mono">HTTP 429</div>
+        </div>
+        <div id="lane2" class="lane">
+          <div class="l-key mono">apikey:2 (Pro)</div>
+          <div class="l-desc">X-Api-Key тарифу Pro (ліміт 15 токенів) — запити 1..4</div>
+          <div class="l-res res-ok mono">HTTP 200 OK</div>
+        </div>
+        <div id="lane3" class="lane">
+          <div class="l-key mono">enterprise:3</div>
+          <div class="l-desc">RateLimitPartition.GetNoLimiter() — без лічильника</div>
+          <div class="l-res res-ok mono">200 OK</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // t=0: заголовок і stage-shared вже видимі, лічильник росте
+    tl.set("#sb-fill", { scaleX: 0.15 });
+    tl.to("#sb-fill", { scaleX: 1.0, duration: 2.8, ease: "power2.out" }, 0.5);
+    tl.to("#sb-alert", { opacity: 1, duration: 0.45, ease: "power3.out" }, 3.5);
+    tl.to("#c-user", { scale: 1.03, duration: 1.2, ease: "sine.inOut" }, 4.6);
+    tl.to("#c-user", { scale: 1.0, duration: 1.2, ease: "sine.inOut" }, 5.8);
+
+    // l2 (8.3..14.44): акцент на спільному лічильнику
+    tl.to("#shared-box", { scale: 1.02, duration: 1.4, ease: "sine.inOut" }, 8.6);
+    tl.to("#shared-box", { scale: 1.0, duration: 1.4, ease: "sine.inOut" }, 10.0);
+    tl.to("#sb-alert", { scale: 1.03, duration: 1.1, ease: "sine.inOut" }, 11.8);
+    tl.to("#sb-alert", { scale: 1.0, duration: 1.0, ease: "sine.inOut" }, 12.9);
+
+    // Перехід на Partitioned Rate Limiting (l3: 15.05..22.52)
+    tl.to("#stage-shared", { opacity: 0, duration: 0.35 }, 14.55);
+    tl.to("#stage-part", { opacity: 1, duration: 0.4 }, 15.05);
+    tl.to("#lane1", { opacity: 1, duration: 0.45 }, 16.4);
+    tl.to("#lane2", { opacity: 1, duration: 0.45 }, 18.6);
+    tl.to("#lane3", { opacity: 1, duration: 0.45 }, 20.6);
+    tl.to("#lane3", { scale: 1.015, duration: 1.0, ease: "sine.inOut" }, 22.0);
+    tl.to("#lane3", { scale: 1.0, duration: 1.0, ease: "sine.inOut" }, 23.0);
+
+    // l4 (23.15..31.74): підсвічуємо анонімного 429 і Pro 200 OK
+    tl.to("#lane1", { scale: 1.02, duration: 1.1, ease: "sine.inOut" }, 24.4);
+    tl.to("#lane1", { scale: 1.0, duration: 1.0, ease: "sine.inOut" }, 25.5);
+    tl.to("#lane2", { scale: 1.025, duration: 1.2, ease: "sine.inOut" }, 28.4);
+    tl.to("#lane2", { scale: 1.0, duration: 1.1, ease: "sine.inOut" }, 29.6);
+
+    // Перед фінальною карткою (l5: 32.35..38.56)
+    tl.to(["#stage-part", "#hdr"], { opacity: 0, duration: 0.35 }, 31.85);
+
+    window.__timelines["world"] = tl;
+  </script>
+</template>

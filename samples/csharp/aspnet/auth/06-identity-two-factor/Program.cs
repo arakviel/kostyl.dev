@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<AppDbContext>(opt =>
-    opt.UseInMemoryDatabase("Identity2FaDemo"));
+    opt.UseSqlite("Data Source=identity-2fa-demo.db"));
 
 builder.Services
     .AddIdentity<AppUser, IdentityRole>(options =>
@@ -31,6 +31,12 @@ builder.Services.AddTransient<ISmsSender, DevSmsSender>();
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.EnsureCreated();
+}
 
 app.UseAuthentication();
 app.UseAuthorization();

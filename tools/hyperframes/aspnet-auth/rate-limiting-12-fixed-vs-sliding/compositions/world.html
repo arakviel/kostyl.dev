@@ -1,0 +1,168 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #070b14; font-family: "Inter", sans-serif; color: #e8eef7; overflow: hidden; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    .hdr { position: absolute; left: 110px; top: 68px; width: 1700px; display: flex; justify-content: space-between; align-items: center; }
+    .tag { font-size: 32px; font-weight: 700; color: #22d3ee; letter-spacing: 0.04em; text-transform: uppercase; }
+    .badge { font-size: 32px; font-weight: 700; padding: 10px 24px; border-radius: 12px; background: #0f172a; border: 2px solid #334155; color: #9fb2cf; }
+
+    /* Stage 1: Hook + Fixed Window */
+    #stage-fixed { position: absolute; left: 110px; top: 185px; width: 1700px; height: 780px; }
+    .hook-row { display: flex; gap: 36px; margin-bottom: 42px; }
+    .metric { flex: 1; background: #0f172a; border: 2px solid #1e293b; border-radius: 20px; padding: 28px 36px; }
+    .metric-label { font-size: 32px; color: #9fb2cf; margin-bottom: 10px; }
+    .metric-val { font-size: 64px; font-weight: 800; color: #22d3ee; }
+    #m-actual { opacity: 0; border-color: #fb7185; }
+    #m-actual .metric-val { color: #fb7185; }
+
+    .windows { display: flex; gap: 40px; position: relative; }
+    .win { flex: 1; background: #0f172a; border: 2px solid #334155; border-radius: 24px; padding: 28px 34px; height: 390px; position: relative; }
+    .win-title { font-size: 34px; font-weight: 700; color: #e8eef7; margin-bottom: 24px; }
+    .bars { display: flex; gap: 18px; align-items: flex-end; height: 195px; padding-top: 12px; }
+    .bars-right { justify-content: flex-end; }
+    .bars-left { justify-content: flex-start; }
+    .bar { width: 58px; height: 165px; border-radius: 10px; background: #22d3ee; opacity: 0; }
+    .bar-w2 { background: #fb7185; }
+    .counter { position: absolute; left: 34px; bottom: 26px; font-size: 34px; font-weight: 700; color: #34d399; opacity: 0; }
+    #c2 { color: #fbbf24; opacity: 0; }
+    #burst-banner { position: absolute; left: 360px; top: 670px; width: 980px; padding: 20px 32px; border-radius: 16px; background: #3b0d18; border: 3px solid #fb7185; text-align: center; font-size: 36px; font-weight: 800; color: #fecdd3; opacity: 0; }
+
+    /* Stage 2: Sliding Window */
+    #stage-sliding { position: absolute; left: 110px; top: 185px; width: 1700px; height: 780px; opacity: 0; }
+    .s-title { font-size: 42px; font-weight: 800; color: #34d399; margin-bottom: 34px; }
+    .seg-track { position: relative; display: flex; gap: 24px; margin-bottom: 46px; }
+    .seg { width: 316px; height: 240px; border-radius: 20px; background: #0f172a; border: 2px solid #334155; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .seg-h { font-size: 32px; font-weight: 700; color: #9fb2cf; }
+    .seg-v { font-size: 54px; font-weight: 800; color: #22d3ee; }
+    .seg-old { opacity: 1; }
+    #seg-new { border-color: #34d399; background: #07261f; opacity: 0; }
+    #seg-new .seg-v { color: #34d399; }
+    #slide-frame { position: absolute; left: -12px; top: -12px; width: 1360px; height: 264px; border: 5px solid #22d3ee; border-radius: 26px; pointer-events: none; }
+    .s-note { background: #0f172a; border-left: 8px solid #34d399; border-radius: 14px; padding: 26px 34px; font-size: 36px; color: #e8eef7; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="world" data-width="1920" data-height="1080">
+    <div id="hdr" class="hdr">
+      <div class="tag">ASP.NET Core • Rate Limiting</div>
+      <div id="hdr-badge" class="badge mono">PermitLimit = 5 / хв</div>
+    </div>
+
+    <div id="stage-fixed">
+      <div class="hook-row">
+        <div id="m-limit" class="metric">
+          <div class="metric-label">Заданий ліміт</div>
+          <div class="metric-val mono">5 req / хв</div>
+        </div>
+        <div id="m-actual" class="metric">
+          <div class="metric-label">Фактично за 10 секунд</div>
+          <div class="metric-val mono">10 запитів (2×)</div>
+        </div>
+      </div>
+
+      <div class="windows">
+        <div id="win1" class="win">
+          <div class="win-title mono">Вікно 1 (00:00 – 01:00)</div>
+          <div class="bars bars-right">
+            <div id="b1" class="bar"></div>
+            <div id="b2" class="bar"></div>
+            <div id="b3" class="bar"></div>
+            <div id="b4" class="bar"></div>
+            <div id="b5" class="bar"></div>
+          </div>
+          <div id="c1" class="counter mono">00:55–00:59: 5 / 5</div>
+        </div>
+
+        <div id="win2" class="win">
+          <div class="win-title mono">Вікно 2 (01:00 – 02:00)</div>
+          <div class="bars bars-left">
+            <div id="b6" class="bar bar-w2"></div>
+            <div id="b7" class="bar bar-w2"></div>
+            <div id="b8" class="bar bar-w2"></div>
+            <div id="b9" class="bar bar-w2"></div>
+            <div id="b10" class="bar bar-w2"></div>
+          </div>
+          <div id="c2" class="counter mono">01:00 — скидання -> 5 / 5</div>
+        </div>
+      </div>
+
+      <div id="burst-banner">Крайовий ефект Fixed Window: 10 запитів за 10 секунд</div>
+    </div>
+
+    <div id="stage-sliding">
+      <div class="s-title mono">Sliding Window: Window = 12 с, SegmentsPerWindow = 4</div>
+      <div class="seg-track">
+        <div id="seg1" class="seg seg-old">
+          <div class="seg-h mono">0–3 с</div>
+          <div class="seg-v mono">2 req</div>
+        </div>
+        <div id="seg2" class="seg">
+          <div class="seg-h mono">3–6 с</div>
+          <div class="seg-v mono">1 req</div>
+        </div>
+        <div id="seg3" class="seg">
+          <div class="seg-h mono">6–9 с</div>
+          <div class="seg-v mono">2 req</div>
+        </div>
+        <div id="seg4" class="seg">
+          <div class="seg-h mono">9–12 с</div>
+          <div class="seg-v mono">1 req</div>
+        </div>
+        <div id="seg-new" class="seg">
+          <div class="seg-h mono">12–15 с</div>
+          <div class="seg-v mono">+2 слоти</div>
+        </div>
+        <div id="slide-frame"></div>
+      </div>
+      <div id="s-note1" class="s-note mono">Зсув на 1 сегмент: випадає лише 0–3 с (-2 запити), без різкого обнулення</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // t=0: заголовок і m-limit + порожні вікна вже видимі
+    tl.to("#m-limit", { scale: 1.02, duration: 1.2, ease: "sine.inOut" }, 0.6);
+    tl.to("#m-limit", { scale: 1.0, duration: 1.2, ease: "sine.inOut" }, 1.8);
+
+    // l1 (0.4..6.99): з'являється проблема 10 запитів за 10 с
+    tl.to("#m-actual", { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.2);
+    tl.to("#m-actual", { scale: 1.03, duration: 1.1, ease: "sine.inOut" }, 4.5);
+    tl.to("#m-actual", { scale: 1.0, duration: 1.1, ease: "sine.inOut" }, 5.6);
+
+    // l2 (7.6..13.71): 5 запитів у кінці Вікна 1
+    ["#b1", "#b2", "#b3", "#b4", "#b5"].forEach((s, i) => {
+      tl.to(s, { opacity: 1, scaleY: 1, duration: 0.28, ease: "power2.out" }, 8.4 + i * 0.45);
+    });
+    tl.to("#c1", { opacity: 1, duration: 0.35 }, 11.4);
+    tl.to("#win1", { scale: 1.015, duration: 0.9, ease: "sine.inOut" }, 12.2);
+    tl.to("#win1", { scale: 1.0, duration: 0.9, ease: "sine.inOut" }, 13.1);
+
+    // l3 (14.3..23.09): 01:00 скидання + ще 5 запитів + банер крайового ефекту
+    tl.to("#c2", { opacity: 1, duration: 0.35 }, 15.2);
+    ["#b6", "#b7", "#b8", "#b9", "#b10"].forEach((s, i) => {
+      tl.to(s, { opacity: 1, duration: 0.25, ease: "power2.out" }, 16.6 + i * 0.42);
+    });
+    tl.to("#burst-banner", { opacity: 1, duration: 0.4, ease: "power3.out" }, 19.6);
+    tl.to("#burst-banner", { scale: 1.025, duration: 1.2, ease: "sine.inOut" }, 20.6);
+    tl.to("#burst-banner", { scale: 1.0, duration: 1.0, ease: "sine.inOut" }, 21.8);
+
+    // Перехід до Sliding Window
+    tl.to("#stage-fixed", { opacity: 0, duration: 0.35 }, 23.2);
+    tl.to("#stage-sliding", { opacity: 1, duration: 0.4 }, 23.7);
+
+    // l4 (23.7..31.99): сегменти і зсув рамки на 1 сегмент (340px)
+    tl.to("#slide-frame", { scale: 1.01, duration: 1.0, ease: "sine.inOut" }, 25.0);
+    tl.to("#slide-frame", { scale: 1.0, duration: 0.8, ease: "sine.inOut" }, 26.0);
+    tl.to("#seg1", { opacity: 0.32, duration: 0.5 }, 27.6);
+    tl.to("#seg-new", { opacity: 1, duration: 0.45 }, 27.8);
+    tl.to("#slide-frame", { x: 340, duration: 0.9, ease: "power3.inOut" }, 28.0);
+    tl.to("#s-note1", { opacity: 1, duration: 0.4 }, 29.4);
+    tl.to("#s-note1", { scale: 1.015, duration: 1.0, ease: "sine.inOut" }, 30.3);
+    tl.to("#s-note1", { scale: 1.0, duration: 0.8, ease: "sine.inOut" }, 31.3);
+
+    // Перед фінальною карткою (l5: 32.6..37.41) гасимо сцену і заголовок
+    tl.to(["#stage-sliding", "#hdr"], { opacity: 0, duration: 0.35 }, 32.1);
+
+    window.__timelines["world"] = tl;
+  </script>
+</template>

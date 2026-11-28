@@ -1,0 +1,50 @@
+@baseUrl = http://localhost:5120
+
+### Health check (без лімітів — DisableRateLimiting)
+GET {{baseUrl}}/health
+
+### Fixed Window (ліміт: 5 запитів / 10 с, без черги)
+GET {{baseUrl}}/api/fixed
+
+### Throttling (ліміт: 3 запити / 5 с + черга 2)
+GET {{baseUrl}}/api/throttled
+
+### Sliding Window (ліміт: 6 запитів / 12 с, 4 сегменти по 3 с)
+GET {{baseUrl}}/api/sliding
+
+### Token Bucket (місткість: 5 токенів, +2 токени кожні 5 с)
+GET {{baseUrl}}/api/token
+
+### Concurrency Limiter (максимум 2 одночасні запити + 1 у черзі)
+GET {{baseUrl}}/api/heavy
+
+### Partitioned per-IP (10 запитів / 30 с на кожну IP-адресу)
+GET {{baseUrl}}/api/catalog
+
+### Адаптивний ліміт: анонімний клієнт (3 запити / 15 с)
+GET {{baseUrl}}/api/adaptive
+
+### Адаптивний ліміт: API-ключ тарифу Free (5 токенів)
+GET {{baseUrl}}/api/adaptive
+X-Api-Key: sk_test_free_demo_key_001
+
+### Адаптивний ліміт: API-ключ тарифу Pro (15 токенів)
+GET {{baseUrl}}/api/adaptive
+X-Api-Key: sk_test_pro_demo_key_002
+
+### Адаптивний ліміт: Enterprise-користувач (GetNoLimiter)
+GET {{baseUrl}}/api/adaptive
+X-Demo-User: admin@demo.local
+
+### Bypass: внутрішній сервіс із секретним заголовком
+GET {{baseUrl}}/api/internal-check
+X-Internal-Token: demo-internal-secret-2026
+
+### Захист /auth/login (5 спроб / 15 хв)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "free@demo.local",
+  "password": "WrongPassword!"
+}
