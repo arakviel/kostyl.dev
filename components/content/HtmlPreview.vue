@@ -16,10 +16,34 @@ import { useRoute } from 'nuxt/app'
     const slots = useSlots()
     const iframeHeight = ref(0)
     const iframeRef = ref(null)
+    const previewStageRef = ref(null)
     const activeTab = ref('preview')
     const route = useRoute()
 
+    const MIN_WIDTH = 240
+    const MIN_HEIGHT = 80
+    const MAX_HEIGHT = 1200
+
+    const manualWidth = ref(null)
+    const manualHeight = ref(null)
+    const stageWidth = ref(0)
+    const isDraggingWidth = ref(false)
+    const isDraggingHeight = ref(false)
+    const isDragging = computed(() => isDraggingWidth.value || isDraggingHeight.value)
+
+    const effectiveHeight = computed(() =>
+        manualHeight.value ?? (iframeHeight.value > 0 ? iframeHeight.value : 300),
+    )
+    const viewportWidth = computed(() =>
+        Math.round(manualWidth.value ?? stageWidth.value),
+    )
+    const viewportHeight = computed(() => Math.round(effectiveHeight.value))
+    const isResized = computed(
+        () => manualWidth.value !== null || manualHeight.value !== null,
+    )
+
     let resizeObserver = null
+    let stageResizeObserver = null
 
     const measure = () => {
         const iframe = iframeRef.value
@@ -53,7 +77,70 @@ import { useRoute } from 'nuxt/app'
         }
     }
 
-    onBeforeUnmount(() => resizeObserver?.disconnect())
+    onBeforeUnmount(() => {
+        resizeObserver?.disconnect()
+        stageResizeObserver?.disconnect()
+    })
+
+    const startResize = (e, { horizontal = false, vertical = false, invertX = false }) => {
+        e.preventDefault()
+        const target = e.currentTarget
+        target?.setPointerCapture?.(e.pointerId)
+
+        const startX = e.clientX
+        const startY = e.clientY
+        const maxW = previewStageRef.value?.clientWidth || stageWidth.value || 800
+        const startW = manualWidth.value ?? maxW
+        const startH = effectiveHeight.value
+
+        if (horizontal) isDraggingWidth.value = true
+        if (vertical) isDraggingHeight.value = true
+
+        const onMove = (ev) => {
+            if (horizontal) {
+                const dx = (ev.clientX - startX) * (invertX ? -1 : 1)
+                // Preview frame is centered, so each edge moves half the width delta
+                const nextW = Math.round(Math.max(MIN_WIDTH, Math.min(maxW, startW + dx * 2)))
+                manualWidth.value = nextW >= maxW - 2 ? null : nextW
+            }
+            if (vertical) {
+                const dy = ev.clientY - startY
+                manualHeight.value = Math.round(Math.max(MIN_HEIGHT, Math.min(MAX_HEIGHT, startH + dy)))
+            }
+        }
+
+        const onUp = (ev) => {
+            isDraggingWidth.value = false
+            isDraggingHeight.value = false
+            try {
+                target?.releasePointerCapture?.(ev.pointerId)
+            } catch {
+                /* ignore */
+            }
+            window.removeEventListener('pointermove', onMove)
+            window.removeEventListener('pointerup', onUp)
+            window.removeEventListener('pointercancel', onUp)
+        }
+
+        window.addEventListener('pointermove', onMove)
+        window.addEventListener('pointerup', onUp)
+        window.addEventListener('pointercancel', onUp)
+    }
+
+    const resetWidth = () => {
+        manualWidth.value = null
+    }
+
+    const resetHeight = () => {
+        manualHeight.value = null
+        requestAnimationFrame(measure)
+    }
+
+    const resetSize = () => {
+        manualWidth.value = null
+        manualHeight.value = null
+        requestAnimationFrame(measure)
+    }
 
     // Stable extraction using computed to avoid infinite loops with watch
     const extractedData = computed(() => {
@@ -118,6 +205,23 @@ import { useRoute } from 'nuxt/app'
     onMounted(() => {
         // Initial height check
         onIframeLoad()
+
+        const stage = previewStageRef.value
+        if (stage) {
+            stageWidth.value = stage.clientWidth
+            if (typeof ResizeObserver !== 'undefined') {
+                stageResizeObserver = new ResizeObserver((entries) => {
+                    const width = Math.round(entries[0]?.contentRect?.width ?? stage.clientWidth)
+                    if (width > 0) {
+                        stageWidth.value = width
+                        if (manualWidth.value !== null && manualWidth.value >= width) {
+                            manualWidth.value = null
+                        }
+                    }
+                })
+                stageResizeObserver.observe(stage)
+            }
+        }
     })
 
     watch(activeTab, (tab) => {
@@ -125,8 +229,10 @@ import { useRoute } from 'nuxt/app'
     })
 
     watch(() => route.path, () => {
-        // Reset tab to preview on page change
+        // Reset tab and custom viewport size on page change
         activeTab.value = 'preview'
+        manualWidth.value = null
+        manualHeight.value = null
     })
 
     const srcdoc = computed(
@@ -327,6 +433,28 @@ import { useRoute } from 'nuxt/app'
                     <span class="text-[10px] opacity-50">🔒</span>
                     <span class="truncate">localhost:3000{{ activeTab !== 'preview' ? '/' + (activeTab === 'html' ? 'index.html' : (activeTab === 'css' ? 'styles.css' : 'script.js')) : '' }}</span>
                 </div>
+
+                <!-- Viewport Size Indicator (Preview tab) -->
+                <div
+                    v-if="activeTab === 'preview' && viewportWidth > 0"
+                    class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f1f3f4] dark:bg-[#2d2e32] text-[11px] font-mono tabular-nums text-gray-500 dark:text-gray-400 shrink-0 border border-transparent transition-colors"
+                    :class="isDragging && 'text-sky-600 dark:text-sky-400 border-sky-500/30'"
+                    title="Розмір viewport (Ш × В у px)"
+                >
+                    <span>{{ viewportWidth }} × {{ viewportHeight }}</span>
+                    <button
+                        v-if="isResized"
+                        type="button"
+                        @click="resetSize"
+                        class="ml-0.5 p-0.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                        title="Скинути розмір"
+                        aria-label="Скинути розмір"
+                    >
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6 6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
                 
                 <!-- Copy Button (visible only in code tabs) -->
                 <button 
@@ -351,17 +479,77 @@ import { useRoute } from 'nuxt/app'
 
         <!-- content -->
         <div class="flex-grow relative bg-white dark:bg-[#1e1e1e] overflow-hidden">
-            <!-- Preview Iframe -->
-            <div v-show="activeTab === 'preview'" class="h-full">
-                <iframe
-                    ref="iframeRef"
-                    :srcdoc="srcdoc"
-                    class="w-full border-none block"
-                    :style="{ height: iframeHeight > 0 ? iframeHeight + 'px' : '300px' }"
-                    sandbox="allow-scripts allow-same-origin"
-                    scrolling="no"
-                    @load="onIframeLoad"
-                ></iframe>
+            <!-- Preview Stage -->
+            <div
+                v-show="activeTab === 'preview'"
+                ref="previewStageRef"
+                class="relative flex justify-center"
+                :class="manualWidth !== null && 'bg-[#f1f3f4] dark:bg-[#16171a]'"
+            >
+                <!-- Resizable Viewport Frame -->
+                <div
+                    class="relative bg-white dark:bg-[#1e1e1e] max-w-full"
+                    :class="manualWidth !== null && 'shadow-sm ring-1 ring-black/5 dark:ring-white/10'"
+                    :style="{ width: manualWidth !== null ? manualWidth + 'px' : '100%' }"
+                >
+                    <iframe
+                        ref="iframeRef"
+                        :srcdoc="srcdoc"
+                        class="w-full border-none block"
+                        :class="isDragging && 'pointer-events-none'"
+                        :style="{ height: effectiveHeight + 'px' }"
+                        sandbox="allow-scripts allow-same-origin"
+                        :scrolling="isResized ? 'auto' : 'no'"
+                        @load="onIframeLoad"
+                    ></iframe>
+
+                    <!-- Live Dimension Overlay during Drag -->
+                    <div
+                        v-if="isDragging"
+                        class="pointer-events-none absolute top-2 right-3 z-20 px-2 py-0.5 rounded bg-gray-900/80 dark:bg-black/80 text-white text-[11px] font-mono tabular-nums shadow"
+                    >
+                        {{ viewportWidth }} × {{ viewportHeight }}
+                    </div>
+
+                    <!-- Left Width Resize Handle -->
+                    <div
+                        class="absolute top-0 left-0 w-2.5 h-full cursor-ew-resize z-10 flex items-center justify-center group select-none"
+                        @pointerdown="startResize($event, { horizontal: true, invertX: true })"
+                        @dblclick="resetWidth"
+                        title="Перетягніть для зміни ширини (подвійний клік — скинути)"
+                    >
+                        <div
+                            class="w-1 h-8 rounded-full transition-colors"
+                            :class="isDraggingWidth ? 'bg-sky-500' : 'bg-transparent group-hover:bg-sky-400/80'"
+                        ></div>
+                    </div>
+
+                    <!-- Right Width Resize Handle -->
+                    <div
+                        class="absolute top-0 right-0 w-2.5 h-full cursor-ew-resize z-10 flex items-center justify-center group select-none"
+                        @pointerdown="startResize($event, { horizontal: true })"
+                        @dblclick="resetWidth"
+                        title="Перетягніть для зміни ширини (подвійний клік — скинути)"
+                    >
+                        <div
+                            class="w-1 h-8 rounded-full transition-colors"
+                            :class="isDraggingWidth ? 'bg-sky-500' : 'bg-gray-400/40 group-hover:bg-sky-400/80'"
+                        ></div>
+                    </div>
+
+                    <!-- Bottom-Right Corner Resize Handle (Width + Height) -->
+                    <div
+                        class="absolute bottom-0 right-0 w-3.5 h-3.5 cursor-nwse-resize z-20 flex items-center justify-center group select-none"
+                        @pointerdown="startResize($event, { horizontal: true, vertical: true })"
+                        @dblclick="resetSize"
+                        title="Перетягніть для зміни ширини та висоти"
+                    >
+                        <span
+                            class="w-2 h-2 rounded-br-sm border-r-2 border-b-2 transition-colors"
+                            :class="isDragging ? 'border-sky-500' : 'border-gray-400/60 group-hover:border-sky-500'"
+                        ></span>
+                    </div>
+                </div>
             </div>
 
             <!-- Code Highlighting View -->
@@ -385,6 +573,21 @@ import { useRoute } from 'nuxt/app'
             >
                 <VNodeRenderer :vnodes="jsVnodes" />
             </div>
+        </div>
+
+        <!-- Bottom Height Resizer Bar (Preview tab) -->
+        <div
+            v-show="activeTab === 'preview'"
+            class="h-2.5 cursor-ns-resize bg-gray-100/70 dark:bg-[#25262a] hover:bg-sky-500/15 dark:hover:bg-sky-500/20 border-t border-gray-200/70 dark:border-white/5 transition-colors group flex items-center justify-center select-none"
+            :class="isDraggingHeight && 'bg-sky-500/20 dark:bg-sky-500/25'"
+            @pointerdown="startResize($event, { vertical: true })"
+            @dblclick="resetHeight"
+            title="Перетягніть для зміни висоти (подвійний клік — авто-висота)"
+        >
+            <span
+                class="w-8 h-0.5 rounded-full transition-colors"
+                :class="isDraggingHeight ? 'bg-sky-500' : 'bg-gray-400/50 dark:bg-gray-500/60 group-hover:bg-sky-500'"
+            ></span>
         </div>
 
         <!-- Hidden slot for extraction -->
