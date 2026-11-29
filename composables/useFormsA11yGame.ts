@@ -26,8 +26,8 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
       const o = (getProp('.btn:focus-visible', 'outline') || '').toLowerCase()
       const oo = getProp('.btn:focus-visible', 'outline-offset')
       return [
-        { label: 'Видимий outline (не none)', passed: Boolean(o) && !o.includes('none') },
-        { label: 'Задано outline-offset', passed: Boolean(oo) },
+        { label: 'Помітний індикатор клавіатурного фокусу', passed: Boolean(o) && !o.includes('none') },
+        { label: 'Додано відступ між кнопкою та обводкою', passed: Boolean(oo) },
       ]
     },
   },
@@ -68,7 +68,7 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
     hints: ['Напишіть: accent-color: #eab308;'],
     html: `<form class="sheet" onsubmit="return false;" style="display:flex;gap:16px;justify-content:center;"><label><input type="checkbox" checked /> Погоджуюсь</label><label><input type="radio" checked /> Варіант А</label></form>`,
     baseCss: CLINIC_BASE,
-    check: ({ getProp }) => [{ label: 'Задано accent-color для form', passed: Boolean(getProp('form', 'accent-color')) }],
+    check: ({ getProp }) => [{ label: 'Налаштовано фірмовий акцентний колір контролів', passed: Boolean(getProp('form', 'accent-color')) }],
   },
 
   // 4. Колір курсора вводу (caret-color)
@@ -86,7 +86,7 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
     hints: ['Напишіть: caret-color: #facc15;'],
     html: `<div class="sheet"><input class="field dark-input" type="text" value="Клікніть сюди, щоб побачити каретку" /></div>`,
     baseCss: `${CLINIC_BASE}\n.dark-input { background: #0f172a; color: #f8fafc; border-color: #334155; }`,
-    check: ({ getProp }) => [{ label: 'Задано caret-color', passed: Boolean(getProp('.dark-input', 'caret-color')) }],
+    check: ({ getProp }) => [{ label: 'Змінено колір текстової каретки у полі', passed: Boolean(getProp('.dark-input', 'caret-color')) }],
   },
 
   // 5. Стан :disabled + cursor: not-allowed
@@ -108,8 +108,8 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.submit-btn')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'opacity ≤ 0.65', passed: parseFloat(st?.opacity || '1') <= 0.65 },
-        { label: 'cursor: not-allowed', passed: st?.cursor === 'not-allowed' },
+        { label: 'Неактивна кнопка візуально приглушена', passed: parseFloat(st?.opacity || '1') <= 0.65 },
+        { label: 'Показано курсор заборони дії', passed: st?.cursor === 'not-allowed' },
       ]
     },
   },
@@ -154,8 +154,8 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
     html: `<div class="sheet"><div class="search-box"><span>🔍</span><input type="text" placeholder="Клікніть сюди..." /></div></div>`,
     baseCss: `${CLINIC_BASE}\n.search-box { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 2px solid #cbd5e1; border-radius: 10px; }\n.search-box input { border: none; outline: none; flex: 1; font-size: 0.95rem; }`,
     check: ({ getProp }) => [
-      { label: 'Задано border-color для :focus-within', passed: Boolean(getProp('.search-box:focus-within', 'border-color')) },
-      { label: 'Задано box-shadow для :focus-within', passed: Boolean(getProp('.search-box:focus-within', 'box-shadow')) },
+      { label: 'Змінюється колір рамки при фокусі всередині', passed: Boolean(getProp('.search-box:focus-within', 'border-color')) },
+      { label: 'Додано зовнішню тінь при фокусі всередині', passed: Boolean(getProp('.search-box:focus-within', 'box-shadow')) },
     ],
   },
 
@@ -175,8 +175,8 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
     html: `<div class="sheet"><input class="field" type="text" placeholder="Введіть ваш email..." /></div>`,
     baseCss: CLINIC_BASE,
     check: ({ getProp }) => [
-      { label: 'Задано color у ::placeholder', passed: Boolean(getProp('.field::placeholder', 'color')) },
-      { label: 'Задано font-style: italic', passed: (getProp('.field::placeholder', 'font-style') || '').toLowerCase() === 'italic' },
+      { label: 'Змінено колір тексту-підказки у полі', passed: Boolean(getProp('.field::placeholder', 'color')) },
+      { label: 'Текст-підказка оформлений курсивом', passed: (getProp('.field::placeholder', 'font-style') || '').toLowerCase() === 'italic' },
     ],
   },
 
@@ -199,7 +199,7 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
       const l1 = doc?.querySelector('label[for="t1"]')
       const st = l1 && win ? win.getComputedStyle(l1) : null
       return [
-        { label: 'Виконана задача має line-through', passed: st?.textDecorationLine.includes('line-through') ?? false },
+        { label: 'Текст виконаної задачі закреслений', passed: st?.textDecorationLine.includes('line-through') ?? false },
       ]
     },
   },
@@ -223,8 +223,8 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('textarea')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'resize: vertical', passed: st?.resize === 'vertical' },
-        { label: 'min-height ≥ 80px', passed: parseFloat(st?.minHeight || '0') >= 80 },
+        { label: 'Зміну розміру обмежено вертикальним напрямком', passed: st?.resize === 'vertical' },
+        { label: 'Мінімальна висота поля щонайменше 80px', passed: parseFloat(st?.minHeight || '0') >= 80 },
       ]
     },
   },
@@ -248,8 +248,8 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.sr-only')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'НЕ використано display: none', passed: st?.display !== 'none' },
-        { label: 'position: absolute, 1×1px та overflow: hidden', passed: st?.position === 'absolute' && st?.width === '1px' && st?.height === '1px' && st?.overflow === 'hidden' },
+        { label: 'Елемент не виключено з дерева доступності', passed: st?.display !== 'none' },
+        { label: 'Текст приховано візуально зі збереженням для скрінрідерів', passed: st?.position === 'absolute' && st?.width === '1px' && st?.height === '1px' && st?.overflow === 'hidden' },
       ]
     },
   },
@@ -272,7 +272,7 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
       const f = doc?.querySelector('form')
       const bc = f && win ? win.getComputedStyle(f).borderColor : ''
       return [
-        { label: 'Використано form:has(:invalid)', passed: /form:has\(\s*:invalid\s*\)/i.test(rawCss) },
+        { label: 'Форма реагує на наявність невалідного поля', passed: /form:has\(\s*:invalid\s*\)/i.test(rawCss) },
         { label: 'Рамка форми змінилася на червону', passed: bc === 'rgb(239, 68, 68)' },
       ]
     },
@@ -296,7 +296,7 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
     check: ({ getProp, doc }) => {
       const r = doc?.querySelector('.custom-check')?.getBoundingClientRect()
       return [
-        { label: 'appearance: none', passed: (getProp('.custom-check', 'appearance') || '').toLowerCase() === 'none' },
+        { label: 'Скинуто стандартне системне оформлення чекбокса', passed: (getProp('.custom-check', 'appearance') || '').toLowerCase() === 'none' },
         { label: 'Розмір ≥ 20×20px', passed: Boolean(r && r.width >= 20 && r.height >= 20) },
       ]
     },
@@ -318,7 +318,7 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
     html: `<div class="sheet" style="text-align:center;"><div class="counter-btn">+1 Лайк (клікни двічі)</div></div>`,
     baseCss: `${CLINIC_BASE}\n.counter-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #facc15; border-radius: 8px; font-weight: 800; cursor: pointer; }`,
     check: ({ getProp }) => [
-      { label: 'user-select: none', passed: (getProp('.counter-btn', 'user-select') || '').toLowerCase() === 'none' },
+      { label: 'Заборонено випадкове виділення тексту кнопки', passed: (getProp('.counter-btn', 'user-select') || '').toLowerCase() === 'none' },
     ],
   },
 
@@ -339,7 +339,7 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
     baseCss: `${CLINIC_BASE}\n.input-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); }`,
     check: ({ doc, win }) => {
       const el = doc?.querySelector('.input-icon')
-      return [{ label: 'pointer-events: none', passed: (el && win ? win.getComputedStyle(el).pointerEvents : '') === 'none' }]
+      return [{ label: 'Іконка не перехоплює кліки миші', passed: (el && win ? win.getComputedStyle(el).pointerEvents : '') === 'none' }]
     },
   },
 
@@ -359,7 +359,7 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
     html: `<div class="sheet" style="text-align:center;"><strong>scroll-behavior: smooth</strong> робить навігацію по якорях м’якою.</div>`,
     baseCss: CLINIC_BASE,
     check: ({ doc, win }) => [
-      { label: 'html має scroll-behavior: smooth', passed: (doc && win ? win.getComputedStyle(doc.documentElement).scrollBehavior : '') === 'smooth' },
+      { label: 'Увімкнено плавну прокрутку сторінки', passed: (doc && win ? win.getComputedStyle(doc.documentElement).scrollBehavior : '') === 'smooth' },
     ],
   },
 
@@ -379,7 +379,7 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
     baseCss: `${CLINIC_BASE}\n.btn { padding: 12px 24px; border: none; border-radius: 8px; background: #0f172a; color: #fff; font-weight: 700; }`,
     check: ({ rawCss }) => {
       const n = rawCss.toLowerCase()
-      return [{ label: 'Використано @media (forced-colors: active) із border', passed: /@media\s*\(\s*forced-colors\s*:\s*active\s*\)/.test(n) && n.includes('border') }]
+      return [{ label: 'Додано видиму рамку для режиму високого контрасту', passed: /@media\s*\(\s*forced-colors\s*:\s*active\s*\)/.test(n) && n.includes('border') }]
     },
   },
 
@@ -403,9 +403,9 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
     check: ({ getProp, doc }) => {
       const r = doc?.querySelector('.a11y-btn')?.getBoundingClientRect()
       return [
-        { label: 'Тач-таргет ≥ 44×44px та user-select: none', passed: Boolean(r && r.height >= 44) && (getProp('.a11y-btn', 'user-select') || '').toLowerCase() === 'none' },
-        { label: 'Видимий :focus-visible з outline', passed: Boolean(getProp('.a11y-btn:focus-visible', 'outline')) },
-        { label: 'Стан :disabled із cursor: not-allowed', passed: (getProp('.a11y-btn:disabled', 'cursor') || '').toLowerCase() === 'not-allowed' },
+        { label: 'Зручний розмір кнопки без виділення тексту', passed: Boolean(r && r.height >= 44) && (getProp('.a11y-btn', 'user-select') || '').toLowerCase() === 'none' },
+        { label: 'Помітний індикатор клавіатурного фокусу', passed: Boolean(getProp('.a11y-btn:focus-visible', 'outline')) },
+        { label: 'Неактивна кнопка показує курсор заборони', passed: (getProp('.a11y-btn:disabled', 'cursor') || '').toLowerCase() === 'not-allowed' },
       ]
     },
   },

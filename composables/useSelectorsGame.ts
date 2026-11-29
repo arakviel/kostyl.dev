@@ -130,7 +130,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     baseCss: SELECTOR_STAGE_CSS,
     check: ({ doc, rawCss }) =>
       checkSelectorExact(doc, rawCss, 'h2, .lead', {
-        label: 'Використано групування через кому (,)',
+        label: 'Обидва елементи вибрано одним згрупованим правилом',
         test: (s) => s.includes(','),
       }),
   },
@@ -169,7 +169,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     baseCss: SELECTOR_STAGE_CSS,
     check: ({ doc, rawCss }) =>
       checkSelectorExact(doc, rawCss, 'input[type="email"]', {
-        label: 'Використано селектор атрибутів [...]',
+        label: 'Поле вибрано за значенням HTML-атрибута',
         test: (s) => s.includes('[') && s.includes(']'),
       }),
   },
@@ -212,7 +212,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     baseCss: SELECTOR_STAGE_CSS,
     check: ({ doc, rawCss }) =>
       checkSelectorExact(doc, rawCss, '.menu > li', {
-        label: 'Використано дочірній комбінатор >',
+        label: 'Вибрано лише прямих дочірніх елементів',
         test: (s) => s.includes('>'),
       }),
   },
@@ -251,7 +251,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     baseCss: SELECTOR_STAGE_CSS,
     check: ({ doc, rawCss }) =>
       checkSelectorExact(doc, rawCss, 'h2 + p', {
-        label: 'Використано сусідній комбінатор +',
+        label: 'Вибрано лише найближчого сусіда після заголовка',
         test: (s) => s.includes('+'),
       }),
   },
@@ -291,7 +291,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     baseCss: SELECTOR_STAGE_CSS,
     check: ({ doc, rawCss }) =>
       checkSelectorExact(doc, rawCss, '.rows li:nth-child(even)', {
-        label: 'Використано псевдоклас :nth-child()',
+        label: 'Парні елементи вибрано за порядковим номером',
         test: (s) => s.includes(':nth-child'),
       }),
   },
@@ -330,7 +330,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     baseCss: SELECTOR_STAGE_CSS,
     check: ({ doc, rawCss }) =>
       checkSelectorExact(doc, rawCss, 'button:not(.disabled)', {
-        label: 'Використано псевдоклас :not()',
+        label: 'Неактивну кнопку виключено з вибірки',
         test: (s) => s.includes(':not('),
       }),
   },
@@ -383,11 +383,11 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
 
       return [
         {
-          label: 'Задано непорожній content у ::before',
+          label: 'Перед посиланням відображається декоративний символ',
           passed: hasContent,
         },
         {
-          label: 'Задано колір для псевдоелемента (color)',
+          label: 'Декоративному символу задано окремий колір',
           passed: Boolean(getProp('.ext-link::before', 'color')),
         },
       ]
@@ -442,9 +442,9 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
       const fwOk = fw === 'bold' || parseInt(fw, 10) >= 600
 
       return [
-        { label: 'Збільшено font-size (≥ 1.8rem або 28px)', passed: fsOk },
-        { label: 'Задано жирність (font-weight ≥ 600 / bold)', passed: fwOk },
-        { label: 'Задано колір (color)', passed: Boolean(col) },
+        { label: 'Перша літера збільшена (≥ 1.8rem або 28px)', passed: fsOk },
+        { label: 'Перша літера виділена жирним накресленням', passed: fwOk },
+        { label: 'Першій літері задано акцентний колір', passed: Boolean(col) },
       ]
     },
   },
@@ -499,7 +499,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
       return [
         { label: 'Без використання !important', passed: noImportant },
         {
-          label: 'Ваше правило перемогло .toolbar .btn (фон більше не червоний)',
+          label: 'Фон кнопки перекрив стиль бібліотеки',
           passed: noImportant && notRed,
         },
       ]
@@ -551,7 +551,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
       return [
         { label: 'Без використання !important', passed: noImportant },
         {
-          label: 'Використано ID у селекторі для ваги ≥ (1,1,0)',
+          label: 'Специфічність селектора перевищує вагу одного ID',
           passed: rawCss.includes('#promo-banner'),
         },
         {
@@ -608,11 +608,11 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
 
       return [
         {
-          label: 'Задано новий світлий color для .theme-card',
+          label: 'Картці задано новий світлий колір тексту',
           passed: Boolean(getProp('.theme-card', 'color')) && cardColor !== 'rgb(41, 37, 36)',
         },
         {
-          label: 'Для .theme-card a використано color: inherit',
+          label: 'Посилання явно успадковує колір від батька',
           passed: rawInherit,
         },
         {
@@ -658,7 +658,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     baseCss: SELECTOR_STAGE_CSS,
     check: ({ doc, rawCss }) =>
       checkSelectorExact(doc, rawCss, 'h3 ~ p', {
-        label: 'Використано загальний сусідній комбінатор ~',
+        label: 'Вибрано всі наступні сусідні абзаци після заголовка',
         test: (s) => s.includes('~'),
       }),
   },
@@ -697,7 +697,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     baseCss: SELECTOR_STAGE_CSS,
     check: ({ doc, rawCss }) =>
       checkSelectorExact(doc, rawCss, 'a[href^="https://"]', {
-        label: 'Використано оператор початку ^=',
+        label: 'Посилання відфільтровано за початком адреси',
         test: (s) => s.includes('^='),
       }),
   },
@@ -736,7 +736,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     baseCss: SELECTOR_STAGE_CSS,
     check: ({ doc, rawCss }) =>
       checkSelectorExact(doc, rawCss, 'a[href$=".pdf"]', {
-        label: 'Використано оператор закінчення $=',
+        label: 'Файли відфільтровано за розширенням у кінці адреси',
         test: (s) => s.includes('$='),
       }),
   },
@@ -775,7 +775,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     baseCss: SELECTOR_STAGE_CSS,
     check: ({ doc, rawCss }) =>
       checkSelectorExact(doc, rawCss, '.crumbs li:first-child, .crumbs li:last-child', {
-        label: 'Використано :first-child та :last-child',
+        label: 'Вибрано перший і останній пункти списку',
         test: (s) => s.includes(':first-child') && s.includes(':last-child'),
       }),
   },
@@ -817,7 +817,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     baseCss: SELECTOR_STAGE_CSS,
     check: ({ doc, rawCss }) =>
       checkSelectorExact(doc, rawCss, '.grid .tile:nth-child(3n)', {
-        label: 'Використано формулу 3n у :nth-child()',
+        label: 'Вибрано кожен третій елемент за формулою кратності',
         test: (s) => /nth-child\(\s*3n\s*\)/i.test(s),
       }),
   },
@@ -857,9 +857,9 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
       const hasContent = Boolean(getProp('.new-item::after', 'content')) && st?.content !== 'none' && st?.content !== '""'
       const hasBg = Boolean(getProp('.new-item::after', 'background-color') || getProp('.new-item::after', 'background'))
       return [
-        { label: 'Задано непорожній content у ::after', passed: hasContent },
-        { label: 'Задано фон (background-color)', passed: hasBg },
-        { label: 'Задано колір тексту (color)', passed: Boolean(getProp('.new-item::after', 'color')) },
+        { label: 'Після заголовка відображається текстова мітка', passed: hasContent },
+        { label: 'Мітці задано контрастний колір фону', passed: hasBg },
+        { label: 'Мітці задано колір тексту', passed: Boolean(getProp('.new-item::after', 'color')) },
       ]
     },
   },
@@ -898,7 +898,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     baseCss: SELECTOR_STAGE_CSS,
     check: ({ doc, rawCss }) =>
       checkSelectorExact(doc, rawCss, '.card :is(h1, h2, h3)', {
-        label: 'Використано псевдоклас :is()',
+        label: 'Заголовки згруповано компактним сучасним псевдокласом',
         test: (s) => s.includes(':is('),
       }),
   },
@@ -940,7 +940,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     baseCss: SELECTOR_STAGE_CSS,
     check: ({ doc, rawCss }) =>
       checkSelectorExact(doc, rawCss, '.panel > button[data-role="action"]:not(.muted)', {
-        label: 'Використано >, [...] та :not()',
+        label: 'Поєднано прямого нащадка, атрибут і виключення',
         test: (s) => s.includes('>') && s.includes('[') && s.includes(':not('),
       }),
   },

@@ -24,8 +24,8 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
     html: `<div class="sheet"><div class="pic">600px Media Block</div></div>`,
     baseCss: `${RESP_BASE}\n.pic { width: 600px; height: 140px; background: linear-gradient(135deg, #0891b2, #22d3ee); color: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; }`,
     check: ({ getProp }) => [
-      { label: 'max-width: 100%', passed: (getProp('.pic', 'max-width') || '').trim() === '100%' },
-      { label: 'height: auto', passed: (getProp('.pic', 'height') || '').trim() === 'auto' },
+      { label: 'Ширина обмежена межами контейнера (100%)', passed: (getProp('.pic', 'max-width') || '').trim() === '100%' },
+      { label: 'Висота підлаштовується автоматично', passed: (getProp('.pic', 'height') || '').trim() === 'auto' },
     ],
   },
 
@@ -48,7 +48,7 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
     check: ({ doc, win }) => {
       const el = doc?.querySelector('.avatar-img')
       const st = el && win ? win.getComputedStyle(el) : null
-      return [{ label: 'object-fit: cover', passed: st?.objectFit === 'cover' }]
+      return [{ label: 'Зображення заповнює блок без спотворень', passed: st?.objectFit === 'cover' }]
     },
   },
 
@@ -70,7 +70,7 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
     check: ({ rawCss }) => {
       const n = rawCss.replace(/\s+/g, ' ').toLowerCase()
       return [
-        { label: 'Використано @media (min-width: 600px)', passed: /@media\s*\(\s*min-width\s*:\s*600px\s*\)/.test(n) },
+        { label: 'Адаптивне правило спрацьовує від 600px', passed: /@media\s*\(\s*min-width\s*:\s*600px\s*\)/.test(n) },
         { label: 'У медіа-запиті задано 2 колонки', passed: n.includes('repeat(2, 1fr)') || n.includes('1fr 1fr') },
       ]
     },
@@ -92,7 +92,7 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
     html: `<div class="sheet"><div class="banner">Змінюю колір на ≥ 600px</div></div>`,
     baseCss: `${RESP_BASE}\n.banner { padding: 24px; border-radius: 10px; color: #fff; font-weight: 800; text-align: center; }`,
     check: ({ rawCss }) => [
-      { label: 'Використано сучасний оператор (width >= 600px)', passed: /@media\s*\(\s*width\s*>=\s*600px\s*\)/i.test(rawCss) },
+      { label: 'Умова екрана записана через оператор порівняння', passed: /@media\s*\(\s*width\s*>=\s*600px\s*\)/i.test(rawCss) },
     ],
   },
 
@@ -138,8 +138,8 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
     check: ({ rawCss }) => {
       const n = rawCss.replace(/\s+/g, ' ').toLowerCase()
       return [
-        { label: 'За замовчуванням display: none', passed: n.includes('display: none') || n.includes('display:none') },
-        { label: 'У @media повертається display: block', passed: n.includes('@media') && (n.includes('display: block') || n.includes('display:block')) },
+        { label: 'Сайдбар прихований за замовчуванням', passed: n.includes('display: none') || n.includes('display:none') },
+        { label: 'Сайдбар стає видимим на широких екранах', passed: n.includes('@media') && (n.includes('display: block') || n.includes('display:block')) },
       ]
     },
   },
@@ -162,7 +162,7 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
     check: ({ rawCss }) => {
       const n = rawCss.toLowerCase()
       return [
-        { label: 'Використано @media із flex-direction: row', passed: n.includes('@media') && /flex-direction\s*:\s*row/.test(n) },
+        { label: 'Меню стає горизонтальним на широких екранах', passed: n.includes('@media') && /flex-direction\s*:\s*row/.test(n) },
       ]
     },
   },
@@ -185,8 +185,8 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
     check: ({ rawCss }) => {
       const n = rawCss.toLowerCase()
       return [
-        { label: 'Використано @media (hover: hover)', passed: /@media\s*\(\s*hover\s*:\s*hover\s*\)/.test(n) },
-        { label: 'Всередині є правило .btn:hover', passed: n.includes('.btn:hover') },
+        { label: 'Умова спрацьовує лише для пристроїв із курсором', passed: /@media\s*\(\s*hover\s*:\s*hover\s*\)/.test(n) },
+        { label: 'Додано ефект наведення для кнопки', passed: n.includes('.btn:hover') },
       ]
     },
   },
@@ -209,7 +209,7 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
     check: ({ rawCss }) => {
       const n = rawCss.toLowerCase()
       return [
-        { label: 'Використано @media (orientation: landscape)', passed: /@media\s*\(\s*orientation\s*:\s*landscape\s*\)/.test(n) && n.includes('.status-box') },
+        { label: 'Стиль для .status-box спрацьовує в альбомній орієнтації', passed: /@media\s*\(\s*orientation\s*:\s*landscape\s*\)/.test(n) && n.includes('.status-box') },
       ]
     },
   },
@@ -231,7 +231,7 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
     baseCss: RESP_BASE,
     check: ({ rawCss }) => {
       const n = rawCss.toLowerCase()
-      return [{ label: '@media print ховає .no-print', passed: /@media\s+print/.test(n) && n.includes('.no-print') && n.includes('none') }]
+      return [{ label: 'Елемент .no-print приховується під час друку', passed: /@media\s+print/.test(n) && n.includes('.no-print') && n.includes('none') }]
     },
   },
 
@@ -253,8 +253,8 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
     check: ({ rawCss, getProp }) => {
       const n = rawCss.toLowerCase()
       return [
-        { label: 'container-type: inline-size', passed: (getProp('.sim-resizable-container', 'container-type') || '').toLowerCase() === 'inline-size' },
-        { label: 'Використано @container (min-width: ...)', passed: /@container\s*\(/.test(n) && n.includes('row') },
+        { label: 'Обгортка відстежує власну ширину як контейнер', passed: (getProp('.sim-resizable-container', 'container-type') || '').toLowerCase() === 'inline-size' },
+        { label: 'Картка стає горизонтальною при ширшому контейнері', passed: /@container\s*\(/.test(n) && n.includes('row') },
       ]
     },
   },
@@ -278,7 +278,7 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
       const n = rawCss.toLowerCase()
       return [
         { label: 'Задано ім’я контейнера widget', passed: n.includes('widget') && (n.includes('container-name') || n.includes('container:')) },
-        { label: 'Використано @container widget (...)', passed: /@container\s+widget\s*\(/.test(n) },
+        { label: 'Запит прив’язано до іменованого контейнера widget', passed: /@container\s+widget\s*\(/.test(n) },
       ]
     },
   },
@@ -324,8 +324,8 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
       const l = doc?.querySelector('.wrap-list')
       const it = doc?.querySelector('.item')
       return [
-        { label: '.wrap-list має flex-wrap: wrap', passed: (l && win ? win.getComputedStyle(l).flexWrap : '') === 'wrap' },
-        { label: '.item має flex-grow: 1 та flex-basis ≥ 150px', passed: parseFloat(win?.getComputedStyle(it!).flexGrow || '0') >= 1 && parseFloat(win?.getComputedStyle(it!).flexBasis || '0') >= 150 },
+        { label: 'Список переносить картки на новий рядок', passed: (l && win ? win.getComputedStyle(l).flexWrap : '') === 'wrap' },
+        { label: 'Картки гнучко розтягуються від базової ширини', passed: parseFloat(win?.getComputedStyle(it!).flexGrow || '0') >= 1 && parseFloat(win?.getComputedStyle(it!).flexBasis || '0') >= 150 },
       ]
     },
   },
@@ -347,7 +347,7 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
     html: `<div class="sheet"><div class="row"><div class="card" style="flex:1;">1</div><div class="card" style="flex:1;">2</div><div class="card" style="flex:1;">3</div></div></div>`,
     baseCss: `${RESP_BASE}\n.row { display: flex; }`,
     check: ({ getProp }) => [
-      { label: 'gap використовує clamp() із vw', passed: /clamp\(.*vw.*\)/i.test(getProp('.row', 'gap') || '') },
+      { label: 'Проміжок плавно змінюється залежно від ширини', passed: /clamp\(.*vw.*\)/i.test(getProp('.row', 'gap') || '') },
     ],
   },
 
@@ -368,7 +368,7 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
     baseCss: RESP_BASE,
     check: ({ rawCss }) => {
       const n = rawCss.toLowerCase()
-      return [{ label: 'Використано @media (pointer: coarse) із min-height', passed: /@media\s*\(\s*pointer\s*:\s*coarse\s*\)/.test(n) && n.includes('min-height') }]
+      return [{ label: 'Кнопка збільшується по висоті на сенсорних екранах', passed: /@media\s*\(\s*pointer\s*:\s*coarse\s*\)/.test(n) && n.includes('min-height') }]
     },
   },
 
@@ -389,7 +389,7 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
     baseCss: RESP_BASE,
     check: ({ rawCss }) => {
       const n = rawCss.toLowerCase()
-      return [{ label: 'Використано @media (prefers-color-scheme: dark)', passed: /@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)/.test(n) && n.includes('.card') }]
+      return [{ label: 'Картка адаптується до системної темної теми', passed: /@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)/.test(n) && n.includes('.card') }]
     },
   },
 
@@ -412,8 +412,8 @@ export const RESPONSIVE_LEVELS: QuestLevel[] = [
       const cols = (getProp('.catalog', 'grid-template-columns') || '').toLowerCase()
       const fs = (getProp('.hero-h', 'font-size') || '').toLowerCase()
       return [
-        { label: '.catalog має repeat(auto-fit, minmax(..., 1fr))', passed: cols.includes('auto-fit') && cols.includes('minmax(') },
-        { label: '.hero-h використовує clamp()', passed: fs.includes('clamp(') },
+        { label: 'Каталог автоматично адаптує кількість колонок', passed: cols.includes('auto-fit') && cols.includes('minmax(') },
+        { label: 'Заголовок плавно масштабує розмір шрифту', passed: fs.includes('clamp(') },
       ]
     },
   },

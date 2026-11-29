@@ -48,7 +48,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.card')
       const sh = el && win ? win.getComputedStyle(el).boxShadow : 'none'
       return [
-        { label: 'Задано видимий box-shadow', passed: sh !== 'none' && sh !== '' },
+        { label: 'Картка відкидає видиму м’яку тінь', passed: sh !== 'none' && sh !== '' },
       ]
     },
   },
@@ -78,7 +78,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.brutal-btn')
       const sh = el && win ? win.getComputedStyle(el).boxShadow : 'none'
       return [
-        { label: 'Задано box-shadow без розмиття (0)', passed: sh !== 'none' && /\b0(?:px)?\b/.test(raw) },
+        { label: 'Додано жорстку тінь із нульовим розмиттям', passed: sh !== 'none' && /\b0(?:px)?\b/.test(raw) },
       ]
     },
   },
@@ -109,7 +109,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
       const sh = el && win ? win.getComputedStyle(el).boxShadow : 'none'
       const hasSpread = /0(?:px)?\s+0(?:px)?\s+0(?:px)?\s+\d+px/.test(raw)
       return [
-        { label: 'Використано 4-й параметр spread-radius (0 0 0 Npx)', passed: sh !== 'none' && hasSpread },
+        { label: 'Навколо кнопки є рівномірне кільце фокусу', passed: sh !== 'none' && hasSpread },
       ]
     },
   },
@@ -138,7 +138,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.recessed-input')
       const sh = el && win ? win.getComputedStyle(el).boxShadow : 'none'
       return [
-        { label: 'Використано внутрішню тінь (inset)', passed: sh.includes('inset') },
+        { label: 'Тінь спрямована всередину поля введення', passed: sh.includes('inset') },
       ]
     },
   },
@@ -167,7 +167,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.glow-btn')
       const sh = el && win ? win.getComputedStyle(el).boxShadow : 'none'
       return [
-        { label: 'Задано кольорове світіння (box-shadow)', passed: sh !== 'none' },
+        { label: 'Навколо кнопки є помітне кольорове світіння', passed: sh !== 'none' },
       ]
     },
   },
@@ -201,7 +201,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
       // Рахуємо коми поза дужками rgba()
       const outsideCommas = raw.replace(/\([^)]*\)/g, '').split(',').length - 1
       return [
-        { label: 'Задано мінімум 2 шари box-shadow через кому', passed: sh !== 'none' && outsideCommas >= 1 },
+        { label: 'Накладено щонайменше 2 шари тіні', passed: sh !== 'none' && outsideCommas >= 1 },
       ]
     },
   },
@@ -263,7 +263,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     check: ({ doc, win }) => {
       const el = doc?.querySelector('.hero-h1')
       const ts = el && win ? win.getComputedStyle(el).textShadow : 'none'
-      return [{ label: 'Задано text-shadow', passed: ts !== 'none' && ts !== '' }]
+      return [{ label: 'Заголовок має видиму тінь тексту', passed: ts !== 'none' && ts !== '' }]
     },
   },
 
@@ -292,7 +292,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.neon-sign')
       const ts = el && win ? win.getComputedStyle(el).textShadow : 'none'
       const commas = raw.replace(/\([^)]*\)/g, '').split(',').length - 1
-      return [{ label: 'Задано мінімум 2 шари text-shadow', passed: ts !== 'none' && commas >= 1 }]
+      return [{ label: 'Текст має щонайменше 2 шари світіння', passed: ts !== 'none' && commas >= 1 }]
     },
   },
 
@@ -319,7 +319,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     check: ({ doc, win }) => {
       const el = doc?.querySelector('.partner')
       const f = el && win ? win.getComputedStyle(el).filter : 'none'
-      return [{ label: 'Застосовано filter: grayscale(...)', passed: f.includes('grayscale') }]
+      return [{ label: 'Картку партнера повністю знебарвлено', passed: f.includes('grayscale') }]
     },
   },
 
@@ -348,7 +348,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
       const f = el && win ? win.getComputedStyle(el).filter : 'none'
       const m = f.match(/blur\(([\d.]+)px\)/)
       const px = m ? parseFloat(m[1]) : 0
-      return [{ label: 'Застосовано filter: blur(4px – 12px)', passed: px >= 4 && px <= 12 }]
+      return [{ label: 'Промокод розмито в межах 4–12px', passed: px >= 4 && px <= 12 }]
     },
   },
 
@@ -378,8 +378,8 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.star-icon')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'Прибрано прямокутний box-shadow', passed: st?.boxShadow === 'none' },
-        { label: 'Застосовано контурний filter: drop-shadow(...)', passed: (st?.filter || '').includes('drop-shadow') },
+        { label: 'Прибрано прямокутну тінь навколо блоку', passed: st?.boxShadow === 'none' },
+        { label: 'Тінь повторює контур прозорого силуету', passed: (st?.filter || '').includes('drop-shadow') },
       ]
     },
   },
@@ -408,8 +408,8 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.photo-tile')
       const f = el && win ? win.getComputedStyle(el).filter : 'none'
       return [
-        { label: 'Застосовано brightness()', passed: f.includes('brightness') },
-        { label: 'Застосовано contrast()', passed: f.includes('contrast') },
+        { label: 'Підвищено яскравість зображення', passed: f.includes('brightness') },
+        { label: 'Підвищено контрастність зображення', passed: f.includes('contrast') },
       ]
     },
   },
@@ -437,7 +437,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     check: ({ doc, win }) => {
       const el = doc?.querySelector('.orb')
       const f = el && win ? win.getComputedStyle(el).filter : 'none'
-      return [{ label: 'Застосовано filter: hue-rotate(...)', passed: f.includes('hue-rotate') }]
+      return [{ label: 'Кольори сфери зсунуто по колірному колу', passed: f.includes('hue-rotate') }]
     },
   },
 
@@ -464,7 +464,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     check: ({ doc, win }) => {
       const el = doc?.querySelector('.vintage-card')
       const f = el && win ? win.getComputedStyle(el).filter : 'none'
-      return [{ label: 'Застосовано filter: sepia(...)', passed: f.includes('sepia') }]
+      return [{ label: 'Картка має теплий вінтажний відтінок', passed: f.includes('sepia') }]
     },
   },
 
@@ -509,8 +509,8 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
       const bg = el && win ? win.getComputedStyle(el).backgroundColor : ''
       const isTranslucent = bg.startsWith('rgba(') && !bg.endsWith(', 0)')
       return [
-        { label: 'Напівпрозорий background (rgba)', passed: isTranslucent },
-        { label: 'backdrop-filter: blur(...)', passed: bf.includes('blur(') },
+        { label: 'Панель має напівпрозорий фон', passed: isTranslucent },
+        { label: 'Фон під панеллю розмитий (матове скло)', passed: bf.includes('blur(') },
       ]
     },
   },
@@ -548,8 +548,8 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     check: ({ getProp }) => {
       const bf = (getProp('.ios-bar', 'backdrop-filter') || '').toLowerCase()
       return [
-        { label: 'Містить blur()', passed: bf.includes('blur(') },
-        { label: 'Містить saturate()', passed: bf.includes('saturate(') },
+        { label: 'Фон позаду панелі розмитий', passed: bf.includes('blur(') },
+        { label: 'Насиченість кольорів за склом підсилена', passed: bf.includes('saturate(') },
       ]
     },
   },
@@ -595,8 +595,8 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.pro-glass')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'backdrop-filter: blur(...)', passed: bf.includes('blur(') },
-        { label: 'box-shadow містить inset-блік', passed: (st?.boxShadow || '').includes('inset') },
+        { label: 'Фон під карткою розмитий (матове скло)', passed: bf.includes('blur(') },
+        { label: 'Картка має внутрішній світлий блік', passed: (st?.boxShadow || '').includes('inset') },
       ]
     },
   },

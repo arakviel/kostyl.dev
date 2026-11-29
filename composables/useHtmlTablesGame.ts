@@ -17,7 +17,7 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
     check: ({ doc }) => {
       const a = doc?.querySelector('a')
       return [
-        { label: 'Є <a> з href="https://..." та текстом', passed: Boolean(a && a.getAttribute('href')?.startsWith('https://') && a.textContent?.trim()) },
+        { label: 'Створено HTTPS-посилання зі зрозумілим текстом', passed: Boolean(a && a.getAttribute('href')?.startsWith('https://') && a.textContent?.trim()) },
       ]
     },
   },
@@ -36,8 +36,8 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
       const a = doc?.querySelector('a')
       const rel = a?.getAttribute('rel') || ''
       return [
-        { label: 'target="_blank"', passed: a?.getAttribute('target') === '_blank' },
-        { label: 'rel містить noopener', passed: rel.includes('noopener') },
+        { label: 'Посилання відкривається в новій вкладці', passed: a?.getAttribute('target') === '_blank' },
+        { label: 'Додано захист від підміни батьківського вікна', passed: rel.includes('noopener') },
       ]
     },
   },
@@ -53,8 +53,8 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
     solution: `<a href="#contacts">Перейти до контактів</a>\n<h2 id="contacts">Контакти</h2>`,
     hints: ['href="#contacts" має збігатися з id="contacts".'],
     check: ({ doc }) => [
-      { label: 'Є <a href="#contacts">', passed: Boolean(doc?.querySelector('a[href="#contacts"]')) },
-      { label: 'Є елемент з id="contacts"', passed: Boolean(doc?.querySelector('#contacts')) },
+      { label: 'Створено якірне посилання на секцію контактів', passed: Boolean(doc?.querySelector('a[href="#contacts"]')) },
+      { label: 'Цільовий елемент має відповідний ідентифікатор', passed: Boolean(doc?.querySelector('#contacts')) },
     ],
   },
   {
@@ -69,8 +69,8 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
     solution: `<a href="mailto:hi@kostyl.dev">Написати на пошту</a><br />\n<a href="tel:+380501234567">+380 50 123 45 67</a>`,
     hints: ['Використайте href="mailto:..." та href="tel:..."'],
     check: ({ doc }) => [
-      { label: 'Є посилання mailto:', passed: Boolean(doc?.querySelector('a[href^="mailto:"]')) },
-      { label: 'Є посилання tel:', passed: Boolean(doc?.querySelector('a[href^="tel:"]')) },
+      { label: 'Додано посилання для надсилання електронного листа', passed: Boolean(doc?.querySelector('a[href^="mailto:"]')) },
+      { label: 'Додано посилання для дзвінка за номером', passed: Boolean(doc?.querySelector('a[href^="tel:"]')) },
     ],
   },
   {
@@ -87,8 +87,8 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
     check: ({ doc }) => {
       const img = doc?.querySelector('img')
       return [
-        { label: 'Задано непорожній alt', passed: Boolean(img?.getAttribute('alt')?.trim()) },
-        { label: 'Задано loading="lazy"', passed: img?.getAttribute('loading') === 'lazy' },
+        { label: 'Додано змістовний альтернативний текст зображення', passed: Boolean(img?.getAttribute('alt')?.trim()) },
+        { label: 'Увімкнено ліниве завантаження зображення', passed: img?.getAttribute('loading') === 'lazy' },
       ]
     },
   },
@@ -104,8 +104,8 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
     solution: `<figure>\n  <img src="${DEMO_IMG}" alt="Діаграма" />\n  <figcaption>Рис. 1 — Архітектура HTML5</figcaption>\n</figure>`,
     hints: ['<figure><img ... /><figcaption>Підпис</figcaption></figure>'],
     check: ({ doc }) => [
-      { label: '<img> всередині <figure>', passed: Boolean(doc?.querySelector('figure img')) },
-      { label: 'Є <figcaption> всередині <figure>', passed: Boolean(doc?.querySelector('figure figcaption')?.textContent?.trim()) },
+      { label: 'Зображення обгорнуто в семантичний контейнер ілюстрації', passed: Boolean(doc?.querySelector('figure img')) },
+      { label: 'Додано семантичний підпис до ілюстрації', passed: Boolean(doc?.querySelector('figure figcaption')?.textContent?.trim()) },
     ],
   },
   {
@@ -120,8 +120,8 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
     solution: `<picture>\n  <source srcset="${DEMO_IMG}" type="image/webp" />\n  <img src="${DEMO_IMG}" alt="Адаптивне фото" />\n</picture>`,
     hints: ['Всередині <picture> спочатку йде <source>, а останнім обов’язково <img>.'],
     check: ({ doc }) => [
-      { label: 'Є <picture> з <source>', passed: Boolean(doc?.querySelector('picture source[srcset]')) },
-      { label: 'Є запасний <img> з alt', passed: Boolean(doc?.querySelector('picture img[alt]')) },
+      { label: 'Налаштовано адаптивний контейнер із джерелом зображення', passed: Boolean(doc?.querySelector('picture source[srcset]')) },
+      { label: 'Додано запасне зображення з альтернативним текстом', passed: Boolean(doc?.querySelector('picture img[alt]')) },
     ],
   },
   {
@@ -136,7 +136,7 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
     solution: `<ul>\n  <li>HTML5</li>\n  <li>CSS3</li>\n  <li>JavaScript</li>\n</ul>`,
     hints: ['<ul><li>...</li><li>...</li><li>...</li></ul>'],
     check: ({ doc }) => [
-      { label: '<ul> містить ≥ 3 елементи <li>', passed: (doc?.querySelectorAll('ul > li').length ?? 0) >= 3 },
+      { label: 'Маркований список містить щонайменше три пункти', passed: (doc?.querySelectorAll('ul > li').length ?? 0) >= 3 },
     ],
   },
   {
@@ -151,8 +151,8 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
     solution: `<ol start="5">\n  <li>Запустити тести</li>\n  <li>Задеплоїти проєкт</li>\n</ol>`,
     hints: ['<ol start="5"><li>...</li><li>...</li></ol>'],
     check: ({ doc }) => [
-      { label: '<ol> має start="5"', passed: doc?.querySelector('ol')?.getAttribute('start') === '5' },
-      { label: 'Містить ≥ 2 елементи <li>', passed: (doc?.querySelectorAll('ol > li').length ?? 0) >= 2 },
+      { label: 'Нумерація списку починається з пʼяти', passed: doc?.querySelector('ol')?.getAttribute('start') === '5' },
+      { label: 'Список містить щонайменше два пункти', passed: (doc?.querySelectorAll('ol > li').length ?? 0) >= 2 },
     ],
   },
   {
@@ -167,7 +167,7 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
     solution: `<ul>\n  <li>Frontend\n    <ul>\n      <li>HTML</li>\n      <li>CSS</li>\n    </ul>\n  </li>\n</ul>`,
     hints: ['Вкладіть <ul> всередину <li>...</li>.'],
     check: ({ doc }) => [
-      { label: 'Вкладений <ul> знаходиться всередині <li>', passed: (doc?.querySelectorAll('ul > li > ul > li').length ?? 0) >= 2 },
+      { label: 'Вкладений список коректно розміщено всередині пункту', passed: (doc?.querySelectorAll('ul > li > ul > li').length ?? 0) >= 2 },
     ],
   },
   {
@@ -182,7 +182,7 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
     solution: `<dl>\n  <dt>HTML</dt>\n  <dd>Мова розмітки гіпертексту</dd>\n  <dt>DOM</dt>\n  <dd>Об’єктна модель документа</dd>\n</dl>`,
     hints: ['<dl><dt>Термін</dt><dd>Опис</dd></dl>'],
     check: ({ doc }) => [
-      { label: 'Є <dl> із ≥ 2 <dt> та ≥ 2 <dd>', passed: (doc?.querySelectorAll('dl > dt').length ?? 0) >= 2 && (doc?.querySelectorAll('dl > dd').length ?? 0) >= 2 },
+      { label: 'Список визначень містить щонайменше дві пари термін-опис', passed: (doc?.querySelectorAll('dl > dt').length ?? 0) >= 2 && (doc?.querySelectorAll('dl > dd').length ?? 0) >= 2 },
     ],
   },
   {
@@ -197,8 +197,8 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
     solution: `<table>\n  <thead>\n    <tr><th>Мова</th><th>Рік</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>HTML</td><td>1991</td></tr>\n  </tbody>\n</table>`,
     hints: ['<table><thead><tr><th>...</th></tr></thead><tbody><tr><td>...</td></tr></tbody></table>'],
     check: ({ doc }) => [
-      { label: 'Є <thead> з ≥ 2 <th>', passed: (doc?.querySelectorAll('table thead th').length ?? 0) >= 2 },
-      { label: 'Є <tbody> з ≥ 2 <td>', passed: (doc?.querySelectorAll('table tbody td').length ?? 0) >= 2 },
+      { label: 'Шапка таблиці містить щонайменше дві заголовкові комірки', passed: (doc?.querySelectorAll('table thead th').length ?? 0) >= 2 },
+      { label: 'Тіло таблиці містить щонайменше дві комірки даних', passed: (doc?.querySelectorAll('table tbody td').length ?? 0) >= 2 },
     ],
   },
   {
@@ -213,8 +213,8 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
     solution: `<table>\n  <caption>Навчальний план</caption>\n  <thead>\n    <tr><th scope="col">Курс</th><th scope="col">Годин</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>HTML/CSS</td><td>40</td></tr>\n  </tbody>\n</table>`,
     hints: ['Додайте <caption>Назва</caption> першим елементом у <table> і scope="col" на кожен <th>.'],
     check: ({ doc }) => [
-      { label: 'Є <caption> у таблиці', passed: Boolean(doc?.querySelector('table > caption')?.textContent?.trim()) },
-      { label: 'Обидва <th> мають scope="col"', passed: (doc?.querySelectorAll('th[scope="col"]').length ?? 0) >= 2 },
+      { label: 'Додано семантичний заголовок таблиці', passed: Boolean(doc?.querySelector('table > caption')?.textContent?.trim()) },
+      { label: 'Обидва заголовки позначено як заголовки колонок', passed: (doc?.querySelectorAll('th[scope="col"]').length ?? 0) >= 2 },
     ],
   },
   {
@@ -229,7 +229,7 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
     solution: `<table>\n  <tbody>\n    <tr><td>Кава</td><td>2</td><td>120 ₴</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><td colspan="2"><strong>Разом</strong></td><td>120 ₴</td></tr>\n  </tfoot>\n</table>`,
     hints: ['<tfoot><tr><td colspan="2">Разом</td><td>120 ₴</td></tr></tfoot>'],
     check: ({ doc }) => [
-      { label: 'Є <tfoot> із коміркою colspan="2"', passed: Boolean(doc?.querySelector('tfoot [colspan="2"]')) },
+      { label: 'У підвалі таблиці комірка обʼєднує дві колонки', passed: Boolean(doc?.querySelector('tfoot [colspan="2"]')) },
     ],
   },
   {
@@ -244,7 +244,7 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
     solution: `<table>\n  <tbody>\n    <tr><th rowspan="2">Понеділок</th><td>HTML</td></tr>\n    <tr><td>CSS</td></tr>\n  </tbody>\n</table>`,
     hints: ['Додайте rowspan="2" до <th>Понеділок</th>.'],
     check: ({ doc }) => [
-      { label: 'Є комірка з rowspan="2"', passed: Boolean(doc?.querySelector('table [rowspan="2"]')) },
+      { label: 'Комірку обʼєднано по вертикалі на два рядки', passed: Boolean(doc?.querySelector('table [rowspan="2"]')) },
     ],
   },
   {
@@ -259,7 +259,7 @@ export const HTML_TABLES_LEVELS: HtmlQuestLevel[] = [
     solution: `<table>\n  <caption>Корисні сайти</caption>\n  <thead><tr><th scope="col">Назва</th><th scope="col">Посилання</th></tr></thead>\n  <tbody><tr><td>MDN</td><td><a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">Відкрити</a></td></tr></tbody>\n</table>`,
     hints: ['Поєднайте <table>, <caption>, <thead>, <tbody> та <a target="_blank" rel="noopener">.'],
     check: ({ doc }) => [
-      { label: 'Є <table> із <caption>, <thead> і <tbody>', passed: Boolean(doc?.querySelector('table caption') && doc?.querySelector('table thead th') && doc?.querySelector('table tbody td')) },
+      { label: 'Таблиця має заголовок, шапку та тіло', passed: Boolean(doc?.querySelector('table caption') && doc?.querySelector('table thead th') && doc?.querySelector('table tbody td')) },
       { label: 'У комірці є безпечне зовнішнє посилання', passed: Boolean(doc?.querySelector('table a[target="_blank"][rel*="noopener"]')) },
     ],
   },

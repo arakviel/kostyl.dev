@@ -52,8 +52,8 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
       const pl = st ? parseFloat(st.paddingLeft) : 0
       const pr = st ? parseFloat(st.paddingRight) : 0
       return [
-        { label: 'Вертикальний padding ≥ 10px (зверху та знизу)', passed: pt >= 10 && pb >= 10 },
-        { label: 'Горизонтальний padding ≥ 20px (зліва та справа)', passed: pl >= 20 && pr >= 20 },
+        { label: 'Внутрішній відступ зверху й знизу ≥ 10px', passed: pt >= 10 && pb >= 10 },
+        { label: 'Внутрішній відступ зліва й справа ≥ 20px', passed: pl >= 20 && pr >= 20 },
       ]
     },
   },
@@ -99,8 +99,8 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
       const bt = st ? parseFloat(st.borderTopWidth) : 0
       const bl = st ? parseFloat(st.borderLeftWidth) : 0
       return [
-        { label: 'Є видима рамка навколо (border ≥ 1px)', passed: bt >= 1 && st?.borderTopStyle !== 'none' },
-        { label: 'Товста акцентна ліва рамка (border-left ≥ 4px)', passed: bl >= 4 && st?.borderLeftStyle !== 'none' },
+        { label: 'Навколо блоку є видима рамка від 1px', passed: bt >= 1 && st?.borderTopStyle !== 'none' },
+        { label: 'Ліва межа блоку акцентна (від 4px)', passed: bl >= 4 && st?.borderLeftStyle !== 'none' },
       ]
     },
   },
@@ -160,9 +160,9 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
       const pRaw = (getProp('.pill', 'border-radius') || '').trim()
 
       return [
-        { label: '.avatar має border-radius: 50%', passed: avRaw === '50%' },
+        { label: 'Аватар заокруглено до ідеального кола', passed: avRaw === '50%' },
         {
-          label: '.pill має заокруглення пілюлі (у px ≥ 20px, не 50%)',
+          label: 'Бейдж має форму пілюлі (від 20px, не у %)',
           passed: !pRaw.includes('%') && pRad >= 20,
         },
       ]
@@ -208,7 +208,7 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.item')
       const mb = el && win ? parseFloat(win.getComputedStyle(el).marginBottom) : 0
       return [
-        { label: 'Задано margin-bottom у діапазоні 12px – 24px', passed: mb >= 12 && mb <= 24 },
+        { label: 'Зовнішній відступ знизу в межах 12–24px', passed: mb >= 12 && mb <= 24 },
       ]
     },
   },
@@ -270,7 +270,7 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
       }
 
       return [
-        { label: 'Використано auto для горизонтальних марджинів', passed: hasAuto },
+        { label: 'Бокові зовнішні відступи обчислюються автоматично', passed: hasAuto },
         { label: 'Блок візуально відцентровано всередині контейнера', passed: centered },
       ]
     },
@@ -333,7 +333,7 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
           ) < 2
       }
       return [
-        { label: 'Задано box-sizing: border-box', passed: st?.boxSizing === 'border-box' },
+        { label: 'Padding і border входять у задану ширину', passed: st?.boxSizing === 'border-box' },
         { label: 'Обидві колонки стали в один рядок', passed: sameRow },
       ]
     },
@@ -438,7 +438,7 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
       const st = el && win ? win.getComputedStyle(el) : null
       const rect = el?.getBoundingClientRect()
       return [
-        { label: 'display: inline-block', passed: st?.display === 'inline-block' },
+        { label: 'Бейджі стоять в один рядок і приймають розміри', passed: st?.display === 'inline-block' },
         {
           label: 'Бейдж реально має ширину 140px і висоту 44px',
           passed: Boolean(rect && Math.abs(rect.width - 140) < 2 && Math.abs(rect.height - 44) < 2),
@@ -491,8 +491,8 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
       const st = links?.[0] && win ? win.getComputedStyle(links[0]) : null
       const mb = st ? parseFloat(st.marginBottom) : 0
       return [
-        { label: 'display: block', passed: st?.display === 'block' },
-        { label: 'Задано вертикальний проміжок (margin-bottom ≥ 6px)', passed: mb >= 6 },
+        { label: 'Кожне посилання займає окремий рядок', passed: st?.display === 'block' },
+        { label: 'Між пунктами меню є проміжок від 6px', passed: mb >= 6 },
       ]
     },
   },
@@ -569,8 +569,8 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
       const logOv = log && win ? win.getComputedStyle(log).overflowY : ''
       const clipOv = clip && win ? win.getComputedStyle(clip).overflow : ''
       return [
-        { label: '.log-box має прокрутку (overflow: auto або scroll)', passed: logOv === 'auto' || logOv === 'scroll' },
-        { label: '.banner-clip обрізає зайве (overflow: hidden)', passed: clipOv === 'hidden' },
+        { label: 'У вікні логів з’являється прокрутка', passed: logOv === 'auto' || logOv === 'scroll' },
+        { label: 'Зайвий вміст картки акуратно обрізано', passed: clipOv === 'hidden' },
       ]
     },
   },
@@ -619,8 +619,8 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
       const s2 = doc?.querySelector('.step-2')
       const st = s2 && win ? win.getComputedStyle(s2) : null
       return [
-        { label: 'Елемент залишається в потоці (display !== none)', passed: st?.display !== 'none' },
-        { label: 'Елемент невидимий (visibility: hidden)', passed: st?.visibility === 'hidden' },
+        { label: 'Прихований крок зберігає своє місце в потоці', passed: st?.display !== 'none' },
+        { label: 'Крок 2 візуально приховано', passed: st?.visibility === 'hidden' },
       ]
     },
   },
@@ -668,8 +668,8 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
       const ow = st ? parseFloat(st.outlineWidth) : 0
       const oo = st ? parseFloat(st.outlineOffset) : 0
       return [
-        { label: 'Задано видимий outline (товщина ≥ 2px)', passed: ow >= 2 && st?.outlineStyle !== 'none' },
-        { label: 'Задано відступ outline-offset ≥ 3px', passed: oo >= 3 },
+        { label: 'Додано зовнішній контур від 2px без зсуву', passed: ow >= 2 && st?.outlineStyle !== 'none' },
+        { label: 'Контур відсунуто від краю кнопки (≥ 3px)', passed: oo >= 3 },
       ]
     },
   },
@@ -761,7 +761,7 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
     check: ({ getProp }) => {
       const raw = (getProp('.blob', 'border-radius') || '').trim()
       return [
-        { label: 'Використано еліптичний синтаксис через «/»', passed: raw.includes('/') && raw.split('/').length === 2 },
+        { label: 'Горизонтальні й вертикальні радіуси задано окремо', passed: raw.includes('/') && raw.split('/').length === 2 },
       ]
     },
   },
@@ -805,8 +805,8 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.modal-box')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'min-width: 280px', passed: st?.minWidth === '280px' },
-        { label: 'max-width: 480px', passed: st?.maxWidth === '480px' },
+        { label: 'Мінімальна ширина обмежена 280px', passed: st?.minWidth === '280px' },
+        { label: 'Максимальна ширина обмежена 480px', passed: st?.maxWidth === '480px' },
       ]
     },
   },
@@ -852,7 +852,7 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.safe-card') as HTMLElement | null
       const noOverflow = el ? el.scrollHeight <= el.clientHeight + 2 : false
       return [
-        { label: 'Прибрано фіксований height (використано min-height)', passed: noFixedH && hasMinH },
+        { label: 'Замість фіксованої висоти задано мінімальну', passed: noFixedH && hasMinH },
         { label: 'Текст повністю вміщується всередині картки', passed: noOverflow },
       ]
     },
@@ -905,7 +905,7 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.overlap-card')
       const mt = el && win ? parseFloat(win.getComputedStyle(el).marginTop) : 0
       return [
-        { label: 'Задано від’ємний margin-top (від -20px до -50px)', passed: mt <= -20 && mt >= -50 },
+        { label: 'Картка піднята поверх банера (на 20–50px)', passed: mt <= -20 && mt >= -50 },
       ]
     },
   },

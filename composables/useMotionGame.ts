@@ -63,7 +63,7 @@ export const MOTION_LEVELS: QuestLevel[] = [
       const raw = (getProp('.actor', 'transform') || '').toLowerCase()
       const el = doc?.querySelector('.actor')
       const tf = el && win ? win.getComputedStyle(el).transform : 'none'
-      return [{ label: 'Використано transform: translate(...)', passed: raw.includes('translate') && tf !== 'none' }]
+      return [{ label: 'Блок зміщено через трансформацію переміщення', passed: raw.includes('translate') && tf !== 'none' }]
     },
   },
 
@@ -85,7 +85,7 @@ export const MOTION_LEVELS: QuestLevel[] = [
     check: ({ getProp, doc, win }) => {
       const raw = (getProp('.actor', 'transform') || '').toLowerCase()
       const el = doc?.querySelector('.actor')
-      return [{ label: 'transform: rotate(45deg)', passed: raw.includes('rotate') && (el && win ? win.getComputedStyle(el).transform : 'none') !== 'none' }]
+      return [{ label: 'Блок повернуто на заданий кут', passed: raw.includes('rotate') && (el && win ? win.getComputedStyle(el).transform : 'none') !== 'none' }]
     },
   },
 
@@ -107,7 +107,7 @@ export const MOTION_LEVELS: QuestLevel[] = [
     check: ({ getProp, doc, win }) => {
       const raw = (getProp('.actor', 'transform') || '').toLowerCase()
       const el = doc?.querySelector('.actor')
-      return [{ label: 'Використано transform: scale(...)', passed: raw.includes('scale(') && (el && win ? win.getComputedStyle(el).transform : 'none') !== 'none' }]
+      return [{ label: 'Блок збільшено за допомогою масштабування', passed: raw.includes('scale(') && (el && win ? win.getComputedStyle(el).transform : 'none') !== 'none' }]
     },
   },
 
@@ -127,7 +127,7 @@ export const MOTION_LEVELS: QuestLevel[] = [
     html: `<div class="stage"><div class="actor" style="width:160px;height:56px;">TURBO</div></div>`,
     baseCss: MOTION_BASE,
     check: ({ getProp }) => [
-      { label: 'Використано skew() / skewX()', passed: /skewx?\(/i.test(getProp('.actor', 'transform') || '') },
+      { label: 'Застосовано горизонтальний нахил елемента', passed: /skewx?\(/i.test(getProp('.actor', 'transform') || '') },
     ],
   },
 
@@ -149,9 +149,9 @@ export const MOTION_LEVELS: QuestLevel[] = [
     check: ({ getProp }) => {
       const raw = (getProp('.actor', 'transform') || '').toLowerCase()
       return [
-        { label: 'Містить translate / translateY', passed: raw.includes('translate') },
-        { label: 'Містить rotate()', passed: raw.includes('rotate(') },
-        { label: 'Містить scale()', passed: raw.includes('scale(') },
+        { label: 'Застосовано вертикальний зсув елемента', passed: raw.includes('translate') },
+        { label: 'Застосовано обертання елемента', passed: raw.includes('rotate(') },
+        { label: 'Застосовано масштабування елемента', passed: raw.includes('scale(') },
       ]
     },
   },
@@ -173,7 +173,7 @@ export const MOTION_LEVELS: QuestLevel[] = [
     baseCss: `${MOTION_BASE}\n.arm { width: 160px; height: 34px; background: #f97316; color: #1c0a00; font-weight: 800; border-radius: 6px; display: flex; align-items: center; justify-content: center; }`,
     check: ({ getProp }) => {
       const orig = (getProp('.arm', 'transform-origin') || '').toLowerCase()
-      return [{ label: 'transform-origin зміщено до лівого краю (left або 0)', passed: orig.includes('left') || orig.startsWith('0') }]
+      return [{ label: 'Точку опори обертання зміщено до лівого краю', passed: orig.includes('left') || orig.startsWith('0') }]
     },
   },
 
@@ -195,8 +195,8 @@ export const MOTION_LEVELS: QuestLevel[] = [
     check: ({ getProp }) => {
       const raw = (getProp('.actor', 'transform') || '').toLowerCase()
       return [
-        { label: 'Використано perspective(...)', passed: raw.includes('perspective(') },
-        { label: 'Використано rotateY(...) або rotateX(...)', passed: /rotate[xy]\(/.test(raw) },
+        { label: 'Додано глибину 3D-перспективи', passed: raw.includes('perspective(') },
+        { label: 'Застосовано 3D-поворот навколо осі', passed: /rotate[xy]\(/.test(raw) },
       ]
     },
   },
@@ -219,7 +219,7 @@ export const MOTION_LEVELS: QuestLevel[] = [
     check: ({ doc, win }) => {
       const el = doc?.querySelector('.hover-btn')
       const dur = el && win ? parseFloat(win.getComputedStyle(el).transitionDuration) : 0
-      return [{ label: 'transition-duration > 0s (плавний перехід)', passed: dur >= 0.15 }]
+      return [{ label: 'Кнопка змінює стан із плавним переходом', passed: dur >= 0.15 }]
     },
   },
 
@@ -240,7 +240,7 @@ export const MOTION_LEVELS: QuestLevel[] = [
     baseCss: `${MOTION_BASE}\n.hover-btn { padding: 14px 28px; border: none; border-radius: 10px; background: #f97316; color: #1c0a00; font-weight: 800; cursor: pointer; }\n.hover-btn:hover { transform: scale(1.18); }`,
     check: ({ getProp }) => {
       const t = (getProp('.hover-btn', 'transition') || '') + ' ' + (getProp('.hover-btn', 'transition-timing-function') || '')
-      return [{ label: 'Використано cubic-bezier(...)', passed: /cubic-bezier\(/i.test(t) }]
+      return [{ label: 'Задано власну криву плавності переходу', passed: /cubic-bezier\(/i.test(t) }]
     },
   },
 
@@ -286,8 +286,8 @@ export const MOTION_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.spinner')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'Описано @keyframes із rotate(360deg)', passed: /@keyframes/i.test(rawCss) && rawCss.includes('360deg') },
-        { label: 'Запущено нескінченну анімацію (infinite)', passed: st?.animationIterationCount === 'infinite' && st?.animationName !== 'none' },
+        { label: 'Ключові кадри задають повний оберт на 360°', passed: /@keyframes/i.test(rawCss) && rawCss.includes('360deg') },
+        { label: 'Спінер обертається нескінченно', passed: st?.animationIterationCount === 'infinite' && st?.animationName !== 'none' },
       ]
     },
   },
@@ -311,8 +311,8 @@ export const MOTION_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.pulse')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'animation-name: heartbeat та infinite', passed: st?.animationName === 'heartbeat' && st?.animationIterationCount === 'infinite' },
-        { label: 'animation-direction: alternate', passed: st?.animationDirection === 'alternate' },
+        { label: 'Анімація heartbeat запущена нескінченно', passed: st?.animationName === 'heartbeat' && st?.animationIterationCount === 'infinite' },
+        { label: 'Анімація чергує напрямок туди й назад', passed: st?.animationDirection === 'alternate' },
       ]
     },
   },
@@ -335,7 +335,7 @@ export const MOTION_LEVELS: QuestLevel[] = [
     check: ({ doc, win }) => {
       const el = doc?.querySelector('.toast')
       const st = el && win ? win.getComputedStyle(el) : null
-      return [{ label: 'animation-fill-mode: forwards', passed: st?.animationFillMode === 'forwards' || st?.animationFillMode === 'both' }]
+      return [{ label: 'Елемент зберігає фінальний стан після анімації', passed: st?.animationFillMode === 'forwards' || st?.animationFillMode === 'both' }]
     },
   },
 
@@ -359,7 +359,7 @@ export const MOTION_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.cursor')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'Використано steps(...)', passed: /steps\(/i.test(raw) },
+        { label: 'Анімація працює у покадровому режимі', passed: /steps\(/i.test(raw) },
         { label: 'Нескінченна анімація blink', passed: st?.animationName === 'blink' && st?.animationIterationCount === 'infinite' },
       ]
     },
@@ -381,7 +381,7 @@ export const MOTION_LEVELS: QuestLevel[] = [
     html: `<div class="stage"><div class="orb">STOP ME</div><span class="hint-cap">Наведіть курсор, щоб зупинити</span></div>`,
     baseCss: `${MOTION_BASE}\n@keyframes floatX { from { transform: translateX(-80px); } to { transform: translateX(80px); } }\n.orb { padding: 14px 20px; border-radius: 99px; background: #f97316; color: #1c0a00; font-weight: 900; animation: floatX 2s ease-in-out infinite alternate; cursor: pointer; }`,
     check: ({ getProp }) => [
-      { label: 'animation-play-state: paused', passed: (getProp('.orb:hover', 'animation-play-state') || '').toLowerCase() === 'paused' },
+      { label: 'Анімація ставиться на паузу при наведенні', passed: (getProp('.orb:hover', 'animation-play-state') || '').toLowerCase() === 'paused' },
     ],
   },
 
@@ -404,8 +404,8 @@ export const MOTION_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.gpu-card')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'will-change містить transform', passed: (st?.willChange || '').includes('transform') },
-        { label: 'Задано плавний transition', passed: parseFloat(st?.transitionDuration || '0') > 0 },
+        { label: 'Браузер попереджено про майбутню трансформацію', passed: (st?.willChange || '').includes('transform') },
+        { label: 'Додано плавний перехід для картки', passed: parseFloat(st?.transitionDuration || '0') > 0 },
       ]
     },
   },
@@ -427,8 +427,8 @@ export const MOTION_LEVELS: QuestLevel[] = [
     check: ({ rawCss }) => {
       const norm = rawCss.replace(/\s+/g, ' ').toLowerCase()
       return [
-        { label: 'Використано @media (prefers-reduced-motion: reduce)', passed: norm.includes('prefers-reduced-motion: reduce') || norm.includes('prefers-reduced-motion:reduce') },
-        { label: 'Всередині вимкнено animation: none', passed: norm.includes('animation: none') || norm.includes('animation:none') },
+        { label: 'Додано умову для режиму зменшеного руху', passed: norm.includes('prefers-reduced-motion: reduce') || norm.includes('prefers-reduced-motion:reduce') },
+        { label: 'Анімацію елемента вимкнено в цьому режимі', passed: norm.includes('animation: none') || norm.includes('animation:none') },
       ]
     },
   },
@@ -451,7 +451,7 @@ export const MOTION_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.actor')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'Описано @keyframes levitate із translateY на 50%', passed: /@keyframes\s+levitate/i.test(rawCss) && /translatey\(/i.test(rawCss) },
+        { label: 'Ключові кадри levitate піднімають дрон угору', passed: /@keyframes\s+levitate/i.test(rawCss) && /translatey\(/i.test(rawCss) },
         { label: 'Запущено нескінченну анімацію levitate', passed: st?.animationName === 'levitate' && st?.animationIterationCount === 'infinite' },
       ]
     },

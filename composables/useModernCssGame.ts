@@ -24,7 +24,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
     baseCss: `${MODERN_BASE}\n.btn { padding: 12px 24px; border: none; border-radius: 8px; color: #fff; font-weight: 700; background: #94a3b8; }`,
     check: ({ getProp }) => {
       const v = (getProp('.btn', 'background-color') || getProp('.btn', 'background') || '').trim()
-      return [{ label: 'Використано var(--..., fallback)', passed: /var\(\s*--[\w-]+\s*,\s*[^)]+\)/.test(v) }]
+      return [{ label: 'Задано змінну із запасним значенням', passed: /var\(\s*--[\w-]+\s*,\s*[^)]+\)/.test(v) }]
     },
   },
 
@@ -44,7 +44,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
     html: `<div class="sheet" style="display:flex;gap:12px;justify-content:center;"><button class="btn" type="button">Default</button><button class="btn btn--danger" type="button">Danger</button></div>`,
     baseCss: `${MODERN_BASE}\n.btn { --btn-bg: #2563eb; background: var(--btn-bg); color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; }`,
     check: ({ getProp }) => [
-      { label: 'Перевизначено --btn-bg у .btn--danger', passed: Boolean(getProp('.btn--danger', '--btn-bg')) },
+      { label: 'Перевизначено локальну змінну кольору в .btn--danger', passed: Boolean(getProp('.btn--danger', '--btn-bg')) },
     ],
   },
 
@@ -88,7 +88,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
     html: `<div class="sheet" style="text-align:center;"><button class="pill" type="button">Наведи курсор</button></div>`,
     baseCss: `${MODERN_BASE}\n.pill { padding: 12px 24px; border-radius: 99px; border: 2px solid #2563eb; background: #fff; color: #2563eb; font-weight: 700; cursor: pointer; }`,
     check: ({ rawCss }) => [
-      { label: 'Використано &:hover всередині .pill', passed: /&:hover\s*\{/.test(rawCss) },
+      { label: 'Стан наведення вкладено всередині .pill', passed: /&:hover\s*\{/.test(rawCss) },
     ],
   },
 
@@ -111,7 +111,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
       const c0 = cards?.[0] && win ? win.getComputedStyle(cards[0]).borderColor : ''
       const c1 = cards?.[1] && win ? win.getComputedStyle(cards[1]).borderColor : ''
       return [
-        { label: 'Використано селектор :has(img)', passed: /:has\(\s*img\s*\)/i.test(rawCss) },
+        { label: 'Картка вибирається за наявністю зображення всередині', passed: /:has\(\s*img\s*\)/i.test(rawCss) },
         { label: 'Стиль застосовано тільки до картки з картинкою', passed: Boolean(c0 && c1) && c0 !== c1 },
       ]
     },
@@ -136,7 +136,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
       const b0 = plans?.[0] && win ? win.getComputedStyle(plans[0]).backgroundColor : ''
       const b1 = plans?.[1] && win ? win.getComputedStyle(plans[1]).backgroundColor : ''
       return [
-        { label: 'Використано :has(...:checked)', passed: /:has\([^)]*:checked[^)]*\)/i.test(rawCss) },
+        { label: 'Картка реагує на відмічений чекбокс усередині', passed: /:has\([^)]*:checked[^)]*\)/i.test(rawCss) },
         { label: 'Вибрана картка відрізняється фоном', passed: Boolean(b0 && b1) && b0 !== b1 },
       ]
     },
@@ -157,7 +157,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
     html: `<div class="sheet doc"><h2 style="margin:0 0 6px;">Заголовок H2</h2><h3 class="accent" style="margin:0;">Заголовок H3 (.accent)</h3></div>`,
     baseCss: `${MODERN_BASE}\n.accent { color: #2563eb; }`,
     check: ({ rawCss }) => [
-      { label: 'Використано псевдоклас :where()', passed: /:where\(/i.test(rawCss) && rawCss.includes('color') },
+      { label: 'Стиль заголовків має нульову специфічність', passed: /:where\(/i.test(rawCss) && rawCss.includes('color') },
     ],
   },
 
@@ -180,7 +180,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.btn')
       const bg = el && win ? win.getComputedStyle(el).backgroundColor : ''
       return [
-        { label: 'Без !important та з використанням @layer utilities', passed: noImp && /@layer\s+utilities/i.test(rawCss) },
+        { label: 'Правило в шарі utilities без підвищення пріоритету', passed: noImp && /@layer\s+utilities/i.test(rawCss) },
         { label: 'Кнопка більше не червона (utilities переміг base)', passed: noImp && bg !== 'rgb(239, 68, 68)' && bg !== '' },
       ]
     },
@@ -201,7 +201,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
     html: `<div class="sheet card"><p style="margin:0 0 10px;font-weight:700;">Текст зовнішньої картки (має стати синім)</p><div class="nested" style="padding:12px;background:#f1f5f9;border-radius:8px;"><p style="margin:0;">Вкладений віджет (залишається темним!)</p></div></div>`,
     baseCss: MODERN_BASE,
     check: ({ rawCss }) => [
-      { label: 'Використано @scope (.card) to (.nested)', passed: /@scope\s*\(\s*\.card\s*\)\s*to\s*\(\s*\.nested\s*\)/i.test(rawCss) },
+      { label: 'Дія стилів обмежена між .card та .nested', passed: /@scope\s*\(\s*\.card\s*\)\s*to\s*\(\s*\.nested\s*\)/i.test(rawCss) },
     ],
   },
 
@@ -221,7 +221,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
     html: `<div class="sheet"><div class="mixed-box">Змішаний колір у CSS</div></div>`,
     baseCss: `${MODERN_BASE}\n.mixed-box { padding: 24px; border-radius: 10px; border: 2px solid #2563eb; font-weight: 700; text-align: center; }`,
     check: ({ getProp }) => [
-      { label: 'Використано color-mix(in ..., ..., ...)', passed: /color-mix\(\s*in\s+(oklch|srgb|hsl|lab)/i.test(getProp('.mixed-box', 'background-color') || getProp('.mixed-box', 'background') || '') },
+      { label: 'Фон отримано змішуванням кольорів у CSS', passed: /color-mix\(\s*in\s+(oklch|srgb|hsl|lab)/i.test(getProp('.mixed-box', 'background-color') || getProp('.mixed-box', 'background') || '') },
     ],
   },
 
@@ -244,8 +244,8 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
       const cs = (getProp('.adaptive', 'color-scheme') || '').toLowerCase()
       const bg = (getProp('.adaptive', 'background') || getProp('.adaptive', 'background-color') || '').toLowerCase()
       return [
-        { label: 'Задано color-scheme: light dark', passed: cs.includes('light') && cs.includes('dark') },
-        { label: 'Використано light-dark(..., ...)', passed: bg.includes('light-dark(') },
+        { label: 'Увімкнено підтримку світлої та темної схем', passed: cs.includes('light') && cs.includes('dark') },
+        { label: 'Кольори задані для обох тем одночасно', passed: bg.includes('light-dark(') },
       ]
     },
   },
@@ -267,8 +267,8 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
     check: ({ rawCss }) => {
       const n = rawCss.toLowerCase()
       return [
-        { label: 'Задано syntax: "<angle>"', passed: n.includes('syntax') && n.includes('<angle>') },
-        { label: 'Задано inherits: false та initial-value: 0deg', passed: n.includes('inherits') && n.includes('initial-value') },
+        { label: 'Вказано кутовий тип для змінної', passed: n.includes('syntax') && n.includes('<angle>') },
+        { label: 'Налаштовано успадкування та початкове значення', passed: n.includes('inherits') && n.includes('initial-value') },
       ]
     },
   },
@@ -289,7 +289,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
     html: `<div class="sheet" style="max-width:340px;"><h2 class="headline" style="margin:0;text-align:center;">Сучасний CSS автоматично балансує рядки заголовка</h2></div>`,
     baseCss: MODERN_BASE,
     check: ({ getProp }) => [
-      { label: 'text-wrap: balance', passed: (getProp('.headline', 'text-wrap') || '').toLowerCase() === 'balance' },
+      { label: 'Увімкнено балансування рядків заголовка', passed: (getProp('.headline', 'text-wrap') || '').toLowerCase() === 'balance' },
     ],
   },
 
@@ -308,7 +308,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
     html: `<div class="sheet"><h2 style="margin:0 0 24px;">Заголовок із підзаголовком</h2><p class="subtitle" style="margin:0;color:#2563eb;font-weight:600;">Підзаголовок (.subtitle)</p></div>`,
     baseCss: MODERN_BASE,
     check: ({ rawCss }) => [
-      { label: 'Використано h2:has(+ .subtitle)', passed: /h2:has\(\s*\+\s*\.subtitle\s*\)/i.test(rawCss) },
+      { label: 'Вибрано заголовок, після якого йде підзаголовок', passed: /h2:has\(\s*\+\s*\.subtitle\s*\)/i.test(rawCss) },
     ],
   },
 
@@ -327,7 +327,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
     html: `<div class="sheet"><div class="box">Nested @media</div></div>`,
     baseCss: MODERN_BASE,
     check: ({ rawCss }) => [
-      { label: '@media вкладено всередині .box', passed: /\.box\s*\{[\s\S]*@media\s*\(/i.test(rawCss) },
+      { label: 'Адаптивне правило вкладено всередині .box', passed: /\.box\s*\{[\s\S]*@media\s*\(/i.test(rawCss) },
     ],
   },
 
@@ -346,7 +346,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
     html: `<div class="sheet"><div class="modal" style="padding:20px;background:#eff6ff;border-radius:10px;font-weight:700;">Smooth Entry Modal</div></div>`,
     baseCss: MODERN_BASE,
     check: ({ rawCss }) => [
-      { label: 'Використано @starting-style із opacity: 0', passed: /@starting-style\s*\{[\s\S]*opacity\s*:\s*0/i.test(rawCss) },
+      { label: 'Задано початкову прозорість перед появою елемента', passed: /@starting-style\s*\{[\s\S]*opacity\s*:\s*0/i.test(rawCss) },
     ],
   },
 
@@ -366,7 +366,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
     html: `<div class="sheet controls" style="display:flex;gap:18px;align-items:center;justify-content:center;"><label><input type="checkbox" checked /> Чекбокс</label><label><input type="radio" checked /> Радіо</label><input type="range" value="70" /></div>`,
     baseCss: MODERN_BASE,
     check: ({ getProp }) => [
-      { label: 'Задано accent-color', passed: Boolean(getProp('.controls', 'accent-color')) },
+      { label: 'Задано фірмовий акцентний колір контролів', passed: Boolean(getProp('.controls', 'accent-color')) },
     ],
   },
 
@@ -385,8 +385,8 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
     html: `<label class="sheet smart-card" style="display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;"><input type="checkbox" checked /> Сучасна CSS-картка 2026</label>`,
     baseCss: MODERN_BASE,
     check: ({ rawCss }) => [
-      { label: 'Використано вкладений &:has(input:checked)', passed: /&:has\([^)]*:checked[^)]*\)/i.test(rawCss) },
-      { label: 'Використано color-mix()', passed: /color-mix\(/i.test(rawCss) },
+      { label: 'Додано вкладений стан для відміченого чекбокса', passed: /&:has\([^)]*:checked[^)]*\)/i.test(rawCss) },
+      { label: 'Фон створено змішуванням кольорів у CSS', passed: /color-mix\(/i.test(rawCss) },
     ],
   },
 ]

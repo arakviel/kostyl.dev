@@ -204,11 +204,11 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
 
       return [
         {
-          label: '.quote має стек із родовим сімейством serif у кінці',
+          label: 'Цитата має стек шрифтів із засічками',
           passed: qParts.length >= 2 && qParts[qParts.length - 1] === 'serif',
         },
         {
-          label: '.snippet має стек із родовим сімейством monospace у кінці',
+          label: 'Код має моноширинний стек шрифтів',
           passed: sParts.length >= 2 && sParts[sParts.length - 1] === 'monospace',
         },
       ]
@@ -273,11 +273,11 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
 
       return [
         {
-          label: '.headline має жирну вагу (≥ 700 або bold)',
+          label: 'Заголовок виділено жирним накресленням (≥ 700)',
           passed: Boolean(rawWeight) && hWeight >= 700,
         },
         {
-          label: '.author має курсив (font-style: italic)',
+          label: 'Підпис автора оформлено курсивом',
           passed: aStyle === 'italic',
         },
       ]
@@ -349,11 +349,11 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
 
       return [
         {
-          label: 'Використано відносну одиницю rem (не px і не em)',
+          label: 'Розмір прив’язано до кореневого шрифту',
           passed: isRem,
         },
         {
-          label: 'Розмір у комфортному діапазоні (0.875rem – 1.25rem)',
+          label: 'Розмір у комфортному діапазоні (0.875 – 1.25)',
           passed: isRem && num >= 0.875 && num <= 1.25,
         },
         {
@@ -478,11 +478,11 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
 
       return [
         {
-          label: 'Використано max-width в одиницях ch',
+          label: 'Максимальну ширину задано в одиницях символів',
           passed: isCh,
         },
         {
-          label: 'Оптимальна ширина колонки (50ch – 75ch)',
+          label: 'Оптимальна ширина колонки (50–75 символів)',
           passed: isCh && num >= 50 && num <= 75,
         },
       ]
@@ -545,11 +545,11 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
 
       return [
         {
-          label: '.hero-title вирівняно по центру (center)',
+          label: 'Заголовок вирівняно по центру',
           passed: hAlign === 'center',
         },
         {
-          label: '.event-date вирівняно по правому краю (right / end)',
+          label: 'Дату вирівняно по правому краю',
           passed: dAlign === 'right' || dAlign === 'end',
         },
       ]
@@ -603,8 +603,8 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
       const btn = doc?.querySelector('.cta-btn')
       if (!btn || !win) {
         return [
-          { label: 'text-transform: uppercase', passed: false },
-          { label: 'Додатний letter-spacing (≥ 0.8px)', passed: false },
+          { label: 'Текст відображається у верхньому регістрі', passed: false },
+          { label: 'Міжлітерний інтервал збільшено (≥ 0.8px)', passed: false },
         ]
       }
       const st = win.getComputedStyle(btn)
@@ -612,11 +612,11 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
 
       return [
         {
-          label: 'Текст переведено у верхній регістр (text-transform: uppercase)',
+          label: 'Текст відображається у верхньому регістрі',
           passed: st.textTransform === 'uppercase',
         },
         {
-          label: 'Додано додатний трекінг (letter-spacing ≥ 0.05em / ~0.8px)',
+          label: 'Міжлітерний інтервал збільшено (≥ 0.8px)',
           passed: !Number.isNaN(lsPx) && lsPx >= 0.7 && lsPx <= 6,
         },
       ]
@@ -687,15 +687,15 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
 
       return [
         {
-          label: 'Задано товщину лінії (text-decoration-thickness ≥ 2px)',
+          label: 'Лінія підкреслення товстіша (≥ 2px)',
           passed: !Number.isNaN(thickVal) && thickVal >= 2,
         },
         {
-          label: 'Лінію відсунуто від тексту (text-underline-offset ≥ 3px)',
+          label: 'Лінію підкреслення відсунуто від тексту (≥ 3px)',
           passed: !Number.isNaN(offsetVal) && offsetVal >= 3,
         },
         {
-          label: 'Задано окремий колір підкреслення (text-decoration-color)',
+          label: 'Підкресленню задано окремий колір',
           passed: hasColor && colorChanged,
         },
       ]
@@ -761,15 +761,15 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
       const st = el && win ? win.getComputedStyle(el) : null
       return [
         {
-          label: 'Заборонено перенос рядка (white-space: nowrap)',
+          label: 'Текст не переноситься на новий рядок',
           passed: st?.whiteSpace === 'nowrap',
         },
         {
-          label: 'Приховано переповнення (overflow: hidden)',
+          label: 'Зайвий текст поза межами приховано',
           passed: st?.overflow === 'hidden' || st?.overflowX === 'hidden',
         },
         {
-          label: 'Увімкнено трикрапку (text-overflow: ellipsis)',
+          label: 'Довгий рядок обрізається трикрапкою',
           passed: st?.textOverflow === 'ellipsis',
         },
       ]
@@ -846,19 +846,19 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
 
       return [
         {
-          label: 'display: -webkit-box',
+          label: 'Увімкнено контейнер для багаторядкового обрізання',
           passed: displayVal === '-webkit-box',
         },
         {
-          label: '-webkit-line-clamp: 3',
+          label: 'Кількість видимих рядків обмежено трьома',
           passed: clampVal === '3',
         },
         {
-          label: '-webkit-box-orient: vertical',
+          label: 'Орієнтацію рядків задано вертикально',
           passed: orientVal === 'vertical',
         },
         {
-          label: 'overflow: hidden',
+          label: 'Текст поза межами 3 рядків приховано',
           passed: st?.overflow === 'hidden',
         },
       ]
@@ -919,19 +919,19 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
       const norm = (v: string | null) => (v || '').replace(/\s+/g, '')
       return [
         {
-          label: '.doc-title використовує font-family: var(--font-serif)',
+          label: 'Заголовок підключає токен шрифту із засічками',
           passed: norm(getProp('.doc-title', 'font-family')).includes('var(--font-serif)'),
         },
         {
-          label: '.doc-title використовує font-size: var(--font-size-3xl)',
+          label: 'Заголовок підключає токен розміру шрифту',
           passed: norm(getProp('.doc-title', 'font-size')).includes('var(--font-size-3xl)'),
         },
         {
-          label: '.doc-title використовує line-height: var(--leading-tight)',
+          label: 'Заголовок підключає токен щільного інтервалу',
           passed: norm(getProp('.doc-title', 'line-height')).includes('var(--leading-tight)'),
         },
         {
-          label: '.doc-body використовує line-height: var(--leading-normal)',
+          label: 'Абзац підключає токен базового інтервалу',
           passed: norm(getProp('.doc-body', 'line-height')).includes('var(--leading-normal)'),
         },
       ]
@@ -1010,15 +1010,15 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
 
       return [
         {
-          label: 'Використано функцію clamp(min, preferred, max)',
+          label: 'Розмір обмежено однією адаптивною функцією',
           passed: hasClamp,
         },
         {
-          label: 'Мінімум у rem (1.25rem – 2.25rem) та максимум у rem (2.75rem – 4.5rem)',
+          label: 'Межі задано в rem (1.25–2.25 і 2.75–4.5)',
           passed: minOk && maxOk,
         },
         {
-          label: 'Середнє значення залежить від ширини екрана (vw)',
+          label: 'Середнє значення залежить від ширини вікна',
           passed: midOk,
         },
       ]
@@ -1063,8 +1063,8 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
       const st = el && win ? win.getComputedStyle(el) : null
       const ls = st && st.letterSpacing !== 'normal' ? parseFloat(st.letterSpacing) : 0
       return [
-        { label: 'font-variant: small-caps', passed: st?.fontVariant === 'small-caps' || st?.fontVariantCaps === 'small-caps' },
-        { label: 'Додано додатний letter-spacing', passed: ls > 0.3 },
+        { label: 'Підзаголовок оформлено капітеллю', passed: st?.fontVariant === 'small-caps' || st?.fontVariantCaps === 'small-caps' },
+        { label: 'Додано легке розрідження між літерами', passed: ls > 0.3 },
       ]
     },
   },
@@ -1106,7 +1106,7 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
       const el = doc?.querySelector('.spaced-words')
       const ws = el && win ? parseFloat(win.getComputedStyle(el).wordSpacing) : 0
       return [
-        { label: 'word-spacing додатний (≥ 3px)', passed: !Number.isNaN(ws) && ws >= 3 },
+        { label: 'Інтервал між словами додатний (≥ 3px)', passed: !Number.isNaN(ws) && ws >= 3 },
       ]
     },
   },
@@ -1142,8 +1142,8 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
       const el = doc?.querySelector('.typo-word')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'text-decoration-line: underline', passed: st?.textDecorationLine.includes('underline') ?? false },
-        { label: 'text-decoration-style: wavy', passed: st?.textDecorationStyle === 'wavy' },
+        { label: 'Слово підкреслено лінією', passed: st?.textDecorationLine.includes('underline') ?? false },
+        { label: 'Лінія підкреслення має хвилястий стиль', passed: st?.textDecorationStyle === 'wavy' },
       ]
     },
   },
@@ -1190,9 +1190,9 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
       const st = el && win ? win.getComputedStyle(el) : null
       const fw = st ? parseInt(st.fontWeight, 10) : 0
       return [
-        { label: 'Використано скорочену властивість font:', passed: Boolean(rawFont) },
-        { label: 'Застосовано курсив (italic) та жирність (≥ 700)', passed: st?.fontStyle === 'italic' && fw >= 700 },
-        { label: 'Застосовано serif-гарнітуру', passed: (st?.fontFamily || '').toLowerCase().includes('georgia') || (rawFont || '').toLowerCase().includes('serif') },
+        { label: 'Стиль тексту записано одним скороченим правилом', passed: Boolean(rawFont) },
+        { label: 'Застосовано курсив і жирність від 700', passed: st?.fontStyle === 'italic' && fw >= 700 },
+        { label: 'Застосовано гарнітуру із засічками', passed: (st?.fontFamily || '').toLowerCase().includes('georgia') || (rawFont || '').toLowerCase().includes('serif') },
       ]
     },
   },

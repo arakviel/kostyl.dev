@@ -63,8 +63,8 @@ export const COLORS_LEVELS: QuestLevel[] = [
         st.backgroundColor !== st.color
 
       return [
-        { label: 'background-color задано у HEX (#...)', passed: isHex(bgRaw) },
-        { label: 'color задано у HEX (#...)', passed: isHex(colRaw) },
+        { label: 'Колір фону задано у форматі HEX', passed: isHex(bgRaw) },
+        { label: 'Колір тексту задано у форматі HEX', passed: isHex(colRaw) },
         { label: 'Колір тексту відрізняється від фону', passed: Boolean(changed) },
       ]
     },
@@ -115,7 +115,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const matched = st ? st.borderTopColor === st.color : false
 
       return [
-        { label: 'Використано ключове слово currentColor', passed: usesCurrent },
+        { label: 'Рамка успадковує поточний колір тексту', passed: usesCurrent },
         { label: 'Колір рамки автоматично збігається з кольором тексту', passed: matched },
       ]
     },
@@ -174,7 +174,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const alpha = alphaMatch ? parseFloat(alphaMatch[1]) : 1
 
       return [
-        { label: 'Використано rgb() або rgba() з альфа-каналом', passed: usesRgb },
+        { label: 'Фон задано в RGB із прозорістю', passed: usesRgb },
         { label: 'Прозорість у діапазоні 0.35 – 0.85', passed: alpha >= 0.35 && alpha <= 0.85 },
       ]
     },
@@ -223,8 +223,8 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const lRaw = (getProp('.card-light', 'background-color') || getProp('.card-light', 'background') || '').toLowerCase()
       const aRaw = (getProp('.card-accent', 'background-color') || getProp('.card-accent', 'background') || '').toLowerCase()
       return [
-        { label: '.card-light використовує hsl() / hsla()', passed: /hsla?\(/.test(lRaw) },
-        { label: '.card-accent використовує hsl() / hsla()', passed: /hsla?\(/.test(aRaw) },
+        { label: 'Світла картка використовує формат HSL', passed: /hsla?\(/.test(lRaw) },
+        { label: 'Акцентна картка використовує формат HSL', passed: /hsla?\(/.test(aRaw) },
       ]
     },
   },
@@ -267,7 +267,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const raw = (getProp('.chroma-pill', 'background-color') || getProp('.chroma-pill', 'background') || '').trim().toLowerCase()
       const ok = /^oklch\(\s*[\d.]+%?\s+[\d.]+\s+[\d.]+(?:deg)?(?:\s*\/\s*[\d.]+%?)?\s*\)$/.test(raw)
       return [
-        { label: 'Задано валідний колір у форматі oklch(L C H)', passed: ok },
+        { label: 'Колір фону задано у форматі OKLCH', passed: ok },
       ]
     },
   },
@@ -316,8 +316,8 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const alpha = alphaMatch ? parseFloat(alphaMatch[1]) : 1
 
       return [
-        { label: 'Текст не прозорий (opacity: 1)', passed: op >= 0.99 },
-        { label: 'Фон напівпрозорий (alpha від 0.25 до 0.9)', passed: alpha >= 0.25 && alpha <= 0.9 },
+        { label: 'Текст залишається повністю непрозорим', passed: op >= 0.99 },
+        { label: 'Напівпрозорим зроблено лише фон (0.25–0.9)', passed: alpha >= 0.25 && alpha <= 0.9 },
       ]
     },
   },
@@ -364,8 +364,8 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const bgImg = el && win ? win.getComputedStyle(el).backgroundImage : ''
       const hasAngleOrDir = /deg|to\s+(right|left|top|bottom)/.test(raw)
       return [
-        { label: 'Застосовано linear-gradient()', passed: bgImg.includes('linear-gradient') },
-        { label: 'Вказано кут або напрямок (наприклад, 135deg або to right)', passed: hasAngleOrDir },
+        { label: 'Фон оформлено лінійним градієнтом', passed: bgImg.includes('linear-gradient') },
+        { label: 'Явно вказано кут або напрямок переходу', passed: hasAngleOrDir },
       ]
     },
   },
@@ -412,7 +412,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.spotlight')
       const bgImg = el && win ? win.getComputedStyle(el).backgroundImage : ''
       return [
-        { label: 'Застосовано radial-gradient()', passed: bgImg.includes('radial-gradient') },
+        { label: 'Фон оформлено радіальним градієнтом', passed: bgImg.includes('radial-gradient') },
       ]
     },
   },
@@ -457,8 +457,8 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.pie')
       const bgImg = el && win ? win.getComputedStyle(el).backgroundImage : ''
       return [
-        { label: 'Застосовано conic-gradient()', passed: bgImg.includes('conic-gradient') },
-        { label: 'Вказано зупинку на 70% (або 252deg)', passed: raw.includes('70%') || raw.includes('252deg') },
+        { label: 'Фон оформлено конічним градієнтом', passed: bgImg.includes('conic-gradient') },
+        { label: 'Межа між секторами проходить на 70%', passed: raw.includes('70%') || raw.includes('252deg') },
       ]
     },
   },
@@ -505,9 +505,9 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.cover-card')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'background-size: cover', passed: st?.backgroundSize === 'cover' },
-        { label: 'background-position: center (50% 50%)', passed: st?.backgroundPosition === '50% 50%' },
-        { label: 'background-repeat: no-repeat', passed: st?.backgroundRepeat === 'no-repeat' },
+        { label: 'Зображення пропорційно заповнює всю картку', passed: st?.backgroundSize === 'cover' },
+        { label: 'Фонове зображення вирівняно по центру', passed: st?.backgroundPosition === '50% 50%' },
+        { label: 'Фон не повторюється плиткою', passed: st?.backgroundRepeat === 'no-repeat' },
       ]
     },
   },
@@ -560,8 +560,8 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const hasImg = raw.includes('var(--hero-img)')
       const gradBeforeImg = raw.indexOf('linear-gradient') !== -1 && raw.indexOf('linear-gradient') < raw.indexOf('var(--hero-img)')
       return [
-        { label: 'Першим шаром задано linear-gradient(...)', passed: hasGrad && gradBeforeImg },
-        { label: 'Другим шаром збережено var(--hero-img)', passed: hasImg },
+        { label: 'Верхнім шаром накладено затемнюючий градієнт', passed: hasGrad && gradBeforeImg },
+        { label: 'Нижнім шаром збережено фонове фото', passed: hasImg },
       ]
     },
   },
@@ -610,9 +610,9 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const usesTextVar = (getProp('.theme-surface', 'color') || '').includes('var(--surface-text)')
 
       return [
-        { label: '.theme-surface використовує var(--surface-bg) і var(--surface-text)', passed: usesBgVar && usesTextVar },
-        { label: 'У .theme-surface.dark перевизначено --surface-bg', passed: Boolean(darkBg) && darkBg !== '#ffffff' },
-        { label: 'У .theme-surface.dark перевизначено --surface-text', passed: Boolean(darkText) && darkText !== '#0f172a' },
+        { label: 'Базова поверхня підключає змінні фону й тексту', passed: usesBgVar && usesTextVar },
+        { label: 'У темній темі перевизначено змінну фону', passed: Boolean(darkBg) && darkBg !== '#ffffff' },
+        { label: 'У темній темі перевизначено змінну тексту', passed: Boolean(darkText) && darkText !== '#0f172a' },
       ]
     },
   },
@@ -656,7 +656,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const m = bg.match(/rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)/)
       const alpha = m ? parseFloat(m[1]) : 1
       return [
-        { label: 'Використано hsl() / hsla()', passed: /hsla?\(/.test(raw) },
+        { label: 'Фон задано у форматі HSL із прозорістю', passed: /hsla?\(/.test(raw) },
         { label: 'М’яка прозорість (0.08 – 0.3)', passed: alpha >= 0.08 && alpha <= 0.3 },
       ]
     },
@@ -704,7 +704,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.progress-fill')
       const bgImg = el && win ? win.getComputedStyle(el).backgroundImage : ''
       return [
-        { label: 'Застосовано repeating-linear-gradient()', passed: bgImg.includes('repeating-linear-gradient') },
+        { label: 'Фон заповнено повторюваними діагональними смужками', passed: bgImg.includes('repeating-linear-gradient') },
       ]
     },
   },
@@ -745,8 +745,8 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.grad-title')
       const col = el && win ? win.getComputedStyle(el).color : ''
       return [
-        { label: 'background-clip: text', passed: clip === 'text' },
-        { label: 'color: transparent (прозорі літери)', passed: col === 'rgba(0, 0, 0, 0)' },
+        { label: 'Фон обрізано точно по контуру літер', passed: clip === 'text' },
+        { label: 'Літери прозорі й пропускають градієнт', passed: col === 'rgba(0, 0, 0, 0)' },
       ]
     },
   },
@@ -786,9 +786,9 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.logo-box')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'background-size: contain', passed: st?.backgroundSize === 'contain' },
-        { label: 'background-repeat: no-repeat', passed: st?.backgroundRepeat === 'no-repeat' },
-        { label: 'background-position: center', passed: st?.backgroundPosition === '50% 50%' },
+        { label: 'Зображення повністю вміщується без обрізання', passed: st?.backgroundSize === 'contain' },
+        { label: 'Фон не повторюється плиткою', passed: st?.backgroundRepeat === 'no-repeat' },
+        { label: 'Зображення вирівняно по центру', passed: st?.backgroundPosition === '50% 50%' },
       ]
     },
   },
@@ -894,8 +894,8 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.mini-banner')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'Використано скорочену властивість background:', passed: Boolean(raw) && raw.includes('/') },
-        { label: 'background-size: cover та background-repeat: no-repeat', passed: st?.backgroundSize === 'cover' && st?.backgroundRepeat === 'no-repeat' },
+        { label: 'Усі параметри фону записано одним правилом', passed: Boolean(raw) && raw.includes('/') },
+        { label: 'Фон заповнює банер без повторення', passed: st?.backgroundSize === 'cover' && st?.backgroundRepeat === 'no-repeat' },
       ]
     },
   },

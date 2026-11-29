@@ -15,8 +15,8 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
     check: ({ doc }) => {
       const f = doc?.querySelector('form')
       return [
-        { label: '<form> має action та method="POST"', passed: Boolean(f?.getAttribute('action') && f?.getAttribute('method')?.toUpperCase() === 'POST') },
-        { label: 'Є <button type="submit">', passed: Boolean(doc?.querySelector('form button[type="submit"]')) },
+        { label: 'Налаштовано адресу відправки та POST-метод форми', passed: Boolean(f?.getAttribute('action') && f?.getAttribute('method')?.toUpperCase() === 'POST') },
+        { label: 'Додано кнопку відправки форми', passed: Boolean(doc?.querySelector('form button[type="submit"]')) },
       ]
     },
   },
@@ -36,8 +36,8 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
       const f = lbl?.getAttribute('for')
       const inp = f ? doc?.querySelector(`input#${CSS.escape(f)}`) : null
       return [
-        { label: '<label for="..."> зв’язано з <input id="...">', passed: Boolean(f && inp) },
-        { label: 'Інпут має атрибут name', passed: Boolean(inp?.getAttribute('name')) },
+        { label: 'Підпис програмно звʼязаний із полем вводу', passed: Boolean(f && inp) },
+        { label: 'Полю задано імʼя для передачі даних', passed: Boolean(inp?.getAttribute('name')) },
       ]
     },
   },
@@ -55,8 +55,8 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
     check: ({ doc }) => {
       const inp = doc?.querySelector('input[type="email"]')
       return [
-        { label: 'input type="email" із required', passed: Boolean(inp && inp.hasAttribute('required')) },
-        { label: 'Додано placeholder', passed: Boolean(inp?.getAttribute('placeholder')) },
+        { label: 'Обовʼязкове поле з валідацією електронної пошти', passed: Boolean(inp && inp.hasAttribute('required')) },
+        { label: 'Додано текст-підказку всередині поля', passed: Boolean(inp?.getAttribute('placeholder')) },
       ]
     },
   },
@@ -74,8 +74,8 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
     check: ({ doc }) => {
       const inp = doc?.querySelector('input[type="password"]')
       return [
-        { label: 'type="password" та minlength ≥ 8', passed: Boolean(inp && parseInt(inp.getAttribute('minlength') || '0', 10) >= 8) },
-        { label: 'Задано autocomplete', passed: Boolean(inp?.getAttribute('autocomplete')) },
+        { label: 'Поле пароля вимагає щонайменше 8 символів', passed: Boolean(inp && parseInt(inp.getAttribute('minlength') || '0', 10) >= 8) },
+        { label: 'Додано підказку автозаповнення для менеджера паролів', passed: Boolean(inp?.getAttribute('autocomplete')) },
       ]
     },
   },
@@ -93,8 +93,8 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
     check: ({ doc }) => {
       const inp = doc?.querySelector('input[type="number"]')
       return [
-        { label: 'type="number" із min="1" та max="10"', passed: inp?.getAttribute('min') === '1' && inp?.getAttribute('max') === '10' },
-        { label: 'Задано step', passed: Boolean(inp?.getAttribute('step')) },
+        { label: 'Числове поле обмежено діапазоном від 1 до 10', passed: inp?.getAttribute('min') === '1' && inp?.getAttribute('max') === '10' },
+        { label: 'Вказано крок зміни числового значення', passed: Boolean(inp?.getAttribute('step')) },
       ]
     },
   },
@@ -110,7 +110,7 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
     solution: `<input type="date" name="birthday" required />`,
     hints: ['<input type="date" name="birthday" required />'],
     check: ({ doc }) => [
-      { label: 'Є <input type="date" required>', passed: Boolean(doc?.querySelector('input[type="date"][required]')) },
+      { label: 'Створено обовʼязкове поле вибору дати', passed: Boolean(doc?.querySelector('input[type="date"][required]')) },
     ],
   },
   {
@@ -126,7 +126,7 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
     hints: ['type="range" min="0" max="100" step="5" value="50"'],
     check: ({ doc }) => {
       const el = doc?.querySelector('input[type="range"]')
-      return [{ label: 'type="range" з min="0", max="100", step="5"', passed: el?.getAttribute('min') === '0' && el?.getAttribute('max') === '100' && el?.getAttribute('step') === '5' }]
+      return [{ label: 'Повзунок налаштовано від 0 до 100 із кроком 5', passed: el?.getAttribute('min') === '0' && el?.getAttribute('max') === '100' && el?.getAttribute('step') === '5' }]
     },
   },
   {
@@ -144,7 +144,7 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
       const radios = Array.from(doc?.querySelectorAll('input[type="radio"]') ?? [])
       const names = new Set(radios.map((r) => r.getAttribute('name')).filter(Boolean))
       return [
-        { label: 'Мінімум 2 радіокнопки з однаковим name', passed: radios.length >= 2 && names.size === 1 },
+        { label: 'Радіокнопки обʼєднано в одну групу вибору', passed: radios.length >= 2 && names.size === 1 },
       ]
     },
   },
@@ -160,7 +160,7 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
     solution: `<label><input type="checkbox" name="news" checked /> Отримувати новини</label>`,
     hints: ['<label><input type="checkbox" name="news" checked /> Текст</label>'],
     check: ({ doc }) => [
-      { label: '<input type="checkbox" checked> всередині <label>', passed: Boolean(doc?.querySelector('label input[type="checkbox"][checked]')) },
+      { label: 'Прапорець усередині підпису активний за замовчуванням', passed: Boolean(doc?.querySelector('label input[type="checkbox"][checked]')) },
     ],
   },
   {
@@ -175,7 +175,7 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
     solution: `<select name="stack">\n  <optgroup label="Frontend">\n    <option value="html">HTML/CSS</option>\n  </optgroup>\n  <optgroup label="Backend">\n    <option value="csharp">C# / .NET</option>\n  </optgroup>\n</select>`,
     hints: ['<select><optgroup label="..."><option value="...">...</option></optgroup></select>'],
     check: ({ doc }) => [
-      { label: '<select> містить ≥ 2 <optgroup> з <option>', passed: (doc?.querySelectorAll('select optgroup').length ?? 0) >= 2 && (doc?.querySelectorAll('select option').length ?? 0) >= 2 },
+      { label: 'Випадаючий список має щонайменше дві групи варіантів', passed: (doc?.querySelectorAll('select optgroup').length ?? 0) >= 2 && (doc?.querySelectorAll('select option').length ?? 0) >= 2 },
     ],
   },
   {
@@ -194,7 +194,7 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
       const id = inp?.getAttribute('list')
       const dl = id ? doc?.querySelector(`datalist#${CSS.escape(id)}`) : null
       return [
-        { label: '<input list="..."> зв’язано з <datalist id="..."> (≥ 3 option)', passed: Boolean(dl && dl.querySelectorAll('option').length >= 3) },
+        { label: 'Поле звʼязане зі списком автодоповнення (≥ 3 варіанти)', passed: Boolean(dl && dl.querySelectorAll('option').length >= 3) },
       ]
     },
   },
@@ -212,7 +212,7 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
     check: ({ doc }) => {
       const ta = doc?.querySelector('textarea')
       return [
-        { label: '<textarea> має rows та maxlength', passed: Boolean(ta?.getAttribute('rows') && ta?.getAttribute('maxlength')) },
+        { label: 'Багаторядковому полю задано висоту й обмеження довжини', passed: Boolean(ta?.getAttribute('rows') && ta?.getAttribute('maxlength')) },
       ]
     },
   },
@@ -228,7 +228,7 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
     solution: `<fieldset>\n  <legend>Контактні дані</legend>\n  <input type="text" placeholder="Ім’я" />\n  <input type="tel" placeholder="Телефон" />\n</fieldset>`,
     hints: ['<fieldset><legend>...</legend>...</fieldset>'],
     check: ({ doc }) => [
-      { label: 'Є <fieldset> із <legend> та полями всередині', passed: Boolean(doc?.querySelector('fieldset > legend') && doc?.querySelector('fieldset input')) },
+      { label: 'Поля згруповано в логічний блок із заголовком', passed: Boolean(doc?.querySelector('fieldset > legend') && doc?.querySelector('fieldset input')) },
     ],
   },
   {
@@ -245,7 +245,7 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
     check: ({ doc }) => {
       const inp = doc?.querySelector('input[pattern]')
       return [
-        { label: 'Задано pattern="[0-9]{5}" (або \\d{5}) та title', passed: Boolean(inp && inp.getAttribute('pattern')?.includes('{5}') && inp.getAttribute('title')) },
+        { label: 'Додано перевірку на 5 цифр і підказку формату', passed: Boolean(inp && inp.getAttribute('pattern')?.includes('{5}') && inp.getAttribute('title')) },
       ]
     },
   },
@@ -261,7 +261,7 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
     solution: `<input type="file" name="avatar" accept="image/*" />`,
     hints: ['<input type="file" name="avatar" accept="image/*" />'],
     check: ({ doc }) => [
-      { label: 'type="file" із accept="image/*"', passed: Boolean(doc?.querySelector('input[type="file"][accept*="image"]')) },
+      { label: 'Поле вибору файлу приймає лише зображення', passed: Boolean(doc?.querySelector('input[type="file"][accept*="image"]')) },
     ],
   },
   {
@@ -276,9 +276,9 @@ export const HTML_FORMS_LEVELS: HtmlQuestLevel[] = [
     solution: `<form action="/register" method="POST">\n  <fieldset>\n    <legend>Реєстрація</legend>\n    <label for="em">Email</label>\n    <input id="em" name="email" type="email" required />\n    <label for="pw">Пароль</label>\n    <input id="pw" name="password" type="password" minlength="8" required />\n    <button type="submit">Створити акаунт</button>\n  </fieldset>\n</form>`,
     hints: ['Поєднайте <form method="POST">, <fieldset><legend>, <label for>, input[type="email"][required], input[type="password"][minlength] та button[type="submit"].'],
     check: ({ doc }) => [
-      { label: '<form method="POST"> з <fieldset> і <legend>', passed: Boolean(doc?.querySelector('form fieldset legend')) },
-      { label: 'Є email required та password з minlength', passed: Boolean(doc?.querySelector('form input[type="email"][required]') && doc?.querySelector('form input[type="password"][minlength]')) },
-      { label: 'Є <label for> та <button type="submit">', passed: Boolean(doc?.querySelector('form label[for]') && doc?.querySelector('form button[type="submit"]')) },
+      { label: 'Форма містить логічну групу полів із заголовком', passed: Boolean(doc?.querySelector('form fieldset legend')) },
+      { label: 'Додано обовʼязковий email і пароль із мінімальною довжиною', passed: Boolean(doc?.querySelector('form input[type="email"][required]') && doc?.querySelector('form input[type="password"][minlength]')) },
+      { label: 'Додано звʼязаний підпис і кнопку відправки форми', passed: Boolean(doc?.querySelector('form label[for]') && doc?.querySelector('form button[type="submit"]')) },
     ],
   },
 ]

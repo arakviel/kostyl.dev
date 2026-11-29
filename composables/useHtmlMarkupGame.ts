@@ -13,8 +13,8 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     solution: `<h1>Світ веб-розробки</h1>\n<p>HTML — це скелет кожної веб-сторінки.</p>`,
     hints: ['Обгорніть перший рядок у <h1>...</h1>, а другий у <p>...</p>.'],
     check: ({ doc }) => [
-      { label: 'Є заголовок <h1> із текстом', passed: Boolean(doc?.querySelector('h1')?.textContent?.trim()) },
-      { label: 'Є абзац <p> із текстом', passed: Boolean(doc?.querySelector('p')?.textContent?.trim()) },
+      { label: 'Оформлено головний заголовок сторінки', passed: Boolean(doc?.querySelector('h1')?.textContent?.trim()) },
+      { label: 'Додано текстовий абзац із вмістом', passed: Boolean(doc?.querySelector('p')?.textContent?.trim()) },
     ],
   },
   {
@@ -29,8 +29,8 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     solution: `<h1>Курс HTML</h1>\n<h2>Розділ 1</h2>\n<h3>Підтема</h3>`,
     hints: ['Замініть h4 на h2, а h6 на h3.'],
     check: ({ doc }) => [
-      { label: 'Рівно один <h1>', passed: (doc?.querySelectorAll('h1').length ?? 0) === 1 },
-      { label: 'Є <h2> та <h3> без пропусків рівнів', passed: Boolean(doc?.querySelector('h2') && doc?.querySelector('h3') && !doc?.querySelector('h4, h5, h6')) },
+      { label: 'На сторінці рівно один головний заголовок', passed: (doc?.querySelectorAll('h1').length ?? 0) === 1 },
+      { label: 'Дотримано послідовну ієрархію підзаголовків без пропусків', passed: Boolean(doc?.querySelector('h2') && doc?.querySelector('h3') && !doc?.querySelector('h4, h5, h6')) },
     ],
   },
   {
@@ -45,8 +45,8 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     solution: `<p><strong>Увага!</strong> Не зберігайте паролі у відкритому вигляді.</p>`,
     hints: ['Замініть <b>...</b> на <strong>...</strong>.'],
     check: ({ doc }) => [
-      { label: 'Використано <strong>', passed: Boolean(doc?.querySelector('strong')) },
-      { label: 'Прибрано несемантичний <b>', passed: !doc?.querySelector('b') },
+      { label: 'Важливий фрагмент виділено семантично', passed: Boolean(doc?.querySelector('strong')) },
+      { label: 'Прибрано суто візуальне жирне виділення', passed: !doc?.querySelector('b') },
     ],
   },
   {
@@ -61,8 +61,8 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     solution: `<p>HTML описує <em>структуру</em>, а не зовнішній вигляд.</p>`,
     hints: ['Замініть <i>...</i> на <em>...</em>.'],
     check: ({ doc }) => [
-      { label: 'Використано <em>', passed: Boolean(doc?.querySelector('em')) },
-      { label: 'Прибрано <i>', passed: !doc?.querySelector('i') },
+      { label: 'Слово виділено семантичним наголосом', passed: Boolean(doc?.querySelector('em')) },
+      { label: 'Прибрано суто візуальний курсив', passed: !doc?.querySelector('i') },
     ],
   },
   {
@@ -77,8 +77,8 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     solution: `<blockquote>\n  <p>Сила вебу — в його універсальності.</p>\n  <cite>Тім Бернерс-Лі</cite>\n</blockquote>`,
     hints: ['Використайте <blockquote>...</blockquote> і <cite>Тім Бернерс-Лі</cite>.'],
     check: ({ doc }) => [
-      { label: 'Є тег <blockquote>', passed: Boolean(doc?.querySelector('blockquote')) },
-      { label: 'Є тег <cite>', passed: Boolean(doc?.querySelector('cite')) },
+      { label: 'Вислів оформлено як блокову цитату', passed: Boolean(doc?.querySelector('blockquote')) },
+      { label: 'Позначено джерело або автора цитати', passed: Boolean(doc?.querySelector('cite')) },
     ],
   },
   {
@@ -93,7 +93,7 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     solution: `<pre><code>const x = 42;\nconsole.log(x);</code></pre>`,
     hints: ['Вкладіть <code> всередину <pre>: <pre><code>...</code></pre>'],
     check: ({ doc }) => [
-      { label: 'Є <pre> з вкладеним <code>', passed: Boolean(doc?.querySelector('pre > code')?.textContent?.trim()) },
+      { label: 'Оформлено блок коду зі збереженням форматування', passed: Boolean(doc?.querySelector('pre > code')?.textContent?.trim()) },
     ],
   },
   {
@@ -108,7 +108,7 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     solution: `<p>Сучасний стандарт <mark>HTML5</mark> додав десятки семантичних тегів.</p>`,
     hints: ['Обгорніть слово у <mark>HTML5</mark>.'],
     check: ({ doc }) => [
-      { label: 'Слово виділено тегом <mark>', passed: Boolean(doc?.querySelector('mark')?.textContent?.trim()) },
+      { label: 'Ключове слово підсвічено маркером', passed: Boolean(doc?.querySelector('mark')?.textContent?.trim()) },
     ],
   },
   {
@@ -125,7 +125,7 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     check: ({ doc }) => {
       const el = doc?.querySelector('abbr')
       return [
-        { label: 'Є <abbr> із непорожнім атрибутом title', passed: Boolean(el && el.getAttribute('title')?.trim()) },
+        { label: 'Оформлено абревіатуру з повною розшифровкою', passed: Boolean(el && el.getAttribute('title')?.trim()) },
       ]
     },
   },
@@ -141,8 +141,8 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     solution: `<p>Вода: H<sub>2</sub>O</p>\n<p>Енергія: E = mc<sup>2</sup></p>`,
     hints: ['H<sub>2</sub>O та E = mc<sup>2</sup>'],
     check: ({ doc }) => [
-      { label: 'Є нижній індекс <sub>', passed: Boolean(doc?.querySelector('sub')?.textContent?.trim()) },
-      { label: 'Є верхній індекс <sup>', passed: Boolean(doc?.querySelector('sup')?.textContent?.trim()) },
+      { label: 'Цифру у формулі оформлено нижнім індексом', passed: Boolean(doc?.querySelector('sub')?.textContent?.trim()) },
+      { label: 'Степінь у формулі оформлено верхнім індексом', passed: Boolean(doc?.querySelector('sup')?.textContent?.trim()) },
     ],
   },
   {
@@ -157,8 +157,8 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     solution: `<p>Ціна курсу: <del>1200 ₴</del> <ins>890 ₴</ins></p>`,
     hints: ['<del>1200 ₴</del> <ins>890 ₴</ins>'],
     check: ({ doc }) => [
-      { label: 'Є <del> для видаленого тексту', passed: Boolean(doc?.querySelector('del')) },
-      { label: 'Є <ins> для вставленого тексту', passed: Boolean(doc?.querySelector('ins')) },
+      { label: 'Стару ціну позначено як видалений текст', passed: Boolean(doc?.querySelector('del')) },
+      { label: 'Нову ціну позначено як вставлений текст', passed: Boolean(doc?.querySelector('ins')) },
     ],
   },
   {
@@ -173,7 +173,7 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     solution: `<p>Натисніть <kbd>Ctrl</kbd> + <kbd>Enter</kbd> для переходу далі.</p>`,
     hints: ['<kbd>Ctrl</kbd> + <kbd>Enter</kbd>'],
     check: ({ doc }) => [
-      { label: 'Мінімум 2 теги <kbd>', passed: (doc?.querySelectorAll('kbd').length ?? 0) >= 2 },
+      { label: 'Обидві клавіші позначено як клавіатурний ввід', passed: (doc?.querySelectorAll('kbd').length ?? 0) >= 2 },
     ],
   },
   {
@@ -188,8 +188,8 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     solution: `<p>Київ, вул. Хрещатик 1<br />Україна</p>\n<hr />\n<p>Графік роботи: 09:00–18:00</p>`,
     hints: ['Вставте <br> всередині першого <p> і <hr> між двома <p>.'],
     check: ({ doc }) => [
-      { label: 'Є <br> всередині абзацу', passed: Boolean(doc?.querySelector('p br')) },
-      { label: 'Є тематичний роздільник <hr>', passed: Boolean(doc?.querySelector('hr')) },
+      { label: 'Додано перенос рядка всередині абзацу', passed: Boolean(doc?.querySelector('p br')) },
+      { label: 'Додано тематичний роздільник між абзацами', passed: Boolean(doc?.querySelector('hr')) },
     ],
   },
   {
@@ -204,8 +204,8 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     solution: `<p>Тег &lt;div&gt; &copy; 2026</p>`,
     hints: ['&lt; це <, &gt; це >, а &copy; це символ ©.'],
     check: ({ rawHtml }) => [
-      { label: 'Використано &lt; та &gt;', passed: rawHtml.includes('&lt;') && rawHtml.includes('&gt;') },
-      { label: 'Використано &copy;', passed: rawHtml.includes('&copy;') },
+      { label: 'Кутові дужки екрановано іменованими сутностями', passed: rawHtml.includes('&lt;') && rawHtml.includes('&gt;') },
+      { label: 'Знак копірайту виведено через HTML-сутність', passed: rawHtml.includes('&copy;') },
     ],
   },
   {
@@ -220,7 +220,7 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     solution: `<h1>Головна</h1>\n<!-- TODO: додати футер -->`,
     hints: ['Коментар в HTML: <!-- ваш текст -->'],
     check: ({ rawHtml }) => [
-      { label: 'Є валідний HTML-коментар <!-- ... -->', passed: /<!--[\s\S]+?-->/.test(rawHtml) },
+      { label: 'Додано валідний невидимий HTML-коментар', passed: /<!--[\s\S]+?-->/.test(rawHtml) },
     ],
   },
   {
@@ -235,9 +235,9 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     solution: `<!DOCTYPE html>\n<html lang="uk">\n<head>\n  <meta charset="UTF-8" />\n  <title>Моя сторінка</title>\n</head>\n<body>\n  <h1>Привіт, HTML5!</h1>\n</body>\n</html>`,
     hints: ['Почніть із <!DOCTYPE html>, далі <html lang="uk">, <head> з <meta charset="UTF-8"> і <title>, та <body>.'],
     check: ({ rawHtml, parsedDoc }) => [
-      { label: 'Починається з <!DOCTYPE html>', passed: /<!doctype\s+html>/i.test(rawHtml) },
-      { label: 'Є <html lang="uk">', passed: parsedDoc?.documentElement.getAttribute('lang') === 'uk' },
-      { label: 'Є <meta charset="UTF-8"> та <title>', passed: Boolean(parsedDoc?.querySelector('meta[charset]') && parsedDoc?.querySelector('title')?.textContent?.trim()) },
+      { label: 'Вказано оголошення типу HTML5-документа', passed: /<!doctype\s+html>/i.test(rawHtml) },
+      { label: 'Задано українську мову документа', passed: parsedDoc?.documentElement.getAttribute('lang') === 'uk' },
+      { label: 'Вказано кодування символів і заголовок вкладки', passed: Boolean(parsedDoc?.querySelector('meta[charset]') && parsedDoc?.querySelector('title')?.textContent?.trim()) },
     ],
   },
   {
@@ -252,9 +252,9 @@ export const HTML_MARKUP_LEVELS: HtmlQuestLevel[] = [
     solution: `<h1>Нотатка розробника</h1>\n<p>Використовуйте <strong>семантичні теги</strong> замість <code>&lt;div&gt;</code>.</p>\n<pre><code>&lt;h1&gt;Hello&lt;/h1&gt;</code></pre>\n<blockquote><p>Чистий HTML — основа доступного вебу.</p><cite>W3C</cite></blockquote>`,
     hints: ['Потрібні: <h1>, <strong>, <code>, <pre><code>, <blockquote> та <cite>.'],
     check: ({ doc }) => [
-      { label: 'Є <h1> та <strong>', passed: Boolean(doc?.querySelector('h1') && doc?.querySelector('strong')) },
-      { label: 'Є <pre><code>', passed: Boolean(doc?.querySelector('pre code')) },
-      { label: 'Є <blockquote> та <cite>', passed: Boolean(doc?.querySelector('blockquote') && doc?.querySelector('cite')) },
+      { label: 'Додано головний заголовок і важливе виділення', passed: Boolean(doc?.querySelector('h1') && doc?.querySelector('strong')) },
+      { label: 'Оформлено багаторядковий блок програмного коду', passed: Boolean(doc?.querySelector('pre code')) },
+      { label: 'Додано блокову цитату із зазначенням джерела', passed: Boolean(doc?.querySelector('blockquote') && doc?.querySelector('cite')) },
     ],
   },
 ]

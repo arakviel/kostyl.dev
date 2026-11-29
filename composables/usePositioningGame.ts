@@ -47,8 +47,8 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.clue')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'position: relative', passed: st?.position === 'relative' },
-        { label: 'top: -10px та left: 14px', passed: st?.top === '-10px' && st?.left === '14px' },
+        { label: 'Елемент позиціонується відносно свого місця', passed: st?.position === 'relative' },
+        { label: 'Зсунуто на 10px угору і 14px праворуч', passed: st?.top === '-10px' && st?.left === '14px' },
       ]
     },
   },
@@ -71,7 +71,7 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
     check: ({ doc, win }) => {
       const card = doc?.querySelector('.card')
       const st = card && win ? win.getComputedStyle(card) : null
-      return [{ label: '.card має position: relative', passed: st?.position === 'relative' }]
+      return [{ label: 'Картка .card стала контекстом позиціонування', passed: st?.position === 'relative' }]
     },
   },
 
@@ -94,8 +94,8 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.dot')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'position: absolute', passed: st?.position === 'absolute' },
-        { label: 'Від’ємні top і right (у правому верхньому куті)', passed: parseFloat(st?.top || '0') < 0 && parseFloat(st?.right || '0') < 0 },
+        { label: 'Лічильник спозиціонований відносно кнопки', passed: st?.position === 'absolute' },
+        { label: 'Коло виступає за правий верхній кут', passed: parseFloat(st?.top || '0') < 0 && parseFloat(st?.right || '0') < 0 },
       ]
     },
   },
@@ -120,8 +120,8 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
       const st = el && win ? win.getComputedStyle(el) : null
       const hasInset = Boolean(getProp('.veil', 'inset'))
       return [
-        { label: 'position: absolute', passed: st?.position === 'absolute' },
-        { label: 'Використано inset: 0 (покриває всі 4 сторони)', passed: hasInset && st?.top === '0px' && st?.bottom === '0px' && st?.left === '0px' && st?.right === '0px' },
+        { label: 'Оверлей накладено поверх фото', passed: st?.position === 'absolute' },
+        { label: 'Шар повністю покриває всі 4 сторони', passed: hasInset && st?.top === '0px' && st?.bottom === '0px' && st?.left === '0px' && st?.right === '0px' },
       ]
     },
   },
@@ -169,8 +169,8 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.card-red')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: '.card-red має position !== static (напр. relative)', passed: st?.position !== 'static' },
-        { label: 'z-index активний (> 1)', passed: parseInt(st?.zIndex || '0', 10) > 1 },
+        { label: 'Картка .card-red бере участь у позиціонуванні', passed: st?.position !== 'static' },
+        { label: 'Червона картка перекриває синю за шарами', passed: parseInt(st?.zIndex || '0', 10) > 1 },
       ]
     },
   },
@@ -193,7 +193,7 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
       const m = parseInt(win?.getComputedStyle(doc!.querySelector('.layer-mid')!).zIndex || '0', 10)
       const t = parseInt(win?.getComputedStyle(doc!.querySelector('.layer-top')!).zIndex || '0', 10)
       return [
-        { label: '.layer-mid вище за .layer-bot (z-index > 1)', passed: m > 1 },
+        { label: 'Середній шар перекриває нижній шар', passed: m > 1 },
         { label: '.layer-top вище за .layer-mid', passed: t > m },
       ]
     },
@@ -218,8 +218,8 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.fab')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'position: fixed', passed: st?.position === 'fixed' },
-        { label: 'bottom: 20px та right: 20px', passed: st?.bottom === '20px' && st?.right === '20px' },
+        { label: 'Кнопка зафіксована відносно вікна браузера', passed: st?.position === 'fixed' },
+        { label: 'Відступи по 20px знизу та праворуч', passed: st?.bottom === '20px' && st?.right === '20px' },
       ]
     },
   },
@@ -243,8 +243,8 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.sticky-head')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'position: sticky', passed: st?.position === 'sticky' },
-        { label: 'Задано top: 0', passed: st?.top === '0px' },
+        { label: 'Заголовок прилипає під час прокручування', passed: st?.position === 'sticky' },
+        { label: 'Поріг прилипання біля верхнього краю (0px)', passed: st?.top === '0px' },
       ]
     },
   },
@@ -270,7 +270,7 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
     check: ({ doc, win }) => {
       const el = doc?.querySelector('.inner-wrap')
       const ov = el && win ? win.getComputedStyle(el).overflow : ''
-      return [{ label: 'overflow на .inner-wrap — clip або visible (не hidden)', passed: ov === 'clip' || ov === 'visible' }]
+      return [{ label: 'Контейнер .inner-wrap не блокує липке позиціонування', passed: ov === 'clip' || ov === 'visible' }]
     },
   },
 
@@ -292,7 +292,7 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
     check: ({ doc, win }) => {
       const h = doc?.querySelector('.header-box')
       const z = h && win ? parseInt(win.getComputedStyle(h).zIndex, 10) : 0
-      return [{ label: '.header-box має z-index > 10', passed: z > 10 }]
+      return [{ label: 'Рівень накладання .header-box вищий за банер', passed: z > 10 }]
     },
   },
 
@@ -313,7 +313,7 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
     baseCss: `${DETECTIVE_BASE}\n.card-iso { position: relative; padding: 28px; border-radius: 10px; border: 2px solid #cbd5e1; overflow: hidden; }\n.bg-shape { position: absolute; inset: 0; z-index: -1; background: linear-gradient(135deg, #fef08a, #fca5a5); }`,
     check: ({ doc, win }) => {
       const el = doc?.querySelector('.card-iso')
-      return [{ label: 'isolation: isolate', passed: (el && win ? win.getComputedStyle(el).isolation : '') === 'isolate' }]
+      return [{ label: 'Контекст накладання картки .card-iso ізольовано', passed: (el && win ? win.getComputedStyle(el).isolation : '') === 'isolate' }]
     },
   },
 
@@ -336,8 +336,8 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.caption')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'position: absolute', passed: st?.position === 'absolute' },
-        { label: 'bottom: 0, left: 0, right: 0', passed: st?.bottom === '0px' && st?.left === '0px' && st?.right === '0px' },
+        { label: 'Підпис накладено поверх фотографії', passed: st?.position === 'absolute' },
+        { label: 'Плашка притиснута донизу на всю ширину', passed: st?.bottom === '0px' && st?.left === '0px' && st?.right === '0px' },
       ]
     },
   },
@@ -383,8 +383,8 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.sticky-foot')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'position: sticky', passed: st?.position === 'sticky' },
-        { label: 'bottom: 0', passed: st?.bottom === '0px' },
+        { label: 'Рядок підсумку прилипає при прокрутці', passed: st?.position === 'sticky' },
+        { label: 'Поріг прилипання біля нижнього краю (0px)', passed: st?.bottom === '0px' },
       ]
     },
   },
@@ -408,7 +408,7 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.inner-frame')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'position: absolute', passed: st?.position === 'absolute' },
+        { label: 'Внутрішня рамка накладена поверх постера', passed: st?.position === 'absolute' },
         { label: 'Усі 4 сторони по 16px', passed: st?.top === '16px' && st?.bottom === '16px' && st?.left === '16px' && st?.right === '16px' },
       ]
     },
@@ -433,8 +433,8 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.first-col')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'position: sticky', passed: st?.position === 'sticky' },
-        { label: 'left: 0', passed: st?.left === '0px' },
+        { label: 'Перша колонка прилипає при прокрутці', passed: st?.position === 'sticky' },
+        { label: 'Поріг прилипання біля лівого краю (0px)', passed: st?.left === '0px' },
       ]
     },
   },
@@ -465,9 +465,9 @@ export const POSITIONING_LEVELS: QuestLevel[] = [
       const sd = d && win ? win.getComputedStyle(d) : null
       const sc = c && win ? win.getComputedStyle(c) : null
       return [
-        { label: '.backdrop покриває контейнер (absolute + inset: 0)', passed: sb?.position === 'absolute' && sb?.top === '0px' && sb?.bottom === '0px' },
-        { label: '.dialog має position: relative', passed: sd?.position === 'relative' },
-        { label: '.close-btn у правому верхньому куті (absolute + top/right)', passed: sc?.position === 'absolute' && sc?.top === '10px' && sc?.right === '10px' },
+        { label: 'Фон .backdrop повністю перекриває сцену', passed: sb?.position === 'absolute' && sb?.top === '0px' && sb?.bottom === '0px' },
+        { label: 'Вікно .dialog слугує базою для кнопки', passed: sd?.position === 'relative' },
+        { label: 'Кнопка закриття у правому верхньому куті (10px)', passed: sc?.position === 'absolute' && sc?.top === '10px' && sc?.right === '10px' },
       ]
     },
   },

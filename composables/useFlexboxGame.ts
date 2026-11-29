@@ -385,7 +385,7 @@ export const FLEXBOX_LEVELS: QuestLevel[] = [
       const h = doc?.querySelector('.hangar')
       const wrap = h && win ? win.getComputedStyle(h).flexWrap : ''
       return [
-        { label: 'flex-wrap: wrap', passed: wrap === 'wrap' },
+        { label: 'Елементи переносяться на наступний рядок', passed: wrap === 'wrap' },
         checkBotsDocked(doc),
       ]
     },
@@ -451,7 +451,7 @@ export const FLEXBOX_LEVELS: QuestLevel[] = [
       const p2 = doc?.querySelector('.p-amber')
       const docked = b2 && p2 ? Math.abs(b2.getBoundingClientRect().left - p2.getBoundingClientRect().left) < 12 : false
       return [
-        { label: '.b2 має від’ємний order (< 0)', passed: ord < 0 },
+        { label: 'Візуальний порядок .b2 менший за базовий', passed: ord < 0 },
         { label: 'Жовтий робот B-2 сів на свою жовту платформу', passed: docked },
       ]
     },
@@ -476,7 +476,7 @@ export const FLEXBOX_LEVELS: QuestLevel[] = [
       const b2 = doc?.querySelector('.b2')
       const fg = b2 && win ? parseFloat(win.getComputedStyle(b2).flexGrow) : 0
       return [
-        { label: '.b2 має flex-grow ≥ 1', passed: fg >= 1 },
+        { label: 'Робот .b2 розтягується на вільний простір', passed: fg >= 1 },
         checkBotsDocked(doc),
       ]
     },

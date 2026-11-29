@@ -73,7 +73,7 @@ export const GRID_LEVELS: QuestLevel[] = [
       const st = c && win ? win.getComputedStyle(c) : null
       const cols = st?.gridTemplateColumns.trim().split(/\s+/).length ?? 0
       return [
-        { label: 'display: grid', passed: st?.display === 'grid' },
+        { label: 'Контейнер працює як сітка', passed: st?.display === 'grid' },
         { label: 'Створено рівно 2 колонки', passed: cols === 2 },
       ]
     },
@@ -99,7 +99,7 @@ export const GRID_LEVELS: QuestLevel[] = [
       const c = doc?.querySelector('.city')
       const cols = c && win ? win.getComputedStyle(c).gridTemplateColumns.trim().split(/\s+/).length : 0
       return [
-        { label: 'Використано функцію repeat()', passed: raw.includes('repeat(') },
+        { label: 'Колонки задані через функцію повторення', passed: raw.includes('repeat(') },
         { label: 'У сітці рівно 3 колонки', passed: cols === 3 },
       ]
     },
@@ -121,7 +121,7 @@ export const GRID_LEVELS: QuestLevel[] = [
     html: `<div class="city-board"><div class="city"><div class="bldg park">1fr</div><div class="bldg tower">2fr Центр</div><div class="bldg station">1fr</div></div></div>`,
     baseCss: `${CITY_BASE}\n.city { display: grid; gap: 8px; }`,
     check: ({ getProp }) => [
-      { label: 'grid-template-columns: 1fr 2fr 1fr', passed: /\b1fr\s+2fr\s+1fr\b/.test((getProp('.city', 'grid-template-columns') || '').toLowerCase()) },
+      { label: 'Три колонки у пропорції 1 : 2 : 1', passed: /\b1fr\s+2fr\s+1fr\b/.test((getProp('.city', 'grid-template-columns') || '').toLowerCase()) },
     ],
   },
 
@@ -141,7 +141,7 @@ export const GRID_LEVELS: QuestLevel[] = [
     html: `<div class="city-board"><div class="city"><div class="bldg station">Header (60px)</div><div class="bldg park">Main (1fr)</div><div class="bldg road">Footer (50px)</div></div></div>`,
     baseCss: `${CITY_BASE}\n.city { display: grid; gap: 8px; }`,
     check: ({ getProp }) => [
-      { label: 'grid-template-rows: 60px 1fr 50px', passed: /\b60px\s+1fr\s+50px\b/.test((getProp('.city', 'grid-template-rows') || '').toLowerCase()) },
+      { label: 'Три рядки висотою 60px, гнучкий та 50px', passed: /\b60px\s+1fr\s+50px\b/.test((getProp('.city', 'grid-template-rows') || '').toLowerCase()) },
     ],
   },
 
@@ -164,8 +164,8 @@ export const GRID_LEVELS: QuestLevel[] = [
       const c = doc?.querySelector('.city')
       const st = c && win ? win.getComputedStyle(c) : null
       return [
-        { label: 'row-gap: 20px', passed: st?.rowGap === '20px' },
-        { label: 'column-gap: 10px', passed: st?.columnGap === '10px' },
+        { label: 'Проміжок між рядками становить 20px', passed: st?.rowGap === '20px' },
+        { label: 'Проміжок між колонками становить 10px', passed: st?.columnGap === '10px' },
       ]
     },
   },
@@ -208,7 +208,7 @@ export const GRID_LEVELS: QuestLevel[] = [
     html: `<div class="city-board"><div class="city"><div class="bldg road">🌉 Міст (1 / -1)</div><div class="bldg park">1</div><div class="bldg tower">2</div><div class="bldg station">3</div><div class="bldg hq">4</div></div></div>`,
     baseCss: `${CITY_BASE}\n.city { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }`,
     check: ({ getProp }) => [
-      { label: 'Використано grid-column: 1 / -1', passed: /1\s*\/\s*-1/.test(getProp('.road', 'grid-column') || '') },
+      { label: 'Міст розтягнутий від першої до останньої колонки', passed: /1\s*\/\s*-1/.test(getProp('.road', 'grid-column') || '') },
     ],
   },
 
@@ -228,7 +228,7 @@ export const GRID_LEVELS: QuestLevel[] = [
     html: `<div class="city-board"><div class="city"><div class="bldg park">🌳</div><div class="bldg tower">🏢 Бізнес-центр (span 2)</div><div class="bldg station">🚉</div><div class="bldg hq">🏛</div><div class="bldg road">🛣</div></div></div>`,
     baseCss: `${CITY_BASE}\n.city { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }`,
     check: ({ getProp }) => [
-      { label: 'grid-column містить span 2', passed: /span\s+2/.test((getProp('.tower', 'grid-column') || '').toLowerCase()) },
+      { label: 'Вежа охоплює 2 колонки по ширині', passed: /span\s+2/.test((getProp('.tower', 'grid-column') || '').toLowerCase()) },
     ],
   },
 
@@ -273,8 +273,8 @@ export const GRID_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.hq')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'grid-column-start: 3', passed: st?.gridColumnStart === '3' },
-        { label: 'grid-row-start: 3', passed: st?.gridRowStart === '3' },
+        { label: 'Штаб розташований у 3-й колонці', passed: st?.gridColumnStart === '3' },
+        { label: 'Штаб розташований у 3-му рядку', passed: st?.gridRowStart === '3' },
       ]
     },
   },
@@ -297,7 +297,7 @@ export const GRID_LEVELS: QuestLevel[] = [
     check: ({ doc, win }) => {
       const c = doc?.querySelector('.city')
       const st = c && win ? win.getComputedStyle(c) : null
-      return [{ label: 'align-items: center та justify-items: center', passed: st?.alignItems === 'center' && st?.justifyItems === 'center' }]
+      return [{ label: 'Елемент відцентрований по горизонталі й вертикалі', passed: st?.alignItems === 'center' && st?.justifyItems === 'center' }]
     },
   },
 
@@ -319,8 +319,8 @@ export const GRID_LEVELS: QuestLevel[] = [
     check: ({ getProp }) => {
       const raw = (getProp('.city', 'grid-template-areas') || '').toLowerCase()
       return [
-        { label: 'Задано рядок "header header"', passed: /["']header\s+header["']/.test(raw) },
-        { label: 'Задано рядок "nav main"', passed: /["']nav\s+main["']/.test(raw) },
+        { label: 'Верхній рядок карти зайнятий зоною header', passed: /["']header\s+header["']/.test(raw) },
+        { label: 'Нижній рядок карти поділений на nav і main', passed: /["']nav\s+main["']/.test(raw) },
       ]
     },
   },
@@ -343,7 +343,7 @@ export const GRID_LEVELS: QuestLevel[] = [
     baseCss: `${CITY_BASE}\n.city { display: grid; gap: 8px; }`,
     check: ({ getProp }) => {
       const raw = (getProp('.city', 'grid-template-columns') || '').toLowerCase()
-      return [{ label: 'Використано minmax(120px, 200px) 1fr', passed: /minmax\(\s*120px\s*,\s*200px\s*\)\s+1fr/.test(raw) }]
+      return [{ label: 'Перша колонка 120–200px, друга займає решту', passed: /minmax\(\s*120px\s*,\s*200px\s*\)\s+1fr/.test(raw) }]
     },
   },
 
@@ -366,7 +366,7 @@ export const GRID_LEVELS: QuestLevel[] = [
     check: ({ getProp }) => {
       const raw = (getProp('.city', 'grid-template-columns') || '').toLowerCase()
       return [
-        { label: 'Використано repeat(auto-fit, minmax(..., 1fr))', passed: raw.includes('auto-fit') && raw.includes('minmax(') && raw.includes('1fr') },
+        { label: 'Колонки автоматично підлаштовуються під ширину', passed: raw.includes('auto-fit') && raw.includes('minmax(') && raw.includes('1fr') },
       ]
     },
   },
@@ -390,8 +390,8 @@ export const GRID_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.station')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'justify-self: end', passed: st?.justifySelf === 'end' || st?.justifySelf === 'flex-end' },
-        { label: 'align-self: end', passed: st?.alignSelf === 'end' || st?.alignSelf === 'flex-end' },
+        { label: 'Об’єкт притиснутий до правого краю клітинки', passed: st?.justifySelf === 'end' || st?.justifySelf === 'flex-end' },
+        { label: 'Об’єкт притиснутий до нижнього краю клітинки', passed: st?.alignSelf === 'end' || st?.alignSelf === 'flex-end' },
       ]
     },
   },
@@ -413,7 +413,7 @@ export const GRID_LEVELS: QuestLevel[] = [
     baseCss: `${CITY_BASE}\n.city { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }`,
     check: ({ doc, win }) => {
       const c = doc?.querySelector('.city')
-      return [{ label: 'grid-auto-rows: 70px', passed: (c && win ? win.getComputedStyle(c).gridAutoRows : '') === '70px' }]
+      return [{ label: 'Неявні рядки мають фіксовану висоту 70px', passed: (c && win ? win.getComputedStyle(c).gridAutoRows : '') === '70px' }]
     },
   },
 
@@ -434,7 +434,7 @@ export const GRID_LEVELS: QuestLevel[] = [
     baseCss: `${CITY_BASE}\n.city { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }`,
     check: ({ doc, win }) => {
       const c = doc?.querySelector('.city')
-      return [{ label: 'grid-auto-flow містить dense', passed: (c && win ? win.getComputedStyle(c).gridAutoFlow : '').includes('dense') }]
+      return [{ label: 'Увімкнено щільне заповнення порожніх клітинок', passed: (c && win ? win.getComputedStyle(c).gridAutoFlow : '').includes('dense') }]
     },
   },
 
@@ -457,7 +457,7 @@ export const GRID_LEVELS: QuestLevel[] = [
       const el = doc?.querySelector('.park')
       const st = el && win ? win.getComputedStyle(el) : null
       return [
-        { label: 'grid-row: 2 / 4 та grid-column: 2 / 4', passed: st?.gridRowStart === '2' && st?.gridRowEnd === '4' && st?.gridColumnStart === '2' && st?.gridColumnEnd === '4' },
+        { label: 'Парк займає лінії 2–4 по рядках і колонках', passed: st?.gridRowStart === '2' && st?.gridRowEnd === '4' && st?.gridColumnStart === '2' && st?.gridColumnEnd === '4' },
       ]
     },
   },
@@ -482,7 +482,7 @@ export const GRID_LEVELS: QuestLevel[] = [
       const sa = a && win ? win.getComputedStyle(a) : null
       const sb = b && win ? win.getComputedStyle(b) : null
       return [
-        { label: 'Обидва елементи в клітинці 1 / 1', passed: sa?.gridRowStart === '1' && sb?.gridRowStart === '1' && sa?.gridColumnStart === '1' && sb?.gridColumnStart === '1' },
+        { label: 'Обидва шари накладені в першій клітинці', passed: sa?.gridRowStart === '1' && sb?.gridRowStart === '1' && sa?.gridColumnStart === '1' && sb?.gridColumnStart === '1' },
         { label: '.fg-badge притиснутий до правого нижнього кута', passed: sb?.alignSelf === 'end' && sb?.justifySelf === 'end' },
       ]
     },

@@ -45,7 +45,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
       const isPct = /^\d+(\.\d+)?%$/.test(val)
       const num = parseFloat(val)
       return [
-        { label: 'Використано відносну одиницю %', passed: isPct },
+        { label: 'Ширина задана у відсотках від батька', passed: isPct },
         { label: 'Значення у діапазоні 50% – 100%', passed: isPct && num >= 50 && num <= 100 },
       ]
     },
@@ -93,7 +93,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
       const val = (getProp('.btn', 'padding') || '').trim()
       const hasEm = /\d*\.?\d+em\b/i.test(val) && !/rem/i.test(val) && !/px/i.test(val)
       return [
-        { label: 'padding задано в одиницях em (без px і rem)', passed: hasEm },
+        { label: 'Відступи масштабуються від розміру шрифту кнопки', passed: hasEm },
       ]
     },
   },
@@ -137,8 +137,8 @@ export const SIZING_LEVELS: QuestLevel[] = [
       const mwOk = /^\d+(\.\d+)?ch$/i.test(mw) && parseFloat(mw) >= 45 && parseFloat(mw) <= 75
       const mbOk = /^\d*\.?\d+r?lh$/i.test(mb)
       return [
-        { label: 'max-width задано у ch (45ch – 75ch)', passed: mwOk },
-        { label: 'margin-bottom задано в lh (наприклад, 1lh)', passed: mbOk },
+        { label: 'Максимальна ширина колонки — 45–75 символів', passed: mwOk },
+        { label: 'Нижній відступ прив’язаний до висоти рядка', passed: mbOk },
       ]
     },
   },
@@ -227,7 +227,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
         hero.style.height = usesModern ? 'var(--sim-dvh-height, 352px)' : 'var(--sim-vh-height, 420px)'
       }
       return [
-        { label: 'Використано 100dvh або 100svh замість 100vh', passed: usesModern },
+        { label: 'Висота враховує мобільний адресний рядок', passed: usesModern },
       ]
     },
   },
@@ -268,7 +268,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     `,
     check: ({ getProp }) => [
       {
-        label: 'width: min-content',
+        label: 'Блок стиснуто до ширини найдовшого слова',
         passed: (getProp('.caption', 'width') || '').trim().toLowerCase() === 'min-content',
       },
     ],
@@ -307,7 +307,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     `,
     check: ({ getProp }) => [
       {
-        label: 'width: max-content',
+        label: 'Ширина розгорнута по всій довжині тексту',
         passed: (getProp('.status-tag', 'width') || '').trim().toLowerCase() === 'max-content',
       },
     ],
@@ -348,7 +348,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     check: ({ getProp }) => {
       const w = (getProp('.chat-bubble', 'width') || '').trim().toLowerCase()
       return [
-        { label: 'width: fit-content', passed: w.startsWith('fit-content') },
+        { label: 'Ширина облягає короткий текст і переносить довгий', passed: w.startsWith('fit-content') },
       ]
     },
   },
@@ -403,7 +403,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
       const val = (getProp('.content', 'width') || '').trim().toLowerCase()
       const ok = /^calc\(\s*100%\s+-\s+160px\s*\)$/.test(val)
       return [
-        { label: 'Використано calc(100% - 160px) із пробілами навколо мінуса', passed: ok },
+        { label: 'Ширина динамічно віднімає 160px від контейнера', passed: ok },
       ]
     },
   },
@@ -452,8 +452,8 @@ export const SIZING_LEVELS: QuestLevel[] = [
       const hasMin = /^min\(\s*\d+%\s*,\s*\d+px\s*\)$/.test(w) || /^min\(\s*\d+px\s*,\s*\d+%\s*\)$/.test(w)
       const noMaxW = !getProp('.container', 'max-width')
       return [
-        { label: 'Використано width: min(%, px)', passed: hasMin },
-        { label: 'Прибрано зайвий max-width', passed: noMaxW },
+        { label: 'Ширина обмежена однією функцією (%, px)', passed: hasMin },
+        { label: 'Прибрано зайве окреме обмеження ширини', passed: noMaxW },
       ]
     },
   },
@@ -557,8 +557,8 @@ export const SIZING_LEVELS: QuestLevel[] = [
       const ct = (getProp('.sim-resizable-container', 'container-type') || '').trim().toLowerCase()
       const fs = (getProp('.cq-title', 'font-size') || '').trim().toLowerCase()
       return [
-        { label: '.sim-resizable-container має container-type: inline-size', passed: ct === 'inline-size' },
-        { label: '.cq-title використовує контейнерні одиниці (cqw або cqi)', passed: /cq[wi]/i.test(fs) },
+        { label: 'Картка відстежує власну ширину як контейнер', passed: ct === 'inline-size' },
+        { label: 'Шрифт заголовка масштабується від ширини картки', passed: /cq[wi]/i.test(fs) },
       ]
     },
   },
@@ -606,9 +606,9 @@ export const SIZING_LEVELS: QuestLevel[] = [
       const mi = (getProp('.grid-card', 'margin-inline') || '').trim().toLowerCase()
       const cols = (getProp('.grid-card', 'grid-template-columns') || '').trim().toLowerCase()
       return [
-        { label: 'Використано логічну властивість inline-size', passed: Boolean(is) },
-        { label: 'Використано margin-inline: auto', passed: mi === 'auto' },
-        { label: 'Сітка розділена у пропорції 1fr 2fr', passed: /\b1fr\s+2fr\b/.test(cols) },
+        { label: 'Ширину задано логічною властивістю уздовж рядка', passed: Boolean(is) },
+        { label: 'Блок відцентровано логічними боковими відступами', passed: mi === 'auto' },
+        { label: 'Колонки сітки поділено у пропорції 1 до 2', passed: /\b1fr\s+2fr\b/.test(cols) },
       ]
     },
   },
@@ -655,7 +655,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     check: ({ getProp }) => {
       const w = (getProp('.cta-box', 'width') || '').trim().toLowerCase()
       return [
-        { label: 'Використано width: max(%, px)', passed: /^max\(\s*(\d+%\s*,\s*\d+px|\d+px\s*,\s*\d+%)\s*\)$/.test(w) },
+        { label: 'Ширина має нижній поріг однією функцією', passed: /^max\(\s*(\d+%\s*,\s*\d+px|\d+px\s*,\s*\d+%)\s*\)$/.test(w) },
       ]
     },
   },
@@ -699,7 +699,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     check: ({ getProp }) => {
       const p = (getProp('.section-card', 'padding') || '').trim().toLowerCase()
       return [
-        { label: 'Використано padding: clamp(..., ...vw..., ...)', passed: /^clamp\(.*vw.*\)$/.test(p) },
+        { label: 'Відступи плавно змінюються в заданих межах', passed: /^clamp\(.*vw.*\)$/.test(p) },
       ]
     },
   },
@@ -737,7 +737,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     check: ({ getProp }) => {
       const cols = (getProp('.tag-grid', 'grid-template-columns') || '').trim().toLowerCase()
       return [
-        { label: 'Використано fit-content(...) та 1fr у grid-template-columns', passed: /fit-content\(\s*\d+px\s*\)/.test(cols) && cols.includes('1fr') },
+        { label: 'Перша колонка обмежена по вмісту, друга — решта', passed: /fit-content\(\s*\d+px\s*\)/.test(cols) && cols.includes('1fr') },
       ]
     },
   },
@@ -781,7 +781,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
       const w = (getProp('.vw-bar', 'width') || '').trim().toLowerCase()
       const num = parseFloat(w)
       return [
-        { label: 'Ширина задана у vw (50vw – 90vw)', passed: /^\d+(\.\d+)?vw$/.test(w) && num >= 50 && num <= 90 },
+        { label: 'Ширина становить 50–90% від вікна браузера', passed: /^\d+(\.\d+)?vw$/.test(w) && num >= 50 && num <= 90 },
       ]
     },
   },
@@ -879,8 +879,8 @@ export const SIZING_LEVELS: QuestLevel[] = [
       const pl = st ? parseFloat(st.paddingLeft) : 0
       const pt = st ? parseFloat(st.paddingTop) : 0
       return [
-        { label: 'Використано padding-inline (≥ 20px)', passed: hasInline && pl >= 20 },
-        { label: 'Використано padding-block (≥ 10px)', passed: hasBlock && pt >= 10 },
+        { label: 'Логічний відступ уздовж рядка ≥ 20px', passed: hasInline && pl >= 20 },
+        { label: 'Логічний відступ поперек рядка ≥ 10px', passed: hasBlock && pt >= 10 },
       ]
     },
   },

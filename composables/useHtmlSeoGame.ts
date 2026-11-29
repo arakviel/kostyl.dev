@@ -15,7 +15,7 @@ export const HTML_SEO_LEVELS: HtmlQuestLevel[] = [
     hints: ['<title>Гід по HTML5 та SEO-оптимізації | kostyl.dev</title>'],
     check: ({ parsedDoc }) => {
       const len = parsedDoc?.querySelector('title')?.textContent?.trim().length ?? 0
-      return [{ label: '<title> заповнено (15 – 65 символів)', passed: len >= 15 && len <= 65 }]
+      return [{ label: 'Заголовок сторінки має оптимальну довжину (15–65 символів)', passed: len >= 15 && len <= 65 }]
     },
   },
   {
@@ -32,7 +32,7 @@ export const HTML_SEO_LEVELS: HtmlQuestLevel[] = [
     hints: ['<meta name="description" content="Детальний опис сторінки від 40 до 160 символів..." />'],
     check: ({ parsedDoc }) => {
       const len = parsedDoc?.querySelector('meta[name="description"]')?.getAttribute('content')?.trim().length ?? 0
-      return [{ label: 'meta description заповнено (40 – 165 символів)', passed: len >= 40 && len <= 165 }]
+      return [{ label: 'Додано мета-опис сторінки (40–165 символів)', passed: len >= 40 && len <= 165 }]
     },
   },
   {
@@ -49,7 +49,7 @@ export const HTML_SEO_LEVELS: HtmlQuestLevel[] = [
     hints: ['<meta name="viewport" content="width=device-width, initial-scale=1.0" />'],
     check: ({ parsedDoc }) => {
       const c = (parsedDoc?.querySelector('meta[name="viewport"]')?.getAttribute('content') || '').toLowerCase()
-      return [{ label: 'width=device-width та initial-scale=1', passed: c.includes('width=device-width') && c.includes('initial-scale=1') }]
+      return [{ label: 'Налаштовано адаптивну ширину та початковий масштаб', passed: c.includes('width=device-width') && c.includes('initial-scale=1') }]
     },
   },
   {
@@ -66,7 +66,7 @@ export const HTML_SEO_LEVELS: HtmlQuestLevel[] = [
     hints: ['<link rel="canonical" href="https://kostyl.dev/..." />'],
     check: ({ parsedDoc }) => {
       const href = parsedDoc?.querySelector('link[rel="canonical"]')?.getAttribute('href') || ''
-      return [{ label: '<link rel="canonical"> має абсолютний https:// URL', passed: href.startsWith('https://') }]
+      return [{ label: 'Вказано канонічне посилання з абсолютним HTTPS-адресом', passed: href.startsWith('https://') }]
     },
   },
   {
@@ -83,7 +83,7 @@ export const HTML_SEO_LEVELS: HtmlQuestLevel[] = [
     hints: ['<meta name="robots" content="noindex, nofollow" />'],
     check: ({ parsedDoc }) => {
       const c = (parsedDoc?.querySelector('meta[name="robots"]')?.getAttribute('content') || '').toLowerCase()
-      return [{ label: 'meta robots містить noindex та nofollow', passed: c.includes('noindex') && c.includes('nofollow') }]
+      return [{ label: 'Заборонено індексацію сторінки та перехід за посиланнями', passed: c.includes('noindex') && c.includes('nofollow') }]
     },
   },
   {
@@ -99,8 +99,8 @@ export const HTML_SEO_LEVELS: HtmlQuestLevel[] = [
     solution: `<meta property="og:title" content="Інтерактивні ігри з HTML та CSS" />\n<meta property="og:description" content="Пройдіть 300+ рівнів прямо у браузері на kostyl.dev!" />`,
     hints: ['Зверніть увагу: в Open Graph використовується property="og:title", а не name!'],
     check: ({ parsedDoc }) => [
-      { label: 'Є meta[property="og:title"]', passed: Boolean(parsedDoc?.querySelector('meta[property="og:title"]')?.getAttribute('content')?.trim()) },
-      { label: 'Є meta[property="og:description"]', passed: Boolean(parsedDoc?.querySelector('meta[property="og:description"]')?.getAttribute('content')?.trim()) },
+      { label: 'Задано заголовок превʼю для соцмереж', passed: Boolean(parsedDoc?.querySelector('meta[property="og:title"]')?.getAttribute('content')?.trim()) },
+      { label: 'Задано опис превʼю для соцмереж', passed: Boolean(parsedDoc?.querySelector('meta[property="og:description"]')?.getAttribute('content')?.trim()) },
     ],
   },
   {
@@ -116,8 +116,8 @@ export const HTML_SEO_LEVELS: HtmlQuestLevel[] = [
     solution: `<meta property="og:title" content="Нова лекція" />\n<meta property="og:type" content="article" />\n<meta property="og:image" content="https://kostyl.dev/og.png" />`,
     hints: ['property="og:type" content="article" та property="og:image" content="https://..."'],
     check: ({ parsedDoc }) => [
-      { label: 'Є og:type', passed: Boolean(parsedDoc?.querySelector('meta[property="og:type"]')?.getAttribute('content')?.trim()) },
-      { label: 'Є og:image з https:// URL', passed: (parsedDoc?.querySelector('meta[property="og:image"]')?.getAttribute('content') || '').startsWith('https://') },
+      { label: 'Вказано тип контенту для соцмереж', passed: Boolean(parsedDoc?.querySelector('meta[property="og:type"]')?.getAttribute('content')?.trim()) },
+      { label: 'Додано обкладинку превʼю за HTTPS-посиланням', passed: (parsedDoc?.querySelector('meta[property="og:image"]')?.getAttribute('content') || '').startsWith('https://') },
     ],
   },
   {
@@ -133,7 +133,7 @@ export const HTML_SEO_LEVELS: HtmlQuestLevel[] = [
     solution: `<meta name="twitter:card" content="summary_large_image" />`,
     hints: ['<meta name="twitter:card" content="summary_large_image" />'],
     check: ({ parsedDoc }) => [
-      { label: 'twitter:card="summary_large_image"', passed: parsedDoc?.querySelector('meta[name="twitter:card"]')?.getAttribute('content') === 'summary_large_image' },
+      { label: 'Увімкнено формат великої картки з обкладинкою', passed: parsedDoc?.querySelector('meta[name="twitter:card"]')?.getAttribute('content') === 'summary_large_image' },
     ],
   },
   {
@@ -151,7 +151,7 @@ export const HTML_SEO_LEVELS: HtmlQuestLevel[] = [
     check: ({ parsedDoc }) => {
       const a = parsedDoc?.querySelector('article[itemscope]')
       return [
-        { label: '<article> має itemscope та itemtype="https://schema.org/Article"', passed: Boolean(a && a.getAttribute('itemtype')?.includes('schema.org/Article')) },
+        { label: 'Статтю позначено як обʼєкт Schema.org типу Article', passed: Boolean(a && a.getAttribute('itemtype')?.includes('schema.org/Article')) },
       ]
     },
   },
@@ -168,8 +168,8 @@ export const HTML_SEO_LEVELS: HtmlQuestLevel[] = [
     solution: `<article itemscope itemtype="https://schema.org/Article">\n  <h1 itemprop="headline">Гід по SEO</h1>\n  <span itemprop="author">Олександр</span>\n</article>`,
     hints: ['itemprop="headline" на h1 та itemprop="author" на span.'],
     check: ({ parsedDoc }) => [
-      { label: 'Є itemprop="headline"', passed: Boolean(parsedDoc?.querySelector('[itemprop="headline"]')) },
-      { label: 'Є itemprop="author"', passed: Boolean(parsedDoc?.querySelector('[itemprop="author"]')) },
+      { label: 'Позначено властивість заголовка у мікророзмітці', passed: Boolean(parsedDoc?.querySelector('[itemprop="headline"]')) },
+      { label: 'Позначено властивість автора у мікророзмітці', passed: Boolean(parsedDoc?.querySelector('[itemprop="author"]')) },
     ],
   },
   {
@@ -189,13 +189,13 @@ export const HTML_SEO_LEVELS: HtmlQuestLevel[] = [
       try {
         const j = JSON.parse(txt)
         return [
-          { label: 'Валідний JSON у <script type="application/ld+json">', passed: true },
-          { label: '@context: schema.org, @type: Article та headline', passed: String(j['@context']).includes('schema.org') && j['@type'] === 'Article' && Boolean(j.headline) },
+          { label: 'Блок структурованих даних містить валідний JSON', passed: true },
+          { label: 'Описано статтю Schema.org із заголовком', passed: String(j['@context']).includes('schema.org') && j['@type'] === 'Article' && Boolean(j.headline) },
         ]
       } catch {
         return [
-          { label: 'Валідний JSON у <script type="application/ld+json">', passed: false },
-          { label: '@context: schema.org, @type: Article та headline', passed: false },
+          { label: 'Блок структурованих даних містить валідний JSON', passed: false },
+          { label: 'Описано статтю Schema.org із заголовком', passed: false },
         ]
       }
     },
@@ -216,11 +216,11 @@ export const HTML_SEO_LEVELS: HtmlQuestLevel[] = [
       try {
         const j = JSON.parse(parsedDoc?.querySelector('script[type="application/ld+json"]')?.textContent || '')
         return [
-          { label: '@type: Product із name', passed: j['@type'] === 'Product' && Boolean(j.name) },
-          { label: 'Є offers з price та priceCurrency', passed: Boolean(j.offers?.price && j.offers?.priceCurrency) },
+          { label: 'Описано товар Schema.org із назвою', passed: j['@type'] === 'Product' && Boolean(j.name) },
+          { label: 'Додано пропозицію з ціною та валютою', passed: Boolean(j.offers?.price && j.offers?.priceCurrency) },
         ]
       } catch {
-        return [{ label: 'Валідний JSON-LD Product', passed: false }]
+        return [{ label: 'Блок структурованих даних товару має валідний JSON', passed: false }]
       }
     },
   },
@@ -241,10 +241,10 @@ export const HTML_SEO_LEVELS: HtmlQuestLevel[] = [
         const j = JSON.parse(parsedDoc?.querySelector('script[type="application/ld+json"]')?.textContent || '')
         const q = j.mainEntity?.[0]
         return [
-          { label: '@type: FAQPage з питанням у mainEntity', passed: j['@type'] === 'FAQPage' && q?.['@type'] === 'Question' && Boolean(q?.acceptedAnswer?.text) },
+          { label: 'Описано сторінку FAQ із питанням і відповіддю', passed: j['@type'] === 'FAQPage' && q?.['@type'] === 'Question' && Boolean(q?.acceptedAnswer?.text) },
         ]
       } catch {
-        return [{ label: 'Валідний JSON-LD FAQPage', passed: false }]
+        return [{ label: 'Блок структурованих даних FAQ має валідний JSON', passed: false }]
       }
     },
   },
@@ -267,8 +267,8 @@ export const HTML_SEO_LEVELS: HtmlQuestLevel[] = [
         ldOk = Boolean(j['@type'])
       } catch {}
       return [
-        { label: '<title>, meta description та canonical', passed: Boolean(parsedDoc?.querySelector('title')?.textContent?.trim() && parsedDoc?.querySelector('meta[name="description"]')?.getAttribute('content') && parsedDoc?.querySelector('link[rel="canonical"]')?.getAttribute('href')) },
-        { label: 'Open Graph: og:title та og:image', passed: Boolean(parsedDoc?.querySelector('meta[property="og:title"]')?.getAttribute('content') && parsedDoc?.querySelector('meta[property="og:image"]')?.getAttribute('content')) },
+        { label: 'Додано заголовок, мета-опис і канонічне посилання', passed: Boolean(parsedDoc?.querySelector('title')?.textContent?.trim() && parsedDoc?.querySelector('meta[name="description"]')?.getAttribute('content') && parsedDoc?.querySelector('link[rel="canonical"]')?.getAttribute('href')) },
+        { label: 'Налаштовано заголовок і обкладинку для соцмереж', passed: Boolean(parsedDoc?.querySelector('meta[property="og:title"]')?.getAttribute('content') && parsedDoc?.querySelector('meta[property="og:image"]')?.getAttribute('content')) },
         { label: 'Валідний JSON-LD блок', passed: ldOk },
       ]
     },

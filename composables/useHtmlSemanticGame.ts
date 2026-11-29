@@ -13,8 +13,8 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     solution: `<header>Шапка сайту</header>\n<main>Головний контент</main>\n<footer>© 2026 kostyl.dev</footer>`,
     hints: ['Замініть div.header → header, div.main → main, div.footer → footer.'],
     check: ({ doc }) => [
-      { label: 'Є <header>, <main> та <footer>', passed: Boolean(doc?.querySelector('header') && doc?.querySelector('main') && doc?.querySelector('footer')) },
-      { label: 'Прибрано зайві <div>', passed: !doc?.querySelector('div') },
+      { label: 'Використано семантичні орієнтири шапки, контенту й підвалу', passed: Boolean(doc?.querySelector('header') && doc?.querySelector('main') && doc?.querySelector('footer')) },
+      { label: 'Прибрано нейтральні блокові обгортки', passed: !doc?.querySelector('div') },
     ],
   },
   {
@@ -29,8 +29,8 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     solution: `<nav aria-label="Головна навігація">\n  <a href="/">Головна</a>\n  <a href="/courses">Курси</a>\n</nav>`,
     hints: ['<nav aria-label="Головна навігація">...</nav>'],
     check: ({ doc }) => [
-      { label: 'Є <nav> з атрибутом aria-label', passed: Boolean(doc?.querySelector('nav[aria-label]')) },
-      { label: 'Всередині є посилання <a>', passed: (doc?.querySelectorAll('nav a').length ?? 0) >= 2 },
+      { label: 'Меню оформлено навігацією з доступною назвою', passed: Boolean(doc?.querySelector('nav[aria-label]')) },
+      { label: 'Усередині навігації є щонайменше два посилання', passed: (doc?.querySelectorAll('nav a').length ?? 0) >= 2 },
     ],
   },
   {
@@ -45,8 +45,8 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     solution: `<article>\n  <h1>Новини HTML5</h1>\n  <section>\n    <h2>Семантика</h2>\n    <p>Контент розділу...</p>\n  </section>\n</article>`,
     hints: ['<article><h1>...</h1><section><h2>...</h2><p>...</p></section></article>'],
     check: ({ doc }) => [
-      { label: '<section> вкладено всередину <article>', passed: Boolean(doc?.querySelector('article section')) },
-      { label: 'Прибрано <div>', passed: !doc?.querySelector('div') },
+      { label: 'Тематичний розділ вкладено в самодостатню публікацію', passed: Boolean(doc?.querySelector('article section')) },
+      { label: 'Прибрано нейтральні блокові обгортки', passed: !doc?.querySelector('div') },
     ],
   },
   {
@@ -61,7 +61,7 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     solution: `<main>Основна стаття</main>\n<aside><h3>Схожі матеріали</h3></aside>`,
     hints: ['Замініть div.sidebar на <aside>...</aside>.'],
     check: ({ doc }) => [
-      { label: 'Використано <aside> без <div>', passed: Boolean(doc?.querySelector('aside') && !doc?.querySelector('div')) },
+      { label: 'Бічну панель оформлено семантично без зайвих обгорток', passed: Boolean(doc?.querySelector('aside') && !doc?.querySelector('div')) },
     ],
   },
   {
@@ -78,7 +78,7 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     check: ({ doc }) => {
       const t = doc?.querySelector('time')
       return [
-        { label: 'Є <time> із валідним datetime="YYYY-MM-DD"', passed: /^\d{4}-\d{2}-\d{2}/.test(t?.getAttribute('datetime') || '') },
+        { label: 'Дату оформлено семантично в машиночитаному ISO-форматі', passed: /^\d{4}-\d{2}-\d{2}/.test(t?.getAttribute('datetime') || '') },
       ]
     },
   },
@@ -94,7 +94,7 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     solution: `<address>Автор: <a href="mailto:dev@kostyl.dev">dev@kostyl.dev</a></address>`,
     hints: ['<address>...</address>'],
     check: ({ doc }) => [
-      { label: 'Використано <address> із посиланням всередині', passed: Boolean(doc?.querySelector('address a')) },
+      { label: 'Контакти автора оформлено семантичним блоком із посиланням', passed: Boolean(doc?.querySelector('address a')) },
     ],
   },
   {
@@ -109,7 +109,7 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     solution: `<details>\n  <summary>Що таке семантика?</summary>\n  <p>Це використання тегів відповідно до їхнього змісту.</p>\n</details>`,
     hints: ['<details><summary>Питання</summary><p>Відповідь</p></details>'],
     check: ({ doc }) => [
-      { label: 'Є <details> із <summary> всередині', passed: Boolean(doc?.querySelector('details > summary')?.textContent?.trim()) },
+      { label: 'Створено нативний розкривний блок із заголовком', passed: Boolean(doc?.querySelector('details > summary')?.textContent?.trim()) },
     ],
   },
   {
@@ -124,7 +124,7 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     solution: `<dialog open>\n  <h3>Підтвердження</h3>\n  <p>Зберегти зміни?</p>\n  <button type="button">Ок</button>\n</dialog>`,
     hints: ['<dialog open>...</dialog>'],
     check: ({ doc }) => [
-      { label: 'Є <dialog open> із вмістом', passed: Boolean(doc?.querySelector('dialog[open]')?.textContent?.trim()) },
+      { label: 'Створено відкрите нативне модальне вікно з вмістом', passed: Boolean(doc?.querySelector('dialog[open]')?.textContent?.trim()) },
     ],
   },
   {
@@ -140,7 +140,7 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     hints: ['<progress value="75" max="100">75%</progress>'],
     check: ({ doc }) => {
       const p = doc?.querySelector('progress')
-      return [{ label: '<progress> має value та max', passed: Boolean(p?.getAttribute('value') && p?.getAttribute('max')) }]
+      return [{ label: 'Індикатору прогресу задано поточне й максимальне значення', passed: Boolean(p?.getAttribute('value') && p?.getAttribute('max')) }]
     },
   },
   {
@@ -156,7 +156,7 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     hints: ['<meter value="0.8" min="0" max="1" optimum="0.9">80%</meter>'],
     check: ({ doc }) => {
       const m = doc?.querySelector('meter')
-      return [{ label: '<meter> має value, min та max', passed: Boolean(m?.getAttribute('value') && m?.getAttribute('min') !== null && m?.getAttribute('max')) }]
+      return [{ label: 'Вимірювачу рівня задано межі та поточне значення', passed: Boolean(m?.getAttribute('value') && m?.getAttribute('min') !== null && m?.getAttribute('max')) }]
     },
   },
   {
@@ -171,7 +171,7 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     solution: `<video controls width="320">\n  <source src="demo.mp4" type="video/mp4" />\n  Ваш браузер не підтримує відео.\n</video>`,
     hints: ['<video controls width="320"><source src="demo.mp4" type="video/mp4" /></video>'],
     check: ({ doc }) => [
-      { label: '<video controls> із <source type="video/mp4">', passed: Boolean(doc?.querySelector('video[controls] source[src][type]')) },
+      { label: 'Додано відеоплеєр із керуванням і вказаним джерелом', passed: Boolean(doc?.querySelector('video[controls] source[src][type]')) },
     ],
   },
   {
@@ -186,7 +186,7 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     solution: `<video controls width="300">\n  <source src="lecture.mp4" type="video/mp4" />\n  <track kind="subtitles" src="subs.vtt" srclang="uk" label="Українська" />\n</video>`,
     hints: ['<track kind="subtitles" src="subs.vtt" srclang="uk" label="Українська" />'],
     check: ({ doc }) => [
-      { label: 'Є <track kind="subtitles" srclang="uk">', passed: Boolean(doc?.querySelector('video track[kind="subtitles"][srclang]')) },
+      { label: 'До відео підключено доріжку субтитрів із мовою', passed: Boolean(doc?.querySelector('video track[kind="subtitles"][srclang]')) },
     ],
   },
   {
@@ -201,7 +201,7 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     solution: `<audio controls>\n  <source src="podcast.mp3" type="audio/mpeg" />\n</audio>`,
     hints: ['<audio controls><source src="podcast.mp3" type="audio/mpeg" /></audio>'],
     check: ({ doc }) => [
-      { label: '<audio controls> із <source>', passed: Boolean(doc?.querySelector('audio[controls] source[src]')) },
+      { label: 'Додано аудіоплеєр із керуванням і джерелом файлу', passed: Boolean(doc?.querySelector('audio[controls] source[src]')) },
     ],
   },
   {
@@ -218,7 +218,7 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     check: ({ doc }) => {
       const f = doc?.querySelector('iframe')
       return [
-        { label: '<iframe> має title, loading="lazy" та sandbox', passed: Boolean(f?.getAttribute('title') && f?.getAttribute('loading') === 'lazy' && f?.hasAttribute('sandbox')) },
+        { label: 'Фрейм має опис, ліниве завантаження та пісочницю', passed: Boolean(f?.getAttribute('title') && f?.getAttribute('loading') === 'lazy' && f?.hasAttribute('sandbox')) },
       ]
     },
   },
@@ -234,7 +234,7 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     solution: `<svg viewBox="0 0 100 100" width="80" height="80">\n  <circle cx="50" cy="50" r="40" fill="#059669" />\n</svg>`,
     hints: ['<svg viewBox="0 0 100 100" width="80" height="80"><circle cx="50" cy="50" r="40" fill="#059669" /></svg>'],
     check: ({ doc }) => [
-      { label: 'Є <svg viewBox> із <circle> всередині', passed: Boolean(doc?.querySelector('svg[viewBox] circle')) },
+      { label: 'Створено векторну графіку з координатами та колом', passed: Boolean(doc?.querySelector('svg[viewBox] circle')) },
     ],
   },
   {
@@ -249,8 +249,8 @@ export const HTML_SEMANTIC_LEVELS: HtmlQuestLevel[] = [
     solution: `<header><nav aria-label="Меню"><a href="#">Блог</a></nav></header>\n<main><article><h2>Стаття</h2><time datetime="2026-11-29">29.11.2026</time></article></main>\n<aside>Сайдбар</aside>\n<footer>Футер</footer>`,
     hints: ['Потрібні: header > nav, main > article > time[datetime], aside, footer — і жодного <div>!'],
     check: ({ doc }) => [
-      { label: 'Є <header><nav>, <main><article>, <aside> і <footer>', passed: Boolean(doc?.querySelector('header nav') && doc?.querySelector('main article') && doc?.querySelector('aside') && doc?.querySelector('footer')) },
-      { label: 'Є <time datetime="..."> та жодного <div>', passed: Boolean(doc?.querySelector('time[datetime]') && !doc?.querySelector('div')) },
+      { label: 'Сторінку розмічено повним набором семантичних орієнтирів', passed: Boolean(doc?.querySelector('header nav') && doc?.querySelector('main article') && doc?.querySelector('aside') && doc?.querySelector('footer')) },
+      { label: 'Додано машиночитану дату без нейтральних обгорток', passed: Boolean(doc?.querySelector('time[datetime]') && !doc?.querySelector('div')) },
     ],
   },
 ]
