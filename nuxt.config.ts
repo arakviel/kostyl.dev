@@ -49,6 +49,7 @@ export default defineNuxtConfig({
         '/games/css-box-model',
         '/games/css-sizing',
         '/games/css-typography',
+        '/games/css-colors',
       ],
     },
   },

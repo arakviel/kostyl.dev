@@ -32,6 +32,7 @@ const simViewportWidth = ref(640)
 const simContainerWidth = ref(420)
 const boxXrayEnabled = ref(false)
 const mobileBarVisible = ref(true)
+const simDarkMode = ref(true)
 const liveMetricText = ref('')
 
 const previewIframe = ref<HTMLIFrameElement | null>(null)
@@ -145,6 +146,12 @@ function initIframe() {
 </html>`)
   doc.close()
 
+  if (level.value.control === 'color-scheme') {
+    doc.querySelectorAll('.sim-theme-target').forEach((el) => {
+      el.classList.toggle('dark', simDarkMode.value)
+    })
+  }
+
   nextTick(() => {
     runCheck()
   })
@@ -168,6 +175,12 @@ function updateUserStyleOnly() {
   styleEl.textContent = showSolutionMode.value
     ? buildUserCss(level.value.solution)
     : buildUserCss(currentCode.value)
+
+  if (level.value.control === 'color-scheme') {
+    doc.querySelectorAll('.sim-theme-target').forEach((el) => {
+      el.classList.toggle('dark', simDarkMode.value)
+    })
+  }
 
   runCheck()
 }
@@ -352,7 +365,7 @@ watch(currentCode, () => {
   updateUserStyleOnly()
 })
 
-watch([showSolutionMode, simRootFontSize, simContainerWidth, boxXrayEnabled, mobileBarVisible], () => {
+watch([showSolutionMode, simRootFontSize, simContainerWidth, boxXrayEnabled, mobileBarVisible, simDarkMode], () => {
   updateUserStyleOnly()
 })
 
@@ -752,6 +765,28 @@ onBeforeUnmount(() => {
             >
               {{ mobileBarVisible ? '📱 Адрес-бар: видимий' : '📱 Адрес-бар: прихований' }}
             </button>
+          </div>
+
+          <!-- Control: Light / Dark Theme (ColorQuest) -->
+          <div v-if="level.control === 'color-scheme'" class="tq-sim-control">
+            <div class="tq-seg-group">
+              <button
+                type="button"
+                class="tq-seg-btn"
+                :class="{ active: !simDarkMode }"
+                @click="simDarkMode = false"
+              >
+                ☀️ Світла
+              </button>
+              <button
+                type="button"
+                class="tq-seg-btn"
+                :class="{ active: simDarkMode }"
+                @click="simDarkMode = true"
+              >
+                🌙 Темна
+              </button>
+            </div>
           </div>
 
           <!-- Generic Live Metric if no other control printed it -->
@@ -2048,6 +2083,79 @@ onBeforeUnmount(() => {
 .tq-root[data-theme='sizing'] .tq-frame-shell {
   border: 1px solid #cbd5e1;
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+/* =========================================================================
+   THEME 4: ColorQuest — Chroma Studio / Колористична лабораторія
+   ========================================================================= */
+.tq-root[data-theme='colors'] {
+  background: #140f18;
+  color: #fdf4ff;
+}
+.tq-root[data-theme='colors'] .tq-header,
+.tq-root[data-theme='colors'] .tq-left-footer,
+.tq-root[data-theme='colors'] .tq-editor-bar,
+.tq-root[data-theme='colors'] .tq-checks-box,
+.tq-root[data-theme='colors'] .tq-drawer,
+.tq-root[data-theme='colors'] .tq-switcher-menu,
+.tq-root[data-theme='colors'] .tq-modal {
+  background: #1d1524;
+  border-color: #342642;
+}
+.tq-root[data-theme='colors'] .tq-left {
+  background: #17111d;
+  border-right-color: #342642;
+}
+.tq-root[data-theme='colors'] .tq-title {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 800;
+  color: #fff1f2;
+}
+.tq-root[data-theme='colors'] .tq-task-box {
+  background: #23192c;
+  border-left-color: #ec4899;
+}
+.tq-root[data-theme='colors'] .tq-task-label,
+.tq-root[data-theme='colors'] .tq-level-num {
+  color: #f472b6;
+}
+.tq-root[data-theme='colors'] .tq-badge-cat {
+  background: rgba(236, 72, 153, 0.16);
+  color: #f9a8d4;
+  border-color: rgba(236, 72, 153, 0.35);
+}
+.tq-root[data-theme='colors'] .tq-editor-card,
+.tq-root[data-theme='colors'] .tq-level-card {
+  background: #100b14;
+  border-color: #342642;
+}
+.tq-root[data-theme='colors'] .tq-nav-btn,
+.tq-root[data-theme='colors'] .tq-level-pill,
+.tq-root[data-theme='colors'] .tq-mini-btn {
+  background: #251b2f;
+  border-color: #3e2d4f;
+}
+.tq-root[data-theme='colors'] .tq-right {
+  background-color: #fdf2f8;
+  background-image:
+    radial-gradient(at 15% 15%, rgba(236, 72, 153, 0.14), transparent 50%),
+    radial-gradient(at 85% 85%, rgba(168, 85, 247, 0.14), transparent 50%);
+}
+.tq-root[data-theme='colors'] .tq-stage-toolbar {
+  background: #fff5fa;
+  border-bottom-color: #fbcfe8;
+  color: #831843;
+}
+.tq-root[data-theme='colors'] .tq-mode-switch {
+  background: #fce7f3;
+}
+.tq-root[data-theme='colors'] .tq-mode-btn.active {
+  background: #ec4899;
+  color: #ffffff;
+}
+.tq-root[data-theme='colors'] .tq-frame-shell {
+  border: 1px solid #f9a8d4;
+  box-shadow: 0 18px 44px rgba(236, 72, 153, 0.14);
 }
 </style>
 

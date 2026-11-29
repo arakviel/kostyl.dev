@@ -17,6 +17,7 @@ export type QuestControlType =
   | 'box-xray'
   | 'container-width'
   | 'mobile-bar'
+  | 'color-scheme'
 
 export interface QuestLevel {
   id: number
@@ -116,6 +117,17 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
     lessonRoute: '/html-css/css-typography',
     storageKey: 'kostyl-typoquest-v1',
     accent: '#d97706',
+    totalLevels: 12,
+  },
+  {
+    id: 'colors',
+    mark: '◐',
+    name: 'ColorQuest',
+    subtitle: 'Кольори, градієнти та фони',
+    route: '/games/css-colors',
+    lessonRoute: '/html-css/css-colors-backgrounds',
+    storageKey: 'kostyl-colorquest-v1',
+    accent: '#ec4899',
     totalLevels: 12,
   },
 ]
@@ -223,7 +235,7 @@ export function escapeHtml(str: string): string {
 
 function highlightCssValue(val: string): string {
   const tokenRegex =
-    /('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|(\b(?:var|clamp|calc|min|max|fit-content|minmax|repeat|rgb|rgba|hsl|hsla|url)\b(?=\())|(#[0-9a-fA-F]{3,8}\b)|(--[a-zA-Z0-9_-]+)|(-?\d*\.?\d+(?:rem|em|px|ch|lh|rlh|vw|vh|dvh|svh|lvh|cqw|cqh|cqi|fr|%|deg|s|ms)?\b)|([(),/])/g
+    /('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|(\b(?:var|clamp|calc|min|max|fit-content|minmax|repeat|rgb|rgba|hsl|hsla|oklch|linear-gradient|radial-gradient|conic-gradient|url)\b(?=\())|(#[0-9a-fA-F]{3,8}\b)|(--[a-zA-Z0-9_-]+)|(-?\d*\.?\d+(?:rem|em|px|ch|lh|rlh|vw|vh|dvh|svh|lvh|cqw|cqh|cqi|fr|%|deg|s|ms)?\b)|([(),/])/g
 
   let out = ''
   let lastIdx = 0
