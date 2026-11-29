@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import '~/assets/css/apple-games.css'
 import {
   CSS_QUEST_GAMES,
   createCssInspector,
@@ -8,6 +9,52 @@ import {
   type QuestGameMeta,
   type QuestLevel,
 } from '~/composables/useCssQuestEngine'
+import { useGameSound } from '~/composables/useGameSound'
+import { useGameTheme } from '~/composables/useGameTheme'
+
+const { isMuted, toggleMute, playCriterionTick, playLevelComplete } = useGameSound()
+const { gameTheme, toggleGameTheme } = useGameTheme()
+
+const mainRef = ref<HTMLElement | null>(null)
+const splitPercent = ref(46)
+const isDraggingSplit = ref(false)
+let prevPassedCount = 0
+
+function startSplitDrag(e: PointerEvent) {
+  const container = mainRef.value
+  if (!container) return
+  e.preventDefault()
+  const target = e.currentTarget as HTMLElement | null
+  target?.setPointerCapture?.(e.pointerId)
+  isDraggingSplit.value = true
+
+  const onMove = (ev: PointerEvent) => {
+    const rect = container.getBoundingClientRect()
+    if (rect.width <= 0) return
+    const pct = ((ev.clientX - rect.left) / rect.width) * 100
+    splitPercent.value = Math.max(28, Math.min(68, Math.round(pct * 10) / 10))
+  }
+
+  const onUp = (ev: PointerEvent) => {
+    isDraggingSplit.value = false
+    try {
+      target?.releasePointerCapture?.(ev.pointerId)
+    } catch {
+      /* ignore */
+    }
+    window.removeEventListener('pointermove', onMove)
+    window.removeEventListener('pointerup', onUp)
+    window.removeEventListener('pointercancel', onUp)
+  }
+
+  window.addEventListener('pointermove', onMove)
+  window.addEventListener('pointerup', onUp)
+  window.addEventListener('pointercancel', onUp)
+}
+
+function resetSplit() {
+  splitPercent.value = 46
+}
 
 const props = defineProps<{
   game: QuestGameMeta
@@ -236,17 +283,27 @@ function runCheck() {
 
   criteria.value = results
 
-  if (results.length > 0 && results.every((r) => r.passed)) {
+  const passedCount = results.filter((r) => r.passed).length
+  const nowAllPassed = results.length > 0 && passedCount === results.length
+
+  if (nowAllPassed) {
     if (!completedIds.value.includes(level.value.id)) {
       completedIds.value = [...completedIds.value, level.value.id]
       saveProgress()
       refreshAllGamesProgress()
+      playLevelComplete()
+    } else if (passedCount > prevPassedCount) {
+      playCriterionTick()
     }
+  } else if (passedCount > prevPassedCount) {
+    playCriterionTick()
   }
+  prevPassedCount = passedCount
 }
 
 function goToLevel(index: number) {
   if (index < 0 || index >= props.levels.length) return
+  prevPassedCount = 0
   currentIdx.value = index
   revealedHints.value = 0
   showSolutionMode.value = false
@@ -424,9 +481,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="tq-root" :data-theme="game.id" :style="{ '--tq-accent': game.accent }">
-    <!-- Top Editorial Header -->
-    <header class="tq-header">
+  <div
+    class="tq-root ag-shell"
+    :data-theme="game.id"
+    :data-color-theme="gameTheme"
+    :style="{ '--tq-accent': game.accent, '--ag-tint': game.accent }"
+  >
+    <!-- Top Frosted Glass Header -->
+    <header class="tq-header ag-glass-bar">
       <div class="tq-header-left">
         <NuxtLink :to="game.lessonRoute" class="tq-back-link">
           <span class="tq-arrow">←</span>
@@ -449,7 +511,7 @@ onBeforeUnmount(() => {
 
           <div
             v-if="showGameSwitcher"
-            class="tq-switcher-menu"
+            class="tq-switcher-menu ag-popover"
             @click.stop
           >
             <div class="tq-switcher-head" style="display:flex;justify-content:space-between;align-items:center;">
@@ -512,7 +574,7 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
-      <!-- Progress -->
+      <!-- Progress + Apple Theme/Sound Controls -->
       <div class="tq-header-right">
         <div
           class="tq-progress-wrap"
@@ -523,6 +585,25 @@ onBeforeUnmount(() => {
             <div class="tq-progress-fill" :style="{ width: `${progressPercent}%` }" />
           </div>
         </div>
+        <button
+          type="button"
+          class="ag-icon-btn ag-pressable"
+          :class="{ 'is-active': !isMuted }"
+          :title="isMuted ? 'Увімкнути звук' : 'Вимкнути звук'"
+          :aria-label="isMuted ? 'Увімкнути звук' : 'Вимкнути звук'"
+          @click="toggleMute"
+        >
+          {{ isMuted ? '🔇' : '🔊' }}
+        </button>
+        <button
+          type="button"
+          class="ag-icon-btn ag-pressable"
+          :title="gameTheme === 'dark' ? 'Світла тема' : 'Темна тема'"
+          :aria-label="gameTheme === 'dark' ? 'Світла тема' : 'Темна тема'"
+          @click="toggleGameTheme"
+        >
+          {{ gameTheme === 'dark' ? '☀️' : '🌙' }}
+        </button>
       </div>
     </header>
 
@@ -533,9 +614,9 @@ onBeforeUnmount(() => {
       @click="showGameSwitcher = false"
     />
 
-    <!-- Level Map Dropdown -->
+    <!-- Level Map Popover -->
     <div v-if="showLevelDrawer" class="tq-drawer-backdrop" @click="showLevelDrawer = false">
-      <div class="tq-drawer" @click.stop>
+      <div class="tq-drawer ag-popover ag-popover-center" @click.stop>
         <div class="tq-drawer-head">
           <h3>Карта рівнів — {{ game.name }}</h3>
           <button type="button" class="tq-reset-all" @click="resetAllProgress">
@@ -566,9 +647,9 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- Main Split Workspace -->
-    <main class="tq-main">
-      <!-- LEFT: Dark Editorial Console & CSS Editor -->
-      <section class="tq-left">
+    <main ref="mainRef" class="tq-main" :class="{ 'is-dragging-split': isDraggingSplit }">
+      <!-- LEFT: Console & CSS Editor -->
+      <section class="tq-left" :style="{ width: `${splitPercent}%`, flexBasis: `${splitPercent}%` }">
         <div class="tq-left-scroll">
           <div class="tq-meta-row">
             <span class="tq-badge-cat">{{ level.category }}</span>
@@ -713,9 +794,18 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
-      <!-- RIGHT: Paper Preview Stage -->
+      <!-- 1:1 Pointer Events Split-Pane Divider -->
+      <div
+        class="ag-resizer tq-split-resizer"
+        :class="{ 'is-dragging': isDraggingSplit }"
+        title="Перетягніть для зміни пропорції (подвійний клік — скинути)"
+        @pointerdown="startSplitDrag"
+        @dblclick="resetSplit"
+      />
+
+      <!-- RIGHT: Preview Stage -->
       <section class="tq-right">
-        <div class="tq-stage-toolbar">
+        <div class="tq-stage-toolbar ag-glass-bar">
           <div class="tq-mode-switch">
             <button
               type="button"
@@ -908,6 +998,7 @@ onBeforeUnmount(() => {
               <iframe
                 ref="previewIframe"
                 class="tq-iframe"
+                :class="{ 'tq-iframe-dragging': isDraggingSplit }"
                 :title="`Прев'ю ${game.name}`"
                 sandbox="allow-same-origin allow-scripts"
               />
@@ -2721,6 +2812,376 @@ onBeforeUnmount(() => {
 .tq-root[data-theme='forms'] .tq-mode-btn.active { background: #eab308; color: #0f172a; }
 .tq-root[data-theme='forms'] .tq-frame-shell {
   border: 2px solid #0f172a;
+}
+
+/* ==========================================================================
+   APPLE DESIGN UNIFIED OVERRIDE (Light + Dark + Subtle Game Tint)
+   ========================================================================== */
+.tq-root.ag-shell {
+  background: var(--ag-bg) !important;
+  color: var(--ag-text) !important;
+  font-family: var(--ag-font-sans) !important;
+}
+
+.tq-root.ag-shell .tq-header {
+  background: var(--ag-chrome) !important;
+  border-bottom: 1px solid var(--ag-border) !important;
+  color: var(--ag-text) !important;
+  height: 54px;
+  padding: 0 16px;
+}
+
+.tq-root.ag-shell .tq-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tq-root.ag-shell .tq-back-link,
+.tq-root.ag-shell .tq-brand-btn,
+.tq-root.ag-shell .tq-level-pill,
+.tq-root.ag-shell .tq-nav-btn,
+.tq-root.ag-shell .tq-mini-btn,
+.tq-root.ag-shell .tq-mode-btn,
+.tq-root.ag-shell .tq-seg-btn {
+  transition: transform 110ms ease-out, background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 150ms ease;
+}
+
+.tq-root.ag-shell .tq-back-link:active,
+.tq-root.ag-shell .tq-brand-btn:active,
+.tq-root.ag-shell .tq-level-pill:active,
+.tq-root.ag-shell .tq-nav-btn:active:not(:disabled),
+.tq-root.ag-shell .tq-mini-btn:active,
+.tq-root.ag-shell .tq-mode-btn:active,
+.tq-root.ag-shell .tq-seg-btn:active,
+.tq-root.ag-shell .tq-next-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.tq-root.ag-shell .tq-back-link {
+  color: var(--ag-text-2) !important;
+  background: transparent;
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-weight: 500;
+}
+
+.tq-root.ag-shell .tq-back-link:hover {
+  color: var(--ag-text) !important;
+  background: var(--ag-surface-2) !important;
+}
+
+.tq-root.ag-shell .tq-divider {
+  background: var(--ag-border) !important;
+}
+
+.tq-root.ag-shell .tq-brand-btn {
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 10px !important;
+  color: var(--ag-text) !important;
+  box-shadow: var(--ag-shadow-sm);
+}
+
+.tq-root.ag-shell .tq-brand-btn:hover {
+  border-color: var(--ag-border-strong) !important;
+}
+
+.tq-root.ag-shell .tq-brand-mark {
+  background: var(--ag-tint) !important;
+  color: #ffffff !important;
+  border-radius: 7px !important;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--ag-tint) 35%, transparent);
+}
+
+.tq-root.ag-shell .tq-brand-sub {
+  color: var(--ag-text-3) !important;
+}
+
+.tq-root.ag-shell .tq-nav-btn,
+.tq-root.ag-shell .tq-level-pill {
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-border) !important;
+  color: var(--ag-text) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--ag-shadow-sm);
+}
+
+.tq-root.ag-shell .tq-level-num {
+  color: var(--ag-tint) !important;
+  font-weight: 700;
+}
+
+.tq-root.ag-shell .tq-progress-text {
+  color: var(--ag-text-2) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.tq-root.ag-shell .tq-progress-bar {
+  background: var(--ag-border) !important;
+  border-radius: 999px;
+}
+
+.tq-root.ag-shell .tq-progress-fill {
+  background: var(--ag-tint) !important;
+  transition: width 320ms var(--ag-spring);
+}
+
+/* Popovers (Game Switcher & Level Drawer) */
+.tq-root.ag-shell .tq-switcher-menu,
+.tq-root.ag-shell .tq-drawer,
+.tq-root.ag-shell .tq-modal {
+  background: var(--ag-popover) !important;
+  border: 1px solid var(--ag-border) !important;
+  color: var(--ag-text) !important;
+  box-shadow: var(--ag-shadow-popover) !important;
+  border-radius: 16px !important;
+}
+
+.tq-root.ag-shell .tq-switcher-head {
+  border-bottom: 1px solid var(--ag-border) !important;
+  color: var(--ag-text-2) !important;
+}
+
+.tq-root.ag-shell .tq-switcher-item {
+  color: var(--ag-text) !important;
+  border-radius: 10px !important;
+}
+
+.tq-root.ag-shell .tq-switcher-item:hover {
+  background: color-mix(in srgb, var(--ag-tint) 9%, transparent) !important;
+}
+
+.tq-root.ag-shell .tq-switcher-item.active {
+  background: color-mix(in srgb, var(--ag-tint) 14%, transparent) !important;
+}
+
+.tq-root.ag-shell .tq-sw-sub,
+.tq-root.ag-shell .tq-sw-prog {
+  color: var(--ag-text-3) !important;
+}
+
+.tq-root.ag-shell .tq-level-card {
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 12px !important;
+  color: var(--ag-text) !important;
+  box-shadow: var(--ag-shadow-sm);
+}
+
+.tq-root.ag-shell .tq-level-card.active {
+  border-color: var(--ag-tint) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ag-tint) 24%, transparent) !important;
+}
+
+.tq-root.ag-shell .tq-level-card.done {
+  border-color: color-mix(in srgb, var(--ag-success) 45%, var(--ag-border)) !important;
+}
+
+.tq-root.ag-shell .tq-lc-cat {
+  color: var(--ag-text-3) !important;
+}
+
+/* Split Workspace */
+.tq-root.ag-shell .tq-main {
+  display: flex !important;
+  flex-direction: row !important;
+}
+
+.tq-root.ag-shell .tq-left {
+  background: var(--ag-surface) !important;
+  border-right: 1px solid var(--ag-border) !important;
+  color: var(--ag-text) !important;
+  flex-shrink: 0;
+  min-width: 320px;
+}
+
+.tq-root.ag-shell .tq-right {
+  flex: 1 1 0% !important;
+  min-width: 300px;
+  background:
+    radial-gradient(620px circle at 16% 0%, color-mix(in srgb, var(--ag-tint) 11%, transparent), transparent 65%),
+    var(--ag-bg) !important;
+  background-image:
+    radial-gradient(620px circle at 16% 0%, color-mix(in srgb, var(--ag-tint) 11%, transparent), transparent 65%) !important;
+}
+
+.tq-root.ag-shell .tq-title {
+  color: var(--ag-text) !important;
+  font-family: var(--ag-font-sans) !important;
+  font-size: 1.4rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.18 !important;
+  font-optical-sizing: auto;
+}
+
+.tq-root.ag-shell .tq-story {
+  color: var(--ag-text-2) !important;
+  line-height: 1.55 !important;
+}
+
+.tq-root.ag-shell .tq-badge-cat {
+  background: color-mix(in srgb, var(--ag-tint) 12%, transparent) !important;
+  color: var(--ag-tint) !important;
+  border: 1px solid color-mix(in srgb, var(--ag-tint) 28%, transparent) !important;
+  border-radius: 999px !important;
+  letter-spacing: 0.03em;
+}
+
+.tq-root.ag-shell .tq-badge-diff {
+  background: var(--ag-surface-2) !important;
+  color: var(--ag-text-2) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 999px !important;
+}
+
+.tq-root.ag-shell .tq-badge-done {
+  background: var(--ag-success-bg) !important;
+  color: var(--ag-success-fg) !important;
+  border: 1px solid color-mix(in srgb, var(--ag-success) 35%, transparent) !important;
+  border-radius: 999px !important;
+}
+
+.tq-root.ag-shell .tq-task-box {
+  background: color-mix(in srgb, var(--ag-tint) 6%, var(--ag-surface-2)) !important;
+  border: 1px solid color-mix(in srgb, var(--ag-tint) 18%, var(--ag-border)) !important;
+  border-left: 3px solid var(--ag-tint) !important;
+  border-radius: 12px !important;
+  color: var(--ag-text) !important;
+}
+
+.tq-root.ag-shell .tq-task-label {
+  color: var(--ag-tint) !important;
+  letter-spacing: 0.06em;
+}
+
+.tq-root.ag-shell .tq-task-text {
+  color: var(--ag-text) !important;
+}
+
+/* Editor Card (always crisp Xcode-dark code surface for syntax legibility) */
+.tq-root.ag-shell .tq-editor-card,
+.tq-root.ag-shell .tq-html-peek {
+  background: var(--ag-code-bg) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--ag-shadow-sm);
+  overflow: hidden;
+}
+
+.tq-root.ag-shell .tq-editor-bar,
+.tq-root.ag-shell .tq-html-peek-bar {
+  background: var(--ag-code-header) !important;
+  border-bottom: 1px solid var(--ag-code-border) !important;
+}
+
+.tq-root.ag-shell .tq-mini-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #e5e5ea !important;
+  border-radius: 8px !important;
+}
+
+.tq-root.ag-shell .tq-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Criteria Checklist */
+.tq-root.ag-shell .tq-criteria-box {
+  background: var(--ag-surface-2) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 14px !important;
+}
+
+.tq-root.ag-shell .tq-criteria-head {
+  color: var(--ag-text-2) !important;
+}
+
+.tq-root.ag-shell .tq-criterion {
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 10px !important;
+  color: var(--ag-text-2) !important;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.tq-root.ag-shell .tq-criterion.passed {
+  background: var(--ag-success-bg) !important;
+  border-color: color-mix(in srgb, var(--ag-success) 38%, transparent) !important;
+  color: var(--ag-text) !important;
+}
+
+.tq-root.ag-shell .tq-left-footer {
+  background: var(--ag-chrome) !important;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-top: 1px solid var(--ag-border) !important;
+}
+
+.tq-root.ag-shell .tq-next-btn {
+  border-radius: 11px !important;
+  font-weight: 600 !important;
+}
+
+.tq-root.ag-shell .tq-next-btn.ready {
+  background: var(--ag-tint) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--ag-tint) 38%, transparent) !important;
+}
+
+/* Preview Stage & Toolbar */
+.tq-root.ag-shell .tq-stage-toolbar {
+  background: var(--ag-chrome) !important;
+  border-bottom: 1px solid var(--ag-border) !important;
+  color: var(--ag-text) !important;
+}
+
+.tq-root.ag-shell .tq-mode-switch,
+.tq-root.ag-shell .tq-seg-group {
+  background: var(--ag-surface-2) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 10px !important;
+  padding: 3px !important;
+}
+
+.tq-root.ag-shell .tq-mode-btn,
+.tq-root.ag-shell .tq-seg-btn {
+  color: var(--ag-text-2) !important;
+  border-radius: 7px !important;
+}
+
+.tq-root.ag-shell .tq-mode-btn.active,
+.tq-root.ag-shell .tq-seg-btn.active {
+  background: var(--ag-surface) !important;
+  color: var(--ag-text) !important;
+  box-shadow: var(--ag-shadow-sm) !important;
+}
+
+.tq-root.ag-shell .tq-frame-shell {
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--ag-shadow-md) !important;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.tq-root.ag-shell .tq-iframe-dragging {
+  pointer-events: none;
+}
+
+@media (max-width: 960px) {
+  .tq-root.ag-shell .tq-main {
+    flex-direction: column !important;
+  }
+  .tq-root.ag-shell .tq-left {
+    width: 100% !important;
+    flex-basis: auto !important;
+    min-width: 0;
+  }
+  .tq-root.ag-shell .tq-split-resizer {
+    display: none !important;
+  }
 }
 </style>
 

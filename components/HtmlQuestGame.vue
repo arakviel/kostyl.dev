@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import '~/assets/css/apple-games.css'
 import { CSS_QUEST_GAMES, type CheckCriterion, type QuestGameMeta } from '~/composables/useCssQuestEngine'
 import {
   HTML_QUEST_GAMES,
@@ -10,6 +11,52 @@ import {
   highlightHtml,
   type HtmlQuestLevel,
 } from '~/composables/useHtmlQuestEngine'
+import { useGameSound } from '~/composables/useGameSound'
+import { useGameTheme } from '~/composables/useGameTheme'
+
+const { isMuted, toggleMute, playCriterionTick, playLevelComplete } = useGameSound()
+const { gameTheme, toggleGameTheme } = useGameTheme()
+
+const mainRef = ref<HTMLElement | null>(null)
+const splitPercent = ref(46)
+const isDraggingSplit = ref(false)
+let prevPassedCount = 0
+
+function startSplitDrag(e: PointerEvent) {
+  const container = mainRef.value
+  if (!container) return
+  e.preventDefault()
+  const target = e.currentTarget as HTMLElement | null
+  target?.setPointerCapture?.(e.pointerId)
+  isDraggingSplit.value = true
+
+  const onMove = (ev: PointerEvent) => {
+    const rect = container.getBoundingClientRect()
+    if (rect.width <= 0) return
+    const pct = ((ev.clientX - rect.left) / rect.width) * 100
+    splitPercent.value = Math.max(28, Math.min(68, Math.round(pct * 10) / 10))
+  }
+
+  const onUp = (ev: PointerEvent) => {
+    isDraggingSplit.value = false
+    try {
+      target?.releasePointerCapture?.(ev.pointerId)
+    } catch {
+      /* ignore */
+    }
+    window.removeEventListener('pointermove', onMove)
+    window.removeEventListener('pointerup', onUp)
+    window.removeEventListener('pointercancel', onUp)
+  }
+
+  window.addEventListener('pointermove', onMove)
+  window.addEventListener('pointerup', onUp)
+  window.addEventListener('pointercancel', onUp)
+}
+
+function resetSplit() {
+  splitPercent.value = 46
+}
 
 const props = defineProps<{
   game: QuestGameMeta
@@ -112,17 +159,27 @@ function runCheck() {
   })
   criteria.value = results
 
-  if (results.length > 0 && results.every((r) => r.passed)) {
+  const passedCount = results.filter((r) => r.passed).length
+  const nowAllPassed = results.length > 0 && passedCount === results.length
+
+  if (nowAllPassed) {
     if (!completedIds.value.includes(level.value.id)) {
       completedIds.value = [...completedIds.value, level.value.id]
       saveProgress()
       refreshAllGamesProgress()
+      playLevelComplete()
+    } else if (passedCount > prevPassedCount) {
+      playCriterionTick()
     }
+  } else if (passedCount > prevPassedCount) {
+    playCriterionTick()
   }
+  prevPassedCount = passedCount
 }
 
 function goToLevel(index: number) {
   if (index < 0 || index >= props.levels.length) return
+  prevPassedCount = 0
   currentIdx.value = index
   revealedHints.value = 0
   showSolutionMode.value = false
@@ -257,8 +314,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="hq-root" :data-theme="game.id" :style="{ '--hq-accent': game.accent }">
-    <header class="hq-header">
+  <div
+    class="hq-root ag-shell"
+    :data-theme="game.id"
+    :data-color-theme="gameTheme"
+    :style="{ '--hq-accent': game.accent, '--ag-tint': game.accent }"
+  >
+    <header class="hq-header ag-glass-bar">
       <div class="hq-header-left">
         <NuxtLink :to="game.lessonRoute" class="hq-back-link">← До лекції</NuxtLink>
         <div class="hq-divider" />
@@ -274,7 +336,7 @@ onBeforeUnmount(() => {
             <span class="hq-chevron">▾</span>
           </button>
 
-          <div v-if="showGameSwitcher" class="hq-switcher-menu" @click.stop>
+          <div v-if="showGameSwitcher" class="hq-switcher-menu ag-popover" @click.stop>
             <div class="hq-sw-top">
               <span>HTML-ігри</span>
               <NuxtLink to="/games" class="hq-all-link" @click="showGameSwitcher = false">
@@ -319,13 +381,32 @@ onBeforeUnmount(() => {
             <div class="hq-progress-fill" :style="{ width: `${progressPercent}%` }" />
           </div>
         </div>
+        <button
+          type="button"
+          class="ag-icon-btn ag-pressable"
+          :class="{ 'is-active': !isMuted }"
+          :title="isMuted ? 'Увімкнути звук' : 'Вимкнути звук'"
+          :aria-label="isMuted ? 'Увімкнути звук' : 'Вимкнути звук'"
+          @click="toggleMute"
+        >
+          {{ isMuted ? '🔇' : '🔊' }}
+        </button>
+        <button
+          type="button"
+          class="ag-icon-btn ag-pressable"
+          :title="gameTheme === 'dark' ? 'Світла тема' : 'Темна тема'"
+          :aria-label="gameTheme === 'dark' ? 'Світла тема' : 'Темна тема'"
+          @click="toggleGameTheme"
+        >
+          {{ gameTheme === 'dark' ? '☀️' : '🌙' }}
+        </button>
       </div>
     </header>
 
     <div v-if="showGameSwitcher" class="hq-click-away" @click="showGameSwitcher = false" />
 
     <div v-if="showLevelDrawer" class="hq-drawer-backdrop" @click="showLevelDrawer = false">
-      <div class="hq-drawer" @click.stop>
+      <div class="hq-drawer ag-popover ag-popover-center" @click.stop>
         <div class="hq-drawer-head">
           <h3>Карта рівнів — {{ game.name }}</h3>
           <button type="button" class="hq-reset-all" @click="resetAllProgress">Скинути прогрес</button>
@@ -350,8 +431,8 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <main class="hq-main">
-      <section class="hq-left">
+    <main ref="mainRef" class="hq-main" :class="{ 'is-dragging-split': isDraggingSplit }">
+      <section class="hq-left" :style="{ width: `${splitPercent}%`, flexBasis: `${splitPercent}%` }">
         <div class="hq-left-scroll">
           <div class="hq-meta-row">
             <span class="hq-badge-cat">{{ level.category }}</span>
@@ -447,8 +528,16 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
+      <div
+        class="ag-resizer hq-split-resizer"
+        :class="{ 'is-dragging': isDraggingSplit }"
+        title="Перетягніть для зміни пропорції (подвійний клік — скинути)"
+        @pointerdown="startSplitDrag"
+        @dblclick="resetSplit"
+      />
+
       <section class="hq-right">
-        <div class="hq-stage-toolbar">
+        <div class="hq-stage-toolbar ag-glass-bar">
           <div class="hq-mode-switch">
             <button type="button" class="hq-mode-btn" :class="{ active: !showSolutionMode }" @click="showSolutionMode = false">
               Ваш результат
@@ -477,6 +566,7 @@ onBeforeUnmount(() => {
             <iframe
               ref="previewIframe"
               class="hq-iframe"
+              :class="{ 'hq-iframe-dragging': isDraggingSplit }"
               :title="`Прев'ю ${game.name}`"
               sandbox="allow-same-origin allow-forms"
             />
@@ -691,6 +781,294 @@ onBeforeUnmount(() => {
 .hq-root[data-theme='semantic'] .hq-frame-shell { border-color: #6ee7b7; }
 .hq-root[data-theme='seo'] .hq-right { background-color: #fef9ec; }
 .hq-root[data-theme='seo'] .hq-frame-shell { border-color: #fcd34d; }
+
+/* ==========================================================================
+   APPLE DESIGN UNIFIED OVERRIDE (Light + Dark + Subtle Game Tint)
+   ========================================================================== */
+.hq-root.ag-shell {
+  background: var(--ag-bg) !important;
+  color: var(--ag-text) !important;
+  font-family: var(--ag-font-sans) !important;
+}
+
+.hq-root.ag-shell .hq-header {
+  background: var(--ag-chrome) !important;
+  border-bottom: 1px solid var(--ag-border) !important;
+  color: var(--ag-text) !important;
+  height: 54px;
+  padding: 0 16px;
+}
+
+.hq-root.ag-shell .hq-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hq-root.ag-shell .hq-back-link,
+.hq-root.ag-shell .hq-brand-btn,
+.hq-root.ag-shell .hq-level-pill,
+.hq-root.ag-shell .hq-nav-btn,
+.hq-root.ag-shell .hq-mini-btn,
+.hq-root.ag-shell .hq-mode-btn,
+.hq-root.ag-shell .hq-dom-btn,
+.hq-root.ag-shell .hq-next-btn {
+  transition: transform 110ms ease-out, background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 150ms ease;
+}
+
+.hq-root.ag-shell .hq-back-link:active,
+.hq-root.ag-shell .hq-brand-btn:active,
+.hq-root.ag-shell .hq-level-pill:active,
+.hq-root.ag-shell .hq-nav-btn:active:not(:disabled),
+.hq-root.ag-shell .hq-mini-btn:active,
+.hq-root.ag-shell .hq-mode-btn:active,
+.hq-root.ag-shell .hq-dom-btn:active,
+.hq-root.ag-shell .hq-next-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.hq-root.ag-shell .hq-back-link {
+  color: var(--ag-text-2) !important;
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-weight: 500;
+}
+
+.hq-root.ag-shell .hq-back-link:hover {
+  color: var(--ag-text) !important;
+  background: var(--ag-surface-2) !important;
+}
+
+.hq-root.ag-shell .hq-divider { background: var(--ag-border) !important; }
+
+.hq-root.ag-shell .hq-brand-btn,
+.hq-root.ag-shell .hq-nav-btn,
+.hq-root.ag-shell .hq-level-pill {
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-border) !important;
+  color: var(--ag-text) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--ag-shadow-sm);
+}
+
+.hq-root.ag-shell .hq-brand-mark {
+  background: var(--ag-tint) !important;
+  color: #ffffff !important;
+  border-radius: 7px !important;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--ag-tint) 35%, transparent);
+}
+
+.hq-root.ag-shell .hq-brand-sub,
+.hq-root.ag-shell .hq-sw-sub,
+.hq-root.ag-shell .hq-sw-prog,
+.hq-root.ag-shell .hq-lc-cat {
+  color: var(--ag-text-3) !important;
+}
+
+.hq-root.ag-shell .hq-level-num {
+  color: var(--ag-tint) !important;
+  font-weight: 700;
+}
+
+.hq-root.ag-shell .hq-progress-text {
+  color: var(--ag-text-2) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.hq-root.ag-shell .hq-progress-bar { background: var(--ag-border) !important; }
+.hq-root.ag-shell .hq-progress-fill { background: var(--ag-tint) !important; transition: width 320ms var(--ag-spring); }
+
+.hq-root.ag-shell .hq-switcher-menu,
+.hq-root.ag-shell .hq-drawer,
+.hq-root.ag-shell .hq-modal {
+  background: var(--ag-popover) !important;
+  border: 1px solid var(--ag-border) !important;
+  color: var(--ag-text) !important;
+  box-shadow: var(--ag-shadow-popover) !important;
+  border-radius: 16px !important;
+}
+
+.hq-root.ag-shell .hq-sw-top {
+  border-bottom: 1px solid var(--ag-border) !important;
+  color: var(--ag-text-2) !important;
+}
+
+.hq-root.ag-shell .hq-sw-item { color: var(--ag-text) !important; border-radius: 10px !important; }
+.hq-root.ag-shell .hq-sw-item:hover { background: color-mix(in srgb, var(--ag-tint) 9%, transparent) !important; }
+.hq-root.ag-shell .hq-sw-item.active { background: color-mix(in srgb, var(--ag-tint) 14%, transparent) !important; }
+
+.hq-root.ag-shell .hq-level-card {
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 12px !important;
+  color: var(--ag-text) !important;
+  box-shadow: var(--ag-shadow-sm);
+}
+
+.hq-root.ag-shell .hq-level-card.active {
+  border-color: var(--ag-tint) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ag-tint) 24%, transparent) !important;
+}
+
+.hq-root.ag-shell .hq-main {
+  display: flex !important;
+  flex-direction: row !important;
+}
+
+.hq-root.ag-shell .hq-left {
+  background: var(--ag-surface) !important;
+  border-right: 1px solid var(--ag-border) !important;
+  color: var(--ag-text) !important;
+  flex-shrink: 0;
+  min-width: 320px;
+}
+
+.hq-root.ag-shell .hq-right {
+  flex: 1 1 0% !important;
+  min-width: 300px;
+  background:
+    radial-gradient(620px circle at 16% 0%, color-mix(in srgb, var(--ag-tint) 11%, transparent), transparent 65%),
+    var(--ag-bg) !important;
+}
+
+.hq-root.ag-shell .hq-title {
+  color: var(--ag-text) !important;
+  font-family: var(--ag-font-sans) !important;
+  font-size: 1.4rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.18 !important;
+}
+
+.hq-root.ag-shell .hq-story { color: var(--ag-text-2) !important; }
+
+.hq-root.ag-shell .hq-badge-cat {
+  background: color-mix(in srgb, var(--ag-tint) 12%, transparent) !important;
+  color: var(--ag-tint) !important;
+  border: 1px solid color-mix(in srgb, var(--ag-tint) 28%, transparent) !important;
+  border-radius: 999px !important;
+}
+
+.hq-root.ag-shell .hq-badge-diff {
+  background: var(--ag-surface-2) !important;
+  color: var(--ag-text-2) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 999px !important;
+}
+
+.hq-root.ag-shell .hq-badge-done {
+  background: var(--ag-success-bg) !important;
+  color: var(--ag-success-fg) !important;
+  border: 1px solid color-mix(in srgb, var(--ag-success) 35%, transparent) !important;
+  border-radius: 999px !important;
+}
+
+.hq-root.ag-shell .hq-task-box {
+  background: color-mix(in srgb, var(--ag-tint) 6%, var(--ag-surface-2)) !important;
+  border: 1px solid color-mix(in srgb, var(--ag-tint) 18%, var(--ag-border)) !important;
+  border-left: 3px solid var(--ag-tint) !important;
+  border-radius: 12px !important;
+  color: var(--ag-text) !important;
+}
+
+.hq-root.ag-shell .hq-task-label { color: var(--ag-tint) !important; }
+.hq-root.ag-shell .hq-task-text { color: var(--ag-text) !important; }
+
+.hq-root.ag-shell .hq-editor-card {
+  background: var(--ag-code-bg) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--ag-shadow-sm);
+}
+
+.hq-root.ag-shell .hq-editor-bar {
+  background: var(--ag-code-header) !important;
+  border-bottom: 1px solid var(--ag-code-border) !important;
+}
+
+.hq-root.ag-shell .hq-checks-box {
+  background: var(--ag-surface-2) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 14px !important;
+}
+
+.hq-root.ag-shell .hq-checks-head { color: var(--ag-text-2) !important; }
+
+.hq-root.ag-shell .hq-checks-list li {
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 10px !important;
+  color: var(--ag-text-2) !important;
+}
+
+.hq-root.ag-shell .hq-checks-list li.passed {
+  background: var(--ag-success-bg) !important;
+  border-color: color-mix(in srgb, var(--ag-success) 38%, transparent) !important;
+  color: var(--ag-text) !important;
+}
+
+.hq-root.ag-shell .hq-left-footer {
+  background: var(--ag-chrome) !important;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-top: 1px solid var(--ag-border) !important;
+}
+
+.hq-root.ag-shell .hq-next-btn { border-radius: 11px !important; font-weight: 600 !important; }
+.hq-root.ag-shell .hq-next-btn.ready {
+  background: var(--ag-tint) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--ag-tint) 38%, transparent) !important;
+}
+
+.hq-root.ag-shell .hq-stage-toolbar {
+  background: var(--ag-chrome) !important;
+  border-bottom: 1px solid var(--ag-border) !important;
+  color: var(--ag-text) !important;
+}
+
+.hq-root.ag-shell .hq-mode-switch {
+  background: var(--ag-surface-2) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 10px !important;
+  padding: 3px !important;
+}
+
+.hq-root.ag-shell .hq-mode-btn { color: var(--ag-text-2) !important; border-radius: 7px !important; }
+.hq-root.ag-shell .hq-mode-btn.active {
+  background: var(--ag-surface) !important;
+  color: var(--ag-text) !important;
+  box-shadow: var(--ag-shadow-sm) !important;
+}
+
+.hq-root.ag-shell .hq-dom-btn {
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-border) !important;
+  color: var(--ag-text-2) !important;
+  border-radius: 9px !important;
+}
+
+.hq-root.ag-shell .hq-dom-btn.active {
+  border-color: var(--ag-tint) !important;
+  color: var(--ag-tint) !important;
+  background: color-mix(in srgb, var(--ag-tint) 10%, var(--ag-surface)) !important;
+}
+
+.hq-root.ag-shell .hq-frame-shell {
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--ag-shadow-md) !important;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.hq-root.ag-shell .hq-iframe-dragging { pointer-events: none; }
+
+@media (max-width: 960px) {
+  .hq-root.ag-shell .hq-main { flex-direction: column !important; }
+  .hq-root.ag-shell .hq-left { width: 100% !important; flex-basis: auto !important; min-width: 0; }
+  .hq-root.ag-shell .hq-split-resizer { display: none !important; }
+}
 </style>
 
 <style>

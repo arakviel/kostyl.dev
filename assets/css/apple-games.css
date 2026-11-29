@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Apple Design System for kostyl.dev Interactive Games
+   Inspired by macOS / Safari / Swift Playgrounds Fluid Interfaces
+   ========================================================================== */
+
+.ag-shell {
+  --ag-tint: #007aff;
+  --ag-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  --ag-font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Light Mode (macOS Sonoma / Sequoia studio surface + subtle game tint) */
+  --ag-bg: color-mix(in srgb, var(--ag-tint) 3.5%, #f5f5f7);
+  --ag-surface: #ffffff;
+  --ag-surface-2: color-mix(in srgb, var(--ag-tint) 3%, #f2f2f7);
+  --ag-chrome: rgba(255, 255, 255, 0.72);
+  --ag-popover: rgba(255, 255, 255, 0.84);
+  --ag-border: rgba(15, 23, 42, 0.09);
+  --ag-border-strong: rgba(15, 23, 42, 0.16);
+  --ag-top-highlight: rgba(255, 255, 255, 0.75);
+  --ag-text: #1d1d1f;
+  --ag-text-2: #515154;
+  --ag-text-3: #86868b;
+  --ag-code-bg: #1c1c1e;
+  --ag-code-header: #242426;
+  --ag-code-border: rgba(255, 255, 255, 0.08);
+  --ag-code-text: #f5f5f7;
+  --ag-success: #28cd41;
+  --ag-success-fg: #1b7f2c;
+  --ag-success-bg: rgba(40, 205, 65, 0.12);
+  --ag-warning: #ff9f0a;
+  --ag-warning-bg: rgba(255, 159, 10, 0.13);
+  --ag-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --ag-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.07), 0 12px 32px rgba(0, 0, 0, 0.06);
+  --ag-shadow-popover: 0 12px 36px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06), inset 0 1px 0 var(--ag-top-highlight);
+  --ag-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: var(--ag-font-sans);
+  color: var(--ag-text);
+  background: var(--ag-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+.ag-shell[data-color-theme='dark'] {
+  /* Dark Mode (macOS / Xcode Pro dark + subtle ambient game tint) */
+  --ag-bg: color-mix(in srgb, var(--ag-tint) 6%, #141416);
+  --ag-surface: #1c1c1e;
+  --ag-surface-2: #242426;
+  --ag-chrome: rgba(28, 28, 30, 0.76);
+  --ag-popover: rgba(36, 36, 38, 0.86);
+  --ag-border: rgba(255, 255, 255, 0.09);
+  --ag-border-strong: rgba(255, 255, 255, 0.17);
+  --ag-top-highlight: rgba(255, 255, 255, 0.1);
+  --ag-text: #f5f5f7;
+  --ag-text-2: #a1a1a6;
+  --ag-text-3: #6e6e73;
+  --ag-code-bg: #141416;
+  --ag-code-header: #1c1c1e;
+  --ag-code-border: rgba(255, 255, 255, 0.08);
+  --ag-code-text: #f5f5f7;
+  --ag-success: #30d158;
+  --ag-success-fg: #30d158;
+  --ag-success-bg: rgba(48, 209, 88, 0.14);
+  --ag-warning: #ff9f0a;
+  --ag-warning-bg: rgba(255, 159, 10, 0.16);
+  --ag-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--ag-top-highlight);
+  --ag-shadow-md: 0 8px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 var(--ag-top-highlight);
+  --ag-shadow-popover: 0 18px 48px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Instant pointer-down physical press feedback (apple-design §1) */
+.ag-pressable {
+  transition: transform 120ms ease-out, background-color 140ms ease, border-color 140ms ease, box-shadow 160ms ease, color 140ms ease;
+}
+
+.ag-pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Frosted-glass translucent bar (apple-design §12) */
+.ag-glass-bar {
+  background: var(--ag-chrome);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--ag-border);
+  box-shadow: inset 0 1px 0 var(--ag-top-highlight);
+}
+
+/* Anchored Popover Materialization (apple-design §7 & §12) */
+.ag-popover {
+  background: var(--ag-popover);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid var(--ag-border);
+  box-shadow: var(--ag-shadow-popover);
+  border-radius: 14px;
+  transform-origin: top left;
+  animation: ag-popover-in 210ms var(--ag-spring) both;
+}
+
+.ag-popover-center {
+  transform-origin: top center;
+}
+
+@keyframes ag-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* 1:1 Pointer Events Split-Pane Divider (apple-design §2) */
+.ag-resizer {
+  position: relative;
+  width: 12px;
+  margin: 0 -6px;
+  z-index: 20;
+  cursor: col-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.ag-resizer::before {
+  content: '';
+  width: 4px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--ag-border-strong);
+  transition: height 180ms var(--ag-spring), background-color 160ms ease, width 160ms ease;
+}
+
+.ag-resizer:hover::before,
+.ag-resizer.is-dragging::before {
+  height: 68px;
+  width: 5px;
+  background: var(--ag-tint);
+}
+
+/* Pill buttons for header controls (Theme / Sound) */
+.ag-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid var(--ag-border);
+  background: var(--ag-surface);
+  color: var(--ag-text-2);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  box-shadow: var(--ag-shadow-sm);
+}
+
+.ag-icon-btn:hover {
+  color: var(--ag-text);
+  border-color: var(--ag-border-strong);
+}
+
+.ag-icon-btn.is-active {
+  color: var(--ag-tint);
+  border-color: color-mix(in srgb, var(--ag-tint) 45%, transparent);
+  background: color-mix(in srgb, var(--ag-tint) 10%, var(--ag-surface));
+}
+
+/* Optical Typography (apple-design §15) */
+.ag-display-title {
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  font-weight: 700;
+  font-optical-sizing: auto;
+}
+
+/* Accessibility & Reduced Preferences (apple-design §14) */
+@media (prefers-reduced-motion: reduce) {
+  .ag-shell,
+  .ag-pressable,
+  .ag-popover,
+  .ag-resizer::before {
+    animation: none !important;
+    transition: opacity 160ms ease, color 160ms ease, background-color 160ms ease !important;
+  }
+  .ag-pressable:active:not(:disabled) {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ag-glass-bar,
+  .ag-popover {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--ag-surface) !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .ag-shell {
+    --ag-border: rgba(15, 23, 42, 0.38);
+    --ag-border-strong: rgba(15, 23, 42, 0.65);
+  }
+  .ag-shell[data-color-theme='dark'] {
+    --ag-border: rgba(255, 255, 255, 0.35);
+    --ag-border-strong: rgba(255, 255, 255, 0.65);
+  }
+  .ag-glass-bar,
+  .ag-popover {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--ag-surface) !important;
+  }
+}

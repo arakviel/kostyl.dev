@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import '~/assets/css/apple-games.css'
 import { CSS_QUEST_GAMES } from '~/composables/useCssQuestEngine'
 import { HTML_QUEST_GAMES } from '~/composables/useHtmlQuestEngine'
+import { useGameTheme } from '~/composables/useGameTheme'
+import { useGameSound } from '~/composables/useGameSound'
+
+const { gameTheme, toggleGameTheme } = useGameTheme()
+const { isMuted, toggleMute } = useGameSound()
 
 useHead({
   title: 'Інтерактивні ігри з HTML та CSS | kostyl.dev',
@@ -58,231 +64,359 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="hub-wrap">
-    <div class="hub-hero">
-      <div class="hub-eyebrow">ІНТЕРАКТИВНА ПРАКТИКА · KOSTYL.DEV</div>
-      <h1>Каталог HTML &amp; CSS ігор</h1>
-      <p>
-        {{ allGames.length }} тематичних тренажерів та <strong>{{ totalLevelsAll }} рівнів</strong> із миттєвою перевіркою коду, підсвіткою синтаксису та збереженням прогресу.
-      </p>
-
-      <div class="hub-total-card">
-        <div class="hub-total-top">
-          <span>Загальний прогрес</span>
-          <strong>{{ totalCompletedAll }} / {{ totalLevelsAll }} рівнів ({{ totalPercent }}%)</strong>
-        </div>
-        <div class="hub-bar">
-          <div class="hub-bar-fill" :style="{ width: `${totalPercent}%` }" />
+  <div class="hub-page ag-shell" :data-color-theme="gameTheme">
+    <div class="hub-wrap">
+      <div class="hub-top-actions">
+        <NuxtLink to="/html-css/intro-html-structure" class="hub-back ag-pressable">
+          ← До курсу HTML &amp; CSS
+        </NuxtLink>
+        <div class="hub-controls">
+          <button
+            type="button"
+            class="ag-icon-btn ag-pressable"
+            :class="{ 'is-active': !isMuted }"
+            :title="isMuted ? 'Увімкнути звук в іграх' : 'Вимкнути звук в іграх'"
+            :aria-label="isMuted ? 'Увімкнути звук в іграх' : 'Вимкнути звук в іграх'"
+            @click="toggleMute"
+          >
+            {{ isMuted ? '🔇' : '🔊' }}
+          </button>
+          <button
+            type="button"
+            class="ag-icon-btn ag-pressable"
+            :title="gameTheme === 'dark' ? 'Світла тема' : 'Темна тема'"
+            :aria-label="gameTheme === 'dark' ? 'Світла тема' : 'Темна тема'"
+            @click="toggleGameTheme"
+          >
+            {{ gameTheme === 'dark' ? '☀️' : '🌙' }}
+          </button>
         </div>
       </div>
 
-      <div class="hub-tabs">
-        <button type="button" :class="{ active: filter === 'all' }" @click="filter = 'all'">
-          Усі ігри ({{ allGames.length }})
-        </button>
-        <button type="button" :class="{ active: filter === 'html' }" @click="filter = 'html'">
-          HTML5 ({{ HTML_QUEST_GAMES.length }})
-        </button>
-        <button type="button" :class="{ active: filter === 'css' }" @click="filter = 'css'">
-          CSS ({{ CSS_QUEST_GAMES.length }})
-        </button>
-      </div>
-    </div>
+      <header class="hub-hero">
+        <div class="hub-eyebrow">ІНТЕРАКТИВНА ПРАКТИКА · KOSTYL.DEV</div>
+        <h1 class="ag-display-title">Каталог HTML &amp; CSS ігор</h1>
+        <p>
+          {{ allGames.length }} тематичних тренажерів та <strong>{{ totalLevelsAll }} рівнів</strong> із миттєвою перевіркою коду, підсвіткою синтаксису та збереженням прогресу.
+        </p>
 
-    <div class="hub-grid">
-      <NuxtLink
-        v-for="g in visibleGames"
-        :key="g.id"
-        :to="g.route"
-        prefetch-on="interaction"
-        class="hub-card"
-        :style="{ '--card-accent': g.accent }"
-      >
-        <div class="hub-card-top">
-          <span class="hub-mark" :style="{ background: g.accent }">{{ g.mark }}</span>
-          <span class="hub-track" :data-track="g.track">{{ g.track }}</span>
-        </div>
-        <h2>{{ g.name }}</h2>
-        <p>{{ g.subtitle }}</p>
-        <div class="hub-card-foot">
-          <div class="hub-mini-bar">
-            <div
-              class="hub-mini-fill"
-              :style="{
-                width: `${Math.round(((progressMap[g.id] ?? 0) / g.totalLevels) * 100)}%`,
-                background: g.accent,
-              }"
-            />
+        <div class="hub-total-card">
+          <div class="hub-total-top">
+            <span>Загальний прогрес</span>
+            <strong>{{ totalCompletedAll }} / {{ totalLevelsAll }} рівнів ({{ totalPercent }}%)</strong>
           </div>
-          <span class="hub-stat">
-            {{ progressMap[g.id] ?? 0 }} / {{ g.totalLevels }} рівнів
-          </span>
+          <div class="hub-bar">
+            <div class="hub-bar-fill" :style="{ width: `${totalPercent}%` }" />
+          </div>
         </div>
-      </NuxtLink>
+
+        <div class="hub-tabs" role="tablist" aria-label="Фільтр ігор">
+          <button
+            type="button"
+            role="tab"
+            :aria-selected="filter === 'all'"
+            class="ag-pressable"
+            :class="{ active: filter === 'all' }"
+            @click="filter = 'all'"
+          >
+            Усі ігри ({{ allGames.length }})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            :aria-selected="filter === 'html'"
+            class="ag-pressable"
+            :class="{ active: filter === 'html' }"
+            @click="filter = 'html'"
+          >
+            HTML5 ({{ HTML_QUEST_GAMES.length }})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            :aria-selected="filter === 'css'"
+            class="ag-pressable"
+            :class="{ active: filter === 'css' }"
+            @click="filter = 'css'"
+          >
+            CSS ({{ CSS_QUEST_GAMES.length }})
+          </button>
+        </div>
+      </header>
+
+      <div class="hub-grid">
+        <NuxtLink
+          v-for="g in visibleGames"
+          :key="g.id"
+          :to="g.route"
+          prefetch-on="interaction"
+          class="hub-card ag-pressable"
+          :style="{ '--card-accent': g.accent }"
+        >
+          <div class="hub-card-top">
+            <span class="hub-mark" :style="{ background: g.accent }">{{ g.mark }}</span>
+            <span class="hub-track" :data-track="g.track">{{ g.track }}</span>
+          </div>
+          <h2>{{ g.name }}</h2>
+          <p>{{ g.subtitle }}</p>
+          <div class="hub-card-foot">
+            <div class="hub-mini-bar">
+              <div
+                class="hub-mini-fill"
+                :style="{
+                  width: `${Math.round(((progressMap[g.id] ?? 0) / g.totalLevels) * 100)}%`,
+                  background: g.accent,
+                }"
+              />
+            </div>
+            <span class="hub-stat">
+              {{ progressMap[g.id] ?? 0 }} / {{ g.totalLevels }} рівнів
+            </span>
+          </div>
+        </NuxtLink>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
+.hub-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(840px circle at 50% -12%, color-mix(in srgb, #007aff 10%, transparent), transparent 60%),
+    var(--ag-bg);
+}
+
 .hub-wrap {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 40px 24px 72px;
+  padding: 24px 24px 80px;
 }
+
+.hub-top-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.hub-back {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ag-text-2);
+  text-decoration: none;
+  background: var(--ag-surface);
+  border: 1px solid var(--ag-border);
+  box-shadow: var(--ag-shadow-sm);
+}
+
+.hub-back:hover {
+  color: var(--ag-text);
+  border-color: var(--ag-border-strong);
+}
+
+.hub-controls {
+  display: flex;
+  gap: 8px;
+}
+
 .hub-hero {
   text-align: center;
   max-width: 680px;
-  margin: 0 auto 36px;
+  margin: 0 auto 40px;
 }
+
 .hub-eyebrow {
-  font-family: ui-monospace, monospace;
-  font-size: 0.76rem;
+  font-family: var(--ag-font-mono);
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #3b82f6;
+  letter-spacing: 0.09em;
+  color: var(--ag-tint);
   margin-bottom: 10px;
 }
+
 .hub-hero h1 {
   margin: 0 0 12px;
-  font-size: clamp(1.9rem, 4vw, 2.7rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 4.2vw, 2.85rem);
+  color: var(--ag-text);
 }
+
 .hub-hero p {
-  margin: 0 0 22px;
+  margin: 0 0 24px;
   font-size: 1.02rem;
-  opacity: 0.82;
-  line-height: 1.6;
+  color: var(--ag-text-2);
+  line-height: 1.55;
 }
+
 .hub-total-card {
-  padding: 14px 18px;
-  border-radius: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  background: rgba(148, 163, 184, 0.06);
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--ag-border);
+  background: var(--ag-chrome);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: var(--ag-shadow-sm);
   margin-bottom: 22px;
 }
+
 .hub-total-top {
   display: flex;
   justify-content: space-between;
-  font-size: 0.85rem;
-  margin-bottom: 8px;
+  font-size: 0.86rem;
+  color: var(--ag-text-2);
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
 }
+
+.hub-total-top strong {
+  color: var(--ag-text);
+}
+
 .hub-bar {
-  height: 8px;
-  border-radius: 99px;
-  background: rgba(148, 163, 184, 0.22);
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ag-border);
   overflow: hidden;
 }
+
 .hub-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #ea580c, #3b82f6, #10b981);
-  transition: width 0.3s ease;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff9f0a, #007aff, #30d158);
+  transition: width 360ms var(--ag-spring);
 }
+
 .hub-tabs {
   display: inline-flex;
-  gap: 8px;
+  gap: 4px;
   padding: 4px;
-  border-radius: 10px;
-  background: rgba(148, 163, 184, 0.12);
+  border-radius: 12px;
+  background: var(--ag-surface-2);
+  border: 1px solid var(--ag-border);
 }
+
 .hub-tabs button {
   border: none;
   background: transparent;
   padding: 7px 16px;
-  border-radius: 7px;
+  border-radius: 8px;
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   cursor: pointer;
-  color: inherit;
-  opacity: 0.75;
+  color: var(--ag-text-2);
 }
+
 .hub-tabs button.active {
-  background: #2563eb;
-  color: #ffffff;
-  opacity: 1;
+  background: var(--ag-surface);
+  color: var(--ag-text);
+  box-shadow: var(--ag-shadow-sm);
 }
 
 .hub-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
   gap: 16px;
 }
+
 .hub-card {
   display: flex;
   flex-direction: column;
   padding: 20px;
-  border-radius: 14px;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  background: rgba(148, 163, 184, 0.04);
+  border-radius: 18px;
+  border: 1px solid var(--ag-border);
+  background:
+    radial-gradient(240px circle at 100% 0%, color-mix(in srgb, var(--card-accent, #007aff) 9%, transparent), transparent 70%),
+    var(--ag-surface);
   text-decoration: none;
-  color: inherit;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  color: var(--ag-text);
+  box-shadow: var(--ag-shadow-sm);
 }
+
 .hub-card:hover {
   transform: translateY(-2px);
-  border-color: var(--card-accent, #3b82f6);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  border-color: color-mix(in srgb, var(--card-accent, #007aff) 42%, var(--ag-border));
+  box-shadow: var(--ag-shadow-md);
 }
+
 .hub-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
+
 .hub-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--card-accent, #007aff) 35%, transparent);
 }
+
 .hub-track {
-  font-family: ui-monospace, monospace;
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 99px;
-  background: rgba(59, 130, 246, 0.14);
-  color: #3b82f6;
+  font-family: var(--ag-font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #007aff 12%, transparent);
+  color: #007aff;
 }
+
 .hub-track[data-track='HTML'] {
-  background: rgba(234, 88, 12, 0.14);
+  background: color-mix(in srgb, #ea580c 13%, transparent);
   color: #ea580c;
 }
+
 .hub-card h2 {
   margin: 0 0 6px;
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ag-text);
 }
+
 .hub-card p {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   font-size: 0.86rem;
-  opacity: 0.75;
+  color: var(--ag-text-2);
   line-height: 1.5;
   flex: 1;
 }
+
 .hub-card-foot {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
+
 .hub-mini-bar {
   height: 5px;
-  border-radius: 99px;
-  background: rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+  background: var(--ag-border);
   overflow: hidden;
 }
+
 .hub-mini-fill {
   height: 100%;
-  transition: width 0.3s ease;
+  border-radius: 999px;
+  transition: width 320ms var(--ag-spring);
 }
+
 .hub-stat {
-  font-family: ui-monospace, monospace;
-  font-size: 0.75rem;
-  opacity: 0.7;
+  font-family: var(--ag-font-mono);
+  font-size: 0.74rem;
+  color: var(--ag-text-3);
+  font-variant-numeric: tabular-nums;
 }
 </style>
