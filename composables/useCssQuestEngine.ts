@@ -18,6 +18,7 @@ export type QuestControlType =
   | 'container-width'
   | 'mobile-bar'
   | 'color-scheme'
+  | 'compare-curtain'
 
 export interface QuestLevel {
   id: number
@@ -130,6 +131,50 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
     accent: '#ec4899',
     totalLevels: 18,
   },
+  {
+    id: 'shadows',
+    mark: '◩',
+    name: 'ShadowLab',
+    subtitle: 'Тіні, фільтри та Glassmorphism',
+    route: '/games/css-shadows',
+    lessonRoute: '/html-css/12b.css-shadows-filters',
+    storageKey: 'kostyl-shadowlab-v1',
+    accent: '#6366f1',
+    totalLevels: 18,
+  },
+  {
+    id: 'flexbox',
+    mark: '🤖',
+    name: 'FlexBots',
+    subtitle: 'Flexbox — роботи на платформах',
+    route: '/games/css-flexbox',
+    lessonRoute: '/html-css/css-flexbox-fundamentals',
+    storageKey: 'kostyl-flexbots-v1',
+    accent: '#14b8a6',
+    totalLevels: 20,
+  },
+  {
+    id: 'grid',
+    mark: '⊞',
+    name: 'GridCity',
+    subtitle: 'CSS Grid — 2D-будівництво',
+    route: '/games/css-grid',
+    lessonRoute: '/html-css/css-layout-grid',
+    storageKey: 'kostyl-gridcity-v1',
+    accent: '#84cc16',
+    totalLevels: 20,
+  },
+  {
+    id: 'positioning',
+    mark: '🕵',
+    name: 'PosDetective',
+    subtitle: 'Позиціонування та z-index',
+    route: '/games/css-positioning',
+    lessonRoute: '/html-css/css-positioning',
+    storageKey: 'kostyl-posdetective-v1',
+    accent: '#ef4444',
+    totalLevels: 18,
+  },
 ]
 
 export const PAPER_BASE = `
@@ -235,7 +280,7 @@ export function escapeHtml(str: string): string {
 
 function highlightCssValue(val: string): string {
   const tokenRegex =
-    /('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|(\b(?:var|clamp|calc|min|max|fit-content|minmax|repeat|rgb|rgba|hsl|hsla|oklch|linear-gradient|radial-gradient|conic-gradient|repeating-linear-gradient|url)\b(?=\())|(#[0-9a-fA-F]{3,8}\b)|(--[a-zA-Z0-9_-]+)|(-?\d*\.?\d+(?:rem|em|px|ch|lh|rlh|vw|vh|dvh|svh|lvh|cqw|cqh|cqi|fr|%|deg|s|ms)?\b)|([(),/])/g
+    /('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|(\b(?:var|clamp|calc|min|max|fit-content|minmax|repeat|rgb|rgba|hsl|hsla|oklch|linear-gradient|radial-gradient|conic-gradient|repeating-linear-gradient|blur|brightness|contrast|grayscale|hue-rotate|drop-shadow|sepia|saturate|invert|translate|translateX|translateY|rotate|scale|url)\b(?=\())|(#[0-9a-fA-F]{3,8}\b)|(--[a-zA-Z0-9_-]+)|(-?\d*\.?\d+(?:rem|em|px|ch|lh|rlh|vw|vh|dvh|svh|lvh|cqw|cqh|cqi|fr|%|deg|s|ms)?\b)|([(),/])/g
 
   let out = ''
   let lastIdx = 0

@@ -33,9 +33,12 @@ const simContainerWidth = ref(420)
 const boxXrayEnabled = ref(false)
 const mobileBarVisible = ref(true)
 const simDarkMode = ref(true)
+const curtainEnabled = ref(false)
+const curtainPos = ref(50)
 const liveMetricText = ref('')
 
 const previewIframe = ref<HTMLIFrameElement | null>(null)
+const refIframe = ref<HTMLIFrameElement | null>(null)
 const criteria = ref<CheckCriterion[]>([])
 
 const level = computed(() => props.levels[currentIdx.value])
@@ -152,6 +155,22 @@ function initIframe() {
     })
   }
 
+  // Якщо активна шторка порівняння — оновлюємо еталонний iframe
+  if (level.value.control === 'compare-curtain' && refIframe.value?.contentDocument) {
+    const rdoc = refIframe.value.contentDocument
+    rdoc.open()
+    rdoc.write(`<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<style>${level.value.baseCss}</style>
+<style>${buildUserCss(level.value.solution)}</style>
+</head>
+<body>${level.value.html}</body>
+</html>`)
+    rdoc.close()
+  }
+
   nextTick(() => {
     runCheck()
   })
@@ -237,6 +256,8 @@ function goToLevel(index: number) {
   simContainerWidth.value = 420
   boxXrayEnabled.value = false
   mobileBarVisible.value = true
+  curtainEnabled.value = false
+  curtainPos.value = 50
   saveProgress()
   nextTick(() => initIframe())
 }
@@ -367,6 +388,12 @@ watch(currentCode, () => {
 
 watch([showSolutionMode, simRootFontSize, simContainerWidth, boxXrayEnabled, mobileBarVisible, simDarkMode], () => {
   updateUserStyleOnly()
+})
+
+watch(curtainEnabled, (val) => {
+  if (val) {
+    nextTick(() => initIframe())
+  }
 })
 
 watch(simViewportWidth, () => {
@@ -789,6 +816,27 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
+          <!-- Control: Compare Curtain (ShadowLab CSSBattle mode) -->
+          <div v-if="level.control === 'compare-curtain'" class="tq-sim-control">
+            <button
+              type="button"
+              class="tq-xray-btn"
+              :class="{ active: curtainEnabled }"
+              @click="curtainEnabled = !curtainEnabled; showSolutionMode = false"
+            >
+              {{ curtainEnabled ? '◩ Шторка: УВІМК' : '◩ Шторка порівняння' }}
+            </button>
+            <input
+              v-if="curtainEnabled"
+              v-model.number="curtainPos"
+              type="range"
+              min="5"
+              max="95"
+              class="tq-range"
+              title="Посуньте шторку еталону"
+            />
+          </div>
+
           <!-- Generic Live Metric if no other control printed it -->
           <span
             v-if="
@@ -816,12 +864,31 @@ onBeforeUnmount(() => {
             <div v-if="showSolutionMode" class="tq-ref-banner">
               Режим перегляду еталону — перемкніться на «Ваш результат», щоб продовжити
             </div>
-            <iframe
-              ref="previewIframe"
-              class="tq-iframe"
-              :title="`Прев'ю ${game.name}`"
-              sandbox="allow-same-origin allow-scripts"
-            />
+            <div class="tq-iframe-wrap">
+              <iframe
+                ref="previewIframe"
+                class="tq-iframe"
+                :title="`Прев'ю ${game.name}`"
+                sandbox="allow-same-origin allow-scripts"
+              />
+              <template v-if="level.control === 'compare-curtain' && curtainEnabled">
+                <iframe
+                  ref="refIframe"
+                  class="tq-iframe tq-iframe-ref"
+                  :style="{ clipPath: `inset(0 0 0 ${curtainPos}%)` }"
+                  title="Еталон для шторки"
+                  sandbox="allow-same-origin allow-scripts"
+                />
+                <div
+                  class="tq-curtain-line"
+                  :style="{ left: `${curtainPos}%` }"
+                  aria-hidden="true"
+                >
+                  <span class="tq-curtain-tag tq-ct-left">Ви</span>
+                  <span class="tq-curtain-tag tq-ct-right">Еталон</span>
+                </div>
+              </template>
+            </div>
           </div>
         </div>
       </section>
@@ -2156,6 +2223,257 @@ onBeforeUnmount(() => {
 .tq-root[data-theme='colors'] .tq-frame-shell {
   border: 1px solid #f9a8d4;
   box-shadow: 0 18px 44px rgba(236, 72, 153, 0.14);
+}
+
+/* Curtain Overlay (ShadowLab) */
+.tq-iframe-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-height: 360px;
+}
+.tq-iframe-ref {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tq-curtain-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #6366f1;
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.8);
+  pointer-events: none;
+  z-index: 5;
+}
+.tq-curtain-tag {
+  position: absolute;
+  top: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #1e1b4b;
+  color: #e0e7ff;
+  white-space: nowrap;
+}
+.tq-ct-left { right: 8px; }
+.tq-ct-right { left: 8px; background: #6366f1; color: #fff; }
+
+/* =========================================================================
+   THEME 5: ShadowLab — Темна фотостудія / Glass & Glow
+   ========================================================================= */
+.tq-root[data-theme='shadows'] {
+  background: #0c0a14;
+  color: #eef2ff;
+}
+.tq-root[data-theme='shadows'] .tq-header,
+.tq-root[data-theme='shadows'] .tq-left-footer,
+.tq-root[data-theme='shadows'] .tq-editor-bar,
+.tq-root[data-theme='shadows'] .tq-checks-box,
+.tq-root[data-theme='shadows'] .tq-drawer,
+.tq-root[data-theme='shadows'] .tq-switcher-menu,
+.tq-root[data-theme='shadows'] .tq-modal {
+  background: #131122;
+  border-color: #272344;
+}
+.tq-root[data-theme='shadows'] .tq-left {
+  background: #0f0d1b;
+  border-right-color: #272344;
+}
+.tq-root[data-theme='shadows'] .tq-task-box {
+  background: #18152d;
+  border-left-color: #6366f1;
+}
+.tq-root[data-theme='shadows'] .tq-task-label,
+.tq-root[data-theme='shadows'] .tq-level-num {
+  color: #818cf8;
+}
+.tq-root[data-theme='shadows'] .tq-badge-cat {
+  background: rgba(99, 102, 241, 0.18);
+  color: #a5b4fc;
+  border-color: rgba(99, 102, 241, 0.4);
+}
+.tq-root[data-theme='shadows'] .tq-right {
+  background-color: #141224;
+  background-image: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.22), transparent 60%);
+}
+.tq-root[data-theme='shadows'] .tq-stage-toolbar {
+  background: #1a1730;
+  border-bottom-color: #2b274d;
+  color: #e0e7ff;
+}
+.tq-root[data-theme='shadows'] .tq-mode-switch { background: #262244; }
+.tq-root[data-theme='shadows'] .tq-mode-btn { color: #a5b4fc; }
+.tq-root[data-theme='shadows'] .tq-mode-btn.active { background: #6366f1; color: #fff; }
+.tq-root[data-theme='shadows'] .tq-frame-shell {
+  border-color: #3730a3;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* =========================================================================
+   THEME 6: FlexBots — Кібер-ангар (Froggy style)
+   ========================================================================= */
+.tq-root[data-theme='flexbox'] {
+  background: #071311;
+  color: #ecfdf5;
+}
+.tq-root[data-theme='flexbox'] .tq-header,
+.tq-root[data-theme='flexbox'] .tq-left-footer,
+.tq-root[data-theme='flexbox'] .tq-editor-bar,
+.tq-root[data-theme='flexbox'] .tq-checks-box,
+.tq-root[data-theme='flexbox'] .tq-drawer,
+.tq-root[data-theme='flexbox'] .tq-switcher-menu,
+.tq-root[data-theme='flexbox'] .tq-modal {
+  background: #0d1f1c;
+  border-color: #1a3a35;
+}
+.tq-root[data-theme='flexbox'] .tq-left {
+  background: #091815;
+  border-right-color: #1a3a35;
+}
+.tq-root[data-theme='flexbox'] .tq-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.tq-root[data-theme='flexbox'] .tq-task-box {
+  background: #112925;
+  border-left-color: #14b8a6;
+}
+.tq-root[data-theme='flexbox'] .tq-task-label,
+.tq-root[data-theme='flexbox'] .tq-level-num {
+  color: #2dd4bf;
+}
+.tq-root[data-theme='flexbox'] .tq-badge-cat {
+  background: rgba(20, 184, 166, 0.16);
+  color: #5eead4;
+  border-color: rgba(20, 184, 166, 0.4);
+}
+.tq-root[data-theme='flexbox'] .tq-right {
+  background-color: #0b1c1a;
+  background-image:
+    radial-gradient(rgba(45, 212, 191, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.tq-root[data-theme='flexbox'] .tq-stage-toolbar {
+  background: #0f2522;
+  border-bottom-color: #1d403a;
+  color: #ccfbf1;
+}
+.tq-root[data-theme='flexbox'] .tq-mode-switch { background: #163631; }
+.tq-root[data-theme='flexbox'] .tq-mode-btn { color: #99f6e4; }
+.tq-root[data-theme='flexbox'] .tq-mode-btn.active { background: #14b8a6; color: #042f2e; }
+.tq-root[data-theme='flexbox'] .tq-frame-shell {
+  border: 2px solid #14b8a6;
+  box-shadow: 0 0 36px rgba(20, 184, 166, 0.18);
+}
+
+/* =========================================================================
+   THEME 7: GridCity — 2D-Карта міста (Grid Garden style)
+   ========================================================================= */
+.tq-root[data-theme='grid'] {
+  background: #10140d;
+  color: #f7fee7;
+}
+.tq-root[data-theme='grid'] .tq-header,
+.tq-root[data-theme='grid'] .tq-left-footer,
+.tq-root[data-theme='grid'] .tq-editor-bar,
+.tq-root[data-theme='grid'] .tq-checks-box,
+.tq-root[data-theme='grid'] .tq-drawer,
+.tq-root[data-theme='grid'] .tq-switcher-menu,
+.tq-root[data-theme='grid'] .tq-modal {
+  background: #171e13;
+  border-color: #2b3822;
+}
+.tq-root[data-theme='grid'] .tq-left {
+  background: #12170f;
+  border-right-color: #2b3822;
+}
+.tq-root[data-theme='grid'] .tq-task-box {
+  background: #1d2617;
+  border-left-color: #84cc16;
+}
+.tq-root[data-theme='grid'] .tq-task-label,
+.tq-root[data-theme='grid'] .tq-level-num {
+  color: #a3e635;
+}
+.tq-root[data-theme='grid'] .tq-badge-cat {
+  background: rgba(132, 204, 22, 0.16);
+  color: #bef264;
+  border-color: rgba(132, 204, 22, 0.4);
+}
+.tq-root[data-theme='grid'] .tq-right {
+  background-color: #edf3e4;
+  background-image:
+    linear-gradient(rgba(101, 163, 13, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(101, 163, 13, 0.12) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.tq-root[data-theme='grid'] .tq-stage-toolbar {
+  background: #f5f9ef;
+  border-bottom-color: #d9e7c5;
+  color: #365314;
+}
+.tq-root[data-theme='grid'] .tq-mode-switch { background: #e3efd2; }
+.tq-root[data-theme='grid'] .tq-mode-btn.active { background: #65a30d; color: #fff; }
+.tq-root[data-theme='grid'] .tq-frame-shell {
+  border: 2px solid #84cc16;
+  box-shadow: 0 16px 36px rgba(101, 163, 13, 0.14);
+}
+
+/* =========================================================================
+   THEME 8: PosDetective — Нуарна дошка розслідувань (Case File)
+   ========================================================================= */
+.tq-root[data-theme='positioning'] {
+  background: #140e0e;
+  color: #fef2f2;
+}
+.tq-root[data-theme='positioning'] .tq-header,
+.tq-root[data-theme='positioning'] .tq-left-footer,
+.tq-root[data-theme='positioning'] .tq-editor-bar,
+.tq-root[data-theme='positioning'] .tq-checks-box,
+.tq-root[data-theme='positioning'] .tq-drawer,
+.tq-root[data-theme='positioning'] .tq-switcher-menu,
+.tq-root[data-theme='positioning'] .tq-modal {
+  background: #1d1414;
+  border-color: #3a2626;
+}
+.tq-root[data-theme='positioning'] .tq-left {
+  background: #171010;
+  border-right-color: #3a2626;
+}
+.tq-root[data-theme='positioning'] .tq-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.tq-root[data-theme='positioning'] .tq-task-box {
+  background: #251818;
+  border-left-color: #ef4444;
+}
+.tq-root[data-theme='positioning'] .tq-task-label,
+.tq-root[data-theme='positioning'] .tq-level-num {
+  color: #f87171;
+}
+.tq-root[data-theme='positioning'] .tq-badge-cat {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+.tq-root[data-theme='positioning'] .tq-right {
+  background-color: #f5efe6;
+  background-image: radial-gradient(rgba(185, 28, 28, 0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.tq-root[data-theme='positioning'] .tq-stage-toolbar {
+  background: #fbf7f1;
+  border-bottom-color: #e6d8c8;
+  color: #7f1d1d;
+}
+.tq-root[data-theme='positioning'] .tq-mode-switch { background: #ede1d2; }
+.tq-root[data-theme='positioning'] .tq-mode-btn.active { background: #dc2626; color: #fff; }
+.tq-root[data-theme='positioning'] .tq-frame-shell {
+  border: 2px solid #fca5a5;
+  box-shadow: 0 16px 40px rgba(127, 29, 29, 0.12);
 }
 </style>
 
