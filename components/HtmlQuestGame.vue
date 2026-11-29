@@ -65,11 +65,11 @@ function renderPreview() {
   doc.open()
   if (level.value.previewMode === 'seo') {
     doc.write(`<!DOCTYPE html>
-<html lang="uk"><head><meta charset="UTF-8" /><style>${SEO_PREVIEW_CSS}</style></head>
+<html lang="uk"><head><meta charset="UTF-8" /><style id="hq-stage-css">${SEO_PREVIEW_CSS}</style></head>
 <body>${buildSeoPreviewHtml(activeHtml)}</body></html>`)
   } else {
     doc.write(`<!DOCTYPE html>
-<html lang="uk"><head><meta charset="UTF-8" /><style>${HTML_STAGE_BASE}\n${level.value.stageCss ?? ''}</style></head>
+<html lang="uk"><head><meta charset="UTF-8" /><style id="hq-stage-css">${HTML_STAGE_BASE}\n${level.value.stageCss ?? ''}</style></head>
 <body>${activeHtml}</body></html>`)
   }
   doc.close()
@@ -78,6 +78,23 @@ function renderPreview() {
     domTreeText.value = buildDomTreeText(doc)
     runCheck()
   })
+}
+
+function updatePreviewBodyOnly() {
+  const iframe = previewIframe.value
+  const doc = iframe?.contentDocument
+  if (!doc || !doc.body || !doc.getElementById('hq-stage-css')) {
+    renderPreview()
+    return
+  }
+
+  const activeHtml = showSolutionMode.value ? level.value.solution : currentCode.value
+  doc.body.innerHTML = level.value.previewMode === 'seo'
+    ? buildSeoPreviewHtml(activeHtml)
+    : activeHtml
+
+  domTreeText.value = buildDomTreeText(doc)
+  runCheck()
 }
 
 function runCheck() {
@@ -211,12 +228,18 @@ function refreshAllGamesProgress() {
   allGamesProgress.value = map
 }
 
+let codeDebounceTimer: ReturnType<typeof setTimeout> | null = null
+
 watch(currentCode, () => {
   if (showSolutionMode.value) showSolutionMode.value = false
-  renderPreview()
+  if (codeDebounceTimer) clearTimeout(codeDebounceTimer)
+  codeDebounceTimer = setTimeout(() => {
+    codeDebounceTimer = null
+    updatePreviewBodyOnly()
+  }, 150)
 })
 
-watch(showSolutionMode, () => renderPreview())
+watch(showSolutionMode, () => updatePreviewBodyOnly())
 
 onMounted(() => {
   document.documentElement.classList.add('tq-game-page')
@@ -227,6 +250,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  if (codeDebounceTimer) clearTimeout(codeDebounceTimer)
   document.documentElement.classList.remove('tq-game-page')
   window.removeEventListener('keydown', handleGlobalKeydown)
 })
@@ -261,6 +285,7 @@ onBeforeUnmount(() => {
               v-for="g in HTML_QUEST_GAMES"
               :key="g.id"
               :to="g.route"
+              prefetch-on="interaction"
               class="hq-sw-item"
               :class="{ active: g.id === game.id }"
               @click="showGameSwitcher = false"

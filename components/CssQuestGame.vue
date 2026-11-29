@@ -381,9 +381,15 @@ function refreshAllGamesProgress() {
   allGamesProgress.value = map
 }
 
+let codeDebounceTimer: ReturnType<typeof setTimeout> | null = null
+
 watch(currentCode, () => {
   if (showSolutionMode.value) showSolutionMode.value = false
-  updateUserStyleOnly()
+  if (codeDebounceTimer) clearTimeout(codeDebounceTimer)
+  codeDebounceTimer = setTimeout(() => {
+    codeDebounceTimer = null
+    updateUserStyleOnly()
+  }, 140)
 })
 
 watch([showSolutionMode, simRootFontSize, simContainerWidth, boxXrayEnabled, mobileBarVisible, simDarkMode], () => {
@@ -411,6 +417,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  if (codeDebounceTimer) clearTimeout(codeDebounceTimer)
   document.documentElement.classList.remove('tq-game-page')
   window.removeEventListener('keydown', handleGlobalKeydown)
 })
@@ -453,6 +460,7 @@ onBeforeUnmount(() => {
               v-for="g in CSS_QUEST_GAMES"
               :key="g.id"
               :to="g.route"
+              prefetch-on="interaction"
               class="tq-switcher-item"
               :class="{ active: g.id === game.id }"
               @click="showGameSwitcher = false"

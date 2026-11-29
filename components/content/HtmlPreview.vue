@@ -44,6 +44,8 @@ import { useRoute } from 'nuxt/app'
 
     let resizeObserver = null
     let stageResizeObserver = null
+    let intersectionObserver = null
+    const isVisible = ref(false)
 
     const measure = () => {
         const iframe = iframeRef.value
@@ -80,6 +82,7 @@ import { useRoute } from 'nuxt/app'
     onBeforeUnmount(() => {
         resizeObserver?.disconnect()
         stageResizeObserver?.disconnect()
+        intersectionObserver?.disconnect()
     })
 
     const startResize = (e, { horizontal = false, vertical = false, invertX = false }) => {
@@ -209,6 +212,24 @@ import { useRoute } from 'nuxt/app'
         const stage = previewStageRef.value
         if (stage) {
             stageWidth.value = stage.clientWidth
+            if (typeof IntersectionObserver !== 'undefined') {
+                intersectionObserver = new IntersectionObserver(
+                    (entries) => {
+                        const visible = entries[0]?.isIntersecting ?? false
+                        if (visible !== isVisible.value) {
+                            isVisible.value = visible
+                            if (!visible) {
+                                resizeObserver?.disconnect()
+                                resizeObserver = null
+                            }
+                        }
+                    },
+                    { rootMargin: '450px 0px' },
+                )
+                intersectionObserver.observe(stage)
+            } else {
+                isVisible.value = true
+            }
             if (typeof ResizeObserver !== 'undefined') {
                 stageResizeObserver = new ResizeObserver((entries) => {
                     const width = Math.round(entries[0]?.contentRect?.width ?? stage.clientWidth)
@@ -493,6 +514,7 @@ import { useRoute } from 'nuxt/app'
                     :style="{ width: manualWidth !== null ? manualWidth + 'px' : '100%' }"
                 >
                     <iframe
+                        v-if="isVisible"
                         ref="iframeRef"
                         :srcdoc="srcdoc"
                         class="w-full border-none block"
@@ -502,6 +524,11 @@ import { useRoute } from 'nuxt/app'
                         :scrolling="isResized ? 'auto' : 'no'"
                         @load="onIframeLoad"
                     ></iframe>
+                    <div
+                        v-else
+                        class="w-full bg-gray-50 dark:bg-[#1e1e1e]"
+                        :style="{ height: effectiveHeight + 'px' }"
+                    ></div>
 
                     <!-- Live Dimension Overlay during Drag -->
                     <div

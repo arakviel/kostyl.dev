@@ -94,6 +94,7 @@ onMounted(() => {
         v-for="g in visibleGames"
         :key="g.id"
         :to="g.route"
+        prefetch-on="interaction"
         class="hub-card"
         :style="{ '--card-accent': g.accent }"
       >
