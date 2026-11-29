@@ -19,6 +19,7 @@ export type QuestControlType =
   | 'mobile-bar'
   | 'color-scheme'
   | 'compare-curtain'
+  | 'device-presets'
 
 export interface QuestLevel {
   id: number
@@ -175,6 +176,50 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
     accent: '#ef4444',
     totalLevels: 18,
   },
+  {
+    id: 'motion',
+    mark: '▶',
+    name: 'MotionStudio',
+    subtitle: 'Анімації, transform та transition',
+    route: '/games/css-motion',
+    lessonRoute: '/html-css/css-animations-transitions',
+    storageKey: 'kostyl-motionstudio-v1',
+    accent: '#f97316',
+    totalLevels: 18,
+  },
+  {
+    id: 'responsive',
+    mark: '📱',
+    name: 'ResponsiveLab',
+    subtitle: 'Media & Container Queries',
+    route: '/games/css-responsive',
+    lessonRoute: '/html-css/css-responsive-media-queries',
+    storageKey: 'kostyl-responsivelab-v1',
+    accent: '#06b6d4',
+    totalLevels: 18,
+  },
+  {
+    id: 'modern',
+    mark: '⚡',
+    name: 'ModernCSS',
+    subtitle: 'Nesting, :has(), @layer, @scope',
+    route: '/games/css-modern',
+    lessonRoute: '/html-css/css-modern-features',
+    storageKey: 'kostyl-moderncss-v1',
+    accent: '#3b82f6',
+    totalLevels: 18,
+  },
+  {
+    id: 'forms',
+    mark: '♿',
+    name: 'FormClinic',
+    subtitle: 'Форми, стани та A11y',
+    route: '/games/css-forms',
+    lessonRoute: '/html-css/css-forms-interactive-states',
+    storageKey: 'kostyl-formclinic-v1',
+    accent: '#eab308',
+    totalLevels: 18,
+  },
 ]
 
 export const PAPER_BASE = `
@@ -280,7 +325,7 @@ export function escapeHtml(str: string): string {
 
 function highlightCssValue(val: string): string {
   const tokenRegex =
-    /('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|(\b(?:var|clamp|calc|min|max|fit-content|minmax|repeat|rgb|rgba|hsl|hsla|oklch|linear-gradient|radial-gradient|conic-gradient|repeating-linear-gradient|blur|brightness|contrast|grayscale|hue-rotate|drop-shadow|sepia|saturate|invert|translate|translateX|translateY|rotate|scale|url)\b(?=\())|(#[0-9a-fA-F]{3,8}\b)|(--[a-zA-Z0-9_-]+)|(-?\d*\.?\d+(?:rem|em|px|ch|lh|rlh|vw|vh|dvh|svh|lvh|cqw|cqh|cqi|fr|%|deg|s|ms)?\b)|([(),/])/g
+    /('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|(\b(?:var|clamp|calc|min|max|fit-content|minmax|repeat|rgb|rgba|hsl|hsla|oklch|linear-gradient|radial-gradient|conic-gradient|repeating-linear-gradient|blur|brightness|contrast|grayscale|hue-rotate|drop-shadow|sepia|saturate|invert|translate|translateX|translateY|rotate|rotateX|rotateY|scale|skew|skewX|perspective|cubic-bezier|steps|color-mix|light-dark|url)\b(?=\())|(#[0-9a-fA-F]{3,8}\b)|(--[a-zA-Z0-9_-]+)|(-?\d*\.?\d+(?:rem|em|px|ch|lh|rlh|vw|vh|dvh|svh|lvh|cqw|cqh|cqi|fr|%|deg|turn|s|ms)?\b)|([(),/])/g
 
   let out = ''
   let lastIdx = 0

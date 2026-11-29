@@ -837,6 +837,35 @@ onBeforeUnmount(() => {
             />
           </div>
 
+          <!-- Control: Device Presets (ResponsiveLab) -->
+          <div v-if="level.control === 'device-presets'" class="tq-sim-control">
+            <div class="tq-seg-group">
+              <button
+                v-for="dev in [
+                  { label: '📱 375', w: 375 },
+                  { label: '📟 640', w: 640 },
+                  { label: '💻 860', w: 860 },
+                ]"
+                :key="dev.w"
+                type="button"
+                class="tq-seg-btn"
+                :class="{ active: simViewportWidth === dev.w }"
+                @click="simViewportWidth = dev.w"
+              >
+                {{ dev.label }}
+              </button>
+            </div>
+            <input
+              v-model.number="simViewportWidth"
+              type="range"
+              min="340"
+              max="860"
+              step="5"
+              class="tq-range"
+            />
+            <span class="tq-fluid-badge">{{ simViewportWidth }}px</span>
+          </div>
+
           <!-- Generic Live Metric if no other control printed it -->
           <span
             v-if="
@@ -856,7 +885,7 @@ onBeforeUnmount(() => {
           <div
             class="tq-frame-shell"
             :style="
-              level.control === 'viewport-width'
+              level.control === 'viewport-width' || level.control === 'device-presets'
                 ? { width: `${simViewportWidth}px`, maxWidth: '100%' }
                 : { width: '100%', maxWidth: '760px' }
             "
@@ -2474,6 +2503,213 @@ onBeforeUnmount(() => {
 .tq-root[data-theme='positioning'] .tq-frame-shell {
   border: 2px solid #fca5a5;
   box-shadow: 0 16px 40px rgba(127, 29, 29, 0.12);
+}
+
+/* =========================================================================
+   THEME 9: MotionStudio — Монтажна кіностудія
+   ========================================================================= */
+.tq-root[data-theme='motion'] {
+  background: #121016;
+  color: #fff7ed;
+}
+.tq-root[data-theme='motion'] .tq-header,
+.tq-root[data-theme='motion'] .tq-left-footer,
+.tq-root[data-theme='motion'] .tq-editor-bar,
+.tq-root[data-theme='motion'] .tq-checks-box,
+.tq-root[data-theme='motion'] .tq-drawer,
+.tq-root[data-theme='motion'] .tq-switcher-menu,
+.tq-root[data-theme='motion'] .tq-modal {
+  background: #1b1721;
+  border-color: #322a3d;
+}
+.tq-root[data-theme='motion'] .tq-left {
+  background: #15121a;
+  border-right-color: #322a3d;
+}
+.tq-root[data-theme='motion'] .tq-task-box {
+  background: #221c2a;
+  border-left-color: #f97316;
+}
+.tq-root[data-theme='motion'] .tq-task-label,
+.tq-root[data-theme='motion'] .tq-level-num {
+  color: #fb923c;
+}
+.tq-root[data-theme='motion'] .tq-badge-cat {
+  background: rgba(249, 115, 22, 0.18);
+  color: #fdba74;
+  border-color: rgba(249, 115, 22, 0.4);
+}
+.tq-root[data-theme='motion'] .tq-right {
+  background-color: #16131d;
+  background-image:
+    linear-gradient(rgba(249, 115, 22, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249, 115, 22, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.tq-root[data-theme='motion'] .tq-stage-toolbar {
+  background: #1e1926;
+  border-bottom-color: #322a3d;
+  color: #fed7aa;
+}
+.tq-root[data-theme='motion'] .tq-mode-switch { background: #2a2334; }
+.tq-root[data-theme='motion'] .tq-mode-btn { color: #fdba74; }
+.tq-root[data-theme='motion'] .tq-mode-btn.active { background: #f97316; color: #1c0a00; }
+.tq-root[data-theme='motion'] .tq-frame-shell {
+  border: 2px solid #ea580c;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+/* =========================================================================
+   THEME 10: ResponsiveLab — Лабораторія пристроїв
+   ========================================================================= */
+.tq-root[data-theme='responsive'] {
+  background: #0b1319;
+  color: #ecfeff;
+}
+.tq-root[data-theme='responsive'] .tq-header,
+.tq-root[data-theme='responsive'] .tq-left-footer,
+.tq-root[data-theme='responsive'] .tq-editor-bar,
+.tq-root[data-theme='responsive'] .tq-checks-box,
+.tq-root[data-theme='responsive'] .tq-drawer,
+.tq-root[data-theme='responsive'] .tq-switcher-menu,
+.tq-root[data-theme='responsive'] .tq-modal {
+  background: #101c24;
+  border-color: #1e3545;
+}
+.tq-root[data-theme='responsive'] .tq-left {
+  background: #0d171f;
+  border-right-color: #1e3545;
+}
+.tq-root[data-theme='responsive'] .tq-task-box {
+  background: #13232e;
+  border-left-color: #06b6d4;
+}
+.tq-root[data-theme='responsive'] .tq-task-label,
+.tq-root[data-theme='responsive'] .tq-level-num {
+  color: #22d3ee;
+}
+.tq-root[data-theme='responsive'] .tq-badge-cat {
+  background: rgba(6, 182, 212, 0.16);
+  color: #67e8f9;
+  border-color: rgba(6, 182, 212, 0.4);
+}
+.tq-root[data-theme='responsive'] .tq-right {
+  background-color: #e6f4f8;
+  background-image: radial-gradient(rgba(6, 182, 212, 0.25) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.tq-root[data-theme='responsive'] .tq-stage-toolbar {
+  background: #f0fafc;
+  border-bottom-color: #bae6fd;
+  color: #164e63;
+}
+.tq-root[data-theme='responsive'] .tq-mode-switch { background: #cffafe; }
+.tq-root[data-theme='responsive'] .tq-mode-btn.active { background: #0891b2; color: #fff; }
+.tq-root[data-theme='responsive'] .tq-frame-shell {
+  border: 3px solid #0891b2;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(8, 145, 178, 0.18);
+}
+
+/* =========================================================================
+   THEME 11: ModernCSS — Електричний неон майбутнього
+   ========================================================================= */
+.tq-root[data-theme='modern'] {
+  background: #090b16;
+  color: #eff6ff;
+}
+.tq-root[data-theme='modern'] .tq-header,
+.tq-root[data-theme='modern'] .tq-left-footer,
+.tq-root[data-theme='modern'] .tq-editor-bar,
+.tq-root[data-theme='modern'] .tq-checks-box,
+.tq-root[data-theme='modern'] .tq-drawer,
+.tq-root[data-theme='modern'] .tq-switcher-menu,
+.tq-root[data-theme='modern'] .tq-modal {
+  background: #101428;
+  border-color: #232b4f;
+}
+.tq-root[data-theme='modern'] .tq-left {
+  background: #0c0f1f;
+  border-right-color: #232b4f;
+}
+.tq-root[data-theme='modern'] .tq-task-box {
+  background: #151b36;
+  border-left-color: #3b82f6;
+}
+.tq-root[data-theme='modern'] .tq-task-label,
+.tq-root[data-theme='modern'] .tq-level-num {
+  color: #60a5fa;
+}
+.tq-root[data-theme='modern'] .tq-badge-cat {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.45);
+}
+.tq-root[data-theme='modern'] .tq-right {
+  background-color: #eef2ff;
+  background-image:
+    radial-gradient(at 10% 10%, rgba(59, 130, 246, 0.14), transparent 50%),
+    radial-gradient(at 90% 90%, rgba(163, 230, 53, 0.16), transparent 50%);
+}
+.tq-root[data-theme='modern'] .tq-stage-toolbar {
+  background: #f5f7ff;
+  border-bottom-color: #c7d2fe;
+  color: #1e3a8a;
+}
+.tq-root[data-theme='modern'] .tq-mode-switch { background: #e0e7ff; }
+.tq-root[data-theme='modern'] .tq-mode-btn.active { background: #2563eb; color: #fff; }
+.tq-root[data-theme='modern'] .tq-frame-shell {
+  border: 2px solid #60a5fa;
+}
+
+/* =========================================================================
+   THEME 12: FormClinic — Висококонтрастна клініка A11y (WCAG AAA)
+   ========================================================================= */
+.tq-root[data-theme='forms'] {
+  background: #0f1419;
+  color: #fefce8;
+}
+.tq-root[data-theme='forms'] .tq-header,
+.tq-root[data-theme='forms'] .tq-left-footer,
+.tq-root[data-theme='forms'] .tq-editor-bar,
+.tq-root[data-theme='forms'] .tq-checks-box,
+.tq-root[data-theme='forms'] .tq-drawer,
+.tq-root[data-theme='forms'] .tq-switcher-menu,
+.tq-root[data-theme='forms'] .tq-modal {
+  background: #171e26;
+  border-color: #2c3845;
+}
+.tq-root[data-theme='forms'] .tq-left {
+  background: #12181f;
+  border-right-color: #2c3845;
+}
+.tq-root[data-theme='forms'] .tq-task-box {
+  background: #1c242e;
+  border-left-color: #eab308;
+}
+.tq-root[data-theme='forms'] .tq-task-label,
+.tq-root[data-theme='forms'] .tq-level-num {
+  color: #facc15;
+}
+.tq-root[data-theme='forms'] .tq-badge-cat {
+  background: rgba(234, 179, 8, 0.18);
+  color: #fde047;
+  border-color: rgba(234, 179, 8, 0.45);
+}
+.tq-root[data-theme='forms'] .tq-right {
+  background-color: #f8fafc;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.tq-root[data-theme='forms'] .tq-stage-toolbar {
+  background: #ffffff;
+  border-bottom-color: #cbd5e1;
+  color: #0f172a;
+}
+.tq-root[data-theme='forms'] .tq-mode-switch { background: #e2e8f0; }
+.tq-root[data-theme='forms'] .tq-mode-btn.active { background: #eab308; color: #0f172a; }
+.tq-root[data-theme='forms'] .tq-frame-shell {
+  border: 2px solid #0f172a;
 }
 </style>
 
