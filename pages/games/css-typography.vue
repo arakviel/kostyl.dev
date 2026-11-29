@@ -12,7 +12,7 @@ useHead({
     {
       name: 'description',
       content:
-        'Інтерактивна CSS-гра на 12 рівнів: font-family, rem vs em, line-height, ch, text-decoration, ellipsis, -webkit-line-clamp, CSS-змінні та clamp().',
+        'Інтерактивна CSS-гра на 16 рівнів: font-family, rem vs em, line-height, ch, small-caps, word-spacing, text-decoration, ellipsis, -webkit-line-clamp, CSS-змінні та clamp().',
     },
   ],
 })

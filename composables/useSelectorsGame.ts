@@ -622,4 +622,326 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
       ]
     },
   },
+
+  // 13. Загальний сусід (~)
+  {
+    id: 13,
+    slug: 'general-sibling',
+    title: 'Усі наступні сусіди (~)',
+    category: 'A ~ B',
+    difficulty: 'Середній',
+    story:
+      'Комбінатор + вибирає лише ОДНОГО найближчого сусіда, а тильда (~) — УСІХ наступних сусідів того ж рівня після вказаного елемента.',
+    task: 'Виберіть усі теги <p>, які йдуть ПІСЛЯ заголовка <h3> (на тому ж рівні), не зачіпаючи <p> перед ним.',
+    selectorOnlyMode: {
+      placeholder: 'Введіть CSS-селектор...',
+      targetMatchSelector: 'h3 ~ p',
+    },
+    htmlPreviewCode: `<div class="box">\n  <p>До заголовка</p>\n  <h3>Розділ 2</h3>\n  <p>Абзац А після h3</p>\n  <p>Абзац Б після h3</p>\n</div>`,
+    initialCode: '',
+    solution: 'h3 ~ p',
+    hints: [
+      'Загальний сусідній комбінатор позначається символом ~ (тильда).',
+      'Напишіть: h3 ~ p',
+    ],
+    html: `
+      <div class="sheet">
+        <span class="label">Сусіди після h3</span>
+        <div class="box demo-list">
+          <p class="pill" style="margin:0;color:#78716c;">До заголовка (p)</p>
+          <h3 class="pill" style="margin:0;background:#f5f5f4;">Розділ 2 (h3)</h3>
+          <p class="pill" style="margin:0;">Абзац А після h3</p>
+          <p class="pill" style="margin:0;">Абзац Б після h3</p>
+        </div>
+      </div>
+    `,
+    baseCss: SELECTOR_STAGE_CSS,
+    check: ({ doc, rawCss }) =>
+      checkSelectorExact(doc, rawCss, 'h3 ~ p', {
+        label: 'Використано загальний сусідній комбінатор ~',
+        test: (s) => s.includes('~'),
+      }),
+  },
+
+  // 14. Атрибутний селектор початку (^=)
+  {
+    id: 14,
+    slug: 'attr-starts-with',
+    title: 'Посилання за префіксом (^=)',
+    category: '[attr^="..."]',
+    difficulty: 'Середній',
+    story:
+      'Потрібно візуально позначити всі зовнішні захищені посилання, чий атрибут href починається з "https://".',
+    task: 'Виберіть усі посилання <a>, у яких href починається з "https://".',
+    selectorOnlyMode: {
+      placeholder: 'Введіть CSS-селектор...',
+      targetMatchSelector: 'a[href^="https://"]',
+    },
+    htmlPreviewCode: `<nav>\n  <a href="/about">Про нас</a>\n  <a href="https://mdn.io">MDN</a>\n  <a href="https://w3.org">W3C</a>\n</nav>`,
+    initialCode: '',
+    solution: 'a[href^="https://"]',
+    hints: [
+      'Оператор ^= в атрибутному селекторі означає «починається з».',
+      'Напишіть: a[href^="https://"]',
+    ],
+    html: `
+      <div class="sheet">
+        <span class="label">Зовнішні HTTPS-посилання</span>
+        <nav class="chip-row">
+          <a class="pill" href="/about" onclick="return false;">/about</a>
+          <a class="pill" href="https://mdn.io" onclick="return false;">https://mdn.io</a>
+          <a class="pill" href="https://w3.org" onclick="return false;">https://w3.org</a>
+        </nav>
+      </div>
+    `,
+    baseCss: SELECTOR_STAGE_CSS,
+    check: ({ doc, rawCss }) =>
+      checkSelectorExact(doc, rawCss, 'a[href^="https://"]', {
+        label: 'Використано оператор початку ^=',
+        test: (s) => s.includes('^='),
+      }),
+  },
+
+  // 15. Атрибутний селектор закінчення ($=)
+  {
+    id: 15,
+    slug: 'attr-ends-with',
+    title: 'Файли за розширенням ($=)',
+    category: '[attr$="..."]',
+    difficulty: 'Середній',
+    story:
+      'У списку завантажень потрібно виділити лише PDF-документи за закінченням атрибута href.',
+    task: 'Виберіть усі посилання <a>, чий href закінчується на ".pdf".',
+    selectorOnlyMode: {
+      placeholder: 'Введіть CSS-селектор...',
+      targetMatchSelector: 'a[href$=".pdf"]',
+    },
+    htmlPreviewCode: `<div class="files">\n  <a href="guide.pdf">guide.pdf</a>\n  <a href="archive.zip">archive.zip</a>\n  <a href="cheatsheet.pdf">cheatsheet.pdf</a>\n</div>`,
+    initialCode: '',
+    solution: 'a[href$=".pdf"]',
+    hints: [
+      'Оператор $= в атрибутному селекторі перевіряє закінчення значення.',
+      'Напишіть: a[href$=".pdf"]',
+    ],
+    html: `
+      <div class="sheet">
+        <span class="label">Файли для завантаження</span>
+        <div class="chip-row files">
+          <a class="pill" href="guide.pdf" onclick="return false;">guide.pdf</a>
+          <a class="pill" href="archive.zip" onclick="return false;">archive.zip</a>
+          <a class="pill" href="cheatsheet.pdf" onclick="return false;">cheatsheet.pdf</a>
+        </div>
+      </div>
+    `,
+    baseCss: SELECTOR_STAGE_CSS,
+    check: ({ doc, rawCss }) =>
+      checkSelectorExact(doc, rawCss, 'a[href$=".pdf"]', {
+        label: 'Використано оператор закінчення $=',
+        test: (s) => s.includes('$='),
+      }),
+  },
+
+  // 16. :first-child та :last-child
+  {
+    id: 16,
+    slug: 'first-and-last-child',
+    title: 'Перший та останній елемент',
+    category: ':first-child / :last-child',
+    difficulty: 'Базовий',
+    story:
+      'У «хлібних крихтах» (breadcrumbs) часто треба окремо підсвітити крайні пункти — перший і останній у списку.',
+    task: 'Одним селектором (через кому) виберіть перший і останній <li> у списку .crumbs.',
+    selectorOnlyMode: {
+      placeholder: 'Введіть CSS-селектор...',
+      targetMatchSelector: '.crumbs li:first-child, .crumbs li:last-child',
+    },
+    htmlPreviewCode: `<ol class="crumbs">\n  <li>Головна</li>\n  <li>HTML/CSS</li>\n  <li>Селектори</li>\n</ol>`,
+    initialCode: '',
+    solution: '.crumbs li:first-child, .crumbs li:last-child',
+    hints: [
+      'Використайте :first-child та :last-child, об’єднавши їх комою.',
+      'Напишіть: .crumbs li:first-child, .crumbs li:last-child',
+    ],
+    html: `
+      <div class="sheet">
+        <span class="label">Breadcrumbs</span>
+        <ol class="crumbs chip-row" style="list-style:none;padding:0;margin:0;">
+          <li class="pill">Головна</li>
+          <li class="pill">HTML/CSS</li>
+          <li class="pill">Селектори</li>
+        </ol>
+      </div>
+    `,
+    baseCss: SELECTOR_STAGE_CSS,
+    check: ({ doc, rawCss }) =>
+      checkSelectorExact(doc, rawCss, '.crumbs li:first-child, .crumbs li:last-child', {
+        label: 'Використано :first-child та :last-child',
+        test: (s) => s.includes(':first-child') && s.includes(':last-child'),
+      }),
+  },
+
+  // 17. :nth-child(3n) — кожен третій
+  {
+    id: 17,
+    slug: 'nth-child-formula',
+    title: 'Формула :nth-child(3n)',
+    category: ':nth-child(An+B)',
+    difficulty: 'Середній',
+    story:
+      'У 3-колонковій сітці потрібно прибрати правий відступ у кожного 3-го елемента (3-й та 6-й).',
+    task: 'Виберіть кожен третій елемент .tile всередині .grid за допомогою :nth-child(3n).',
+    selectorOnlyMode: {
+      placeholder: 'Введіть CSS-селектор...',
+      targetMatchSelector: '.grid .tile:nth-child(3n)',
+    },
+    htmlPreviewCode: `<div class="grid">\n  <div class="tile">1</div> ... <div class="tile">6</div>\n</div>`,
+    initialCode: '',
+    solution: '.grid .tile:nth-child(3n)',
+    hints: [
+      'Формула 3n вибирає 3-й, 6-й, 9-й елемент.',
+      'Напишіть: .tile:nth-child(3n)',
+    ],
+    html: `
+      <div class="sheet">
+        <span class="label">Сітка 3×2</span>
+        <div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          <div class="pill tile" style="text-align:center;">1</div>
+          <div class="pill tile" style="text-align:center;">2</div>
+          <div class="pill tile" style="text-align:center;">3</div>
+          <div class="pill tile" style="text-align:center;">4</div>
+          <div class="pill tile" style="text-align:center;">5</div>
+          <div class="pill tile" style="text-align:center;">6</div>
+        </div>
+      </div>
+    `,
+    baseCss: SELECTOR_STAGE_CSS,
+    check: ({ doc, rawCss }) =>
+      checkSelectorExact(doc, rawCss, '.grid .tile:nth-child(3n)', {
+        label: 'Використано формулу 3n у :nth-child()',
+        test: (s) => /nth-child\(\s*3n\s*\)/i.test(s),
+      }),
+  },
+
+  // 18. Псевдоелемент ::after (бейдж «NEW»)
+  {
+    id: 18,
+    slug: 'pseudo-after',
+    title: 'Мітка через ::after',
+    category: '::after',
+    difficulty: 'Середній',
+    story:
+      'Навчіться додавати декоративний бейдж у кінці елемента за допомогою ::after без редагування HTML.',
+    task: 'Для .new-item::after задайте content: "NEW" (або інший текст), background-color (наприклад, #8b5cf6) і color: #ffffff.',
+    selectorMode: {
+      before: '.new-item::after {',
+      after: '}',
+      targetSelector: '.new-item::after',
+    },
+    initialCode: '  margin-left: 8px;\n  padding: 2px 7px;\n  border-radius: 4px;\n  font-size: 0.72rem;\n  ',
+    solution:
+      '  margin-left: 8px;\n  padding: 2px 7px;\n  border-radius: 4px;\n  font-size: 0.72rem;\n  content: "NEW";\n  background-color: #8b5cf6;\n  color: #ffffff;',
+    hints: [
+      'Обов’язково додайте content: "NEW";, інакше псевдоелемент не з’явиться.',
+      'Додайте background-color та color.',
+    ],
+    html: `
+      <div class="sheet">
+        <span class="label">Пункт меню з ::after</span>
+        <div class="new-item" style="font-weight:700;font-size:1.1rem;">CSS Container Queries</div>
+      </div>
+    `,
+    baseCss: SELECTOR_STAGE_CSS,
+    check: ({ getProp, doc, win }) => {
+      const el = doc?.querySelector('.new-item')
+      const st = el && win ? win.getComputedStyle(el, '::after') : null
+      const hasContent = Boolean(getProp('.new-item::after', 'content')) && st?.content !== 'none' && st?.content !== '""'
+      const hasBg = Boolean(getProp('.new-item::after', 'background-color') || getProp('.new-item::after', 'background'))
+      return [
+        { label: 'Задано непорожній content у ::after', passed: hasContent },
+        { label: 'Задано фон (background-color)', passed: hasBg },
+        { label: 'Задано колір тексту (color)', passed: Boolean(getProp('.new-item::after', 'color')) },
+      ]
+    },
+  },
+
+  // 19. Сучасний :is()
+  {
+    id: 19,
+    slug: 'is-pseudo',
+    title: 'Компактний :is()',
+    category: ':is()',
+    difficulty: 'Просунутий',
+    story:
+      'Замість довгого переліку .card h1, .card h2, .card h3 сучасний CSS дозволяє згрупувати їх через :is().',
+    task: 'Виберіть усі заголовки h1, h2, h3 всередині .card одним селектором із використанням :is().',
+    selectorOnlyMode: {
+      placeholder: 'Введіть CSS-селектор...',
+      targetMatchSelector: '.card :is(h1, h2, h3)',
+    },
+    htmlPreviewCode: `<article class="card">\n  <h1>Заголовок H1</h1>\n  <h2>Підзаголовок H2</h2>\n  <h3>Секція H3</h3>\n  <p>Звичайний абзац</p>\n</article>`,
+    initialCode: '',
+    solution: '.card :is(h1, h2, h3)',
+    hints: [
+      'Синтаксис: .card :is(h1, h2, h3)',
+    ],
+    html: `
+      <div class="sheet">
+        <span class="label">Групування через :is()</span>
+        <article class="card demo-list">
+          <h1 class="pill" style="margin:0;font-size:1.15rem;">H1</h1>
+          <h2 class="pill" style="margin:0;font-size:1.05rem;">H2</h2>
+          <h3 class="pill" style="margin:0;font-size:0.95rem;">H3</h3>
+          <p class="pill" style="margin:0;color:#78716c;">Звичайний абзац (p)</p>
+        </article>
+      </div>
+    `,
+    baseCss: SELECTOR_STAGE_CSS,
+    check: ({ doc, rawCss }) =>
+      checkSelectorExact(doc, rawCss, '.card :is(h1, h2, h3)', {
+        label: 'Використано псевдоклас :is()',
+        test: (s) => s.includes(':is('),
+      }),
+  },
+
+  // 20. Мега-бос: Комбінація атрибутів, комбінаторів і :not()
+  {
+    id: 20,
+    slug: 'selector-mega-boss',
+    title: 'Мега-бос: Хірургічний селектор',
+    category: 'Комбінований селектор',
+    difficulty: 'Просунутий',
+    story:
+      'У реальних проєктах доводиться комбінувати все одразу: прямий нащадок, атрибут і виключення.',
+    task: 'Виберіть усі прямі дочірні <button> всередині .panel, які мають атрибут [data-role="action"], але НЕ мають класу .muted.',
+    selectorOnlyMode: {
+      placeholder: 'Введіть CSS-селектор...',
+      targetMatchSelector: '.panel > button[data-role="action"]:not(.muted)',
+    },
+    htmlPreviewCode: `<div class="panel">\n  <button data-role="action">Запустити</button>\n  <button data-role="action" class="muted">Пауза</button>\n  <button data-role="info">Інфо</button>\n  <div class="nested"><button data-role="action">Вкладена</button></div>\n</div>`,
+    initialCode: '',
+    solution: '.panel > button[data-role="action"]:not(.muted)',
+    hints: [
+      'Почніть із прямого нащадка: .panel > button',
+      'Додайте фільтр атрибута [data-role="action"] та виключення :not(.muted).',
+    ],
+    html: `
+      <div class="sheet">
+        <span class="label">Хірургічний вибір</span>
+        <div class="panel chip-row">
+          <button class="pill" data-role="action" type="button">Запустити</button>
+          <button class="pill muted" data-role="action" type="button" style="opacity:0.5;">Пауза (.muted)</button>
+          <button class="pill" data-role="info" type="button">Інфо</button>
+          <div class="nested" style="padding:6px;border:1px dashed #cbd5e1;border-radius:8px;">
+            <button class="pill" data-role="action" type="button">Вкладена</button>
+          </div>
+        </div>
+      </div>
+    `,
+    baseCss: SELECTOR_STAGE_CSS,
+    check: ({ doc, rawCss }) =>
+      checkSelectorExact(doc, rawCss, '.panel > button[data-role="action"]:not(.muted)', {
+        label: 'Використано >, [...] та :not()',
+        test: (s) => s.includes('>') && s.includes('[') && s.includes(':not('),
+      }),
+  },
 ]

@@ -673,4 +673,283 @@ export const BOX_MODEL_LEVELS: QuestLevel[] = [
       ]
     },
   },
+
+  // 13. Асиметричний border-radius (чат-бабл)
+  {
+    id: 13,
+    slug: 'asymmetric-radius',
+    title: 'Чат-бабл (4 кути)',
+    category: 'border-radius (4 values)',
+    difficulty: 'Базовий',
+    story:
+      'border-radius приймає 4 окремі значення за годинниковою стрілкою: верхній-лівий, верхній-правий, нижній-правий, нижній-лівий.',
+    task: 'Оформіть .bubble як повідомлення месенджера: три кути округлі (16px–20px), а нижній-лівий гострий (2px–4px).',
+    selectorMode: { before: '.bubble {', after: '}', targetSelector: '.bubble' },
+    initialCode: '  ',
+    solution: '  border-radius: 18px 18px 18px 4px;',
+    hints: [
+      'Порядок: top-left, top-right, bottom-right, bottom-left.',
+      'Наприклад: border-radius: 18px 18px 18px 4px;',
+    ],
+    control: 'box-xray',
+    html: `
+      <div class="sheet">
+        <span class="label">Повідомлення у чаті</span>
+        <div class="bubble">Привіт! Подивись на мій нижній лівий кутик.</div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .bubble {
+        display: inline-block;
+        padding: 14px 18px;
+        background: #0284c7;
+        color: #ffffff;
+        font-weight: 500;
+      }
+    `,
+    check: ({ doc, win }) => {
+      const el = doc?.querySelector('.bubble')
+      const st = el && win ? win.getComputedStyle(el) : null
+      const tl = st ? parseFloat(st.borderTopLeftRadius) : 0
+      const tr = st ? parseFloat(st.borderTopRightRadius) : 0
+      const br = st ? parseFloat(st.borderBottomRightRadius) : 0
+      const bl = st ? parseFloat(st.borderBottomLeftRadius) : 0
+      return [
+        { label: 'Три кути заокруглені (≥ 14px)', passed: tl >= 14 && tr >= 14 && br >= 14 },
+        { label: 'Нижній-лівий кут гострий (≤ 6px)', passed: bl <= 6 },
+      ]
+    },
+  },
+
+  // 14. Еліптичні кути через /
+  {
+    id: 14,
+    slug: 'elliptical-radius',
+    title: 'Органічна форма (/)',
+    category: 'border-radius /',
+    difficulty: 'Середній',
+    story:
+      'Символ «/» у border-radius розділяє горизонтальні та вертикальні радіуси, дозволяючи створювати органічні «blob»-форми.',
+    task: 'Задайте для .blob еліптичний border-radius із використанням слеша «/» (наприклад, 60% 40% 55% 45% / 45% 60% 40% 55%).',
+    selectorMode: { before: '.blob {', after: '}', targetSelector: '.blob' },
+    initialCode: '  ',
+    solution: '  border-radius: 60% 40% 55% 45% / 45% 60% 40% 55%;',
+    hints: [
+      'Синтаксис: border-radius: <горизонтальні> / <вертикальні>;',
+      'Наприклад: border-radius: 60% 40% 55% 45% / 45% 60% 40% 55%;',
+    ],
+    control: 'box-xray',
+    html: `
+      <div class="sheet" style="display:flex;justify-content:center;">
+        <div class="blob">Blob</div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .blob {
+        width: 150px;
+        height: 150px;
+        background: linear-gradient(135deg, #0ea5e9, #6366f1);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+      }
+    `,
+    check: ({ getProp }) => {
+      const raw = (getProp('.blob', 'border-radius') || '').trim()
+      return [
+        { label: 'Використано еліптичний синтаксис через «/»', passed: raw.includes('/') && raw.split('/').length === 2 },
+      ]
+    },
+  },
+
+  // 15. min-width та max-width
+  {
+    id: 15,
+    slug: 'min-max-width',
+    title: 'Коридор ширини (min/max)',
+    category: 'min-width / max-width',
+    difficulty: 'Базовий',
+    story:
+      'Модальне вікно має розтягуватися на 80% екрана, але ніколи не ставати вужчим за 280px і ширшим за 480px.',
+    task: 'Задайте для .modal-box ширину width: 80%, min-width: 280px та max-width: 480px.',
+    selectorMode: { before: '.modal-box {', after: '}', targetSelector: '.modal-box' },
+    initialCode: '  width: 80%;\n  ',
+    solution: '  width: 80%;\n  min-width: 280px;\n  max-width: 480px;',
+    hints: [
+      'Додайте min-width: 280px; та max-width: 480px;',
+    ],
+    control: 'box-xray',
+    html: `
+      <div class="sheet">
+        <span class="label">Модальне вікно</span>
+        <div class="modal-box">Безпечна ширина від 280px до 480px</div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .modal-box {
+        margin: 0 auto;
+        padding: 20px;
+        background: #f0f9ff;
+        border: 2px solid #0284c7;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: 600;
+      }
+    `,
+    check: ({ doc, win }) => {
+      const el = doc?.querySelector('.modal-box')
+      const st = el && win ? win.getComputedStyle(el) : null
+      return [
+        { label: 'min-width: 280px', passed: st?.minWidth === '280px' },
+        { label: 'max-width: 480px', passed: st?.maxWidth === '480px' },
+      ]
+    },
+  },
+
+  // 16. Пастка фіксованої висоти (height vs min-height)
+  {
+    id: 16,
+    slug: 'min-height-fix',
+    title: 'Пастка фіксованого height',
+    category: 'min-height',
+    difficulty: 'Середній',
+    story:
+      'Картці задали жорстку висоту height: 70px — і коли тексту стало більше, він вивалився за межі рамки! Замініть height на min-height.',
+    task: 'Замініть height: 70px у .safe-card на min-height: 70px (або більше), щоб картка розтягувалася під вміст.',
+    selectorMode: { before: '.safe-card {', after: '}', targetSelector: '.safe-card' },
+    initialCode: '  height: 70px;',
+    solution: '  min-height: 70px;',
+    hints: [
+      'Видаліть фіксований height і напишіть min-height: 70px;',
+    ],
+    control: 'box-xray',
+    html: `
+      <div class="sheet">
+        <span class="label">Картка з довгим текстом</span>
+        <div class="safe-card">
+          Фіксована висота у пікселях майже завжди ламається, коли контент стає довшим або змінюється шрифт. Використовуйте min-height, щоб блок міг рости!
+        </div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .safe-card {
+        padding: 16px;
+        background: #f0f9ff;
+        border: 2px solid #0284c7;
+        border-radius: 10px;
+        line-height: 1.55;
+      }
+    `,
+    check: ({ getProp, doc }) => {
+      const noFixedH = !getProp('.safe-card', 'height') || getProp('.safe-card', 'height') === 'auto'
+      const hasMinH = Boolean(getProp('.safe-card', 'min-height'))
+      const el = doc?.querySelector('.safe-card') as HTMLElement | null
+      const noOverflow = el ? el.scrollHeight <= el.clientHeight + 2 : false
+      return [
+        { label: 'Прибрано фіксований height (використано min-height)', passed: noFixedH && hasMinH },
+        { label: 'Текст повністю вміщується всередині картки', passed: noOverflow },
+      ]
+    },
+  },
+
+  // 17. Негативний margin (перекриття)
+  {
+    id: 17,
+    slug: 'negative-margin',
+    title: 'Негативний margin',
+    category: 'negative margin',
+    difficulty: 'Середній',
+    story:
+      'На відміну від padding, margin може бути від’ємним! Це популярний прийом для накладання аватарів або підняття картки поверх банера.',
+    task: 'Задайте для .overlap-card від’ємний margin-top (від -24px до -48px), щоб картка красиво «наїхала» на синій банер зверху.',
+    selectorMode: { before: '.overlap-card {', after: '}', targetSelector: '.overlap-card' },
+    initialCode: '  ',
+    solution: '  margin-top: -32px;',
+    hints: [
+      'Використайте від’ємне значення, наприклад margin-top: -32px;',
+    ],
+    control: 'box-xray',
+    html: `
+      <div class="sheet" style="padding:0;overflow:hidden;">
+        <div class="hero-strip">Банер профілю</div>
+        <div class="overlap-card">Картка, що перекриває банер</div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .hero-strip {
+        height: 110px;
+        background: linear-gradient(135deg, #0284c7, #1d4ed8);
+        color: #fff;
+        padding: 20px;
+        font-weight: 700;
+      }
+      .overlap-card {
+        margin: 0 24px 24px;
+        padding: 20px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+        font-weight: 600;
+        position: relative;
+      }
+    `,
+    check: ({ doc, win }) => {
+      const el = doc?.querySelector('.overlap-card')
+      const mt = el && win ? parseFloat(win.getComputedStyle(el).marginTop) : 0
+      return [
+        { label: 'Задано від’ємний margin-top (від -20px до -50px)', passed: mt <= -20 && mt >= -50 },
+      ]
+    },
+  },
+
+  // 18. Колапс марджинів «батько-дитина»
+  {
+    id: 18,
+    slug: 'parent-child-collapse',
+    title: 'Колапс батько-дитина',
+    category: 'Margin Collapse',
+    difficulty: 'Просунутий',
+    story:
+      'У дочірнього <h3> стоїть margin-top: 32px, але замість того щоб відсунутись усередині сірої коробки .wrapper, він «виштовхує» всю коробку вниз!',
+    task: 'Зупиніть колапс марджинів на .wrapper, додавши padding-top: 1px (або display: flow-root / overflow: hidden / border-top).',
+    selectorMode: { before: '.wrapper {', after: '}', targetSelector: '.wrapper' },
+    initialCode: '  background: #e0f2fe;\n  ',
+    solution: '  background: #e0f2fe;\n  display: flow-root;',
+    hints: [
+      'Колапс батько-дитина зникає, якщо у батька є padding, border, overflow: hidden або сучасний display: flow-root;',
+    ],
+    control: 'box-xray',
+    html: `
+      <div class="sheet" style="padding:0;background:#f8fafc;">
+        <div class="wrapper">
+          <h3 style="margin:32px 0 16px;padding:0 16px;">Я маю відступати ВСЕРЕДИНІ синього блоку</h3>
+        </div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .wrapper {
+        background: #e0f2fe;
+      }
+    `,
+    check: ({ doc }) => {
+      const sheet = doc?.querySelector('.sheet')
+      const wrap = doc?.querySelector('.wrapper')
+      const noLeak =
+        sheet && wrap
+          ? Math.abs(wrap.getBoundingClientRect().top - sheet.getBoundingClientRect().top) < 3
+          : false
+      return [
+        { label: 'Синій .wrapper прилягає до верхнього краю (колапс зупинено)', passed: noLeak },
+      ]
+    },
+  },
 ]

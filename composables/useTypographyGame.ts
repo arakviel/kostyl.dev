@@ -1024,4 +1024,176 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
       ]
     },
   },
+
+  // =========================================================================
+  // РІВЕНЬ 13: Капітель (font-variant: small-caps)
+  // =========================================================================
+  {
+    id: 13,
+    slug: 'small-caps',
+    title: 'Книжкова капітель (small-caps)',
+    category: 'font-variant',
+    difficulty: 'Базовий',
+    story:
+      'Для підзаголовків розділів і колонтитулів у книжковій верстці використовують капітель — великі літери розміром із малі.',
+    task: 'Задайте для .chapter-label властивість font-variant: small-caps; та легкий letter-spacing: 0.06em.',
+    selectorMode: { before: '.chapter-label {', after: '}', targetSelector: '.chapter-label' },
+    initialCode: '  ',
+    solution: '  font-variant: small-caps;\n  letter-spacing: 0.06em;',
+    hints: [
+      'Використайте font-variant: small-caps; і додайте додатний letter-spacing.',
+    ],
+    html: `
+      <div class="sheet">
+        <div class="chapter-label">Розділ Четвертий · Основи Типографіки</div>
+        <h2 style="margin:8px 0 0;font-family:Georgia,serif;">Мистецтво набору тексту</h2>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .chapter-label {
+        font-family: Georgia, serif;
+        font-size: 1.15rem;
+        color: #b45309;
+        font-weight: 600;
+      }
+    `,
+    check: ({ doc, win }) => {
+      const el = doc?.querySelector('.chapter-label')
+      const st = el && win ? win.getComputedStyle(el) : null
+      const ls = st && st.letterSpacing !== 'normal' ? parseFloat(st.letterSpacing) : 0
+      return [
+        { label: 'font-variant: small-caps', passed: st?.fontVariant === 'small-caps' || st?.fontVariantCaps === 'small-caps' },
+        { label: 'Додано додатний letter-spacing', passed: ls > 0.3 },
+      ]
+    },
+  },
+
+  // =========================================================================
+  // РІВЕНЬ 14: Інтервал між словами (word-spacing)
+  // =========================================================================
+  {
+    id: 14,
+    slug: 'word-spacing',
+    title: 'Інтервал між словами',
+    category: 'word-spacing',
+    difficulty: 'Базовий',
+    story:
+      'У цьому декоративному заголовку слова налипли одне на одне через word-spacing: -6px. Повернемо словам комфортний простір.',
+    task: 'Задайте для .spaced-words додатний word-spacing (наприклад, 0.25em або 6px).',
+    selectorMode: { before: '.spaced-words {', after: '}', targetSelector: '.spaced-words' },
+    initialCode: '  word-spacing: -6px;',
+    solution: '  word-spacing: 0.25em;',
+    hints: [
+      'Замініть від’ємне значення на додатне, наприклад word-spacing: 0.25em; або 6px;',
+    ],
+    html: `
+      <div class="sheet" style="text-align:center;">
+        <span class="label">Заголовок афіші</span>
+        <div class="spaced-words">Шрифт Простір Ритм Баланс</div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .spaced-words {
+        font-family: Georgia, serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1c1917;
+      }
+    `,
+    check: ({ doc, win }) => {
+      const el = doc?.querySelector('.spaced-words')
+      const ws = el && win ? parseFloat(win.getComputedStyle(el).wordSpacing) : 0
+      return [
+        { label: 'word-spacing додатний (≥ 3px)', passed: !Number.isNaN(ws) && ws >= 3 },
+      ]
+    },
+  },
+
+  // =========================================================================
+  // РІВЕНЬ 15: Хвилясте підкреслення (wavy)
+  // =========================================================================
+  {
+    id: 15,
+    slug: 'wavy-typo',
+    title: 'Позначка помилки (wavy)',
+    category: 'text-decoration-style',
+    difficulty: 'Середній',
+    story:
+      'Як у редакторі коду чи Word: орфографічну помилку можна підсвітити червоною хвилястою лінією одним рядком CSS.',
+    task: 'Для .typo-word задайте хвилясте червоне підкреслення через text-decoration (underline wavy #ef4444 або окремі властивості).',
+    selectorMode: { before: '.typo-word {', after: '}', targetSelector: '.typo-word' },
+    initialCode: '  ',
+    solution: '  text-decoration: underline wavy #ef4444 2px;',
+    hints: [
+      'Синтаксис: text-decoration: underline wavy #ef4444 2px;',
+    ],
+    html: `
+      <div class="sheet">
+        <span class="label">Перевірка правопису</span>
+        <p style="margin:0;font-size:1.15rem;line-height:1.6;">
+          У слові <span class="typo-word">типографіяя</span> є зайва літера.
+        </p>
+      </div>
+    `,
+    baseCss: PAPER_BASE,
+    check: ({ doc, win }) => {
+      const el = doc?.querySelector('.typo-word')
+      const st = el && win ? win.getComputedStyle(el) : null
+      return [
+        { label: 'text-decoration-line: underline', passed: st?.textDecorationLine.includes('underline') ?? false },
+        { label: 'text-decoration-style: wavy', passed: st?.textDecorationStyle === 'wavy' },
+      ]
+    },
+  },
+
+  // =========================================================================
+  // РІВЕНЬ 16: Скорочення font (shorthand)
+  // =========================================================================
+  {
+    id: 16,
+    slug: 'font-shorthand',
+    title: 'Скорочення font в один рядок',
+    category: 'font (shorthand)',
+    difficulty: 'Просунутий',
+    story:
+      'Властивість font дозволяє задати style, weight, size/line-height та family одним рядком, але порядок суворо фіксований.',
+    task: 'Задайте для .editorial-quote одним рядком font: italic 700 1.35rem/1.5 Georgia, serif;',
+    selectorMode: { before: '.editorial-quote {', after: '}', targetSelector: '.editorial-quote' },
+    initialCode: '  ',
+    solution: '  font: italic 700 1.35rem/1.5 Georgia, serif;',
+    hints: [
+      'Порядок: font: [style] [weight] size[/line-height] family;',
+      'Приклад: font: italic 700 1.35rem/1.5 Georgia, serif;',
+    ],
+    html: `
+      <div class="sheet">
+        <span class="label">Скорочення font</span>
+        <blockquote class="editorial-quote">
+          «Менше коду — більше виразності, коли знаєш точний синтаксис shorthand-властивостей.»
+        </blockquote>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .editorial-quote {
+        margin: 0;
+        padding-left: 18px;
+        border-left: 3px solid #d97706;
+        color: #292524;
+      }
+    `,
+    check: ({ getProp, doc, win }) => {
+      const rawFont = getProp('.editorial-quote', 'font')
+      const el = doc?.querySelector('.editorial-quote')
+      const st = el && win ? win.getComputedStyle(el) : null
+      const fw = st ? parseInt(st.fontWeight, 10) : 0
+      return [
+        { label: 'Використано скорочену властивість font:', passed: Boolean(rawFont) },
+        { label: 'Застосовано курсив (italic) та жирність (≥ 700)', passed: st?.fontStyle === 'italic' && fw >= 700 },
+        { label: 'Застосовано serif-гарнітуру', passed: (st?.fontFamily || '').toLowerCase().includes('georgia') || (rawFont || '').toLowerCase().includes('serif') },
+      ]
+    },
+  },
 ]

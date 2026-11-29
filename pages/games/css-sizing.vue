@@ -12,7 +12,7 @@ useHead({
     {
       name: 'description',
       content:
-        'Інтерактивна CSS-гра на 12 рівнів: %, em, ch, lh, dvh, min-content, max-content, fit-content, calc(), min(), aspect-ratio, cqw та логічні властивості.',
+        'Інтерактивна CSS-гра на 18 рівнів: %, em, ch, lh, dvh, vw, min/max/fit-content, calc(), min(), max(), clamp(), aspect-ratio, cqw та логічні властивості.',
     },
   ],
 })

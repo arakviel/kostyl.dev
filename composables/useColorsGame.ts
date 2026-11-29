@@ -616,4 +616,287 @@ export const COLORS_LEVELS: QuestLevel[] = [
       ]
     },
   },
+
+  // 13. HSLA прозорість
+  {
+    id: 13,
+    slug: 'hsla-tint',
+    title: 'Напівпрозорий бейдж (hsla)',
+    category: 'hsla()',
+    difficulty: 'Базовий',
+    story:
+      'У сучасних UI-бібліотеках кольорові теги роблять так: яскравий текст і той самий відтінок на фоні з прозорістю 15% через hsla() або hsl(... / 0.15).',
+    task: 'Задайте для .soft-tag напівпрозорий фон через hsla() або hsl(... / ...) з прозорістю 0.1–0.25.',
+    selectorMode: { before: '.soft-tag {', after: '}', targetSelector: '.soft-tag' },
+    initialCode: '  ',
+    solution: '  background-color: hsla(330, 85%, 55%, 0.15);',
+    hints: [
+      'Синтаксис: hsla(330, 85%, 55%, 0.15) або hsl(330 85% 55% / 0.15).',
+    ],
+    html: `
+      <div class="sheet" style="text-align:center;">
+        <span class="soft-tag">● Design Tokens</span>
+      </div>
+    `,
+    baseCss: `
+      ${CHECKER_STAGE_CSS}
+      .soft-tag {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 99px;
+        color: #be185d;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+    `,
+    check: ({ getProp, doc, win }) => {
+      const raw = (getProp('.soft-tag', 'background-color') || getProp('.soft-tag', 'background') || '').toLowerCase()
+      const el = doc?.querySelector('.soft-tag')
+      const bg = el && win ? win.getComputedStyle(el).backgroundColor : ''
+      const m = bg.match(/rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)/)
+      const alpha = m ? parseFloat(m[1]) : 1
+      return [
+        { label: 'Використано hsl() / hsla()', passed: /hsla?\(/.test(raw) },
+        { label: 'М’яка прозорість (0.08 – 0.3)', passed: alpha >= 0.08 && alpha <= 0.3 },
+      ]
+    },
+  },
+
+  // 14. repeating-linear-gradient (смугастий прогрес-бар)
+  {
+    id: 14,
+    slug: 'repeating-stripes',
+    title: 'Смугастий прогрес-бар',
+    category: 'repeating-linear-gradient()',
+    difficulty: 'Середній',
+    story:
+      'За допомогою repeating-linear-gradient() можна створити діагональні смужки для індикатора завантаження без жодного зображення.',
+    task: 'Задайте для .progress-fill смугастий фон через repeating-linear-gradient(45deg, ...).',
+    selectorMode: { before: '.progress-fill {', after: '}', targetSelector: '.progress-fill' },
+    initialCode: '  ',
+    solution: '  background: repeating-linear-gradient(45deg, #ec4899 0 10px, #db2777 10px 20px);',
+    hints: [
+      'Приклад: background: repeating-linear-gradient(45deg, #ec4899 0 10px, #db2777 10px 20px);',
+    ],
+    html: `
+      <div class="sheet">
+        <span class="label">Завантаження (68%)</span>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+    `,
+    baseCss: `
+      ${CHECKER_STAGE_CSS}
+      .progress-track {
+        height: 24px;
+        background: #e2e8f0;
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        width: 68%;
+        height: 100%;
+        background: #ec4899;
+      }
+    `,
+    check: ({ doc, win }) => {
+      const el = doc?.querySelector('.progress-fill')
+      const bgImg = el && win ? win.getComputedStyle(el).backgroundImage : ''
+      return [
+        { label: 'Застосовано repeating-linear-gradient()', passed: bgImg.includes('repeating-linear-gradient') },
+      ]
+    },
+  },
+
+  // 15. Градієнтний текст (background-clip: text)
+  {
+    id: 15,
+    slug: 'gradient-text',
+    title: 'Градієнтний текст',
+    category: 'background-clip: text',
+    difficulty: 'Просунутий',
+    story:
+      'Улюблений ефект сучасних лендінгів: градієнт обрізається по контуру літер через background-clip: text, а колір тексту робиться прозорим!',
+    task: 'Для .grad-title додайте background-clip: text (та -webkit-background-clip: text) і зробіть color: transparent.',
+    selectorMode: { before: '.grad-title {', after: '}', targetSelector: '.grad-title' },
+    initialCode: '  background-image: linear-gradient(90deg, #ec4899, #8b5cf6, #06b6d4);\n  ',
+    solution:
+      '  background-image: linear-gradient(90deg, #ec4899, #8b5cf6, #06b6d4);\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;',
+    hints: [
+      'Потрібно дві речі: обрізати фон по тексту (background-clip: text; -webkit-background-clip: text;) та приховати суцільний колір тексту (color: transparent;).',
+    ],
+    html: `
+      <div class="sheet" style="text-align:center;">
+        <h1 class="grad-title">CSS Gradient Typography</h1>
+      </div>
+    `,
+    baseCss: `
+      ${CHECKER_STAGE_CSS}
+      .grad-title {
+        margin: 0;
+        font-size: 2.2rem;
+        font-weight: 900;
+        display: inline-block;
+      }
+    `,
+    check: ({ getProp, doc, win }) => {
+      const clip = (getProp('.grad-title', 'background-clip') || getProp('.grad-title', '-webkit-background-clip') || '').toLowerCase()
+      const el = doc?.querySelector('.grad-title')
+      const col = el && win ? win.getComputedStyle(el).color : ''
+      return [
+        { label: 'background-clip: text', passed: clip === 'text' },
+        { label: 'color: transparent (прозорі літери)', passed: col === 'rgba(0, 0, 0, 0)' },
+      ]
+    },
+  },
+
+  // 16. background-size: contain
+  {
+    id: 16,
+    slug: 'background-contain',
+    title: 'Повний логотип (contain)',
+    category: 'background-size: contain',
+    difficulty: 'Базовий',
+    story:
+      'cover обрізає краї зображення, щоб заповнити контейнер. Для логотипів чи діаграм, які не можна обрізати, використовуйте contain!',
+    task: 'Для .logo-box задайте background-size: contain, background-repeat: no-repeat та background-position: center.',
+    selectorMode: { before: '.logo-box {', after: '}', targetSelector: '.logo-box' },
+    initialCode: '  background-size: cover;',
+    solution: '  background-size: contain;\n  background-repeat: no-repeat;\n  background-position: center;',
+    hints: [
+      'Напишіть background-size: contain; background-repeat: no-repeat; background-position: center;',
+    ],
+    html: `
+      <div class="sheet" style="display:flex;justify-content:center;">
+        <div class="logo-box"></div>
+      </div>
+    `,
+    baseCss: `
+      ${CHECKER_STAGE_CSS}
+      .logo-box {
+        width: 320px;
+        height: 110px;
+        border: 2px dashed #cbd5e1;
+        border-radius: 10px;
+        background-image: ${HERO_SVG_BG};
+      }
+    `,
+    check: ({ doc, win }) => {
+      const el = doc?.querySelector('.logo-box')
+      const st = el && win ? win.getComputedStyle(el) : null
+      return [
+        { label: 'background-size: contain', passed: st?.backgroundSize === 'contain' },
+        { label: 'background-repeat: no-repeat', passed: st?.backgroundRepeat === 'no-repeat' },
+        { label: 'background-position: center', passed: st?.backgroundPosition === '50% 50%' },
+      ]
+    },
+  },
+
+  // 17. Правило 60-30-10
+  {
+    id: 17,
+    slug: 'rule-60-30-10',
+    title: 'Баланс палітри (60-30-10)',
+    category: '60-30-10',
+    difficulty: 'Середній',
+    story:
+      'Дизайн-правило 60-30-10: 60% нейтрального фону, 30% вторинного кольору (поверхня картки), 10% яскравого акценту (CTA-кнопка).',
+    task: 'Задайте для .page-bg нейтральний фон, для .panel — контрастну вторинну поверхню, а для .cta — яскравий акцентний background-color.',
+    initialCode: `.page-bg {\n  background-color: #ec4899;\n}\n\n.panel {\n  background-color: #ec4899;\n}\n\n.cta {\n  background-color: #ec4899;\n}`,
+    solution: `.page-bg {\n  background-color: #f8fafc;\n}\n\n.panel {\n  background-color: #1e293b;\n}\n\n.cta {\n  background-color: #ec4899;\n}`,
+    hints: [
+      'Зробіть усі три фони різними: наприклад #f8fafc (60%), #1e293b (30%) та #ec4899 (10%).',
+    ],
+    html: `
+      <div class="page-bg">
+        <div class="panel">
+          <div style="font-weight:700;margin-bottom:10px;">Вторинна панель (30%)</div>
+          <button class="cta" type="button">Акцентна дія (10%)</button>
+        </div>
+      </div>
+    `,
+    baseCss: `
+      ${CHECKER_STAGE_CSS}
+      .page-bg {
+        width: 100%;
+        max-width: 480px;
+        padding: 28px;
+        border-radius: 14px;
+        border: 1px solid #cbd5e1;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 10px;
+        color: #f8fafc;
+      }
+      .cta {
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        color: #ffffff;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    `,
+    check: ({ doc, win }) => {
+      const bg1 = doc?.querySelector('.page-bg')
+      const bg2 = doc?.querySelector('.panel')
+      const bg3 = doc?.querySelector('.cta')
+      const c1 = bg1 && win ? win.getComputedStyle(bg1).backgroundColor : ''
+      const c2 = bg2 && win ? win.getComputedStyle(bg2).backgroundColor : ''
+      const c3 = bg3 && win ? win.getComputedStyle(bg3).backgroundColor : ''
+      const allDistinct = Boolean(c1 && c2 && c3) && c1 !== c2 && c2 !== c3 && c1 !== c3
+      return [
+        { label: 'Усі 3 ролі (.page-bg, .panel, .cta) мають різні кольори фону', passed: allDistinct },
+      ]
+    },
+  },
+
+  // 18. Скорочення background (shorthand)
+  {
+    id: 18,
+    slug: 'background-shorthand',
+    title: 'Скорочення background в 1 рядок',
+    category: 'background (shorthand)',
+    difficulty: 'Просунутий',
+    story:
+      'Усі фонові властивості (колір, зображення, позицію / розмір, повторення) можна записати одним компактним правилом background.',
+    task: 'Задайте для .mini-banner одним рядком background: #0f172a var(--hero-img) center / cover no-repeat;',
+    selectorMode: { before: '.mini-banner {', after: '}', targetSelector: '.mini-banner' },
+    initialCode: '  ',
+    solution: '  background: #0f172a var(--hero-img) center / cover no-repeat;',
+    hints: [
+      'У shorthand-записі розмір (cover) пишеться після позиції (center) через слеш «/»: center / cover.',
+      'Напишіть: background: #0f172a var(--hero-img) center / cover no-repeat;',
+    ],
+    html: `
+      <div class="mini-banner">Shorthand Background</div>
+    `,
+    baseCss: `
+      ${CHECKER_STAGE_CSS}
+      :root { --hero-img: ${HERO_SVG_BG}; }
+      .mini-banner {
+        width: 100%;
+        max-width: 480px;
+        height: 180px;
+        border-radius: 14px;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        font-weight: 800;
+      }
+    `,
+    check: ({ getProp, doc, win }) => {
+      const raw = (getProp('.mini-banner', 'background') || '').toLowerCase()
+      const el = doc?.querySelector('.mini-banner')
+      const st = el && win ? win.getComputedStyle(el) : null
+      return [
+        { label: 'Використано скорочену властивість background:', passed: Boolean(raw) && raw.includes('/') },
+        { label: 'background-size: cover та background-repeat: no-repeat', passed: st?.backgroundSize === 'cover' && st?.backgroundRepeat === 'no-repeat' },
+      ]
+    },
+  },
 ]

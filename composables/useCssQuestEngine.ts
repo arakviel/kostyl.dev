@@ -84,7 +84,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
     lessonRoute: '/html-css/css-intro-selectors',
     storageKey: 'kostyl-selectorquest-v1',
     accent: '#8b5cf6',
-    totalLevels: 12,
+    totalLevels: 20,
   },
   {
     id: 'box-model',
@@ -95,7 +95,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
     lessonRoute: '/html-css/css-box-model',
     storageKey: 'kostyl-boxquest-v1',
     accent: '#0ea5e9',
-    totalLevels: 12,
+    totalLevels: 18,
   },
   {
     id: 'sizing',
@@ -106,7 +106,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
     lessonRoute: '/html-css/10a.css-sizing',
     storageKey: 'kostyl-sizequest-v1',
     accent: '#10b981',
-    totalLevels: 12,
+    totalLevels: 18,
   },
   {
     id: 'typography',
@@ -117,7 +117,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
     lessonRoute: '/html-css/css-typography',
     storageKey: 'kostyl-typoquest-v1',
     accent: '#d97706',
-    totalLevels: 12,
+    totalLevels: 16,
   },
   {
     id: 'colors',
@@ -128,7 +128,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
     lessonRoute: '/html-css/css-colors-backgrounds',
     storageKey: 'kostyl-colorquest-v1',
     accent: '#ec4899',
-    totalLevels: 12,
+    totalLevels: 18,
   },
 ]
 
@@ -235,7 +235,7 @@ export function escapeHtml(str: string): string {
 
 function highlightCssValue(val: string): string {
   const tokenRegex =
-    /('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|(\b(?:var|clamp|calc|min|max|fit-content|minmax|repeat|rgb|rgba|hsl|hsla|oklch|linear-gradient|radial-gradient|conic-gradient|url)\b(?=\())|(#[0-9a-fA-F]{3,8}\b)|(--[a-zA-Z0-9_-]+)|(-?\d*\.?\d+(?:rem|em|px|ch|lh|rlh|vw|vh|dvh|svh|lvh|cqw|cqh|cqi|fr|%|deg|s|ms)?\b)|([(),/])/g
+    /('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|(\b(?:var|clamp|calc|min|max|fit-content|minmax|repeat|rgb|rgba|hsl|hsla|oklch|linear-gradient|radial-gradient|conic-gradient|repeating-linear-gradient|url)\b(?=\())|(#[0-9a-fA-F]{3,8}\b)|(--[a-zA-Z0-9_-]+)|(-?\d*\.?\d+(?:rem|em|px|ch|lh|rlh|vw|vh|dvh|svh|lvh|cqw|cqh|cqi|fr|%|deg|s|ms)?\b)|([(),/])/g
 
   let out = ''
   let lastIdx = 0

@@ -12,7 +12,7 @@ useHead({
     {
       name: 'description',
       content:
-        'Інтерактивна CSS-гра на 12 рівнів: padding, border, border-radius, margin, box-sizing: border-box, margin collapse, display, overflow, visibility та outline.',
+        'Інтерактивна CSS-гра на 18 рівнів: padding, border, border-radius, margin, box-sizing: border-box, margin collapse, display, overflow, visibility, min-height та outline.',
     },
   ],
 })

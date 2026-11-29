@@ -12,7 +12,7 @@ useHead({
     {
       name: 'description',
       content:
-        'Інтерактивна CSS-гра на 12 рівнів: HEX, currentColor, rgba(), hsl(), oklch(), opacity vs rgba, linear/radial/conic-gradient, background-size, множинні фони та темна тема на CSS-змінних.',
+        'Інтерактивна CSS-гра на 18 рівнів: HEX, currentColor, rgba(), hsl()/hsla(), oklch(), opacity vs rgba, градієнти, background-clip: text, множинні фони та темна тема на CSS-змінних.',
     },
   ],
 })

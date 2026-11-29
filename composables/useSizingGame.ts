@@ -612,4 +612,276 @@ export const SIZING_LEVELS: QuestLevel[] = [
       ]
     },
   },
+
+  // 13. max() — мінімальний поріг ширини
+  {
+    id: 13,
+    slug: 'max-function',
+    title: 'Нижній поріг через max()',
+    category: 'max()',
+    difficulty: 'Середній',
+    story:
+      'На відміну від min(), функція max() обирає БІЛЬШЕ значення — тобто гарантує, що елемент ніколи не стане меншим за певний поріг.',
+    task: 'Задайте для .cta-box ширину через max(50%, 260px), щоб кнопка займала половину екрана, але ніколи не стискалась менше 260px.',
+    selectorMode: { before: '.cta-box {', after: '}', targetSelector: '.cta-box' },
+    initialCode: '  width: 50%;',
+    solution: '  width: max(50%, 260px);',
+    hints: [
+      'Синтаксис: width: max(50%, 260px);',
+    ],
+    control: 'viewport-width',
+    liveMetric: (doc) => {
+      const el = doc.querySelector('.cta-box')
+      return el ? `width = ${Math.round(el.getBoundingClientRect().width)}px` : ''
+    },
+    html: `
+      <div class="sheet">
+        <span class="label">Захист від надмірного стискання</span>
+        <div class="cta-box">Кнопка max(50%, 260px)</div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .cta-box {
+        margin: 0 auto;
+        padding: 14px 18px;
+        background: #065f46;
+        color: #ecfdf5;
+        border-radius: 6px;
+        text-align: center;
+        font-weight: 700;
+      }
+    `,
+    check: ({ getProp }) => {
+      const w = (getProp('.cta-box', 'width') || '').trim().toLowerCase()
+      return [
+        { label: 'Використано width: max(%, px)', passed: /^max\(\s*(\d+%\s*,\s*\d+px|\d+px\s*,\s*\d+%)\s*\)$/.test(w) },
+      ]
+    },
+  },
+
+  // 14. clamp() для адаптивного padding
+  {
+    id: 14,
+    slug: 'clamp-padding',
+    title: 'Адаптивний padding через clamp()',
+    category: 'clamp()',
+    difficulty: 'Середній',
+    story:
+      'clamp() працює не лише для font-size! Її чудово застосовувати для внутрішніх відступів секцій, щоб на телефоні поля були компактні, а на десктопі — просторі.',
+    task: 'Задайте для .section-card адаптивний padding через clamp(1rem, 5vw, 3rem) (або схожий діапазон із vw посередині).',
+    selectorMode: { before: '.section-card {', after: '}', targetSelector: '.section-card' },
+    initialCode: '  padding: 16px;',
+    solution: '  padding: clamp(1rem, 5vw, 3rem);',
+    hints: [
+      'Синтаксис: padding: clamp(1rem, 5vw, 3rem);',
+    ],
+    control: 'viewport-width',
+    liveMetric: (doc, win) => {
+      const el = doc.querySelector('.section-card')
+      return el ? `padding = ${win.getComputedStyle(el).paddingTop}` : ''
+    },
+    html: `
+      <div class="section-card">
+        <h3 style="margin:0 0 8px;">Адаптивна секція</h3>
+        <p style="margin:0;color:#475569;">Потягніть повзунок екрана — відступи змінюються плавно без @media.</p>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .section-card {
+        width: 100%;
+        background: #ffffff;
+        border: 2px solid #10b981;
+        border-radius: 8px;
+      }
+    `,
+    check: ({ getProp }) => {
+      const p = (getProp('.section-card', 'padding') || '').trim().toLowerCase()
+      return [
+        { label: 'Використано padding: clamp(..., ...vw..., ...)', passed: /^clamp\(.*vw.*\)$/.test(p) },
+      ]
+    },
+  },
+
+  // 15. Функція fit-content(value)
+  {
+    id: 15,
+    slug: 'fit-content-fn',
+    title: 'Обмежений fit-content(260px)',
+    category: 'fit-content()',
+    difficulty: 'Просунутий',
+    story:
+      'Окрім ключового слова fit-content, у CSS існує функція fit-content(ліміт), яка дозволяє задати максимальну межу прямо всередині дужок.',
+    task: 'Для .tag-grid задайте grid-template-columns: fit-content(220px) 1fr; (перша колонка стискається під текст, але не ширше 220px).',
+    selectorMode: { before: '.tag-grid {', after: '}', targetSelector: '.tag-grid' },
+    initialCode: '  display: grid;\n  gap: 12px;\n  ',
+    solution: '  display: grid;\n  gap: 12px;\n  grid-template-columns: fit-content(220px) 1fr;',
+    hints: [
+      'Напишіть: grid-template-columns: fit-content(220px) 1fr;',
+    ],
+    html: `
+      <div class="sheet">
+        <span class="label">Grid із fit-content()</span>
+        <div class="tag-grid">
+          <div class="col-a">Фільтр категорій</div>
+          <div class="col-b">Основний список результатів (1fr)</div>
+        </div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .col-a { padding: 14px; background: #1c1917; color: #fff; border-radius: 6px; font-weight: 600; }
+      .col-b { padding: 14px; background: #ecfdf5; border: 1px solid #10b981; border-radius: 6px; font-weight: 600; }
+    `,
+    check: ({ getProp }) => {
+      const cols = (getProp('.tag-grid', 'grid-template-columns') || '').trim().toLowerCase()
+      return [
+        { label: 'Використано fit-content(...) та 1fr у grid-template-columns', passed: /fit-content\(\s*\d+px\s*\)/.test(cols) && cols.includes('1fr') },
+      ]
+    },
+  },
+
+  // 16. Viewport width (vw)
+  {
+    id: 16,
+    slug: 'viewport-vw',
+    title: 'Ширина від екрана (vw)',
+    category: 'vw',
+    difficulty: 'Базовий',
+    story:
+      '1vw дорівнює 1% ширини вікна браузера (viewport). На відміну від %, vw не залежить від батьківського контейнера.',
+    task: 'Задайте для .vw-bar ширину 70vw (будь-яке значення від 50vw до 90vw).',
+    selectorMode: { before: '.vw-bar {', after: '}', targetSelector: '.vw-bar' },
+    initialCode: '  ',
+    solution: '  width: 70vw;',
+    hints: [
+      'Напишіть width: 70vw; і потягніть повзунок ширини екрана праворуч.',
+    ],
+    control: 'viewport-width',
+    liveMetric: (doc) => {
+      const el = doc.querySelector('.vw-bar')
+      return el ? `.vw-bar = ${Math.round(el.getBoundingClientRect().width)}px` : ''
+    },
+    html: `
+      <div class="vw-bar">Ширина у vw</div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .vw-bar {
+        padding: 18px;
+        background: #059669;
+        color: #ffffff;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: 700;
+      }
+    `,
+    check: ({ getProp }) => {
+      const w = (getProp('.vw-bar', 'width') || '').trim().toLowerCase()
+      const num = parseFloat(w)
+      return [
+        { label: 'Ширина задана у vw (50vw – 90vw)', passed: /^\d+(\.\d+)?vw$/.test(w) && num >= 50 && num <= 90 },
+      ]
+    },
+  },
+
+  // 17. Пастка height: 100%
+  {
+    id: 17,
+    slug: 'height-percent-trap',
+    title: 'Чому height: 100% не працює?',
+    category: 'height: 100%',
+    difficulty: 'Середній',
+    story:
+      'У .child вже стоїть height: 100%, але блок лишився низьким! Бо height у відсотках працює ТІЛЬКИ тоді, коли батьківський .parent має явно задану висоту.',
+    task: 'Задайте для .parent явну висоту height: 220px (або 200px–260px), щоб .child із height: 100% розтягнувся на всю висоту.',
+    initialCode: `.parent {\n  /* Задайте явну висоту */\n  \n}\n\n.child {\n  height: 100%;\n}`,
+    solution: `.parent {\n  height: 220px;\n}\n\n.child {\n  height: 100%;\n}`,
+    hints: [
+      'Додайте height: 220px; у правило .parent.',
+    ],
+    html: `
+      <div class="sheet">
+        <span class="label">Батько + дитина (height: 100%)</span>
+        <div class="parent">
+          <div class="child">Тепер я займаю 100% висоти батька!</div>
+        </div>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .parent {
+        border: 2px dashed #94a3b8;
+        border-radius: 8px;
+        padding: 10px;
+      }
+      .child {
+        background: #d1fae5;
+        border: 2px solid #10b981;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: #065f46;
+        padding: 12px;
+      }
+    `,
+    check: ({ doc }) => {
+      const ch = doc?.querySelector('.child')
+      const h = ch ? ch.getBoundingClientRect().height : 0
+      return [
+        { label: '.child розтягнувся на висоту ≥ 160px', passed: h >= 160 },
+      ]
+    },
+  },
+
+  // 18. Логічні відступи padding-inline / padding-block
+  {
+    id: 18,
+    slug: 'logical-padding',
+    title: 'Логічні відступи (inline / block)',
+    category: 'padding-inline / block',
+    difficulty: 'Просунутий',
+    story:
+      'Замість padding-left/right і padding-top/bottom сучасний CSS пропонує логічні padding-inline (вздовж рядка) та padding-block (поперек рядка).',
+    task: 'Задайте для .pill-btn padding-inline ≥ 24px (або 1.5rem) та padding-block ≥ 12px (або 0.75rem).',
+    selectorMode: { before: '.pill-btn {', after: '}', targetSelector: '.pill-btn' },
+    initialCode: '  ',
+    solution: '  padding-inline: 28px;\n  padding-block: 14px;',
+    hints: [
+      'padding-inline відповідає за горизонтальні відступи (у LTR/RTL), padding-block — за вертикальні.',
+      'Наприклад: padding-inline: 28px; padding-block: 14px;',
+    ],
+    html: `
+      <div class="sheet" style="text-align:center;">
+        <button class="pill-btn" type="button">Логічна кнопка</button>
+      </div>
+    `,
+    baseCss: `
+      ${PAPER_BASE}
+      .pill-btn {
+        background: #059669;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+      }
+    `,
+    check: ({ getProp, doc, win }) => {
+      const hasInline = Boolean(getProp('.pill-btn', 'padding-inline'))
+      const hasBlock = Boolean(getProp('.pill-btn', 'padding-block'))
+      const el = doc?.querySelector('.pill-btn')
+      const st = el && win ? win.getComputedStyle(el) : null
+      const pl = st ? parseFloat(st.paddingLeft) : 0
+      const pt = st ? parseFloat(st.paddingTop) : 0
+      return [
+        { label: 'Використано padding-inline (≥ 20px)', passed: hasInline && pl >= 20 },
+        { label: 'Використано padding-block (≥ 10px)', passed: hasBlock && pt >= 10 },
+      ]
+    },
+  },
 ]

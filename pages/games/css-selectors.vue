@@ -12,7 +12,7 @@ useHead({
     {
       name: 'description',
       content:
-        'Інтерактивна CSS-гра на 12 рівнів: класи, атрибути, комбінатори (>, +), :nth-child, :not(), псевдоелементи ::before/::first-letter та дуелі специфічності без !important.',
+        'Інтерактивна CSS-гра на 20 рівнів: класи, атрибути, комбінатори (>, +, ~), :nth-child, :not(), :is(), псевдоелементи ::before/::after/::first-letter та дуелі специфічності без !important.',
     },
   ],
 })
