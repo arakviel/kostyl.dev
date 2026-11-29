@@ -445,7 +445,10 @@ onBeforeUnmount(() => {
             class="tq-switcher-menu"
             @click.stop
           >
-            <div class="tq-switcher-head">CSS-ігри kostyl.dev</div>
+            <div class="tq-switcher-head" style="display:flex;justify-content:space-between;align-items:center;">
+              <span>CSS-ігри kostyl.dev</span>
+              <NuxtLink to="/games" style="color:#fbbf24;text-decoration:none;" @click="showGameSwitcher = false">Усі 18 ігор →</NuxtLink>
+            </div>
             <NuxtLink
               v-for="g in CSS_QUEST_GAMES"
               :key="g.id"

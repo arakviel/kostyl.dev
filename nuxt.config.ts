@@ -45,6 +45,12 @@ export default defineNuxtConfig({
     preset: 'github-pages',
     prerender: {
       routes: [
+        '/games',
+        '/games/html-markup',
+        '/games/html-tables',
+        '/games/html-forms',
+        '/games/html-semantic',
+        '/games/html-seo',
         '/games/css-selectors',
         '/games/css-box-model',
         '/games/css-sizing',

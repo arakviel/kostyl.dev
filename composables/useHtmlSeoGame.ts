@@ -1,0 +1,276 @@
+import { type HtmlQuestLevel } from './useHtmlQuestEngine'
+
+export const HTML_SEO_LEVELS: HtmlQuestLevel[] = [
+  {
+    id: 1,
+    slug: 'seo-title',
+    title: 'Заголовок у Google (<title>)',
+    category: '<title>',
+    difficulty: 'Базовий',
+    story: 'Подивіться праворуч — це живий симулятор сніпета Google! Перше, що бачить користувач у видачі — це тег <title> (оптимально 30–60 символів).',
+    task: 'Напишіть тег <title> із назвою статті довжиною від 15 до 65 символів.',
+    previewMode: 'seo',
+    initialCode: `<title></title>`,
+    solution: `<title>Гід по HTML5 та SEO-оптимізації | kostyl.dev</title>`,
+    hints: ['<title>Гід по HTML5 та SEO-оптимізації | kostyl.dev</title>'],
+    check: ({ parsedDoc }) => {
+      const len = parsedDoc?.querySelector('title')?.textContent?.trim().length ?? 0
+      return [{ label: '<title> заповнено (15 – 65 символів)', passed: len >= 15 && len <= 65 }]
+    },
+  },
+  {
+    id: 2,
+    slug: 'meta-description',
+    title: 'Опис сніпета (meta description)',
+    category: 'meta[name="description"]',
+    difficulty: 'Базовий',
+    story: 'Опис під заголовком у Google береться з <meta name="description"> (оптимально 50–160 символів) і напряму впливає на клікабельність (CTR).',
+    task: 'Додайте <meta name="description" content="..."> довжиною від 40 до 165 символів.',
+    previewMode: 'seo',
+    initialCode: `<title>Курс HTML та CSS — kostyl.dev</title>\n`,
+    solution: `<title>Курс HTML та CSS — kostyl.dev</title>\n<meta name="description" content="Практичний інженерний курс із сучасного HTML5, CSS Grid, Flexbox, доступності та SEO з інтерактивними іграми." />`,
+    hints: ['<meta name="description" content="Детальний опис сторінки від 40 до 160 символів..." />'],
+    check: ({ parsedDoc }) => {
+      const len = parsedDoc?.querySelector('meta[name="description"]')?.getAttribute('content')?.trim().length ?? 0
+      return [{ label: 'meta description заповнено (40 – 165 символів)', passed: len >= 40 && len <= 165 }]
+    },
+  },
+  {
+    id: 3,
+    slug: 'meta-viewport',
+    title: 'Мобільний viewport',
+    category: 'meta[name="viewport"]',
+    difficulty: 'Базовий',
+    story: 'Без <meta name="viewport"> Google вважає сторінку недружньою для смартфонів і знижує її в пошуку!',
+    task: 'Додайте стандартний <meta name="viewport" content="width=device-width, initial-scale=1.0">.',
+    previewMode: 'seo',
+    initialCode: ``,
+    solution: `<meta name="viewport" content="width=device-width, initial-scale=1.0" />`,
+    hints: ['<meta name="viewport" content="width=device-width, initial-scale=1.0" />'],
+    check: ({ parsedDoc }) => {
+      const c = (parsedDoc?.querySelector('meta[name="viewport"]')?.getAttribute('content') || '').toLowerCase()
+      return [{ label: 'width=device-width та initial-scale=1', passed: c.includes('width=device-width') && c.includes('initial-scale=1') }]
+    },
+  },
+  {
+    id: 4,
+    slug: 'canonical-link',
+    title: 'Захист від дублів (canonical)',
+    category: 'link[rel="canonical"]',
+    difficulty: 'Базовий',
+    story: 'Якщо сторінка доступна з UTM-мітками (?utm_source=tg), тег <link rel="canonical"> вказує Google єдиний головний URL!',
+    task: 'Додайте <link rel="canonical" href="https://kostyl.dev/html-css/html-microdata-seo">.',
+    previewMode: 'seo',
+    initialCode: `<title>SEO та Мікророзмітка</title>\n`,
+    solution: `<title>SEO та Мікророзмітка</title>\n<link rel="canonical" href="https://kostyl.dev/html-css/html-microdata-seo" />`,
+    hints: ['<link rel="canonical" href="https://kostyl.dev/..." />'],
+    check: ({ parsedDoc }) => {
+      const href = parsedDoc?.querySelector('link[rel="canonical"]')?.getAttribute('href') || ''
+      return [{ label: '<link rel="canonical"> має абсолютний https:// URL', passed: href.startsWith('https://') }]
+    },
+  },
+  {
+    id: 5,
+    slug: 'meta-robots',
+    title: 'Сховати адмінку від Google (robots)',
+    category: 'meta[name="robots"]',
+    difficulty: 'Базовий',
+    story: 'Сторінки адмін-панелі чи кошика не мають потрапляти в індекс Google.',
+    task: 'Додайте <meta name="robots" content="noindex, nofollow">.',
+    previewMode: 'seo',
+    initialCode: `<title>Адмін-панель</title>\n`,
+    solution: `<title>Адмін-панель</title>\n<meta name="robots" content="noindex, nofollow" />`,
+    hints: ['<meta name="robots" content="noindex, nofollow" />'],
+    check: ({ parsedDoc }) => {
+      const c = (parsedDoc?.querySelector('meta[name="robots"]')?.getAttribute('content') || '').toLowerCase()
+      return [{ label: 'meta robots містить noindex та nofollow', passed: c.includes('noindex') && c.includes('nofollow') }]
+    },
+  },
+  {
+    id: 6,
+    slug: 'og-title-desc',
+    title: 'Красиве прев’ю в Telegram (Open Graph)',
+    category: 'og:title / og:description',
+    difficulty: 'Середній',
+    story: 'Подивіться на другу картку праворуч (Telegram Preview)! Месенджери та соцмережі читають мета-теги Open Graph із атрибутом property="og:...".',
+    task: 'Додайте <meta property="og:title" content="..."> та <meta property="og:description" content="...">.',
+    previewMode: 'seo',
+    initialCode: ``,
+    solution: `<meta property="og:title" content="Інтерактивні ігри з HTML та CSS" />\n<meta property="og:description" content="Пройдіть 300+ рівнів прямо у браузері на kostyl.dev!" />`,
+    hints: ['Зверніть увагу: в Open Graph використовується property="og:title", а не name!'],
+    check: ({ parsedDoc }) => [
+      { label: 'Є meta[property="og:title"]', passed: Boolean(parsedDoc?.querySelector('meta[property="og:title"]')?.getAttribute('content')?.trim()) },
+      { label: 'Є meta[property="og:description"]', passed: Boolean(parsedDoc?.querySelector('meta[property="og:description"]')?.getAttribute('content')?.trim()) },
+    ],
+  },
+  {
+    id: 7,
+    slug: 'og-image-type',
+    title: 'Обкладинка для соцмереж (og:image)',
+    category: 'og:image / og:type',
+    difficulty: 'Середній',
+    story: 'Картинка прев’ю (1200×630) задається через og:image, а тип контенту — через og:type="article" або "website".',
+    task: 'Додайте <meta property="og:type" content="article"> та <meta property="og:image" content="https://kostyl.dev/og.png">.',
+    previewMode: 'seo',
+    initialCode: `<meta property="og:title" content="Нова лекція" />\n`,
+    solution: `<meta property="og:title" content="Нова лекція" />\n<meta property="og:type" content="article" />\n<meta property="og:image" content="https://kostyl.dev/og.png" />`,
+    hints: ['property="og:type" content="article" та property="og:image" content="https://..."'],
+    check: ({ parsedDoc }) => [
+      { label: 'Є og:type', passed: Boolean(parsedDoc?.querySelector('meta[property="og:type"]')?.getAttribute('content')?.trim()) },
+      { label: 'Є og:image з https:// URL', passed: (parsedDoc?.querySelector('meta[property="og:image"]')?.getAttribute('content') || '').startsWith('https://') },
+    ],
+  },
+  {
+    id: 8,
+    slug: 'twitter-card',
+    title: 'Велика картка X / Twitter',
+    category: 'twitter:card',
+    difficulty: 'Базовий',
+    story: 'Щоб у X (Twitter) та Discord показувалась велика горизонтальна обкладинка, потрібен тег twitter:card.',
+    task: 'Додайте <meta name="twitter:card" content="summary_large_image">.',
+    previewMode: 'seo',
+    initialCode: ``,
+    solution: `<meta name="twitter:card" content="summary_large_image" />`,
+    hints: ['<meta name="twitter:card" content="summary_large_image" />'],
+    check: ({ parsedDoc }) => [
+      { label: 'twitter:card="summary_large_image"', passed: parsedDoc?.querySelector('meta[name="twitter:card"]')?.getAttribute('content') === 'summary_large_image' },
+    ],
+  },
+  {
+    id: 9,
+    slug: 'microdata-itemscope',
+    title: 'Microdata: обгортка Schema.org',
+    category: 'itemscope / itemtype',
+    difficulty: 'Середній',
+    story: 'Microdata додає структуровані дані прямо в HTML-атрибути через itemscope та itemtype="https://schema.org/...".',
+    task: 'Додайте до <article> атрибути itemscope та itemtype="https://schema.org/Article".',
+    previewMode: 'seo',
+    initialCode: `<article>\n  <h1>Що таке Schema.org?</h1>\n</article>`,
+    solution: `<article itemscope itemtype="https://schema.org/Article">\n  <h1 itemprop="headline">Що таке Schema.org?</h1>\n</article>`,
+    hints: ['<article itemscope itemtype="https://schema.org/Article">'],
+    check: ({ parsedDoc }) => {
+      const a = parsedDoc?.querySelector('article[itemscope]')
+      return [
+        { label: '<article> має itemscope та itemtype="https://schema.org/Article"', passed: Boolean(a && a.getAttribute('itemtype')?.includes('schema.org/Article')) },
+      ]
+    },
+  },
+  {
+    id: 10,
+    slug: 'microdata-itemprop',
+    title: 'Microdata: властивості (itemprop)',
+    category: 'itemprop',
+    difficulty: 'Середній',
+    story: 'Позначте конкретні поля всередині об’єкта Microdata за допомогою itemprop (headline, author).',
+    task: 'Додайте itemprop="headline" на <h1> та itemprop="author" на <span>.',
+    previewMode: 'seo',
+    initialCode: `<article itemscope itemtype="https://schema.org/Article">\n  <h1>Гід по SEO</h1>\n  <span>Олександр</span>\n</article>`,
+    solution: `<article itemscope itemtype="https://schema.org/Article">\n  <h1 itemprop="headline">Гід по SEO</h1>\n  <span itemprop="author">Олександр</span>\n</article>`,
+    hints: ['itemprop="headline" на h1 та itemprop="author" на span.'],
+    check: ({ parsedDoc }) => [
+      { label: 'Є itemprop="headline"', passed: Boolean(parsedDoc?.querySelector('[itemprop="headline"]')) },
+      { label: 'Є itemprop="author"', passed: Boolean(parsedDoc?.querySelector('[itemprop="author"]')) },
+    ],
+  },
+  {
+    id: 11,
+    slug: 'jsonld-article',
+    title: 'JSON-LD для статті (Рекомендовано Google)',
+    category: 'application/ld+json',
+    difficulty: 'Середній',
+    story: 'Google рекомендує JSON-LD — окремий блок <script type="application/ld+json"> із валідним JSON за словником Schema.org!',
+    task: 'Створіть валідний JSON-LD для Article із "@context": "https://schema.org", "@type": "Article" та "headline".',
+    previewMode: 'seo',
+    initialCode: `<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  \n}\n</script>`,
+    solution: `<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "Article",\n  "headline": "Сучасний HTML5 та SEO"\n}\n</script>`,
+    hints: ['Додайте "@type": "Article", "headline": "Назва статті" (у подвійних лапках, без коми після останнього поля!).'],
+    check: ({ parsedDoc }) => {
+      const txt = parsedDoc?.querySelector('script[type="application/ld+json"]')?.textContent || ''
+      try {
+        const j = JSON.parse(txt)
+        return [
+          { label: 'Валідний JSON у <script type="application/ld+json">', passed: true },
+          { label: '@context: schema.org, @type: Article та headline', passed: String(j['@context']).includes('schema.org') && j['@type'] === 'Article' && Boolean(j.headline) },
+        ]
+      } catch {
+        return [
+          { label: 'Валідний JSON у <script type="application/ld+json">', passed: false },
+          { label: '@context: schema.org, @type: Article та headline', passed: false },
+        ]
+      }
+    },
+  },
+  {
+    id: 12,
+    slug: 'jsonld-product',
+    title: 'Rich Snippet товару (Product + Offer)',
+    category: 'JSON-LD Product',
+    difficulty: 'Просунутий',
+    story: 'Щоб Google показував ціну товару прямо у пошуковій видачі, опишіть Product із вкладеним offers (price, priceCurrency).',
+    task: 'Створіть JSON-LD з "@type": "Product", "name" та "offers": { "@type": "Offer", "price": "1990", "priceCurrency": "UAH" }.',
+    previewMode: 'seo',
+    initialCode: `<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "Product",\n  "name": "Курс Frontend"\n}\n</script>`,
+    solution: `<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "Product",\n  "name": "Курс Frontend",\n  "offers": {\n    "@type": "Offer",\n    "price": "1990",\n    "priceCurrency": "UAH"\n  }\n}\n</script>`,
+    hints: ['Додайте поле "offers": { "@type": "Offer", "price": "1990", "priceCurrency": "UAH" }'],
+    check: ({ parsedDoc }) => {
+      try {
+        const j = JSON.parse(parsedDoc?.querySelector('script[type="application/ld+json"]')?.textContent || '')
+        return [
+          { label: '@type: Product із name', passed: j['@type'] === 'Product' && Boolean(j.name) },
+          { label: 'Є offers з price та priceCurrency', passed: Boolean(j.offers?.price && j.offers?.priceCurrency) },
+        ]
+      } catch {
+        return [{ label: 'Валідний JSON-LD Product', passed: false }]
+      }
+    },
+  },
+  {
+    id: 13,
+    slug: 'jsonld-faq',
+    title: 'Розширений сніпет FAQ (FAQPage)',
+    category: 'JSON-LD FAQPage',
+    difficulty: 'Просунутий',
+    story: 'Схема FAQPage описує питання й відповіді у масиві mainEntity.',
+    task: 'Створіть JSON-LD із "@type": "FAQPage" та масивом "mainEntity" (мінімум 1 Question з acceptedAnswer).',
+    previewMode: 'seo',
+    initialCode: `<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "FAQPage",\n  "mainEntity": []\n}\n</script>`,
+    solution: `<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "FAQPage",\n  "mainEntity": [\n    {\n      "@type": "Question",\n      "name": "Чи безкоштовний курс?",\n      "acceptedAnswer": {\n        "@type": "Answer",\n        "text": "Так, усі матеріали відкриті."\n      }\n    }\n  ]\n}\n</script>`,
+    hints: ['Додайте у mainEntity об’єкт із "@type": "Question", "name" та "acceptedAnswer": { "@type": "Answer", "text": "..." }.'],
+    check: ({ parsedDoc }) => {
+      try {
+        const j = JSON.parse(parsedDoc?.querySelector('script[type="application/ld+json"]')?.textContent || '')
+        const q = j.mainEntity?.[0]
+        return [
+          { label: '@type: FAQPage з питанням у mainEntity', passed: j['@type'] === 'FAQPage' && q?.['@type'] === 'Question' && Boolean(q?.acceptedAnswer?.text) },
+        ]
+      } catch {
+        return [{ label: 'Валідний JSON-LD FAQPage', passed: false }]
+      }
+    },
+  },
+  {
+    id: 14,
+    slug: 'seo-boss',
+    title: 'Фінальний бос: Повний SEO-пакет',
+    category: 'Full SEO Boss',
+    difficulty: 'Просунутий',
+    story: 'Зберіть ідеальний <head> для запуску статті: Google-сніпет + Canonical + Telegram Open Graph + JSON-LD!',
+    task: 'Додайте <title>, <meta name="description">, <link rel="canonical">, <meta property="og:title">, <meta property="og:image"> та валідний JSON-LD.',
+    previewMode: 'seo',
+    initialCode: ``,
+    solution: `<title>Повний гід по HTML5 | kostyl.dev</title>\n<meta name="description" content="Вивчайте HTML5, семантику, форми та SEO на реальних інтерактивних іграх." />\n<link rel="canonical" href="https://kostyl.dev/html-css/html-microdata-seo" />\n<meta property="og:title" content="Повний гід по HTML5" />\n<meta property="og:image" content="https://kostyl.dev/og-html.png" />\n<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "Article",\n  "headline": "Повний гід по HTML5"\n}\n</script>`,
+    hints: ['Потрібні 6 елементів: title, meta description, canonical, og:title, og:image та JSON-LD.'],
+    check: ({ parsedDoc }) => {
+      let ldOk = false
+      try {
+        const j = JSON.parse(parsedDoc?.querySelector('script[type="application/ld+json"]')?.textContent || '')
+        ldOk = Boolean(j['@type'])
+      } catch {}
+      return [
+        { label: '<title>, meta description та canonical', passed: Boolean(parsedDoc?.querySelector('title')?.textContent?.trim() && parsedDoc?.querySelector('meta[name="description"]')?.getAttribute('content') && parsedDoc?.querySelector('link[rel="canonical"]')?.getAttribute('href')) },
+        { label: 'Open Graph: og:title та og:image', passed: Boolean(parsedDoc?.querySelector('meta[property="og:title"]')?.getAttribute('content') && parsedDoc?.querySelector('meta[property="og:image"]')?.getAttribute('content')) },
+        { label: 'Валідний JSON-LD блок', passed: ldOk },
+      ]
+    },
+  },
+]
