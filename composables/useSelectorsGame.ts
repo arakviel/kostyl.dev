@@ -144,7 +144,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'У формі є поля різних типів, але класів на них немає. Вибрати потрібні поля можна прямо за HTML-атрибутом.',
-    task: 'Виберіть тільки інпут із типом email (type="email").',
+    task: 'Виберіть тільки поле введення, у якого атрибут type має значення email.',
     selectorOnlyMode: {
       placeholder: 'Введіть CSS-селектор...',
       targetMatchSelector: 'input[type="email"]',
@@ -265,7 +265,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'Щоб рядки довгого списку було легше сканувати очима, парні елементи часто підсвічують іншим фоном.',
-    task: 'Виберіть усі парні елементи <li> у списку .rows за допомогою :nth-child(even) або :nth-child(2n).',
+    task: 'Виберіть усі парні елементи <li> у списку .rows за допомогою структурного псевдокласу порядку дочірніх елементів.',
     selectorOnlyMode: {
       placeholder: 'Введіть CSS-селектор...',
       targetMatchSelector: '.rows li:nth-child(even)',
@@ -344,7 +344,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'Потрібно додати декоративну стрілку або маркер перед зовнішнім посиланням, не засмічуючи HTML зайвими <span>.',
-    task: 'Для .ext-link::before задайте content (наприклад, "↗ ") та колір color: #d97706 (або інший акцентний).',
+    task: 'Для псевдоелемента .ext-link::before додайте декоративний текстовий символ (наприклад, стрілку) та задайте йому акцентний колір.',
     selectorMode: {
       before: '.ext-link::before {',
       after: '}',
@@ -403,7 +403,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'У книжках та журналах першу літеру вступного абзацу роблять великою й виразною. CSS має для цього псевдоелемент ::first-letter.',
-    task: 'Для .dropcap::first-letter збільште розмір шрифту (font-size ≥ 2rem), зробіть її жирною (font-weight: 700) і задайте акцентний колір.',
+    task: 'Для першої літери абзацу (.dropcap::first-letter) збільште розмір шрифту щонайменше до 2rem (або 28px), зробіть її жирною та задайте акцентний колір.',
     selectorMode: {
       before: '.dropcap::first-letter {',
       after: '}',
@@ -571,7 +571,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     difficulty: 'Просунутий',
     story:
       'Властивості тексту (color, font-family) спадкуються дітьми, але посилання <a> та кнопки <button> у браузері мають власні дефолтні стилі й НЕ наслідують color автоматично.',
-    task: 'Задайте для .theme-card колір тексту #f5f2eb (фон вже темний), а для .theme-card a явно вкажіть color: inherit;, щоб посилання успадкувало колір картки.',
+    task: 'Задайте для .theme-card світлий колір тексту (наприклад, #f5f2eb), а посилання всередині (.theme-card a) змусьте явно успадковувати колір тексту від батьківської картки.',
     initialCode: `.theme-card {\n  \n}\n\n.theme-card a {\n  \n}`,
     solution: `.theme-card {\n  color: #f5f2eb;\n}\n\n.theme-card a {\n  color: inherit;\n}`,
     hints: [
@@ -789,7 +789,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'У 3-колонковій сітці потрібно прибрати правий відступ у кожного 3-го елемента (3-й та 6-й).',
-    task: 'Виберіть кожен третій елемент .tile всередині .grid за допомогою :nth-child(3n).',
+    task: 'Виберіть кожен третій елемент .tile всередині .grid за допомогою формули кратності в структурному псевдокласі.',
     selectorOnlyMode: {
       placeholder: 'Введіть CSS-селектор...',
       targetMatchSelector: '.grid .tile:nth-child(3n)',
@@ -831,7 +831,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'Навчіться додавати декоративний бейдж у кінці елемента за допомогою ::after без редагування HTML.',
-    task: 'Для .new-item::after задайте content: "NEW" (або інший текст), background-color (наприклад, #8b5cf6) і color: #ffffff.',
+    task: 'Для псевдоелемента .new-item::after додайте текстову мітку (наприклад, "NEW"), контрастний колір фону та колір тексту.',
     selectorMode: {
       before: '.new-item::after {',
       after: '}',
@@ -912,7 +912,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     difficulty: 'Просунутий',
     story:
       'У реальних проєктах доводиться комбінувати все одразу: прямий нащадок, атрибут і виключення.',
-    task: 'Виберіть усі прямі дочірні <button> всередині .panel, які мають атрибут [data-role="action"], але НЕ мають класу .muted.',
+    task: 'Виберіть усі прямі дочірні кнопки <button> всередині .panel, у яких атрибут data-role має значення "action", за винятком тих, що мають клас .muted.',
     selectorOnlyMode: {
       placeholder: 'Введіть CSS-селектор...',
       targetMatchSelector: '.panel > button[data-role="action"]:not(.muted)',

@@ -28,7 +28,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'Картка виглядає плоскою. Увімкніть «◩ Шторку порівняння» вгорі прев’ю та підніміть картку над поверхнею за допомогою м’якої тіні.',
-    task: 'Задайте для .card м’яку тінь: зсув по Y (8px–16px), розмиття (20px–36px) та напівпрозорий колір rgba(15, 23, 42, 0.15).',
+    task: 'Підніміть картку .card над поверхнею за допомогою м’якої тіні зі зміщенням униз, помітним розмиттям та напівпрозорим темним кольором.',
     selectorMode: { before: '.card {', after: '}', targetSelector: '.card' },
     initialCode: '  ',
     solution: '  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);',
@@ -62,7 +62,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'У нео-бруталізмі розмиття (blur) дорівнює 0, а колір тіні — суцільний чорний, що створює графічний «наліпковий» ефект.',
-    task: 'Задайте для .brutal-btn жорстку тінь зі зсувом 6px 6px, розмиттям 0 і темним кольором #0f172a.',
+    task: 'Додайте для .brutal-btn жорстку бруталістську тінь зі зміщенням по X та Y (наприклад, 6px), нульовим розмиттям і суцільним темним кольором.',
     selectorMode: { before: '.brutal-btn {', after: '}', targetSelector: '.brutal-btn' },
     initialCode: '  ',
     solution: '  box-shadow: 6px 6px 0 #0f172a;',
@@ -92,7 +92,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'Четверте число у box-shadow — spread-radius (розширення). Якщо зсуви й blur дорівнюють 0, можна намалювати ідеальне кільце фокусу без зміни розміру елемента!',
-    task: 'Створіть навколо .ring-btn кільце через box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.45); (4-те число ≥ 3px).',
+    task: 'Намалюйте навколо .ring-btn рівномірне кільце фокусу через тінь із нульовими зсувами й розмиттям, використавши 4-й параметр розширення (spread-radius у px).',
     selectorMode: { before: '.ring-btn {', after: '}', targetSelector: '.ring-btn' },
     initialCode: '  ',
     solution: '  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.45);',
@@ -123,7 +123,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'Ключове слово inset перевертає тінь усередину елемента — створюючи ілюзію заглиблення, як у реальних інпутів чи натиснутих кнопок.',
-    task: 'Додайте внутрішню тінь для .recessed-input за допомогою ключового слова inset.',
+    task: 'Створіть ефект заглибленого поля для .recessed-input за допомогою внутрішньої тіні.',
     selectorMode: { before: '.recessed-input {', after: '}', targetSelector: '.recessed-input' },
     initialCode: '  ',
     solution: '  box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.2);',
@@ -152,7 +152,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'На темному фоні чорну тінь не видно — замість неї використовують кольорове світіння з нульовими зсувами та великим blur.',
-    task: 'Створіть неонове світіння навколо .glow-btn: box-shadow: 0 0 28px rgba(99, 102, 241, 0.75); (або інший яскравий колір).',
+    task: 'Створіть навколо .glow-btn яскраве кольорове світіння за допомогою тіні з нульовими зсувами та великим радіусом розмиття.',
     selectorMode: { before: '.glow-btn {', after: '}', targetSelector: '.glow-btn' },
     initialCode: '  ',
     solution: '  box-shadow: 0 0 28px rgba(99, 102, 241, 0.8);',
@@ -215,7 +215,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'Неоморфізм будується на двох тінях: темній знизу-праворуч (+x +y) та білій зверху-ліворуч (-x -y) на фоні того ж кольору.',
-    task: 'Задайте для .neu-tile дві тіні через кому: одну з додатними зсувами (темна) і одну з від’ємними зсувами (біла #ffffff).',
+    task: 'Створіть неоморфний об’єм для .neu-tile двома тінями через кому: темною з додатними зсувами та світлою з від’ємними зсувами (у px).',
     selectorMode: { before: '.neu-tile {', after: '}', targetSelector: '.neu-tile' },
     initialCode: '  ',
     solution: '  box-shadow: 8px 8px 18px #cbd5e1, -8px -8px 18px #ffffff;',
@@ -248,7 +248,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'text-shadow не має spread-radius і inset — лише x, y, blur і колір. Додамо м’яку тінь заголовку поверх яскравого градієнта.',
-    task: 'Задайте для .hero-h1 тінь тексту через text-shadow (наприклад, 0 4px 14px rgba(0, 0, 0, 0.45)).',
+    task: 'Додайте заголовку .hero-h1 м’яку тінь тексту, щоб покращити його читабельність поверх градієнта.',
     selectorMode: { before: '.hero-h1 {', after: '}', targetSelector: '.hero-h1' },
     initialCode: '  ',
     solution: '  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);',
@@ -276,7 +276,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'Накладаючи кілька шарів text-shadow різного радіуса розмиття, можна зробити ефект справжньої неонової вивіски.',
-    task: 'Задайте для .neon-sign мінімум 2 шари text-shadow через кому (наприклад, 0 0 8px #818cf8, 0 0 24px #6366f1).',
+    task: 'Створіть ефект неонової вивіски для .neon-sign, наклавши щонайменше 2 шари тіні тексту різного розмиття через кому.',
     selectorMode: { before: '.neon-sign {', after: '}', targetSelector: '.neon-sign' },
     initialCode: '  ',
     solution: '  text-shadow: 0 0 8px #c4b5fd, 0 0 24px #6366f1;',
@@ -305,7 +305,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'Логотипи партнерів у футері часто роблять чорно-білими через CSS-фільтр grayscale(), щоб вони не перетягували увагу.',
-    task: 'Зробіть картку .partner повністю чорно-білою через filter: grayscale(100%); (або grayscale(1)).',
+    task: 'Знебарвіть картку .partner до чорно-білого вигляду за допомогою відповідного CSS-фільтра.',
     selectorMode: { before: '.partner {', after: '}', targetSelector: '.partner' },
     initialCode: '  ',
     solution: '  filter: grayscale(100%);',
@@ -332,7 +332,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'Потрібно приховати секретний промокод за розмиттям, поки користувач не натисне на нього.',
-    task: 'Задайте для .spoiler розмиття filter: blur(6px); (від 4px до 12px).',
+    task: 'Приховайте промокод .spoiler за допомогою фільтра розмиття із радіусом у межах від 4px до 12px.',
     selectorMode: { before: '.spoiler {', after: '}', targetSelector: '.spoiler' },
     initialCode: '  ',
     solution: '  filter: blur(6px);',
@@ -361,7 +361,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'Подивіться на зірку: box-shadow малює потворну прямокутну тінь навколо прозорого SVG! А filter: drop-shadow() повторює точний контур самої зірки.',
-    task: 'Приберіть box-shadow у .star-icon і задайте контурну тінь через filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.35));',
+    task: 'Приберіть прямокутну тінь у .star-icon та замініть її на контурну тінь через CSS-фільтр, щоб вона повторювала форму зірки.',
     selectorMode: { before: '.star-icon {', after: '}', targetSelector: '.star-icon' },
     initialCode: '  box-shadow: 0 10px 12px rgba(0, 0, 0, 0.35);',
     solution: '  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.35));',
@@ -393,7 +393,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'Властивість filter приймає кілька функцій через пробіл (без ком!). Зробимо темну картку яскравішою та контрастнішою.',
-    task: 'Задайте для .photo-tile два фільтри в одному правилі: brightness(1.15) та contrast(1.2) (або від 110% до 140%).',
+    task: 'Застосуйте до .photo-tile два CSS-фільтри в одному правилі, щоб підвищити яскравість і контрастність зображення.',
     selectorMode: { before: '.photo-tile {', after: '}', targetSelector: '.photo-tile' },
     initialCode: '  ',
     solution: '  filter: brightness(1.15) contrast(1.2);',
@@ -423,7 +423,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'Функція hue-rotate() повертає всі кольори елемента по колірному колу на задану кількість градусів (deg).',
-    task: 'Поверніть палітру .orb на 180deg (від 90deg до 270deg) через filter: hue-rotate(...).',
+    task: 'Зсуньте колірну палітру сфери .orb по колірному колу на 90–270 градусів за допомогою відповідного CSS-фільтра.',
     selectorMode: { before: '.orb {', after: '}', targetSelector: '.orb' },
     initialCode: '  ',
     solution: '  filter: hue-rotate(180deg);',
@@ -450,7 +450,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'Фільтр sepia() додає теплий ретро-відтінок старого фотопаперу.',
-    task: 'Задайте для .vintage-card фільтр filter: sepia(80%); (від 50% до 100%).',
+    task: 'Надайте картці .vintage-card теплого вінтажного відтінку старого фото за допомогою CSS-фільтра сепії.',
     selectorMode: { before: '.vintage-card {', after: '}', targetSelector: '.vintage-card' },
     initialCode: '  ',
     solution: '  filter: sepia(80%);',
@@ -477,7 +477,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'На відміну від filter, backdrop-filter розмиває НЕ сам елемент, а те, що знаходиться ЗА НИМ! Це основа ефекту Glassmorphism.',
-    task: 'Для .glass-panel задайте напівпрозорий фон background: rgba(255, 255, 255, 0.14); та backdrop-filter: blur(12px);',
+    task: 'Оформіть .glass-panel як матове скло: задайте напівпрозорий фон (rgba) та розмиття простору позаду елемента.',
     selectorMode: { before: '.glass-panel {', after: '}', targetSelector: '.glass-panel' },
     initialCode: '  ',
     solution: '  background: rgba(255, 255, 255, 0.16);\n  backdrop-filter: blur(12px);',
@@ -524,7 +524,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Просунутий',
     story:
       'У macOS та iOS до розмиття скла завжди додають saturate(180%), щоб кольори за склом не ставали брудними й сірими.',
-    task: 'Для .ios-bar задайте backdrop-filter: blur(14px) saturate(180%);',
+    task: 'Додайте для .ios-bar фоновий фільтр, який одночасно розмиває фон позаду панелі та підсилює його насиченість.',
     selectorMode: { before: '.ios-bar {', after: '}', targetSelector: '.ios-bar' },
     initialCode: '  background: rgba(255, 255, 255, 0.18);\n  ',
     solution: '  background: rgba(255, 255, 255, 0.18);\n  backdrop-filter: blur(14px) saturate(180%);',
@@ -563,7 +563,7 @@ export const SHADOWS_LEVELS: QuestLevel[] = [
     difficulty: 'Просунутий',
     story:
       'Зберіть усі техніки разом: матове скло (backdrop-filter), світлий внутрішній блік (inset) та глибоку зовнішню тінь!',
-    task: 'Для .pro-glass задайте backdrop-filter: blur(12px), background: rgba(255, 255, 255, 0.12) та box-shadow із зовнішньою тінню + внутрішнім бліком inset.',
+    task: 'Зберіть преміальну скляну картку .pro-glass: додайте напівпрозорий фон, розмиття заднього плану та комбіновану тінь із зовнішньою тінню й світлим внутрішнім бліком.',
     selectorMode: { before: '.pro-glass {', after: '}', targetSelector: '.pro-glass' },
     initialCode: '  ',
     solution:

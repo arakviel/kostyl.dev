@@ -26,7 +26,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'Сірий текст на світло-сірому фоні порушує вимоги доступності WCAG (контраст менше 4.5:1). Виправимо картку за допомогою HEX-кольорів.',
-    task: 'Задайте для .badge темний HEX-фон (наприклад, #0f172a або #1e1b4b) та світлий HEX-колір тексту (наприклад, #ffffff або #f8fafc).',
+    task: 'Задайте для .badge контрастну пару кольорів у форматі HEX: темний фон і світлий текст.',
     selectorMode: { before: '.badge {', after: '}', targetSelector: '.badge' },
     initialCode: '  background-color: #e2e8f0;\n  color: #cbd5e1;',
     solution: '  background-color: #0f172a;\n  color: #f8fafc;',
@@ -79,7 +79,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'У нас є дві контурні кнопки різних кольорів (.primary та .danger). Замість того щоб дублювати колір у border-color для кожної, використайте ключове слово currentColor!',
-    task: 'Для .outline-btn задайте border: 2px solid currentColor; (або border-color: currentColor;), щоб рамка кожної кнопки автоматично збіглася з її color.',
+    task: 'Налаштуйте рамку .outline-btn так, щоб вона автоматично брала поточний колір тексту самої кнопки без дублювання кольорів.',
     selectorMode: { before: '.outline-btn {', after: '}', targetSelector: '.outline-btn' },
     initialCode: '  border: 2px solid #94a3b8;',
     solution: '  border: 2px solid currentColor;',
@@ -130,7 +130,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'Білий текст лежить просто на яскравому фоні і погано читається. Додамо напівпрозору темну підкладку через rgba() або сучасний синтаксис rgb(0 0 0 / 0.6).',
-    task: 'Задайте для .overlay напівпрозорий фон через rgba(...) або rgb(... / ...) з прозорістю (alpha) від 0.4 до 0.85.',
+    task: 'Задайте для .overlay напівпрозорий темний фон у форматі RGB з альфа-каналом у діапазоні від 0.35 до 0.85.',
     selectorMode: { before: '.overlay {', after: '}', targetSelector: '.overlay' },
     initialCode: '  ',
     solution: '  background-color: rgba(15, 23, 42, 0.7);',
@@ -189,7 +189,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'У HSL легко створювати відтінки одного кольору: достатньо залишити однаковий Hue (тон) і змінити лише Lightness (світлість).',
-    task: 'Задайте для .card-light світлий фон через hsl() (L ≥ 85%), а для .card-accent — насичений акцент через hsl() (L від 35% до 60%).',
+    task: 'Задайте фон у форматі HSL для обох карток: для .card-light — світлий відтінок (висока світлість), а для .card-accent — насичений акцентний колір.',
     initialCode: `.card-light {\n  \n}\n\n.card-accent {\n  \n}`,
     solution: `.card-light {\n  background-color: hsl(330, 85%, 94%);\n}\n\n.card-accent {\n  background-color: hsl(330, 80%, 50%);\n}`,
     hints: [
@@ -238,7 +238,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'На відміну від HSL, колірна модель OKLCH є перцептивно рівномірною: однаковий параметр Lightness (L) дає однакову видиму яскравість для жовтого, синього й рожевого.',
-    task: 'Задайте для .chroma-pill яскравий фон за допомогою функції oklch(L C H) — наприклад, oklch(0.65 0.24 345) або oklch(65% 0.24 345).',
+    task: 'Задайте для .chroma-pill яскравий фон у сучасній перцептивній колірній моделі OKLCH.',
     selectorMode: { before: '.chroma-pill {', after: '}', targetSelector: '.chroma-pill' },
     initialCode: '  ',
     solution: '  background-color: oklch(0.62 0.24 345);',
@@ -281,7 +281,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'Розробник хотів зробити фон картки напівпрозорим і написав opacity: 0.3. Але opacity робить прозорим УЕСЬ елемент разом із текстом!',
-    task: 'Приберіть opacity (або поставте 1) та зробіть напівпрозорим ЛИШЕ фон .glass-card через rgba() або rgb(... / ...), щоб текст залишився 100% чітким.',
+    task: 'Поверніть .glass-card повну непрозорість для тексту, а напівпрозорим (альфа 0.25–0.9) зробіть лише її фон.',
     selectorMode: { before: '.glass-card {', after: '}', targetSelector: '.glass-card' },
     initialCode: '  background-color: #ffffff;\n  opacity: 0.3;',
     solution: '  background-color: rgba(255, 255, 255, 0.78);\n  opacity: 1;',
@@ -331,7 +331,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'Градієнти в CSS — це фактично згенеровані браузером зображення (background-image). Оформимо hero-картку діагональним градієнтом.',
-    task: 'Задайте для .grad-hero лінійний градієнт під кутом (наприклад, 135deg) мінімум із 2 кольорів через linear-gradient().',
+    task: 'Оформіть фон .grad-hero лінійним градієнтом щонайменше з двох кольорів, явно вказавши кут у градусах або напрямок переходу.',
     selectorMode: { before: '.grad-hero {', after: '}', targetSelector: '.grad-hero' },
     initialCode: '  ',
     solution: '  background: linear-gradient(135deg, #ec4899, #8b5cf6);',
@@ -379,7 +379,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'Радіальний градієнт розходиться від центру назовні — ідеально для світлових плям і glow-ефектів на темних сторінках.',
-    task: 'Задайте для .spotlight радіальний градієнт (radial-gradient) — наприклад, світлий/яскравий центр, що переходить у темний край.',
+    task: 'Створіть на .spotlight ефект світлової плями за допомогою радіального градієнта від яскравого центру до темного краю.',
     selectorMode: { before: '.spotlight {', after: '}', targetSelector: '.spotlight' },
     initialCode: '  ',
     solution: '  background: radial-gradient(circle at center, #ec4899 0%, #1e1b4b 75%);',
@@ -426,7 +426,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'Конічний градієнт обертає кольори навколо центральної точки — за 1 рядок CSS можна створити кругову діаграму прогресу без SVG чи Canvas!',
-    task: 'Для .pie задайте conic-gradient() з різким переходом на 70% (наприклад, #ec4899 0% 70%, #e2e8f0 70% 100%).',
+    task: 'Перетворіть коло .pie на кругову діаграму прогресу за допомогою конічного градієнта з різкою межею між секторами на позначці 70% (або 252deg).',
     selectorMode: { before: '.pie {', after: '}', targetSelector: '.pie' },
     initialCode: '  ',
     solution: '  background: conic-gradient(#ec4899 0% 70%, #e2e8f0 70% 100%);',
@@ -472,7 +472,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'Фонове зображення за замовчуванням повторюється плиткою і не заповнює картку пропорційно. Налаштуємо класичну трійку для hero-фону.',
-    task: 'Для .cover-card задайте background-size: cover, background-position: center та background-repeat: no-repeat.',
+    task: 'Налаштуйте фонове зображення для .cover-card так, щоб воно пропорційно заповнювало всю площу картки, було вирівняне по центру та не повторювалося плиткою.',
     selectorMode: { before: '.cover-card {', after: '}', targetSelector: '.cover-card' },
     initialCode: '  background-size: 160px;\n  background-repeat: repeat;',
     solution: '  background-size: cover;\n  background-position: center;\n  background-repeat: no-repeat;',
@@ -521,7 +521,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Просунутий',
     story:
       'У CSS background-image приймає кілька шарів через кому — перший у списку лежить ЗВЕРХУ! Так можна затемнити фонове фото градієнтом без додаткового HTML-елемента.',
-    task: 'Задайте у .layered-hero два шари через кому в background-image: зверху напівпрозорий темний linear-gradient(...), а знизу — var(--hero-img).',
+    task: 'Накладіть у .layered-hero два фонові шари через кому: зверху — напівпрозорий темний лінійний градієнт для контрасту тексту, а під ним залиште зображення var(--hero-img).',
     selectorMode: { before: '.layered-hero {', after: '}', targetSelector: '.layered-hero' },
     initialCode: '  background-image: var(--hero-img);',
     solution:
@@ -575,7 +575,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Просунутий',
     story:
       'Побудуйте перемикання теми на CSS-змінних! Поклікайте тумблер «☀️ Світла / 🌙 Темна» у верхній панелі прев’ю — він додає клас .dark до контейнера.',
-    task: 'У .theme-surface.dark перевизначте --surface-bg на темний колір (наприклад, #0f172a) і --surface-text на світлий (наприклад, #f8fafc), а в .theme-surface використайте var(--surface-bg) і var(--surface-text).',
+    task: 'У правилі .theme-surface.dark перевизначте змінні --surface-bg (темний фон) та --surface-text (світлий текст), зберігши їхнє підключення в .theme-surface.',
     initialCode: `.theme-surface {\n  --surface-bg: #ffffff;\n  --surface-text: #0f172a;\n  background-color: var(--surface-bg);\n  color: var(--surface-text);\n}\n\n.theme-surface.dark {\n  /* Перевизначте змінні для темної теми */\n  \n}`,
     solution: `.theme-surface {\n  --surface-bg: #ffffff;\n  --surface-text: #0f172a;\n  background-color: var(--surface-bg);\n  color: var(--surface-text);\n}\n\n.theme-surface.dark {\n  --surface-bg: #0f172a;\n  --surface-text: #f8fafc;\n}`,
     hints: [
@@ -626,7 +626,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'У сучасних UI-бібліотеках кольорові теги роблять так: яскравий текст і той самий відтінок на фоні з прозорістю 15% через hsla() або hsl(... / 0.15).',
-    task: 'Задайте для .soft-tag напівпрозорий фон через hsla() або hsl(... / ...) з прозорістю 0.1–0.25.',
+    task: 'Задайте для .soft-tag м’який напівпрозорий фон у форматі HSL з альфа-каналом у діапазоні 0.08–0.3.',
     selectorMode: { before: '.soft-tag {', after: '}', targetSelector: '.soft-tag' },
     initialCode: '  ',
     solution: '  background-color: hsla(330, 85%, 55%, 0.15);',
@@ -671,7 +671,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'За допомогою repeating-linear-gradient() можна створити діагональні смужки для індикатора завантаження без жодного зображення.',
-    task: 'Задайте для .progress-fill смугастий фон через repeating-linear-gradient(45deg, ...).',
+    task: 'Створіть діагональний смугастий візерунок на фоні .progress-fill за допомогою повторюваного лінійного градієнта.',
     selectorMode: { before: '.progress-fill {', after: '}', targetSelector: '.progress-fill' },
     initialCode: '  ',
     solution: '  background: repeating-linear-gradient(45deg, #ec4899 0 10px, #db2777 10px 20px);',
@@ -718,7 +718,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Просунутий',
     story:
       'Улюблений ефект сучасних лендінгів: градієнт обрізається по контуру літер через background-clip: text, а колір тексту робиться прозорим!',
-    task: 'Для .grad-title додайте background-clip: text (та -webkit-background-clip: text) і зробіть color: transparent.',
+    task: 'Зробіть заголовок .grad-title градієнтним: обріжте фон за контуром тексту та зробіть самі літери прозорими.',
     selectorMode: { before: '.grad-title {', after: '}', targetSelector: '.grad-title' },
     initialCode: '  background-image: linear-gradient(90deg, #ec4899, #8b5cf6, #06b6d4);\n  ',
     solution:
@@ -760,7 +760,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'cover обрізає краї зображення, щоб заповнити контейнер. Для логотипів чи діаграм, які не можна обрізати, використовуйте contain!',
-    task: 'Для .logo-box задайте background-size: contain, background-repeat: no-repeat та background-position: center.',
+    task: 'Налаштуйте фон .logo-box так, щоб зображення повністю вміщувалося в контейнер без обрізання, було по центру та не повторювалося.',
     selectorMode: { before: '.logo-box {', after: '}', targetSelector: '.logo-box' },
     initialCode: '  background-size: cover;',
     solution: '  background-size: contain;\n  background-repeat: no-repeat;\n  background-position: center;',
@@ -802,7 +802,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'Дизайн-правило 60-30-10: 60% нейтрального фону, 30% вторинного кольору (поверхня картки), 10% яскравого акценту (CTA-кнопка).',
-    task: 'Задайте для .page-bg нейтральний фон, для .panel — контрастну вторинну поверхню, а для .cta — яскравий акцентний background-color.',
+    task: 'Задайте три різні кольори фону за правилом 60-30-10: нейтральний для .page-bg, контрастний вторинний для .panel та яскравий акцентний для кнопки .cta.',
     initialCode: `.page-bg {\n  background-color: #ec4899;\n}\n\n.panel {\n  background-color: #ec4899;\n}\n\n.cta {\n  background-color: #ec4899;\n}`,
     solution: `.page-bg {\n  background-color: #f8fafc;\n}\n\n.panel {\n  background-color: #1e293b;\n}\n\n.cta {\n  background-color: #ec4899;\n}`,
     hints: [
@@ -862,7 +862,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
     difficulty: 'Просунутий',
     story:
       'Усі фонові властивості (колір, зображення, позицію / розмір, повторення) можна записати одним компактним правилом background.',
-    task: 'Задайте для .mini-banner одним рядком background: #0f172a var(--hero-img) center / cover no-repeat;',
+    task: 'Запишіть усі фонові параметри .mini-banner одним скороченим правилом background: темний колір фону, зображення var(--hero-img), позицію по центру й розмір cover через слеш «/» та без повторення.',
     selectorMode: { before: '.mini-banner {', after: '}', targetSelector: '.mini-banner' },
     initialCode: '  ',
     solution: '  background: #0f172a var(--hero-img) center / cover no-repeat;',

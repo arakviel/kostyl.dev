@@ -160,7 +160,7 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
     story:
       'У редакційній статті цитата та фрагмент коду зараз виглядають однаково — стандартним шрифтом без засічок. Хороша типографіка розділяє ролі тексту через гарнітури.',
     task:
-      'Для .quote задайте стек шрифтів із засічками (наприклад, Georgia, serif), а для .snippet — моноширинний стек (наприклад, Consolas, monospace). Обов’язково вкажіть родове сімейство в кінці кожного стеку.',
+      'Для .quote задайте стек шрифтів із засічками (мінімум один конкретний шрифт і родове сімейство serif у кінці), а для .snippet — моноширинний стек із родовим сімейством monospace у кінці.',
     initialCode: `.quote {\n  /* Задайте шрифт із засічками (serif) */\n  \n}\n\n.snippet {\n  /* Задайте моноширинний шрифт (monospace) */\n  \n}`,
     solution: `.quote {\n  font-family: Georgia, 'Times New Roman', serif;\n}\n\n.snippet {\n  font-family: 'Fira Code', Consolas, monospace;\n}`,
     hints: [
@@ -227,7 +227,7 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
     story:
       'Заголовок картки зливається з основним текстом, бо має звичайну вагу 400, а підпис автора не виділяється курсивом.',
     task:
-      'Зробіть .headline жирним (font-weight: 700 або bold), а для .author додайте курсив (font-style: italic).',
+      'Зробіть заголовок .headline жирним (вага від 700), а підпис автора .author оформіть курсивом.',
     initialCode: `.headline {\n  \n}\n\n.author {\n  \n}`,
     solution: `.headline {\n  font-weight: 700;\n}\n\n.author {\n  font-style: italic;\n}`,
     hints: [
@@ -296,7 +296,7 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
     story:
       'Розробник задав вкладеним рівням коментарів font-size: 1.35em. Через каскадування третій рівень роздуло до гігантських розмірів! Спробуйте також перемкнути базовий шрифт браузера на прев’ю (16px / 20px), щоб побачити, чому px тут теж не підійде.',
     task:
-      'Замініть одиницю виміру в .comment-level на 1rem (або 1.125rem), щоб усі вкладені коментарі мали однаковий розмір і коректно масштабувалися з налаштуваннями браузера.',
+      'Переведіть розмір шрифту .comment-level у відносні одиниці від кореневого елемента (у діапазоні 0.875–1.25), щоб усі рівні вкладеності мали однаковий розмір і масштабувалися з налаштуваннями браузера.',
     selectorMode: {
       before: '.comment-level {',
       after: '}',
@@ -376,7 +376,7 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
     story:
       'Рядки цього абзацу злиплися через line-height: 1 — око губиться при переході на наступний рядок. У сучасному CSS міжрядковий інтервал задають безрозмірним числом, щоб він коректно наслідувався.',
     task:
-      'Задайте для .article-text безрозмірний line-height у комфортному діапазоні від 1.5 до 1.75 (наприклад, 1.6).',
+      'Задайте для .article-text безрозмірний міжрядковий інтервал (число без одиниць виміру) у комфортному діапазоні від 1.5 до 1.75.',
     selectorMode: {
       before: '.article-text {',
       after: '}',
@@ -435,7 +435,7 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
     story:
       'Занадто довгий рядок змушує читача водити очима з краю в край. Типографічний стандарт для веб-статей — 50–75 символів у рядку, і CSS має для цього спеціальну одиницю ch (ширина символу «0»).',
     task:
-      'Обмежте ширину блоку .prose за допомогою max-width у межах 50ch–75ch (ідеально 65ch).',
+      'Обмежте максимальну ширину текстової колонки .prose в одиницях ширини символу (ch) у межах від 50 до 75.',
     selectorMode: {
       before: '.prose {',
       after: '}',
@@ -568,7 +568,7 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
     story:
       'Золоте правило мікротипографіки: ніколи не пишіть КАПСОМ в HTML (це шкодить скрінрідерам), робіть це через CSS. І великим літерам завжди потрібен додатковий трекінг (letter-spacing), щоб вертикальні штрихи не зливались.',
     task:
-      'Перетворіть текст кнопки .cta-btn у ВЕЛИКІ ЛІТЕРИ через CSS та додайте розріджений міжлітерний інтервал (наприклад, 0.08em або 1.5px).',
+      'Переведіть текст кнопки .cta-btn у верхній регістр через CSS та додайте додатний міжлітерний інтервал (від ~0.8px або 0.05em).',
     selectorMode: {
       before: '.cta-btn {',
       after: '}',
@@ -635,7 +635,7 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
     story:
       'Стандартне браузерне підкреслення прилипає впритул до літер і перекреслює нижні виносні елементи («р», «у», «д»). Сучасний CSS дозволяє зробити його охайним і виразним.',
     task:
-      'Для .fancy-link задайте товщину підкреслення (text-decoration-thickness: 2px або більше), відсуньте лінію вниз (text-underline-offset: 4px або більше) та змініть колір лінії (text-decoration-color).',
+      'Для посилання .fancy-link зробіть лінію підкреслення товстішою (від 2px), відсуньте її вниз від тексту (від 3px) та задайте окремий колір підкреслення.',
     selectorMode: {
       before: '.fancy-link {',
       after: '}',
@@ -788,7 +788,7 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
     story:
       'Опис новини в картці займає аж 6 рядків і руйнує сітку. Нам потрібно акуратно обрізати абзац рівно після 3-го рядка з трикрапкою.',
     task:
-      'Налаштуйте багаторядкове обрізання для .card-excerpt на 3 рядки за допомогою display: -webkit-box, -webkit-line-clamp, -webkit-box-orient та overflow.',
+      'Обмежте текст абзацу .card-excerpt рівно 3 рядками з трикрапкою в кінці, використавши класичну комбінацію властивостей для багаторядкового обрізання.',
     selectorMode: {
       before: '.card-excerpt {',
       after: '}',
@@ -877,7 +877,7 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
     story:
       'У :root вже оголошені токени дизайн-системи: --font-serif, --font-size-3xl, --leading-tight та --leading-normal. Але заголовок і абзац досі не використовують змінні.',
     task:
-      'Прив’яжіть .doc-title до var(--font-serif), var(--font-size-3xl) і var(--leading-tight), а для .doc-body задайте line-height через var(--leading-normal).',
+      'Застосуйте готові CSS-змінні з :root: для .doc-title підключіть гарнітуру (--font-serif), розмір (--font-size-3xl) і міжрядковий інтервал (--leading-tight), а для .doc-body — базовий міжрядковий інтервал (--leading-normal).',
     initialCode: `/* Доступні токени у :root:\n   --font-serif, --font-size-3xl,\n   --leading-tight, --leading-normal */\n\n.doc-title {\n  \n}\n\n.doc-body {\n  \n}`,
     solution: `.doc-title {\n  font-family: var(--font-serif);\n  font-size: var(--font-size-3xl);\n  line-height: var(--leading-tight);\n}\n\n.doc-body {\n  line-height: var(--leading-normal);\n}`,
     hints: [
@@ -950,7 +950,7 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
     story:
       'Замість трьох @media-запитів для мобільного, планшета й десктопа сучасний CSS дає один рядок із clamp(мін, ідеал, макс). Покрутіть повзунок ширини прев’ю праворуч, щоб побачити плавне масштабування!',
     task:
-      'Задайте для .fluid-hero адаптивний розмір через clamp() — мінімум 1.5rem–2rem, гнучке середнє значення у vw (наприклад 5vw), максимум 3rem–4rem.',
+      'Задайте для .fluid-hero плавно масштабований розмір шрифту через функцію clamp(): мінімум у межах 1.25rem–2.25rem, гнучке середнє значення у vw та максимум у межах 2.75rem–4.5rem.',
     selectorMode: {
       before: '.fluid-hero {',
       after: '}',
@@ -1036,7 +1036,7 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
     difficulty: 'Базовий',
     story:
       'Для підзаголовків розділів і колонтитулів у книжковій верстці використовують капітель — великі літери розміром із малі.',
-    task: 'Задайте для .chapter-label властивість font-variant: small-caps; та легкий letter-spacing: 0.06em.',
+    task: 'Оформіть підзаголовок .chapter-label капітеллю (великими літерами розміром із малі) та додайте легке розрідження між літерами.',
     selectorMode: { before: '.chapter-label {', after: '}', targetSelector: '.chapter-label' },
     initialCode: '  ',
     solution: '  font-variant: small-caps;\n  letter-spacing: 0.06em;',
@@ -1080,7 +1080,7 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
     difficulty: 'Базовий',
     story:
       'У цьому декоративному заголовку слова налипли одне на одне через word-spacing: -6px. Повернемо словам комфортний простір.',
-    task: 'Задайте для .spaced-words додатний word-spacing (наприклад, 0.25em або 6px).',
+    task: 'Замініть від’ємний інтервал між словами в .spaced-words на додатний (не менше 3px), щоб слова перестали налипати одне на одне.',
     selectorMode: { before: '.spaced-words {', after: '}', targetSelector: '.spaced-words' },
     initialCode: '  word-spacing: -6px;',
     solution: '  word-spacing: 0.25em;',
@@ -1122,7 +1122,7 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
     difficulty: 'Середній',
     story:
       'Як у редакторі коду чи Word: орфографічну помилку можна підсвітити червоною хвилястою лінією одним рядком CSS.',
-    task: 'Для .typo-word задайте хвилясте червоне підкреслення через text-decoration (underline wavy #ef4444 або окремі властивості).',
+    task: 'Підсвітіть помилку в .typo-word за допомогою хвилястого червоного підкреслення.',
     selectorMode: { before: '.typo-word {', after: '}', targetSelector: '.typo-word' },
     initialCode: '  ',
     solution: '  text-decoration: underline wavy #ef4444 2px;',
@@ -1159,7 +1159,7 @@ export const TYPOGRAPHY_LEVELS: TypographyLevel[] = [
     difficulty: 'Просунутий',
     story:
       'Властивість font дозволяє задати style, weight, size/line-height та family одним рядком, але порядок суворо фіксований.',
-    task: 'Задайте для .editorial-quote одним рядком font: italic 700 1.35rem/1.5 Georgia, serif;',
+    task: 'Оформіть .editorial-quote за допомогою скороченої властивості font в один рядок: курсив, жирність від 700, розмір із міжрядковим інтервалом та гарнітуру із засічками (serif).',
     selectorMode: { before: '.editorial-quote {', after: '}', targetSelector: '.editorial-quote' },
     initialCode: '  ',
     solution: '  font: italic 700 1.35rem/1.5 Georgia, serif;',

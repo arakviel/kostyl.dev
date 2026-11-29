@@ -10,7 +10,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'Картка має фіксовану ширину 620px — на вузькому екрані вона виходить за межі контейнера. Потягніть повзунок ширини екрана праворуч, щоб побачити проблему!',
-    task: 'Замініть фіксовану ширину .box на гнучку у відсотках (наприклад, 80% або 100%).',
+    task: 'Замініть фіксовану ширину .box на гнучку у відсотках від батьківського контейнера (у межах 50%–100%).',
     selectorMode: { before: '.box {', after: '}', targetSelector: '.box' },
     initialCode: '  width: 620px;',
     solution: '  width: 85%;',
@@ -60,7 +60,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'У нас є маленька і велика кнопка. Якщо задати padding в em, відступи автоматично масштабуватимуться разом із font-size кожної кнопки!',
-    task: 'Задайте для .btn відступи padding у em (наприклад, padding: 0.6em 1.2em;).',
+    task: 'Задайте для .btn внутрішні відступи в одиницях em, щоб вони пропорційно масштабувалися від розміру шрифту кожної кнопки.',
     selectorMode: { before: '.btn {', after: '}', targetSelector: '.btn' },
     initialCode: '  padding: 6px 10px;',
     solution: '  padding: 0.6em 1.2em;',
@@ -107,7 +107,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       'Одиниця ch дорівнює ширині символу «0», а сучасна одиниця lh дорівнює висоті одного рядка тексту (line-height). Разом вони створюють ідеальний ритм статті.',
-    task: 'Для .note-p обмежте ширину через max-width у ch (50ch–70ch) і задайте нижній відступ margin-bottom в одиницях lh (наприклад, 1lh).',
+    task: 'Для .note-p обмежте максимальну ширину в межах 45–75 символів (одиниця ch) та задайте нижній зовнішній відступ в одиницях висоти рядка (lh).',
     selectorMode: { before: '.note-p {', after: '}', targetSelector: '.note-p' },
     initialCode: '  ',
     solution: '  max-width: 60ch;\n  margin-bottom: 1lh;',
@@ -152,7 +152,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'На смартфонах 100vh ігнорує висоту адресного рядка браузера, тому нижня кнопка «Почати» ховається за краєм екрана! Поклікайте кнопку «Адрес-бар» на прев’ю.',
-    task: 'Замініть min-height: 100vh на 100dvh (або 100svh), щоб hero-секція коректно вміщувалася у видимий мобільний екран.',
+    task: 'Замініть застарілу одиницю висоти екрана в .mobile-hero на сучасну динамічну або малу висоту viewport (100dvh чи 100svh), щоб секція не ховалася за мобільним адрес-баром.',
     selectorMode: { before: '.mobile-hero {', after: '}', targetSelector: '.mobile-hero' },
     initialCode: '  min-height: 100vh;',
     solution: '  min-height: 100dvh;',
@@ -241,7 +241,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'Підпис до фотографії має стиснутися до ширини найдовшого слова, не обрізаючи жодної літери.',
-    task: 'Задайте для .caption ширину width: min-content;',
+    task: 'Стисніть ширину .caption до мінімального розміру його вмісту (ширини найдовшого слова) за допомогою відповідного ключового слова.',
     selectorMode: { before: '.caption {', after: '}', targetSelector: '.caption' },
     initialCode: '  ',
     solution: '  width: min-content;',
@@ -283,7 +283,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'У вузькій бічній колонці бейдж статусу розірвало на два рядки. Ключове слово max-content розгорне його рівно по всій довжині тексту без переносів.',
-    task: 'Задайте для .status-tag ширину width: max-content;',
+    task: 'Розгорніть ширину .status-tag рівно по всій довжині його тексту без переносів рядків, використавши ключове слово максимального вмісту.',
     selectorMode: { before: '.status-tag {', after: '}', targetSelector: '.status-tag' },
     initialCode: '  ',
     solution: '  width: max-content;',
@@ -322,7 +322,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'Блоковий елемент <div> розтягнувся на 100% ширини, хоча тексту в ньому зовсім мало. fit-content облягає короткий текст, але чемно переносить довгий, якщо не вистачає місця.',
-    task: 'Задайте для .chat-bubble ширину width: fit-content; (і за бажанням max-width).',
+    task: 'Задайте для .chat-bubble адаптивну ширину по вмісту так, щоб коротке повідомлення стискалося під текст, а довге коректно переносилося в межах контейнера.',
     selectorMode: { before: '.chat-bubble {', after: '}', targetSelector: '.chat-bubble' },
     initialCode: '  ',
     solution: '  width: fit-content;',
@@ -362,7 +362,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'Сайдбар має фіксовану ширину 160px, а основна панель має займати рівно всю решту ширини контейнера, незалежно від розміру екрана.',
-    task: 'Задайте для .content ширину width: calc(100% - 160px); (не забудьте пробіли навколо знака «-»!).',
+    task: 'Зробіть так, щоб ширина .content динамічно обчислювалась як уся ширина контейнера (100%) мінус 160px сайдбару.',
     selectorMode: { before: '.content {', after: '}', targetSelector: '.content' },
     initialCode: '  width: 300px;',
     solution: '  width: calc(100% - 160px);',
@@ -417,7 +417,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Просунутий',
     story:
       'Замість двох рядків width: 90%; max-width: 560px; сучасний CSS дозволяє записати це однією функцією min().',
-    task: 'Задайте для .container ширину через min(90%, 560px) (або інший ліміт 480px–640px) та відцентруйте через margin-inline: auto.',
+    task: 'Замініть пару width і max-width у .container на одну математичну CSS-функцію, яка обере менше значення між відсотками (наприклад, 90%) та фіксованим лімітом у пікселях, і приберіть зайвий max-width.',
     selectorMode: { before: '.container {', after: '}', targetSelector: '.container' },
     initialCode: '  width: 90%;\n  max-width: 560px;\n  margin: 0 auto;',
     solution: '  width: min(90%, 560px);\n  margin-inline: auto;',
@@ -523,7 +523,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Просунутий',
     story:
       'Одиниця vw залежить від ширини всього вікна. Але якщо картка стоїть у вузькому сайдбарі, її заголовок має масштабуватися від ширини САМОЇ картки — через cqw! Потягніть повзунок ширини картки праворуч.',
-    task: 'Оголосіть .sim-resizable-container контейнером (container-type: inline-size), а для .cq-title задайте font-size в одиницях cqw (наприклад, clamp(1rem, 6cqw, 2.2rem) або 7cqw).',
+    task: 'Зробіть .sim-resizable-container контейнером для відстеження ширини (inline-size), а розмір шрифту .cq-title задайте в контейнерних одиницях (cqw або cqi).',
     initialCode: `.sim-resizable-container {\n  \n}\n\n.cq-title {\n  \n}`,
     solution: `.sim-resizable-container {\n  container-type: inline-size;\n}\n\n.cq-title {\n  font-size: clamp(1.1rem, 6cqw, 2.2rem);\n}`,
     hints: [
@@ -572,7 +572,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Просунутий',
     story:
       'Сучасна інтернаціональна верстка використовує логічні властивості (inline-size, margin-inline) замість width/margin-left, а CSS Grid ділить простір на дробові частини fr.',
-    task: 'Для .grid-card задайте inline-size: min(100%, 560px) та margin-inline: auto, а також grid-template-columns: 1fr 2fr;',
+    task: 'Для .grid-card задайте ширину через логічну властивість уздовж рядка, відцентруйте блок логічними боковими відступами та поділіть колонки сітки у пропорції 1 до 2 (в одиницях fr).',
     selectorMode: { before: '.grid-card {', after: '}', targetSelector: '.grid-card' },
     initialCode: '  display: grid;\n  gap: 16px;\n  ',
     solution:
@@ -622,7 +622,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'На відміну від min(), функція max() обирає БІЛЬШЕ значення — тобто гарантує, що елемент ніколи не стане меншим за певний поріг.',
-    task: 'Задайте для .cta-box ширину через max(50%, 260px), щоб кнопка займала половину екрана, але ніколи не стискалась менше 260px.',
+    task: 'Задайте для .cta-box ширину за допомогою математичної функції, яка обирає більше значення між відсотками (наприклад, 50%) та мінімальним порогом у пікселях (наприклад, 260px).',
     selectorMode: { before: '.cta-box {', after: '}', targetSelector: '.cta-box' },
     initialCode: '  width: 50%;',
     solution: '  width: max(50%, 260px);',
@@ -669,7 +669,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'clamp() працює не лише для font-size! Її чудово застосовувати для внутрішніх відступів секцій, щоб на телефоні поля були компактні, а на десктопі — просторі.',
-    task: 'Задайте для .section-card адаптивний padding через clamp(1rem, 5vw, 3rem) (або схожий діапазон із vw посередині).',
+    task: 'Задайте для .section-card адаптивні внутрішні відступи за допомогою функції обмеження діапазону з гнучким середнім значенням у vw.',
     selectorMode: { before: '.section-card {', after: '}', targetSelector: '.section-card' },
     initialCode: '  padding: 16px;',
     solution: '  padding: clamp(1rem, 5vw, 3rem);',
@@ -713,7 +713,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Просунутий',
     story:
       'Окрім ключового слова fit-content, у CSS існує функція fit-content(ліміт), яка дозволяє задати максимальну межу прямо всередині дужок.',
-    task: 'Для .tag-grid задайте grid-template-columns: fit-content(220px) 1fr; (перша колонка стискається під текст, але не ширше 220px).',
+    task: 'Поділіть сітку .tag-grid на дві колонки: перша має стискатися по вмісту з максимальним лімітом у пікселях (наприклад, 220px) через функцію fit-content(), а друга займати всю решту простору (1fr).',
     selectorMode: { before: '.tag-grid {', after: '}', targetSelector: '.tag-grid' },
     initialCode: '  display: grid;\n  gap: 12px;\n  ',
     solution: '  display: grid;\n  gap: 12px;\n  grid-template-columns: fit-content(220px) 1fr;',
@@ -751,7 +751,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Базовий',
     story:
       '1vw дорівнює 1% ширини вікна браузера (viewport). На відміну від %, vw не залежить від батьківського контейнера.',
-    task: 'Задайте для .vw-bar ширину 70vw (будь-яке значення від 50vw до 90vw).',
+    task: 'Задайте ширину .vw-bar відносно ширини вікна браузера (в одиницях vw) у межах від 50vw до 90vw.',
     selectorMode: { before: '.vw-bar {', after: '}', targetSelector: '.vw-bar' },
     initialCode: '  ',
     solution: '  width: 70vw;',
@@ -795,7 +795,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Середній',
     story:
       'У .child вже стоїть height: 100%, але блок лишився низьким! Бо height у відсотках працює ТІЛЬКИ тоді, коли батьківський .parent має явно задану висоту.',
-    task: 'Задайте для .parent явну висоту height: 220px (або 200px–260px), щоб .child із height: 100% розтягнувся на всю висоту.',
+    task: 'Задайте для батьківського контейнера .parent явну висоту (від 200px), щоб дочірній .child зміг розтягнутися на 100% його висоти.',
     initialCode: `.parent {\n  /* Задайте явну висоту */\n  \n}\n\n.child {\n  height: 100%;\n}`,
     solution: `.parent {\n  height: 220px;\n}\n\n.child {\n  height: 100%;\n}`,
     hints: [
@@ -846,7 +846,7 @@ export const SIZING_LEVELS: QuestLevel[] = [
     difficulty: 'Просунутий',
     story:
       'Замість padding-left/right і padding-top/bottom сучасний CSS пропонує логічні padding-inline (вздовж рядка) та padding-block (поперек рядка).',
-    task: 'Задайте для .pill-btn padding-inline ≥ 24px (або 1.5rem) та padding-block ≥ 12px (або 0.75rem).',
+    task: 'Задайте для .pill-btn логічні внутрішні відступи: уздовж рядка не менше 20px та поперек рядка не менше 10px.',
     selectorMode: { before: '.pill-btn {', after: '}', targetSelector: '.pill-btn' },
     initialCode: '  ',
     solution: '  padding-inline: 28px;\n  padding-block: 14px;',
