@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, nextTick } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import {
   CSS_QUEST_GAMES,
   createCssInspector,
@@ -283,7 +283,10 @@ function handleEditorKeydown(e: KeyboardEvent) {
       target.selectionStart = target.selectionEnd = start + 2
     })
   }
-  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && allPassed.value) {
+}
+
+function handleGlobalKeydown(e: KeyboardEvent) {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && allPassed.value && !showVictoryModal.value) {
     e.preventDefault()
     nextLevel()
   }
@@ -360,14 +363,21 @@ watch(simViewportWidth, () => {
 })
 
 onMounted(() => {
+  document.documentElement.classList.add('tq-game-page')
+  window.addEventListener('keydown', handleGlobalKeydown)
   loadProgress()
   refreshAllGamesProgress()
   nextTick(() => initIframe())
 })
+
+onBeforeUnmount(() => {
+  document.documentElement.classList.remove('tq-game-page')
+  window.removeEventListener('keydown', handleGlobalKeydown)
+})
 </script>
 
 <template>
-  <div class="tq-root" :style="{ '--tq-accent': game.accent }">
+  <div class="tq-root" :data-theme="game.id" :style="{ '--tq-accent': game.accent }">
     <!-- Top Editorial Header -->
     <header class="tq-header">
       <div class="tq-header-left">
@@ -759,6 +769,7 @@ onMounted(() => {
         </div>
 
         <div class="tq-stage-canvas">
+          <div v-if="game.id === 'sizing'" class="tq-ruler" aria-hidden="true" />
           <div
             class="tq-frame-shell"
             :style="
@@ -802,10 +813,12 @@ onMounted(() => {
 
 <style scoped>
 .tq-root {
+  position: relative;
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  width: 100vw;
+  height: calc(100dvh - var(--ui-header-height, 64px));
+  min-height: 520px;
+  width: 100%;
   overflow: hidden;
   background: #141210;
   color: #f5f2eb;
@@ -1074,7 +1087,7 @@ onMounted(() => {
 
 /* Level Drawer */
 .tq-drawer-backdrop {
-  position: fixed;
+  position: absolute;
   inset: 54px 0 0 0;
   background: rgba(0, 0, 0, 0.55);
   z-index: 40;
@@ -1784,5 +1797,266 @@ onMounted(() => {
 }
 .tq-modal-secondary:hover {
   background: #292524;
+}
+
+/* =========================================================================
+   THEME 1: SelectorQuest — DOM-Сканер / Dark Terminal
+   ========================================================================= */
+.tq-root[data-theme='selectors'] {
+  background: #070b14;
+  color: #e2e8f0;
+}
+.tq-root[data-theme='selectors'] .tq-header,
+.tq-root[data-theme='selectors'] .tq-left-footer,
+.tq-root[data-theme='selectors'] .tq-editor-bar,
+.tq-root[data-theme='selectors'] .tq-html-peek-bar,
+.tq-root[data-theme='selectors'] .tq-checks-box,
+.tq-root[data-theme='selectors'] .tq-drawer,
+.tq-root[data-theme='selectors'] .tq-switcher-menu,
+.tq-root[data-theme='selectors'] .tq-modal {
+  background: #0d1324;
+  border-color: #1e293b;
+}
+.tq-root[data-theme='selectors'] .tq-left {
+  background: #090e1c;
+  border-right-color: #1e293b;
+}
+.tq-root[data-theme='selectors'] .tq-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+}
+.tq-root[data-theme='selectors'] .tq-task-box {
+  background: #11182e;
+  border-left-color: #a855f7;
+}
+.tq-root[data-theme='selectors'] .tq-task-label,
+.tq-root[data-theme='selectors'] .tq-level-num {
+  color: #c084fc;
+}
+.tq-root[data-theme='selectors'] .tq-badge-cat {
+  background: rgba(168, 85, 247, 0.16);
+  color: #d8b4fe;
+  border-color: rgba(168, 85, 247, 0.35);
+}
+.tq-root[data-theme='selectors'] .tq-editor-card,
+.tq-root[data-theme='selectors'] .tq-html-peek,
+.tq-root[data-theme='selectors'] .tq-level-card {
+  background: #060913;
+  border-color: #1e293b;
+}
+.tq-root[data-theme='selectors'] .tq-nav-btn,
+.tq-root[data-theme='selectors'] .tq-level-pill,
+.tq-root[data-theme='selectors'] .tq-mini-btn {
+  background: #131c33;
+  border-color: #24324d;
+}
+.tq-root[data-theme='selectors'] .tq-right {
+  background-color: #0b1120;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.tq-root[data-theme='selectors'] .tq-stage-toolbar {
+  background: #0f172a;
+  border-bottom-color: #1e293b;
+  color: #cbd5e1;
+}
+.tq-root[data-theme='selectors'] .tq-mode-switch {
+  background: #1e293b;
+}
+.tq-root[data-theme='selectors'] .tq-mode-btn {
+  color: #94a3b8;
+}
+.tq-root[data-theme='selectors'] .tq-mode-btn.active {
+  background: #a855f7;
+  color: #ffffff;
+}
+.tq-root[data-theme='selectors'] .tq-frame-shell {
+  border-color: rgba(168, 85, 247, 0.4);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.15), 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+/* =========================================================================
+   THEME 2: BoxQuest — Інженерний Blueprint (креслення)
+   ========================================================================= */
+.tq-root[data-theme='box-model'] {
+  background: #091526;
+  color: #e0f2fe;
+}
+.tq-root[data-theme='box-model'] .tq-header,
+.tq-root[data-theme='box-model'] .tq-left-footer,
+.tq-root[data-theme='box-model'] .tq-editor-bar,
+.tq-root[data-theme='box-model'] .tq-checks-box,
+.tq-root[data-theme='box-model'] .tq-drawer,
+.tq-root[data-theme='box-model'] .tq-switcher-menu,
+.tq-root[data-theme='box-model'] .tq-modal {
+  background: #0f2138;
+  border-color: #1e3a5f;
+}
+.tq-root[data-theme='box-model'] .tq-left {
+  background: #0b192c;
+  border-right-color: #1e3a5f;
+}
+.tq-root[data-theme='box-model'] .tq-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #f0f9ff;
+}
+.tq-root[data-theme='box-model'] .tq-task-box {
+  background: #122845;
+  border-left-color: #38bdf8;
+}
+.tq-root[data-theme='box-model'] .tq-task-label,
+.tq-root[data-theme='box-model'] .tq-level-num {
+  color: #38bdf8;
+}
+.tq-root[data-theme='box-model'] .tq-badge-cat {
+  background: rgba(14, 165, 233, 0.18);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+.tq-root[data-theme='box-model'] .tq-editor-card,
+.tq-root[data-theme='box-model'] .tq-level-card {
+  background: #07111f;
+  border-color: #1e3a5f;
+}
+.tq-root[data-theme='box-model'] .tq-nav-btn,
+.tq-root[data-theme='box-model'] .tq-level-pill,
+.tq-root[data-theme='box-model'] .tq-mini-btn {
+  background: #142c4c;
+  border-color: #244775;
+}
+.tq-root[data-theme='box-model'] .tq-right {
+  background-color: #e6f0fa;
+  background-image:
+    linear-gradient(rgba(2, 132, 199, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 132, 199, 0.14) 1px, transparent 1px),
+    linear-gradient(rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+.tq-root[data-theme='box-model'] .tq-stage-toolbar {
+  background: #f0f7ff;
+  border-bottom-color: #bfdbfe;
+  color: #0c4a6e;
+}
+.tq-root[data-theme='box-model'] .tq-mode-switch {
+  background: #dbeafe;
+}
+.tq-root[data-theme='box-model'] .tq-mode-btn.active {
+  background: #0284c7;
+  color: #ffffff;
+}
+.tq-root[data-theme='box-model'] .tq-frame-shell {
+  border: 2px solid #7dd3fc;
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgba(2, 132, 199, 0.14);
+}
+
+/* =========================================================================
+   THEME 3: SizeQuest — Швейцарська метрична студія (Swiss Grid + Ruler)
+   ========================================================================= */
+.tq-root[data-theme='sizing'] {
+  background: #101214;
+  color: #f4f4f5;
+}
+.tq-root[data-theme='sizing'] .tq-header,
+.tq-root[data-theme='sizing'] .tq-left-footer,
+.tq-root[data-theme='sizing'] .tq-editor-bar,
+.tq-root[data-theme='sizing'] .tq-checks-box,
+.tq-root[data-theme='sizing'] .tq-drawer,
+.tq-root[data-theme='sizing'] .tq-switcher-menu,
+.tq-root[data-theme='sizing'] .tq-modal {
+  background: #16191d;
+  border-color: #272b30;
+}
+.tq-root[data-theme='sizing'] .tq-left {
+  background: #111316;
+  border-right-color: #272b30;
+}
+.tq-root[data-theme='sizing'] .tq-title {
+  font-family: system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.tq-root[data-theme='sizing'] .tq-task-box,
+.tq-root[data-theme='sizing'] .tq-editor-card,
+.tq-root[data-theme='sizing'] .tq-checks-box,
+.tq-root[data-theme='sizing'] .tq-frame-shell {
+  border-radius: 4px;
+}
+.tq-root[data-theme='sizing'] .tq-task-box {
+  background: #1a1f24;
+  border-left-color: #10b981;
+}
+.tq-root[data-theme='sizing'] .tq-task-label,
+.tq-root[data-theme='sizing'] .tq-level-num {
+  color: #34d399;
+}
+.tq-root[data-theme='sizing'] .tq-badge-cat {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+.tq-root[data-theme='sizing'] .tq-right {
+  background-color: #f4f5f6;
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.tq-root[data-theme='sizing'] .tq-stage-canvas {
+  position: relative;
+  padding-top: 34px;
+}
+.tq-ruler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #10b981 0,
+      #10b981 1px,
+      transparent 1px,
+      transparent 80px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(15, 23, 42, 0.25) 0,
+      rgba(15, 23, 42, 0.25) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+  background-size: 100% 100%, 100% 50%;
+  background-position: bottom left, bottom left;
+  background-repeat: no-repeat;
+  background-color: #e7ecea;
+  border-bottom: 1px solid #cbd5e1;
+}
+.tq-root[data-theme='sizing'] .tq-stage-toolbar {
+  background: #ffffff;
+  border-bottom-color: #d4d8dc;
+}
+.tq-root[data-theme='sizing'] .tq-mode-btn.active {
+  background: #10b981;
+  color: #052e16;
+}
+.tq-root[data-theme='sizing'] .tq-frame-shell {
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+</style>
+
+<style>
+html.tq-game-page,
+html.tq-game-page body {
+  overflow: hidden;
+}
+html.tq-game-page footer {
+  display: none !important;
 }
 </style>

@@ -72,7 +72,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
       'На панелі навігації є кілька посилань, але нам потрібно підсвітити лише активний пункт із класом .active.',
     task: 'Напишіть CSS-селектор, який вибере тільки елемент із класом active.',
     selectorOnlyMode: {
-      placeholder: 'Наприклад: .active',
+      placeholder: 'Введіть CSS-селектор...',
       targetMatchSelector: '.active',
     },
     htmlPreviewCode: `<nav class="nav">\n  <a class="link">Головна</a>\n  <a class="link active">Курси</a>\n  <a class="link">Про проєкт</a>\n</nav>`,
@@ -107,7 +107,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
       'Замість дублювання однакових стилів для двох різних елементів CSS дозволяє перелічити селектори через кому.',
     task: 'Виберіть одночасно всі теги h2 та елементи з класом .lead одним селектором через кому.',
     selectorOnlyMode: {
-      placeholder: 'h2, .lead',
+      placeholder: 'Введіть CSS-селектор...',
       targetMatchSelector: 'h2, .lead',
     },
     htmlPreviewCode: `<article>\n  <h2>Заголовок секції</h2>\n  <p class="lead">Вступний абзац</p>\n  <p>Звичайний текст статті</p>\n</article>`,
@@ -146,7 +146,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
       'У формі є поля різних типів, але класів на них немає. Вибрати потрібні поля можна прямо за HTML-атрибутом.',
     task: 'Виберіть тільки інпут із типом email (type="email").',
     selectorOnlyMode: {
-      placeholder: 'input[type="email"]',
+      placeholder: 'Введіть CSS-селектор...',
       targetMatchSelector: 'input[type="email"]',
     },
     htmlPreviewCode: `<form>\n  <input type="text" placeholder="Ім'я" />\n  <input type="email" placeholder="Email" />\n  <input type="password" placeholder="Пароль" />\n</form>`,
@@ -185,7 +185,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
       'У багаторівневому меню пробіл (.menu li) зачепить і вкладені підпункти. Щоб вибрати лише верхній рівень, потрібен дочірній комбінатор.',
     task: 'Виберіть лише прямих дочірніх <li> всередині ul.menu (не зачіпаючи вкладений список).',
     selectorOnlyMode: {
-      placeholder: '.menu > li',
+      placeholder: 'Введіть CSS-селектор...',
       targetMatchSelector: '.menu > li',
     },
     htmlPreviewCode: `<ul class="menu">\n  <li>Курси\n    <ul>\n      <li>HTML & CSS</li>\n    </ul>\n  </li>\n  <li>Практика</li>\n</ul>`,
@@ -228,7 +228,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
       'У журнальній верстці перший абзац одразу після заголовка <h2> часто виділяють більшим розміром, а решту абзаців залишають звичайними.',
     task: 'Виберіть тільки перший абзац <p>, який іде безпосередньо після <h2>.',
     selectorOnlyMode: {
-      placeholder: 'h2 + p',
+      placeholder: 'Введіть CSS-селектор...',
       targetMatchSelector: 'h2 + p',
     },
     htmlPreviewCode: `<section>\n  <h2>Новини верстки</h2>\n  <p>Перший абзац одразу після h2</p>\n  <p>Другий абзац (не сусід h2)</p>\n</section>`,
@@ -267,7 +267,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
       'Щоб рядки довгого списку було легше сканувати очима, парні елементи часто підсвічують іншим фоном.',
     task: 'Виберіть усі парні елементи <li> у списку .rows за допомогою :nth-child(even) або :nth-child(2n).',
     selectorOnlyMode: {
-      placeholder: '.rows li:nth-child(even)',
+      placeholder: 'Введіть CSS-селектор...',
       targetMatchSelector: '.rows li:nth-child(even)',
     },
     htmlPreviewCode: `<ul class="rows">\n  <li>1. HTML</li>\n  <li>2. CSS</li>\n  <li>3. JavaScript</li>\n  <li>4. TypeScript</li>\n</ul>`,
@@ -307,7 +307,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
       'У панелі дій є кілька кнопок, і одна з них неактивна (.disabled). Потрібно стилізувати всі активні кнопки, окрім вимкненої.',
     task: 'Виберіть усі кнопки <button>, які НЕ мають класу .disabled.',
     selectorOnlyMode: {
-      placeholder: 'button:not(.disabled)',
+      placeholder: 'Введіть CSS-селектор...',
       targetMatchSelector: 'button:not(.disabled)',
     },
     htmlPreviewCode: `<div class="actions">\n  <button>Зберегти</button>\n  <button class="disabled">Архівувати</button>\n  <button>Поділитись</button>\n</div>`,
