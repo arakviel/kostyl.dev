@@ -56,8 +56,13 @@ The helpers currently have the CNN module's paths hard-coded (`ROOT`, module fol
 10. **Verify**: no `^<!-- VIDEO` left for finished slots; every `src=`/`poster=` in the lesson resolves under `public/`.
 11. **Report**: duration, LUFS/peak, content classes (real / sourced / illustrative), deviations from the spec; say plainly that sound was measured, not listened to, unless the user listened. Offer a commit.
 
-## Look (default, change only if the user asks)
-1920×1080, 30 fps, background `#070b14`, accents cyan `#22d3ee`, emerald `#34d399`, amber `#fbbf24`, rose `#fb7185`, text `#e8eef7`, muted `#9fb2cf`; Inter + JetBrains Mono; text ≥ 32 px (SVG text ≥ 28 px), big numbers 56–150 px mono; one idea per video; ≤ 90 s.
+## Look
+**Уроки kostyl.dev (college-lectures, `content/01.csharp/…` та подібні)** — стиль зі скіла `college-videos` (розділ 1): «плаский із м'якою глибиною», фон `#0A0B17` з радіальними відблисками, Outfit 700 для заголовків і субтитрів, JetBrains Mono для коду й цифр, код у VS Code Dark+, субтитри на чорній стрічці, без нахилу, видавлювання й рукописного шрифту, реальний лого kostyl.dev (світла версія, 36 px, 70 %). Якщо `look:` у слоті суперечить цьому стилю, діє `college-videos`, а розбіжність згадується у звіті — крім випадку, коли автор прямо наказав інакше. Паузи й темп — `college-videos` §1.8: +1,2 с тиші між частинами, кожна сцена тримає фінал ≥ 1 с, остання ≥ 2 с після голосу, тривалість 45–55 с не стискати.
+
+**Інші предмети (наприклад модуль CNN)** — стара темна палітра за замовчуванням: 1920×1080, 30 fps, фон `#070b14`, акценти cyan `#22d3ee`, emerald `#34d399`, amber `#fbbf24`, rose `#fb7185`, текст `#e8eef7`, приглушений `#9fb2cf`; Inter + JetBrains Mono; текст ≥ 32 px (SVG ≥ 28 px), великі числа 56–150 px mono; одна ідея на відео; ≤ 90 с.
+
+## Voice-over in Ukrainian with the Desktop media tools
+When the video is built in the HyperFrames Desktop app (not with the local TTS scripts): `voice.generateVoiceover` has no Ukrainian voices in its catalogue, so use an English voice with `language: "uk"` (used so far: Lachie `f9a2c5a6b6be456a8ed59dac8a319f2a`, speed 0.97). Write Latin identifiers in the narration phonetically in Ukrainian (Парс, РідЛайн, нал, ТрайПарс, а-бе-це, Контрол-Ді) and keep the Latin form on screen and in captions. Generate the whole narration as one file with `<break>` between parts, read the word timings from the transcript, then insert 1.2 s of silence at every scene boundary with ffmpeg (`atrim` + `anullsrc` + `concat`) and shift the transcript words, captions, effects and later scene starts by the accumulated delay. Music via `sound.generateMusic` (volume 0.2, fade-in 1 s, fade-out 3 s); effects only on visible actions.
 
 ## Gotchas
 - `check` flags **`dead_stretch`** after ~3 s with nothing visibly changing (it ignores SVG attribute changes). Fill gaps with opacity/scale pulses or text changes that match the narration.
