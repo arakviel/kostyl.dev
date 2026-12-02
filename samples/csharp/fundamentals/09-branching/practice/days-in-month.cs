@@ -13,10 +13,13 @@ for (int month = 1; month <= 12; month++)
 }
 Console.WriteLine();
 
-static int DaysIn(int month, bool leap) => month switch
+static int DaysIn(int month, bool leap)
 {
-    2 => leap ? 29 : 28,
-    4 or 6 or 9 or 11 => 30,
-    >= 1 and <= 12 => 31,
-    _ => throw new ArgumentOutOfRangeException(nameof(month)),
-};
+    return month switch
+    {
+        2 => leap ? 29 : 28,
+        4 or 6 or 9 or 11 => 30,
+        >= 1 and <= 12 => 31,
+        _ => throw new ArgumentOutOfRangeException(nameof(month)),
+    };
+}

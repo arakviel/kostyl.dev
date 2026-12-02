@@ -11,4 +11,7 @@ foreach (string input in inputs)
     Console.WriteLine($"[{input}] → {surname}{initials}");
 }
 
-static string Capitalize(string word) => char.ToUpper(word[0]) + word.Substring(1).ToLower();
+static string Capitalize(string word)
+{
+    return char.ToUpper(word[0]) + word.Substring(1).ToLower();
+}

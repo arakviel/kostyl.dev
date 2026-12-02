@@ -40,12 +40,15 @@ static int ByName(string command)
     }
 }
 
-static string Range(int score) => score switch
+static string Range(int score)
 {
-    < 0 => "помилка",
-    < 60 => "F",
-    < 75 => "C",
-    < 90 => "B",
-    <= 100 => "A",
-    _ => "помилка",
-};
+    return score switch
+    {
+        < 0 => "помилка",
+        < 60 => "F",
+        < 75 => "C",
+        < 90 => "B",
+        <= 100 => "A",
+        _ => "помилка",
+    };
+}

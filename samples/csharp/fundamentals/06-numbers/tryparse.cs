@@ -7,4 +7,7 @@ foreach (string? s in inputs)
     Console.WriteLine($"{Show(s),-14} {ok,-6} {n}");
 }
 
-static string Show(string? s) => s is null ? "null" : $"\"{s}\"";
+static string Show(string? s)
+{
+    return s is null ? "null" : $"\"{s}\"";
+}

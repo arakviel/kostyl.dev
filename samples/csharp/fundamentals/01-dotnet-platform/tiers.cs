@@ -1,4 +1,7 @@
-static int Square(int x) => x * x;
+static int Square(int x)
+{
+    return x * x;
+}
 
 long total = 0;
 for (int call = 1; call <= 200; call++)

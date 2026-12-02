@@ -13,4 +13,7 @@ Console.WriteLine(sure is null);
 Console.WriteLine(Describe("Олена"));
 Console.WriteLine(Describe(null));
 
-static string Describe(string? name) => name ?? "(немає імені)";
+static string Describe(string? name)
+{
+    return name ?? "(немає імені)";
+}

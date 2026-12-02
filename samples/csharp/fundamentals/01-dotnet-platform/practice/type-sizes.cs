@@ -9,5 +9,7 @@ Print("decimal", typeof(decimal), sizeof(decimal));
 Print("char", typeof(char), sizeof(char));
 Print("bool", typeof(bool), sizeof(bool));
 
-static void Print(string alias, Type type, int size) =>
+static void Print(string alias, Type type, int size)
+{
     Console.WriteLine($"{alias,-8} {type.FullName,-15} {size,2} Б");
+}

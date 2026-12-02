@@ -17,9 +17,12 @@ foreach (string command in commands)
     Console.WriteLine($"{command}: {Reply(command)}");
 }
 
-static string Reply(string command) => command.ToLowerInvariant() switch
+static string Reply(string command)
 {
-    "start" => "запускаю",
-    "stop" => "зупиняю",
-    _ => "невідома команда",
-};
+    return command.ToLowerInvariant() switch
+    {
+        "start" => "запускаю",
+        "stop" => "зупиняю",
+        _ => "невідома команда",
+    };
+}

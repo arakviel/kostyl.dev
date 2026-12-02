@@ -17,5 +17,10 @@ Console.WriteLine($"після Normalize(): {composed == decomposed.Normalize()}
 Console.WriteLine($"StringInfo: {new StringInfo(decomposed).LengthInTextElements} текстовий елемент");
 
 string word = "Андріи\u0306" + clef;   // «Андрій» з розкладеною й і ключ
-Console.WriteLine($"{word}: Length {word.Length}, Runes {word.EnumerateRunes().Count()}, " +
+int runes = 0;
+foreach (Rune r in word.EnumerateRunes())   // перебір по кодових точках
+{
+    runes++;
+}
+Console.WriteLine($"{word}: Length {word.Length}, Runes {runes}, " +
                   $"текстових елементів {new StringInfo(word).LengthInTextElements}");

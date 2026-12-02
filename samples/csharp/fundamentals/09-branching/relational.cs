@@ -14,11 +14,14 @@ foreach (double t in temps)
 }
 Console.WriteLine($"{double.NaN,6}°: {Classify(double.NaN)}");
 
-static string Classify(double t) => t switch
+static string Classify(double t)
 {
-    < 0 => "мороз",
-    < 10 => "холодно",
-    >= 10 and < 25 => "тепло",
-    >= 25 => "спека",
-    _ => "немає даних",
-};
+    return t switch
+    {
+        < 0 => "мороз",
+        < 10 => "холодно",
+        >= 10 and < 25 => "тепло",
+        >= 25 => "спека",
+        _ => "немає даних",
+    };
+}

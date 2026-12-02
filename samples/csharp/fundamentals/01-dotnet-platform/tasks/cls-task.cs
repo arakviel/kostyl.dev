@@ -4,5 +4,8 @@ Console.WriteLine(Sizes.Big());
 
 public static class Sizes
 {
-    public static ulong Big() => 18_000_000_000_000_000_000;
+    public static ulong Big()
+    {
+        return 18_000_000_000_000_000_000;
+    }
 }

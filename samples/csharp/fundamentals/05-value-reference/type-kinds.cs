@@ -14,5 +14,7 @@ Show("int[]", typeof(int[]));
 Show("StringBuilder", typeof(StringBuilder));
 Show("List<int>", typeof(List<int>));
 
-static void Show(string name, Type type) =>
+static void Show(string name, Type type)
+{
     Console.WriteLine($"{name,-14} {(type.IsValueType ? "значущий" : "посилальний")}");
+}

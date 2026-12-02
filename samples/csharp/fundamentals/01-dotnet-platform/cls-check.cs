@@ -6,5 +6,8 @@ public static class Counter
 {
     private static uint _value;
 
-    public static uint Next() => ++_value;
+    public static uint Next()
+    {
+        return ++_value;
+    }
 }

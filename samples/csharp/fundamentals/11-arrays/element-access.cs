@@ -30,7 +30,13 @@ static int SumTen(int[] items)
 }
 
 [MethodImpl(MethodImplOptions.NoInlining)]
-static int Rect(int[,] g) => g[1, 0];
+static int Rect(int[,] g)
+{
+    return g[1, 0];
+}
 
 [MethodImpl(MethodImplOptions.NoInlining)]
-static int Jagged(int[][] r) => r[1][0];
+static int Jagged(int[][] r)
+{
+    return r[1][0];
+}

@@ -4,7 +4,19 @@ Console.WriteLine(AddChecked(1, 2));
 Console.WriteLine(ToInt(5L));
 Console.WriteLine(ToIntChecked(5L));
 
-static int Add(int a, int b) => a + b;
-static int AddChecked(int a, int b) => checked(a + b);
-static int ToInt(long value) => (int)value;
-static int ToIntChecked(long value) => checked((int)value);
+static int Add(int a, int b)
+{
+    return a + b;
+}
+static int AddChecked(int a, int b)
+{
+    return checked(a + b);
+}
+static int ToInt(long value)
+{
+    return (int)value;
+}
+static int ToIntChecked(long value)
+{
+    return checked((int)value);
+}
