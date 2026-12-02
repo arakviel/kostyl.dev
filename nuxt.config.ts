@@ -41,9 +41,23 @@ export default defineNuxtConfig({
     defaultLocale: 'uk',
   },
 
+  // Не дублювати public/images у _ipx/ (економить ~225 MB у GitHub Pages артефакті)
+  image: {
+    provider: 'none',
+  },
+
+  // Не генерувати PNG OG-картинки для тисяч сторінок (економить ~35 MB і значно прискорює build)
+  ogImage: {
+    enabled: false,
+  },
+
   nitro: {
     preset: 'github-pages',
     prerender: {
+      ignore: [
+        /^\/raw(\/|$)/,
+        '/llms-full.txt',
+      ],
       routes: [
         '/games',
         '/games/html-markup',

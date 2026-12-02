@@ -55,6 +55,13 @@ jobs:
                   NODE_OPTIONS: '--max-old-space-size=8192'
               run: pnpm run generate
 
+            - name: Prune redundant artifacts & report size
+              run: |
+                  find .output/public -name ".DS_Store" -delete
+                  rm -rf .output/public/_ipx .output/public/_og .output/public/raw .output/public/llms-full.txt
+                  du -sh .output/public
+                  du -sh .output/public/* | sort -hr | head -n 15
+
             - name: Upload artifact
               uses: actions/upload-pages-artifact@v3
               with:
@@ -73,3 +80,5 @@ jobs:
             - name: Deploy to GitHub Pages
               id: deployment
               uses: actions/deploy-pages@v4
+              with:
+                  timeout: 1200000
