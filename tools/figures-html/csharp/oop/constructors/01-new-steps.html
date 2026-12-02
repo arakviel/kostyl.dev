@@ -1,0 +1,27 @@
+<!-- size: 1240x330 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .head { font-family: var(--mono); font-size: 26px; margin-bottom: 22px; }
+  .steps { display: flex; gap: 10px; align-items: stretch; }
+  .step { flex: 1; border: 2px solid var(--ink); border-radius: 12px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .step .n { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; }
+  .step .t { font-size: 18px; line-height: 1.35; }
+  .step .m { font-family: var(--mono); font-size: 15px; color: var(--muted); margin-top: auto; }
+  .s1 { background: var(--grey); } .s2 { background: var(--blue); } .s3 { background: var(--amber); } .s4 { background: var(--green); }
+  .arrow { align-self: center; font-size: 28px; }
+</style></head>
+<body>
+<div class="head">Widget w = new Widget(5);</div>
+<div class="steps">
+  <div class="step s1"><div class="n">1</div><div class="t">У купі виділяється пам'ять, усі поля заповнені нулями</div><div class="m">_a = 0, _b = 0</div></div>
+  <div class="arrow">→</div>
+  <div class="step s2"><div class="n">2</div><div class="t">Початкові значення полів, у порядку оголошення</div><div class="m">_a = 1</div></div>
+  <div class="arrow">→</div>
+  <div class="step s3"><div class="n">3</div><div class="t">Конструктор базового класу Object (порожній)</div><div class="m">Object::.ctor()</div></div>
+  <div class="arrow">→</div>
+  <div class="step s4"><div class="n">4</div><div class="t">Тіло конструктора Widget(int b)</div><div class="m">_b = 5</div></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="n">5</div><div class="t">new повертає посилання на готовий об'єкт</div><div class="m">w</div></div>
+</div>
+</body></html>

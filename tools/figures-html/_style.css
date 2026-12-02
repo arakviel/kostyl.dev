@@ -1,0 +1,18 @@
+/* Спільний стиль HTML-схем: світлий фон, палітра як у tools/figures/_style.py */
+:root {
+  --ink: #1E293B; --muted: #475569;
+  --grey: #E2E8F0; --blue: #DBEAFE; --green: #DCFCE7; --amber: #FEF3C7; --red: #FEE2E2;
+  --mono: "DejaVu Sans Mono", "Menlo", "SF Mono", monospace;
+  --sans: "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: var(--ink); font-family: var(--sans); font-size: 18px; }
+body { padding: 28px 32px; }
+.code { font-family: var(--mono); font-size: 26px; line-height: 1.75; white-space: pre; margin: 0; }
+.code .t { padding: 2px 0; border-radius: 3px; }           /* виділення токена: суцільний фон, без зазорів і зсувів */
+.blue { background: var(--blue); } .green { background: var(--green); } .amber { background: var(--amber); }
+.red { background: var(--red); } .grey { background: var(--grey); }
+.legend { list-style: none; margin: 0; padding: 0; }
+.legend li { display: flex; align-items: center; gap: 14px; margin: 14px 0; font-size: 19px; }
+.legend i { width: 38px; height: 24px; border: 1.5px solid var(--ink); border-radius: 4px; flex: none; }
+.row { display: flex; gap: 56px; align-items: flex-start; }

@@ -112,11 +112,11 @@ def save_steps(script_file, steps, draw, size=(12, 6.75), dpi=160, poster=-1):
     print(f"{stem}.mp4")
 
 
-def anatomy(width, height, lines, marks, notes, size=17, x0=24, y0=80, step=9.5):
+def anatomy(width, height, lines, marks, notes, size=17, x0=24, y0=80, step=9.5, scale=1.0):
     """lines — рядки коду; marks — (рядок, колонка, довжина, колір);
     notes — (рядок, колонка, текст, x підпису, y підпису, ha). Повертає (fig, ax)."""
     fig, ax = canvas(width, height)
-    char = 0.602 * size / 72 / (ax.get_position().width * width) * 100
+    char = 0.602 * size / 72 / (ax.get_position().width * width) * 100 * scale
     for line, start, length, color in marks:
         y = y0 - line * step
         ax.add_patch(Rectangle((x0 + start * char - 0.2, y - step / 2 + 0.6), length * char + 0.4, step - 1.2,

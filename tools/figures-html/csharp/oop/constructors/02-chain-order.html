@@ -1,0 +1,41 @@
+<!-- size: 1240x400 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .wrap { display: flex; gap: 40px; align-items: flex-start; }
+  .ctor { border: 2px solid var(--ink); border-radius: 12px; padding: 16px 20px; width: 520px; }
+  .ctor .sig { font-family: var(--mono); font-size: 22px; margin-bottom: 10px; }
+  .ctor ul { margin: 0; padding: 0; list-style: none; font-size: 18px; line-height: 1.7; }
+  .ctor li { display: flex; align-items: center; gap: 12px; }
+  .num { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; }
+  .a { background: var(--blue); } .b { background: var(--green); }
+  .gap { height: 22px; font-size: 22px; padding-left: 40px; }
+  .note { width: 560px; font-size: 20px; line-height: 1.6; }
+  .note b { font-family: var(--mono); font-weight: 600; }
+</style></head>
+<body>
+<div class="wrap">
+  <div>
+    <div class="ctor a">
+      <div class="sig">Widget() : this(0)</div>
+      <ul>
+        <li><span class="num">1</span>викликає this(0): тіло ще не виконується</li>
+        <li><span class="num">6</span>тіло Widget()</li>
+      </ul>
+    </div>
+    <div class="gap">↓ ↑</div>
+    <div class="ctor b">
+      <div class="sig">Widget(int b)</div>
+      <ul>
+        <li><span class="num">2</span>початкові значення полів</li>
+        <li><span class="num">3</span>конструктор Object</li>
+        <li><span class="num">4</span>тіло Widget(int)</li>
+        <li><span class="num">5</span>повернення в Widget()</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    Початкові значення полів виконує лише той конструктор, який <b>не</b> викликає this(...). Тому в ланцюжку вони виконуються один раз, а тіла конструкторів ідуть від внутрішнього до зовнішнього.
+  </div>
+</div>
+</body></html>

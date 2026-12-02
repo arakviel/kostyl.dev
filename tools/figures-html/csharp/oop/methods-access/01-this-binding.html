@@ -1,0 +1,42 @@
+<!-- size: 1180x580 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .col { display: flex; flex-direction: column; gap: 22px; }
+  .method { border: 2px solid var(--ink); border-radius: 12px; background: var(--grey); padding: 16px 22px; }
+  .method .cap { font-size: 16px; color: var(--muted); margin-bottom: 6px; }
+  .method .code { font-size: 22px; line-height: 1.6; }
+  .call { display: flex; align-items: center; gap: 18px; }
+  .call .src { font-family: var(--mono); font-size: 22px; width: 250px; }
+  .arrow { font-size: 30px; color: var(--ink); }
+  .obj { border: 2px solid var(--ink); border-radius: 12px; padding: 12px 18px; font-family: var(--mono); font-size: 20px; line-height: 1.5; min-width: 250px; }
+  .obj.b { background: var(--blue); } .obj.g { background: var(--green); }
+  .obj .h { font-family: var(--sans); font-size: 15px; color: var(--muted); }
+  .res { font-family: var(--mono); font-size: 22px; padding: 10px 16px; border-radius: 10px; background: var(--amber); border: 2px solid var(--ink); }
+  .note { font-size: 19px; color: var(--muted); }
+</style></head>
+<body>
+<div class="col">
+  <div class="method">
+    <div class="cap">Код метода існує в одному екземплярі. Компілятор додає до нього прихований параметр this:</div>
+    <pre class="code"><span class="t amber">int Area(</span><span class="t red">Rectangle this</span><span class="t amber">)</span>
+{
+    return <span class="t red">this.</span>width * <span class="t red">this.</span>height;
+}</pre>
+  </div>
+
+  <div class="call">
+    <div class="src">small.Area()</div><div class="arrow">→</div>
+    <div class="obj b"><div class="h">this = small</div>width = 3<br>height = 2</div>
+    <div class="arrow">→</div><div class="res">3 * 2 = 6</div>
+  </div>
+
+  <div class="call">
+    <div class="src">big.Area()</div><div class="arrow">→</div>
+    <div class="obj g"><div class="h">this = big</div>width = 10<br>height = 5</div>
+    <div class="arrow">→</div><div class="res">10 * 5 = 50</div>
+  </div>
+
+  <div class="note">Метод той самий, а this щоразу вказує на об'єкт, перед крапкою якого стоїть виклик.</div>
+</div>
+</body></html>

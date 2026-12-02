@@ -1,0 +1,20 @@
+<!-- size: 1180x330 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  table { border-collapse: separate; border-spacing: 8px; font-size: 21px; }
+  th { font-weight: 600; text-align: center; padding: 10px 14px; background: var(--grey); border: 2px solid var(--ink); border-radius: 10px; }
+  th.row { text-align: left; font-family: var(--mono); font-size: 23px; background: var(--blue); }
+  td { text-align: center; padding: 14px 10px; border: 2px solid var(--ink); border-radius: 10px; font-size: 22px; min-width: 190px; }
+  td.y { background: var(--green); } td.n { background: var(--red); }
+  .note { margin-top: 14px; font-size: 19px; color: var(--muted); }
+</style></head>
+<body>
+<table>
+  <tr><th></th><th>у цьому самому класі</th><th>в іншому класі цієї ж збірки</th><th>в іншій збірці</th></tr>
+  <tr><th class="row">private</th><td class="y">доступно</td><td class="n">закрито</td><td class="n">закрито</td></tr>
+  <tr><th class="row">internal</th><td class="y">доступно</td><td class="y">доступно</td><td class="n">закрито</td></tr>
+  <tr><th class="row">public</th><td class="y">доступно</td><td class="y">доступно</td><td class="y">доступно</td></tr>
+</table>
+<div class="note">Збірка (assembly) — один .dll або .exe, результат збирання одного проєкту.</div>
+</body></html>
