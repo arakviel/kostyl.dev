@@ -1,5 +1,6 @@
 {
     "name": "kostyl.dev",
+    "type": "module",
     "scripts": {
         "dev": "sh scripts/dev.sh",
         "build": "nuxt build",
@@ -10,9 +11,9 @@
         "bob-wasm": "^1.0.1",
         "docus": "latest",
         "html-to-image": "^1.11.13",
-        "mermaid": "^11.12.1",
-        "nuxt": "^4.1.2",
-        "nuxt-site-config": "^4.1.2",
+        "mermaid": "^12.4.0",
+        "nuxt": "^4.7.1",
+        "nuxt-site-config": "^5.1.1",
         "plantuml-encoder": "^1.4.0"
     }
 }
