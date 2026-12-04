@@ -1,0 +1,49 @@
+<!-- size: 1320x430 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; background: #fff; color: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body { padding: 28px 32px; }
+    .title { font-size: 22px; font-weight: 700; margin: 0 0 20px; }
+    .cols { display: grid; grid-template-columns: 1fr 56px 1fr; align-items: stretch; }
+    .panel { border-radius: 14px; padding: 20px 24px; border: 2px solid; display: flex; flex-direction: column; gap: 12px; }
+    .bad  { background: #FEF2F2; border-color: #EF4444; }
+    .good { background: #F0FDF4; border-color: #22C55E; }
+    .pill { display: inline-block; width: fit-content; padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+    .bad .pill  { background: #FEE2E2; color: #B91C1C; }
+    .good .pill { background: #DCFCE7; color: #166534; }
+    h2 { margin: 0; font-size: 19px; }
+    .box { background: #fff; border: 1px solid #CBD5E1; border-radius: 10px; padding: 11px 14px; font-size: 14.5px; line-height: 1.45; }
+    .vs { display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #64748B; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-family: "SF Mono", Menlo, monospace; font-size: 12.5px; font-weight: 600; }
+    .ok { background: #DCFCE7; color: #166534; }
+    .no { background: #FEE2E2; color: #991B1B; }
+  </style>
+</head>
+<body>
+  <div class="title">Аналогія валет-ключа (Valet Key): навіщо OAuth 2.0 замість пароля</div>
+  <div class="cols">
+    <div class="panel bad">
+      <span class="pill">НЕБЕЗПЕЧНО: ПАРОЛЬ ВІД УСІХ ДВЕРЕЙ</span>
+      <h2>Передати сторонньому сервісу пароль</h2>
+      <div class="box">Ви віддаєте додатку свій головний пароль від Google / GitHub.</div>
+      <div class="box">Додаток отримує <strong>повний доступ</strong>: листи, Google Drive, зміна пароля, видалення файлів.</div>
+      <div class="box"><span class="no">Неможливо</span> забрати доступ до одного сайту, не змінюючи пароль усюди.</div>
+    </div>
+    <div class="vs">VS</div>
+    <div class="panel good">
+      <span class="pill">OAUTH 2.0: ВАЛЕТ-КЛЮЧ (ACCESS TOKEN)</span>
+      <h2>Передати обмежений токен</h2>
+      <div class="box">Сервіс просить лише конкретні права (<code>scopes</code>): наприклад, <code>email</code> і <code>profile</code>.</div>
+      <div class="box">Інші розділи (Google Drive, зміна пароля, платежі) <strong>лишаються зачиненими</strong>.</div>
+      <div class="box"><span class="ok">Легко відкликати</span> в налаштуваннях Google в один клік, без зміни пароля.</div>
+    </div>
+  </div>
+</body>
+</html>
