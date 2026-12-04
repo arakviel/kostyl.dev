@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="M2mWorker/M2mWorker.csproj" />
+  <Project Path="OidcKeycloak.Tests/OidcKeycloak.Tests.csproj" />
+  <Project Path="ProtectedApi/ProtectedApi.csproj" />
+  <Project Path="WebAppA/WebAppA.csproj" />
+  <Project Path="WebAppB/WebAppB.csproj" />
+</Solution>

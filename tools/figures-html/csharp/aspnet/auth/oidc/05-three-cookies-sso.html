@@ -1,0 +1,57 @@
+<!-- size: 1320x370 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; background: #fff; color: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body { padding: 26px 32px; }
+    .title { font-size: 21px; font-weight: 700; margin: 0 0 18px; }
+    .browser {
+      border: 2px solid #94A3B8; border-radius: 14px; padding: 18px 22px; background: #F8FAFC;
+    }
+    .bar { font-size: 14px; font-weight: 700; color: #475569; margin-bottom: 14px; }
+    .cookies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .c {
+      background: #fff; border-radius: 12px; padding: 16px 18px; border: 2px solid;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .c1 { border-color: #3B82F6; }
+    .c2 { border-color: #22C55E; }
+    .c3 { border-color: #F59E0B; }
+    .host { font-family: "SF Mono", Menlo, monospace; font-size: 13px; font-weight: 700; }
+    .c1 .host { color: #1D4ED8; }
+    .c2 .host { color: #15803D; }
+    .c3 .host { color: #B45309; }
+    .name { font-family: "SF Mono", Menlo, monospace; font-size: 13px; background: #F1F5F9; padding: 5px 8px; border-radius: 6px; }
+    .desc { font-size: 14px; color: #334155; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="title">Що насправді зберігається у браузері Олени після входу в AniHub і MangaHub</div>
+  <div class="browser">
+    <div class="bar">Сховище cookies браузера (кожна cookie належить лише своєму домену)</div>
+    <div class="cookies">
+      <div class="c c1">
+        <div class="host">anihub.local (:5001)</div>
+        <div class="name">.AniHub.Auth</div>
+        <div class="desc">Локальна сесія <strong>AniHub</strong>. Дозволяє відкривати сторінки аніме без запитів до HubID.</div>
+      </div>
+      <div class="c c2">
+        <div class="host">id.hub.local (:8080)</div>
+        <div class="name">KEYCLOAK_SESSION</div>
+        <div class="desc">Головна <strong>SSO-сесія HubID</strong>. Саме завдяки їй MangaHub та NovelHub пускають Олену без пароля.</div>
+      </div>
+      <div class="c c3">
+        <div class="host">mangahub.local (:5002)</div>
+        <div class="name">.MangaHub.Auth</div>
+        <div class="desc">Власна локальна сесія <strong>MangaHub</strong>. Створена автоматично після редіректу через HubID.</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

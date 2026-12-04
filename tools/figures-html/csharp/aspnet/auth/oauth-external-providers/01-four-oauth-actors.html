@@ -1,0 +1,73 @@
+<!-- size: 1340x430 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; background: #fff; color: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body { padding: 28px 32px; }
+    .title { font-size: 22px; font-weight: 700; margin: 0 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .card {
+      border-radius: 14px; padding: 18px 20px; border: 2px solid;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .c1 { background: #F8FAFC; border-color: #64748B; }
+    .c2 { background: #EFF6FF; border-color: #3B82F6; }
+    .c3 { background: #F0FDF4; border-color: #22C55E; }
+    .c4 { background: #FFFBEB; border-color: #F59E0B; }
+    .pill {
+      display: inline-block; width: fit-content; padding: 4px 10px; border-radius: 999px;
+      font-weight: 700; font-size: 12px;
+    }
+    .c1 .pill { background: #E2E8F0; color: #334155; }
+    .c2 .pill { background: #DBEAFE; color: #1E40AF; }
+    .c3 .pill { background: #DCFCE7; color: #166534; }
+    .c4 .pill { background: #FEF3C7; color: #92400E; }
+    h2 { margin: 0; font-size: 18px; }
+    .sub { font-size: 14px; font-weight: 600; color: #334155; }
+    .desc { font-size: 13.5px; color: #475569; line-height: 1.45; }
+    .ex {
+      margin-top: auto; background: #fff; border: 1px solid #CBD5E1; border-radius: 8px;
+      padding: 8px 10px; font-size: 13px; color: #0F172A;
+    }
+  </style>
+</head>
+<body>
+  <div class="title">Чотири учасники OAuth 2.0 на прикладі «Увійти через Google»</div>
+  <div class="grid">
+    <div class="card c1">
+      <span class="pill">1. RESOURCE OWNER</span>
+      <h2>Власник даних</h2>
+      <div class="sub">Користувач (Олена)</div>
+      <div class="desc">Людина, якій належить акаунт. Тільки вона може натиснути «Дозволити» на екрані згоди.</div>
+      <div class="ex"><strong>Аналогія:</strong> власник автомобіля</div>
+    </div>
+    <div class="card c2">
+      <span class="pill">2. CLIENT</span>
+      <h2>Клієнт</h2>
+      <div class="sub">Ваш ASP.NET Core застосунок</div>
+      <div class="desc">Просить доступ до профілю Олени, але ніколи не отримує її пароль від Google.</div>
+      <div class="ex"><strong>Аналогія:</strong> паркувальник (valet)</div>
+    </div>
+    <div class="card c3">
+      <span class="pill">3. AUTH SERVER</span>
+      <h2>Сервер авторизації</h2>
+      <div class="sub">Google / GitHub / Discord</div>
+      <div class="desc">Перевіряє пароль Олени, показує екран дозволу (Consent Screen) і видає токен.</div>
+      <div class="ex"><strong>Аналогія:</strong> сейф, що видає валет-ключ</div>
+    </div>
+    <div class="card c4">
+      <span class="pill">4. RESOURCE SERVER</span>
+      <h2>Сервер ресурсів</h2>
+      <div class="sub">Google API / GitHub API</div>
+      <div class="desc">Зберігає email, аватар, репозиторії. Віддає їх лише за валідним <code>access_token</code>.</div>
+      <div class="ex"><strong>Аналогія:</strong> сам автомобіль</div>
+    </div>
+  </div>
+</body>
+</html>

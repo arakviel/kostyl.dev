@@ -1,0 +1,36 @@
+<!-- size: 1280x500 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../../../_style.css" />
+  <style>
+    .code { font-size: 21px; line-height: 1.65; }
+    .legend li { font-size: 17px; margin: 12px 0; }
+    .row { gap: 40px; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <pre class="code">{
+  <span class="t blue">"iss": "http://localhost:8080/realms/hub-id"</span>,
+  <span class="t green">"sub": "9f4c2a1b-7d2e-4f10-8a5c-3e19c4d1b002"</span>,
+  <span class="t amber">"aud": "anihub-web"</span>,
+  <span class="t red">"exp": 1764790800</span>,
+  <span class="t red">"iat": 1764790500</span>,
+  <span class="t red">"auth_time": 1764790498</span>,
+  <span class="t grey">"nonce": "63868848102.YzI5..."</span>,
+  <span class="t green">"preferred_username": "olena"</span>,
+  <span class="t green">"email": "olena@anihub.ua"</span>,
+  <span class="t green">"email_verified": true</span>
+}</pre>
+    <ul class="legend">
+      <li><i class="blue"></i><span><strong>iss</strong> — Issuer: сервер входу (HubID), що підписав токен</span></li>
+      <li><i class="green"></i><span><strong>sub, preferred_username, email</strong> — особа користувача</span></li>
+      <li><i class="amber"></i><span><strong>aud</strong> — Audience: веб-застосунок, для якого видано токен</span></li>
+      <li><i class="red"></i><span><strong>exp, iat, auth_time</strong> — час життя та момент входу</span></li>
+      <li><i class="grey"></i><span><strong>nonce</strong> — одноразовий захист від підстановки старого токена</span></li>
+    </ul>
+  </div>
+</body>
+</html>

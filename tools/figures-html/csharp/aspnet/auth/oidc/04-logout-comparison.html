@@ -1,0 +1,49 @@
+<!-- size: 1320x420 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; background: #fff; color: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body { padding: 28px 32px; }
+    .title { font-size: 22px; font-weight: 700; margin: 0 0 20px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .panel { border-radius: 14px; padding: 20px 24px; border: 2px solid; }
+    .bad  { background: #FEF2F2; border-color: #EF4444; }
+    .good { background: #F0FDF4; border-color: #22C55E; }
+    .hdr { font-size: 18px; font-weight: 700; margin: 0 0 14px; }
+    .bad .hdr  { color: #B91C1C; }
+    .good .hdr { color: #15803D; }
+    .step {
+      background: #fff; border: 1px solid #E2E8F0; border-radius: 10px;
+      padding: 11px 14px; margin-bottom: 10px; font-size: 14.5px; line-height: 1.45;
+    }
+    .step:last-child { margin-bottom: 0; }
+    .step strong { color: #0F172A; }
+    .bad .last  { border-color: #FCA5A5; background: #FFF1F2; color: #991B1B; font-weight: 600; }
+    .good .last { border-color: #86EFAC; background: #ECFDF5; color: #166534; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="title">Чому видалити лише cookie AniHub недостатньо</div>
+  <div class="cols">
+    <div class="panel bad">
+      <div class="hdr">Пастка: тільки локальний SignOut (Cookie)</div>
+      <div class="step"><strong>1.</strong> Олена натискає «Вийти» в <code>AniHub</code>.</div>
+      <div class="step"><strong>2.</strong> Видаляється лише cookie <code>AniHub</code>. Сесія на сервері входу <code>HubID</code> <strong>залишається активною</strong>.</div>
+      <div class="step last"><strong>3. Результат:</strong> Олена знову натискає «Увійти» (або відкриває <code>MangaHub</code>) — <code>HubID</code> бачить живу сесію і миттєво пускає її без пароля!</div>
+    </div>
+
+    <div class="panel good">
+      <div class="hdr">Правильно: RP-Initiated Logout (Cookie + OIDC)</div>
+      <div class="step"><strong>1.</strong> Олена натискає «Вийти» — <code>Results.SignOut</code> видаляє cookie <code>AniHub</code>.</div>
+      <div class="step"><strong>2.</strong> Браузер перенаправляється на <code>end_session_endpoint</code> у <code>HubID</code> з <code>id_token_hint</code>, і <code>HubID</code> закриває свою SSO-сесію.</div>
+      <div class="step last"><strong>3. Результат:</strong> Сесію на <code>AniHub</code> і в <code>HubID</code> закрито. Наступний вхід обов'язково запросить пароль.</div>
+    </div>
+  </div>
+</body>
+</html>

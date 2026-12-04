@@ -1,0 +1,64 @@
+<!-- size: 1320x380 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; background: #fff; color: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body { padding: 28px 32px; }
+    .title { font-size: 22px; font-weight: 700; margin: 0 0 20px; }
+    .steps { display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr; align-items: center; }
+    .card {
+      border-radius: 14px; padding: 18px 20px; border: 2px solid #CBD5E1; background: #F8FAFC;
+      min-height: 245px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .s1 { border-color: #3B82F6; background: #EFF6FF; }
+    .s2 { border-color: #F59E0B; background: #FFFBEB; }
+    .s3 { border-color: #22C55E; background: #F0FDF4; }
+    .num {
+      width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 15px; color: #fff;
+    }
+    .s1 .num { background: #2563EB; }
+    .s2 .num { background: #D97706; }
+    .s3 .num { background: #16A34A; }
+    .head { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; }
+    p { margin: 0; font-size: 14.5px; color: #334155; line-height: 1.45; }
+    code.box {
+      display: block; background: #fff; border: 1px solid #CBD5E1; border-radius: 8px;
+      padding: 9px 11px; font-family: "SF Mono", Menlo, monospace; font-size: 12.5px;
+      color: #0F172A; line-height: 1.45; white-space: pre; margin-top: auto;
+    }
+    .arrow { text-align: center; font-size: 28px; font-weight: 700; color: #64748B; }
+  </style>
+</head>
+<body>
+  <div class="title">Як ASP.NET Core автоматично налаштовується та перевіряє підписи JWT</div>
+  <div class="steps">
+    <div class="card s1">
+      <div class="head"><span class="num">1</span>Один запит при старті</div>
+      <p>Ви вказуєте лише <strong>Authority</strong>. Middleware самостійно завантажує візитівку провайдера (Discovery Document).</p>
+      <code class="box">GET {Authority}/
+  .well-known/openid-configuration</code>
+    </div>
+    <div class="arrow">&rarr;</div>
+    <div class="card s2">
+      <div class="head"><span class="num">2</span>Кеш публічних ключів</div>
+      <p>З візитівки ASP.NET Core бере адресу <code>jwks_uri</code>, завантажує публічні RSA-ключі та кешує їх у пам'яті.</p>
+      <code class="box">GET /protocol/openid-connect/certs
+-> [{ "kid": "abc1", "n": "..." }]</code>
+    </div>
+    <div class="arrow">&rarr;</div>
+    <div class="card s3">
+      <div class="head"><span class="num">3</span>Локальна перевірка JWT</div>
+      <p>На кожному запиті підпис перевіряється <strong>у пам'яті</strong> за ідентифікатором ключа <code>kid</code> — без запитів до IdP.</p>
+      <code class="box">JWT.header.kid == "abc1"
+-> підпис RS256, iss, aud, exp: OK</code>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+### 1. OIDC Discovery Document (Keycloak realm kostyl-demo)
+GET http://localhost:8080/realms/kostyl-demo/.well-known/openid-configuration
+
+### 2. JWKS (публічні ключі для перевірки підписів JWT)
+GET http://localhost:8080/realms/kostyl-demo/protocol/openid-connect/certs
+
+### 3. Публічний ендпоінт ProtectedApi (200 OK)
+GET http://localhost:5003/api/public
+
+### 4. Захищений ендпоінт без токена (401 Unauthorized)
+GET http://localhost:5003/api/orders
+
+### 5. Отримання M2M access_token через Client Credentials Flow
+# @name m2mToken
+POST http://localhost:8080/realms/kostyl-demo/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&client_id=m2m-worker&client_secret=m2m-worker-secret-dev&scope=openid orders-api-audience
+
+### 6. Виклик /api/me з M2M токеном
+GET http://localhost:5003/api/me
+Authorization: Bearer {{m2mToken.response.body.access_token}}
+
+### 7. Виклик /api/orders з M2M токеном
+GET http://localhost:5003/api/orders
+Authorization: Bearer {{m2mToken.response.body.access_token}}
