@@ -1,0 +1,67 @@
+<!-- size: 1320x460 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; background: #fff; color: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body { padding: 26px 32px; }
+    .title { font-size: 22px; font-weight: 700; margin: 0 0 18px; }
+    .server { border: 2px solid #3B82F6; border-radius: 14px; padding: 16px 20px; background: #EFF6FF; }
+    .srv-head { font-size: 16px; font-weight: 700; color: #1E40AF; margin-bottom: 14px; }
+    .realms { display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
+    .master { background: #F1F5F9; border: 2px dashed #94A3B8; border-radius: 12px; padding: 16px; }
+    .master h3 { margin: 0 0 8px; font-size: 16px; color: #334155; }
+    .master p { margin: 0; font-size: 14px; color: #475569; line-height: 1.45; }
+    .demo { background: #FFFFFF; border: 2px solid #2563EB; border-radius: 12px; padding: 16px 18px; }
+    .demo h3 { margin: 0 0 12px; font-size: 16px; color: #1D4ED8; }
+    .items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .box { border-radius: 10px; padding: 12px 14px; border: 1.5px solid; font-size: 13.5px; line-height: 1.45; }
+    .b1 { background: #EFF6FF; border-color: #60A5FA; }
+    .b2 { background: #FFFBEB; border-color: #FBBF24; }
+    .b3 { background: #F0FDF4; border-color: #4ADE80; }
+    .b4 { background: #F8FAFC; border-color: #94A3B8; }
+    .box strong { display: block; font-size: 14.5px; margin-bottom: 4px; color: #0F172A; }
+    code { font-family: "SF Mono", Menlo, monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="title">Ієрархія об'єктів усередині Keycloak</div>
+  <div class="server">
+    <div class="srv-head">Keycloak Server (http://localhost:8080)</div>
+    <div class="realms">
+      <div class="master">
+        <h3>Realm: master</h3>
+        <p>Службовий простір лише для адміністрування самого Keycloak. Робочі проєкти сюди <strong>не додають</strong>.</p>
+      </div>
+      <div class="demo">
+        <h3>Realm: kostyl-demo (ізольований простір вашого проєкту)</h3>
+        <div class="items">
+          <div class="box b1">
+            <strong>Clients</strong>
+            <code>webapp-a</code>, <code>webapp-b</code>, <code>orders-api</code>, <code>m2m-worker</code>
+          </div>
+          <div class="box b2">
+            <strong>Scopes &amp; Mappers</strong>
+            <code>orders-api-audience</code> додає <code>aud</code> у JWT
+          </div>
+          <div class="box b3">
+            <strong>Roles</strong>
+            Realm: <code>admin</code>, <code>student</code><br/>
+            Client: <code>orders.*</code>
+          </div>
+          <div class="box b4">
+            <strong>Groups &amp; Users</strong>
+            <code>engineering</code>, <code>administrators</code><br/>
+            <code>olena</code>, <code>taras</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
