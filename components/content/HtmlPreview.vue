@@ -582,21 +582,21 @@ import { useRoute } from 'nuxt/app'
             <!-- Code Highlighting View -->
             <div 
                 v-show="activeTab === 'html'" 
-                class="px-6 code-tab-content animate-in fade-in duration-300 overflow-auto max-h-[600px] bg-[#1e1e1e]"
+                class="px-6 code-tab-content animate-in fade-in duration-300 overflow-auto max-h-[600px] bg-white dark:bg-[#1e1e1e]"
             >
                 <VNodeRenderer :vnodes="htmlVnodes" />
             </div>
 
             <div 
                 v-show="activeTab === 'css'" 
-                class="px-6 code-tab-content animate-in fade-in duration-300 overflow-auto max-h-[600px] bg-[#1e1e1e]"
+                class="px-6 code-tab-content animate-in fade-in duration-300 overflow-auto max-h-[600px] bg-white dark:bg-[#1e1e1e]"
             >
                 <VNodeRenderer :vnodes="cssVnodes" />
             </div>
 
             <div 
                 v-show="activeTab === 'js'" 
-                class="px-6 code-tab-content animate-in fade-in duration-300 overflow-auto max-h-[600px] bg-[#1e1e1e]"
+                class="px-6 code-tab-content animate-in fade-in duration-300 overflow-auto max-h-[600px] bg-white dark:bg-[#1e1e1e]"
             >
                 <VNodeRenderer :vnodes="jsVnodes" />
             </div>
@@ -631,13 +631,22 @@ import { useRoute } from 'nuxt/app'
         height: 8px;
     }
     ::-webkit-scrollbar-track {
-        background: #1e1e1e;
+        background: #f3f4f6;
     }
     ::-webkit-scrollbar-thumb {
-        background: #333;
+        background: #c4c7cc;
         border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
+        background: #a8acb3;
+    }
+    :global(.dark) ::-webkit-scrollbar-track {
+        background: #1e1e1e;
+    }
+    :global(.dark) ::-webkit-scrollbar-thumb {
+        background: #333;
+    }
+    :global(.dark) ::-webkit-scrollbar-thumb:hover {
         background: #444;
     }
 
@@ -659,7 +668,8 @@ import { useRoute } from 'nuxt/app'
         border-radius: 0 !important;
         border: none !important;
         background-color: transparent !important;
-        padding: 0 1.5rem !important;
+        /* зліва місце під колонку номерів рядків (див. assets/css/code-line-numbers.css) */
+        padding: 0 1.5rem 0 3rem !important;
         font-size: 13.5px !important;
         line-height: 1.6 !important;
     }

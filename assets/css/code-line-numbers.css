@@ -121,3 +121,12 @@ code.shiki .s8Opu {
     --shiki-light: #18181b !important;
     --shiki-dark: #f8f8f2 !important;
 }
+
+/* Підсвічені рядки ({2,4-5} у мета-рядку блоку): синій відтінок поверх стандартного фону */
+pre.shiki .line.highlight {
+    background-color: rgba(59, 130, 246, 0.16) !important;
+}
+
+.dark pre.shiki .line.highlight {
+    background-color: rgba(96, 165, 250, 0.22) !important;
+}
