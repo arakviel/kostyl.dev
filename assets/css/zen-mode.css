@@ -1,26 +1,95 @@
-/* Zen Mode Styles */
+/*
+ * Режими макета сторінки документації (кнопка розгортання в шапці).
+ * body[data-layout]: all — усе видно, no-left — без лівої панелі, focus — без обох бічних панелей.
+ * Лише для широких екранів: на вузьких бічні панелі й так сховані.
+ *
+ * Макет складається з двох сіток з однаковими класами:
+ *   зовнішня: aside[data-slot='left'] + центр;
+ *   внутрішня (всередині центру): контент + div[data-slot='right'] з «On this page».
+ * Щоб колонки можна було анімувати, замість span-ів Tailwind задаємо grid-template-columns
+ * і transition для нього (підтримують Chrome, Firefox, Safari).
+ */
+@media (min-width: 64rem) {
+    :root {
+        --layout-gap: 2.5rem;
+        /* ширина вузької колонки: 2 з 10 колонок сітки з проміжками */
+        --layout-side: calc((100% - 9 * var(--layout-gap)) * 0.2 + var(--layout-gap));
+    }
 
-/* Expand center content area from col-span-8 to col-span-10 on desktop */
-@layer utilities {
-    @media (min-width: 64rem) {
-        body.zen-mode [data-slot='center'].lg\:col-span-8,
-        body.zen-mode [data-slot='center'].lg\:col-span-9 {
-            grid-column: span 12 / span 12 !important;
+    div[data-slot='root']:has(> aside[data-slot='left']),
+    div[data-slot='root']:has(> div[data-slot='right']) {
+        column-gap: var(--layout-gap);
+    }
+
+    div[data-slot='root']:has(> aside[data-slot='left']) {
+        grid-template-columns: var(--layout-side) minmax(0, 1fr);
+    }
+
+    div[data-slot='root']:has(> div[data-slot='right']) {
+        grid-template-columns: minmax(0, 1fr) var(--layout-side);
+    }
+
+    div[data-slot='root']:has(> aside[data-slot='left']) > aside[data-slot='left'],
+    div[data-slot='root']:has(> aside[data-slot='left']) > div[data-slot='center'],
+    div[data-slot='root']:has(> div[data-slot='right']) > div[data-slot='center'],
+    div[data-slot='root'] > div[data-slot='right'] {
+        grid-column: auto;
+        min-width: 0;
+    }
+
+    /* Анімація вмикається лише після першого кадру (клас layout-ready) */
+    body.layout-ready div[data-slot='root']:has(> aside[data-slot='left']),
+    body.layout-ready div[data-slot='root']:has(> div[data-slot='right']) {
+        transition:
+            grid-template-columns 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+            column-gap 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body.layout-ready aside[data-slot='left'],
+    body.layout-ready div[data-slot='root'] > div[data-slot='right'] {
+        transition:
+            opacity 0.3s ease,
+            padding 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+            margin 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+            visibility 0s linear 0.45s;
+    }
+
+    /* Сховати ліву панель (стани no-left і focus) */
+    body[data-layout='no-left'] div[data-slot='root']:has(> aside[data-slot='left']),
+    body[data-layout='focus'] div[data-slot='root']:has(> aside[data-slot='left']) {
+        grid-template-columns: 0px minmax(0, 1fr);
+        column-gap: 0;
+    }
+
+    body[data-layout='no-left'] aside[data-slot='left'],
+    body[data-layout='focus'] aside[data-slot='left'] {
+        opacity: 0;
+        visibility: hidden;
+        overflow: hidden;
+        padding-inline: 0;
+        margin-inline: 0;
+        pointer-events: none;
+    }
+
+    /* Сховати «On this page» (стан focus) */
+    body[data-layout='focus'] div[data-slot='root']:has(> div[data-slot='right']) {
+        grid-template-columns: minmax(0, 1fr) 0px;
+        column-gap: 0;
+    }
+
+    body[data-layout='focus'] div[data-slot='root'] > div[data-slot='right'] {
+        opacity: 0;
+        visibility: hidden;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        body.layout-ready div[data-slot='root']:has(> aside[data-slot='left']),
+        body.layout-ready div[data-slot='root']:has(> div[data-slot='right']),
+        body.layout-ready aside[data-slot='left'],
+        body.layout-ready div[data-slot='root'] > div[data-slot='right'] {
+            transition: none;
         }
     }
-}
-
-/* Hide left sidebar (navigation) */
-body.zen-mode aside[data-slot='left'] {
-    display: none !important;
-}
-
-body.zen-mode nav[data-slot='root'] {
-    display: none !important;
-}
-
-/* Smooth transition for better UX */
-[data-slot='center'],
-aside[data-slot='left'] {
-    transition: all 0.3s ease-in-out;
 }
