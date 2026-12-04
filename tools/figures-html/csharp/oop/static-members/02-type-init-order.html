@@ -1,0 +1,26 @@
+<!-- size: 1240x275 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .head { font-size: 22px; margin-bottom: 22px; }
+  .head b { font-family: var(--mono); font-weight: 600; }
+  .steps { display: flex; gap: 10px; align-items: stretch; }
+  .step { flex: 1; border: 2px solid var(--ink); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .step .n { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; }
+  .step .t { font-size: 18px; line-height: 1.35; }
+  .step .m { font-family: var(--mono); font-size: 15px; color: var(--muted); margin-top: auto; }
+  .s0 { background: var(--grey); } .s1 { background: var(--blue); } .s2 { background: var(--amber); } .s3 { background: var(--green); }
+  .arrow { align-self: center; font-size: 28px; }
+</style></head>
+<body>
+<div class="head">Перше звернення до типу: <b>Logger.Write("...")</b></div>
+<div class="steps">
+  <div class="step s0"><div class="n">1</div><div class="t">Усі static-поля заповнені нулями</div><div class="m">_lines = 0, _limit = 0</div></div>
+  <div class="arrow">→</div>
+  <div class="step s1"><div class="n">2</div><div class="t">Початкові значення static-полів, у порядку запису в класі</div><div class="m">_lines = 0, _limit = 100</div></div>
+  <div class="arrow">→</div>
+  <div class="step s2"><div class="n">3</div><div class="t">Тіло статичного конструктора</div><div class="m">static Logger() { ... }</div></div>
+  <div class="arrow">→</div>
+  <div class="step s3"><div class="n">4</div><div class="t">Виконується метод, до якого звернулися</div><div class="m">Write("перший рядок")</div></div>
+</div>
+</body></html>

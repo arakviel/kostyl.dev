@@ -1,0 +1,32 @@
+<!-- size: 1240x335 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .row { display: flex; gap: 28px; align-items: stretch; }
+  .type { flex: none; width: 360px; border: 2px solid var(--ink); border-radius: 14px; background: var(--amber); padding: 16px 20px; }
+  .type h3 { margin: 0 0 12px; font-family: var(--mono); font-size: 24px; }
+  .type .tag { display: inline-block; font-size: 14px; border: 1.5px solid var(--ink); border-radius: 999px; padding: 1px 10px; background: #fff; margin-bottom: 10px; }
+  .field { font-family: var(--mono); font-size: 20px; background: #fff; border: 1.5px solid var(--ink); border-radius: 8px; padding: 8px 12px; display: flex; justify-content: space-between; }
+  .objs { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  .obj { border: 2px solid var(--ink); border-radius: 12px; background: var(--green); padding: 12px 18px; display: flex; align-items: center; gap: 20px; }
+  .obj .var { font-family: var(--mono); font-size: 18px; width: 110px; }
+  .obj .box { font-family: var(--mono); font-size: 18px; background: #fff; border: 1.5px solid var(--ink); border-radius: 8px; padding: 6px 12px; flex: 1; display: flex; justify-content: space-between; }
+  .arrow { align-self: center; font-size: 26px; }
+  .note { margin-top: 18px; font-size: 19px; line-height: 1.55; }
+  .note b { font-family: var(--mono); font-weight: 600; }
+</style></head>
+<body>
+<div class="row">
+  <div class="type">
+    <span class="tag">тип Ticket (один на програму)</span>
+    <h3>Ticket</h3>
+    <div class="field"><span>static _created</span><span>3</span></div>
+  </div>
+  <div class="objs">
+    <div class="obj"><span class="var">first</span><span class="arrow">→</span><div class="box"><span>_number</span><span>1</span></div><div class="box"><span>_city</span><span>Київ</span></div></div>
+    <div class="obj"><span class="var">second</span><span class="arrow">→</span><div class="box"><span>_number</span><span>2</span></div><div class="box"><span>_city</span><span>Львів</span></div></div>
+    <div class="obj"><span class="var">third</span><span class="arrow">→</span><div class="box"><span>_number</span><span>3</span></div><div class="box"><span>_city</span><span>Одеса</span></div></div>
+  </div>
+</div>
+<div class="note">Поле <b>_created</b> належить типу й існує в єдиному екземплярі, а поля <b>_number</b> і <b>_city</b> створюються заново в кожному об'єкті. Звернення до static-поля: <b>Ticket.CreatedCount()</b>, до поля екземпляра: <b>first.Describe()</b>.</div>
+</body></html>
