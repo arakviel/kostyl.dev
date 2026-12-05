@@ -1,0 +1,15 @@
+from _head import *
+
+fig, ax = canvas(12, 5.2)
+ax.text(2, 94, "VAPID: хто надсилає (ключі вашого сервера, одні на застосунок)", fontsize=14, fontweight="bold", color=INK)
+box(ax, 3, 66, 30, 17, "приватний ключ\nпідписує запит", AMBER)
+box(ax, 66, 66, 31, 17, "публічний ключ\nзаданий під час підписки", AMBER)
+arrow(ax, 34, 74.5, 65, 74.5)
+ax.text(49.5, 79, "push service перевіряє", fontsize=12, color=INK, ha="center")
+ax.text(2, 47, "Шифрування: хто прочитає (ключі браузера, свої в кожної підписки)", fontsize=14, fontweight="bold", color=INK)
+box(ax, 3, 19, 30, 17, "p256dh і auth\nсервер шифрує", GREEN)
+box(ax, 66, 19, 31, 17, "приватний ключ\nне виходить із браузера", GREEN)
+arrow(ax, 34, 27.5, 65, 27.5)
+ax.text(49.5, 32, "зашифроване тіло", fontsize=12, color=INK, ha="center")
+ax.text(50, 7, "push service бачить адресу, розмір і заголовки, але не текст", fontsize=13, color=INK, ha="center")
+save(fig, __file__)

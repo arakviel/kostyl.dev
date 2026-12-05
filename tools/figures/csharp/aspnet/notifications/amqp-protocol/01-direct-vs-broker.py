@@ -1,0 +1,15 @@
+from _head import *
+
+fig, ax = canvas(11, 4.6)
+ax.text(2, 95, "Прямий виклик: відправник чекає отримувача", fontsize=14, fontweight="bold")
+box(ax, 2, 66, 24, 18, "API\nPOST /orders", BLUE)
+box(ax, 72, 66, 26, 18, "SMTP-сервер\nне відповідає", RED)
+arrow(ax, 27, 75, 71, 75, "HTTP-запит клієнта висить і падає")
+ax.text(2, 48, "Через broker: відправник віддає повідомлення і відповідає клієнту", fontsize=14, fontweight="bold")
+box(ax, 2, 14, 22, 20, "API\nproducer", BLUE)
+box(ax, 38, 14, 24, 20, "Broker\nчерга на диску", AMBER)
+box(ax, 76, 14, 22, 20, "Worker\nconsumer", GREEN)
+arrow(ax, 25, 24, 37, 24, "publish")
+arrow(ax, 63, 24, 75, 24, "deliver")
+ax.text(50, 3, "Worker вимкнений: повідомлення чекають у черзі", ha="center", fontsize=12.5)
+save(fig, __file__)

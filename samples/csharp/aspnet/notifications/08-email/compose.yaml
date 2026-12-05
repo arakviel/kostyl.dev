@@ -1,0 +1,8 @@
+services:
+  mailpit:
+    image: axllent/mailpit:v1.27.0
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # вебінтерфейс і API
+    environment:
+      MP_ENABLE_CHAOS: "true"   # дозволяє імітувати помилки SMTP

@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:5130
+
+### 1. Одиночне сповіщення в Telegram через Hangfire
+POST {{baseUrl}}/notifications/telegram/single
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "text": "<b>Замовлення #42</b> відправлено",
+  "useHtml": true
+}
+
+###
+
+### 2. Мультиканальна відправка (PriorityFirst: Critical -> SMS + Telegram + Email)
+POST {{baseUrl}}/notifications/payment-dispatch
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "amount": 1250.00,
+  "orderId": "ORD-42"
+}
+
+###
+
+### 3. Створити і запустити масову кампанію по батчах
+POST {{baseUrl}}/campaigns
+Content-Type: application/json
+
+{
+  "title": "Оновлення курсу",
+  "messageText": "Опубліковано нову лекцію про Telegram Bot API!"
+}
+
+###
+
+POST {{baseUrl}}/campaigns/1/send
+
+###
+
+GET {{baseUrl}}/campaigns/1/status

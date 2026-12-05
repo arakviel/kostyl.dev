@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WolverineFx.RabbitMQ" Version="6.67.0" />
+    <PackageReference Include="WolverineFx.EntityFrameworkCore" Version="6.67.0" />
+    <PackageReference Include="WolverineFx.Postgresql" Version="6.67.0" />
+    <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.67.0" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <PackageReference Include="Scalar.AspNetCore" Version="3.4.3" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,16 @@
+from _head import *
+
+fig, ax = canvas(12, 4.6)
+box(ax, 2, 40, 15, 22, "endpoint\nPublishAsync", BLUE)
+box(ax, 24, 14, 35, 74, "", GREY)
+ax.text(41.5, 81, "одна транзакція", ha="center", fontsize=13, fontweight="bold", color=INK)
+box(ax, 29, 50, 25, 18, "Notifications", GREEN)
+box(ax, 29, 22, 25, 18, "wolverine\noutgoing_envelopes", AMBER)
+box(ax, 66, 22, 14, 18, "RabbitMQ", GREY)
+box(ax, 86, 22, 12, 18, "handler", BLUE)
+arrow(ax, 18, 53, 28, 59)
+arrow(ax, 18, 47, 28, 33)
+arrow(ax, 55, 31, 65, 31)
+arrow(ax, 81, 31, 85, 31)
+ax.text(60, 8, "одразу після commit", ha="center", fontsize=12, color=INK)
+save(fig, __file__)

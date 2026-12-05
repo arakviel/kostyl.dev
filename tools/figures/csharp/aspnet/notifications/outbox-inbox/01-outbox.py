@@ -1,0 +1,16 @@
+from _head import *
+
+fig, ax = canvas(12, 4.6)
+box(ax, 2, 40, 14, 22, "API\nPOST", BLUE)
+box(ax, 26, 12, 36, 78, "", GREY)
+ax.text(44, 83, "PostgreSQL: одна транзакція", ha="center", fontsize=13, fontweight="bold", color=INK)
+box(ax, 31, 52, 26, 20, "Notifications", GREEN)
+box(ax, 31, 22, 26, 20, "outbox", AMBER)
+box(ax, 67, 22, 13, 20, "relay", BLUE)
+box(ax, 86, 22, 12, 20, "RabbitMQ", GREY)
+arrow(ax, 17, 53, 30, 61)
+arrow(ax, 17, 47, 30, 34)
+arrow(ax, 58, 32, 66, 32)
+arrow(ax, 81, 32, 85, 32)
+ax.text(73.5, 10, "читає і позначає\nProcessedAt", ha="center", fontsize=11, color=INK)
+save(fig, __file__)

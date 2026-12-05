@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:5120
+
+### Публічний VAPID-ключ
+GET {{baseUrl}}/push/public-key
+
+###
+
+### Нотифікація для користувача 1: фоновий сервіс відправить push
+POST {{baseUrl}}/notifications
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "type": "Замовлення",
+  "message": "Ваше замовлення відправлено",
+  "actionUrl": "/orders/42"
+}
+
+###
+
+### Підписки користувача 1
+GET {{baseUrl}}/push/subscriptions?userId=1

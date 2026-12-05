@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:5130
+
+### Завантажити зображення для конвертації в WebP
+POST {{baseUrl}}/images/upload?quality=85
+Content-Type: multipart/form-data; boundary=----FormBoundary
+
+------FormBoundary
+Content-Disposition: form-data; name="file"; filename="sample.jpg"
+Content-Type: image/jpeg
+
+< ./sample.jpg
+------FormBoundary--
+
+###
+
+### Перевірити статус задачі
+GET {{baseUrl}}/images/1/status
+
+###
+
+### Список завершених задач
+GET {{baseUrl}}/images/?status=Completed&page=1&pageSize=10

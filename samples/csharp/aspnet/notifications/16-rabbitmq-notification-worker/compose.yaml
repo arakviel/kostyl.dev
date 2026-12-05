@@ -1,0 +1,41 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    hostname: rabbitmq
+    ports:
+      - "${RABBITMQ_UI_PORT:-15672}:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: app
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-dev-only-password}
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      start_period: 30s
+      retries: 12
+
+  api:
+    build:
+      context: .
+      args: { PROJECT: Api }
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__Db: Data Source=/tmp/notifications.db
+      ConnectionStrings__RabbitMq: amqp://app:${RABBITMQ_PASSWORD:-dev-only-password}@rabbitmq:5672
+    ports:
+      - "${API_PORT:-5080}:8080"
+    depends_on:
+      rabbitmq: { condition: service_healthy }
+
+  worker:
+    build:
+      context: .
+      args: { PROJECT: Worker }
+    environment:
+      ConnectionStrings__RabbitMq: amqp://app:${RABBITMQ_PASSWORD:-dev-only-password}@rabbitmq:5672
+    depends_on:
+      rabbitmq: { condition: service_healthy }
+
+volumes:
+  rabbitmq-data:

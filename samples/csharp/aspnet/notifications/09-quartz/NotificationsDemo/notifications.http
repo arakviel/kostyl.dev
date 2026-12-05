@@ -1,0 +1,32 @@
+@baseUrl = http://localhost:5130
+
+### Запланувати відкладене нагадування через 5 секунд
+POST {{baseUrl}}/notifications/schedule
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "message": "Час завершити оформлення замовлення #42",
+  "actionUrl": "/orders/42",
+  "delaySeconds": 5
+}
+
+###
+
+### Список активних тригерів
+GET {{baseUrl}}/scheduler/triggers
+
+###
+
+### Скасувати заплановане нагадування (підставте triggerName із відповіді вище)
+DELETE {{baseUrl}}/notifications/schedule/reminder-00000000
+
+###
+
+### Запустити задачу з автоматичним повтором при помилці
+POST {{baseUrl}}/scheduler/retry-demo
+
+###
+
+### Переглянути доставлені нотифікації
+GET {{baseUrl}}/notifications?userId=1

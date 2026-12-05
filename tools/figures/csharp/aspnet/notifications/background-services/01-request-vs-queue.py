@@ -1,0 +1,15 @@
+from _head import *
+
+fig, ax = canvas(12, 5)
+ax.text(2, 93, "Робота всередині запиту: 10 000 листів по 200 мс", fontsize=14, fontweight="bold", color=INK)
+box(ax, 3, 66, 18, 16, "клієнт", BLUE)
+box(ax, 24, 66, 72, 16, "запит відкритий близько 33 хвилин", RED)
+ax.text(2, 48, "Черга і фоновий сервіс", fontsize=14, fontweight="bold", color=INK)
+box(ax, 3, 22, 18, 16, "клієнт", BLUE)
+box(ax, 24, 22, 20, 16, "202 одразу", GREEN)
+box(ax, 51, 22, 16, 16, "черга", AMBER)
+box(ax, 74, 22, 22, 16, "фоновий сервіс", GREY)
+arrow(ax, 45, 30, 50, 30)
+arrow(ax, 68, 30, 73, 30)
+ax.text(74, 12, "ті самі 33 хвилини, але без клієнта", fontsize=12, color=INK, ha="center")
+save(fig, __file__)

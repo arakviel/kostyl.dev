@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:5130
+
+### Завантажити MP4-відео для транскодування в HLS
+POST {{baseUrl}}/videos/upload
+Content-Type: multipart/form-data; boundary=----FormBoundary
+
+------FormBoundary
+Content-Disposition: form-data; name="file"; filename="sample.mp4"
+Content-Type: video/mp4
+
+< ./sample.mp4
+------FormBoundary--
+
+###
+
+### Перевірити статус транскодування
+GET {{baseUrl}}/videos/1/status
+
+###
+
+### Відкрити HTML-плеєр у браузері
+# http://localhost:5130/videos/1/player

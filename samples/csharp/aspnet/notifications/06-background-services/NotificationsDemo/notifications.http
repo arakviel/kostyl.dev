@@ -1,0 +1,16 @@
+@baseUrl = http://localhost:5110
+
+### Масова розсилка через фонову чергу: відповідь 202 приходить одразу
+POST {{baseUrl}}/notifications/bulk-async
+Content-Type: application/json
+
+{
+  "userIds": [1, 2, 3, 4, 5],
+  "type": "system",
+  "message": "Завтра о 12:00 технічні роботи"
+}
+
+###
+
+### Нотифікації першого користувача
+GET {{baseUrl}}/notifications?userId=1

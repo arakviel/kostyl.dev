@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Push Demo</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #1e293b; }
+        button { padding: 9px 16px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+        button:disabled { background: #cbd5e1; cursor: default; }
+        #status { font-weight: 600; }
+        li { margin: 6px 0; }
+    </style>
+</head>
+<body>
+    <h1>Web Push</h1>
+    <p>Увімкніть, щоб отримувати сповіщення, навіть коли сторінка закрита.</p>
+    <button id="enable" disabled>Увімкнути сповіщення</button>
+    <button id="disable" disabled>Вимкнути</button>
+    <p id="status">Перевірка...</p>
+    <h3>Показані сповіщення</h3>
+    <ul id="shown"></ul>
+    <script src="/app.js"></script>
+</body>
+</html>

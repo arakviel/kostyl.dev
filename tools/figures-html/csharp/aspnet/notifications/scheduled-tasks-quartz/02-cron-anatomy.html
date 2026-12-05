@@ -1,0 +1,28 @@
+<!-- size: 1240x360 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .title { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
+  .expr { font-family: var(--mono); font-size: 32px; letter-spacing: 2px; margin-bottom: 24px; }
+  .expr .t { padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 8px; margin-right: 10px; display: inline-block; }
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .card { border: 1.5px solid var(--ink); border-radius: 10px; padding: 12px; }
+  .card .h { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .card .d { font-size: 14px; color: var(--muted); line-height: 1.35; }
+  .c1 { background: var(--grey); } .c2 { background: var(--blue); } .c3 { background: var(--green); }
+  .c4 { background: var(--amber); } .c5 { background: var(--red); } .c6 { background: var(--blue); }
+</style></head>
+<body>
+<div class="title">Анатомія 6-польного Cron-виразу в Quartz.NET (секундна точність)</div>
+<div class="expr">
+  <span class="t c1">0</span><span class="t c2">*/15</span><span class="t c3">9-18</span><span class="t c4">?</span><span class="t c5">*</span><span class="t c6">MON-FRI</span>
+</div>
+<div class="grid">
+  <div class="card c1"><div class="h">1. Секунди</div><div class="d">0–59<br>На 0-й секунді</div></div>
+  <div class="card c2"><div class="h">2. Хвилини</div><div class="d">0–59<br>Кожні 15 хвилин</div></div>
+  <div class="card c3"><div class="h">3. Години</div><div class="d">0–23<br>З 9:00 по 18:00</div></div>
+  <div class="card c4"><div class="h">4. День місяця</div><div class="d">1–31 або ?<br>Не вказано</div></div>
+  <div class="card c5"><div class="h">5. Місяць</div><div class="d">1–12 або *<br>Щомісяця</div></div>
+  <div class="card c6"><div class="h">6. День тижня</div><div class="d">SUN–SAT або ?<br>З понеділка по п'ятницю</div></div>
+</div>
+</body></html>

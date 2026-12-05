@@ -112,7 +112,9 @@ export default defineNuxtConfig({
             'vb',
             // Web Languages
             'typescript',
+            'ts',
             'javascript',
+            'js',
             'jsx',
             'tsx',
             'html',

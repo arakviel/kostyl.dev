@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:5130
+
+### 1. Fire-and-forget у критичну чергу
+POST {{baseUrl}}/jobs/urgent
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "message": "Вхід із нового пристрою підтверджено"
+}
+
+###
+
+### 2. Відкладена задача (через 5 секунд)
+POST {{baseUrl}}/jobs/delayed
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "message": "Нагадування про кошик",
+  "delaySeconds": 5
+}
+
+###
+
+### 3. Ланцюжок задач (Continuation)
+POST {{baseUrl}}/jobs/pipeline
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "reportCode": "Q4-2026"
+}
+
+###
+
+### 4. Демонстрація автоматичних повторів (Retry)
+POST {{baseUrl}}/jobs/retry-demo
+
+###
+
+### 5. Перегляд стану задачі через IMonitoringApi (підставте jobId)
+GET {{baseUrl}}/jobs/1

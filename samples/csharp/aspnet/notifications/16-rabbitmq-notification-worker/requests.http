@@ -1,0 +1,16 @@
+@baseUrl = http://localhost:5080
+
+### Звичайний лист
+POST {{baseUrl}}/notifications
+Content-Type: application/json
+
+{ "email": "olena@example.com", "message": "Ваше замовлення відправлено" }
+
+### Лист, який завжди падає (потрапить у email.dead)
+POST {{baseUrl}}/notifications
+Content-Type: application/json
+
+{ "email": "bad@fail.test", "message": "Перевірка DLQ" }
+
+### Стан нотифікації
+GET {{baseUrl}}/notifications/1

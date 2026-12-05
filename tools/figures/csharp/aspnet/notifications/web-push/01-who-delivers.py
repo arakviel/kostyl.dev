@@ -1,0 +1,18 @@
+from _head import *
+
+fig, ax = canvas(12, 5)
+ax.text(2, 93, "SSE і WebSocket: з'єднання тримає відкрита сторінка", fontsize=14, fontweight="bold", color=INK)
+box(ax, 3, 66, 22, 16, "ваш сервер", BLUE)
+box(ax, 74, 66, 23, 16, "сторінка закрита", RED)
+arrow(ax, 26, 74, 73, 74)
+ax.text(50, 79, "з'єднання немає", fontsize=12, color=INK, ha="center")
+ax.text(2, 47, "Web Push: з'єднання тримає браузер зі своїм push service", fontsize=14, fontweight="bold", color=INK)
+box(ax, 3, 18, 22, 18, "ваш сервер", BLUE)
+box(ax, 38, 18, 24, 18, "push service", AMBER)
+box(ax, 75, 18, 22, 18, "service worker", GREEN)
+arrow(ax, 26, 27, 37, 27)
+arrow(ax, 63, 27, 74, 27)
+ax.text(31.5, 31, "POST", fontsize=12, color=INK, ha="center")
+ax.text(68.5, 31, "push", fontsize=12, color=INK, ha="center")
+ax.text(86, 8, "сторінка не потрібна", fontsize=12, color=INK, ha="center")
+save(fig, __file__)

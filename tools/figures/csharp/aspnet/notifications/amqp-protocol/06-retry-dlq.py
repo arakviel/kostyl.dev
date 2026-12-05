@@ -1,0 +1,18 @@
+from _head import *
+
+fig, ax = canvas(12, 4.6)
+box(ax, 2, 52, 18, 22, "Queue sms\nlimit = 3", GREEN)
+box(ax, 40, 52, 20, 22, "Consumer\nпомилка", RED)
+box(ax, 40, 8, 20, 20, "Exchange\nsms.dlx", AMBER)
+box(ax, 2, 8, 18, 20, "Queue\nsms.dead", GREY)
+box(ax, 74, 8, 24, 20, "Розбір: людина або\nокремий consumer", BLUE, size=11)
+arrow(ax, 21, 68, 39, 68, "доставка")
+arrow(ax, 39, 57, 21, 57)
+ax.text(34, 45, "reject, requeue\nспроби 0, 1, 2, 3", ha="center", fontsize=11.5)
+arrow(ax, 11, 51, 41, 28)
+ax.text(14, 39, "ліміт\nвичерпано", ha="center", fontsize=11.5, bbox=dict(fc="white", ec="none"))
+arrow(ax, 39, 18, 21, 18)
+arrow(ax, 86, 29, 86, 51, color="#94A3B8", ls=":")
+box(ax, 74, 52, 24, 22, "x-first-death-reason:\ndelivery_limit", "white", size=11, ls="--")
+ax.text(50, 90, "Повідомлення, яке не вдається обробити, не крутиться вічно", ha="center", fontsize=13)
+save(fig, __file__)

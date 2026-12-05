@@ -1,0 +1,18 @@
+@baseUrl = http://localhost:5130
+
+### Нотифікація з листом
+POST {{baseUrl}}/notifications/email
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "email": "olena@example.com",
+  "userName": "Олена",
+  "message": "Ваше замовлення відправлено",
+  "actionUrl": "/orders/42"
+}
+
+###
+
+### Стан черги листів
+GET {{baseUrl}}/emails
