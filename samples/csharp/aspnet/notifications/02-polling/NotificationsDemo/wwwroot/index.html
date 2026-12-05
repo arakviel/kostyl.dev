@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Нотифікації — Polling Demo</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; color: #1e293b; }
+        #badge {
+            display: inline-block; background: #ef4444; color: white;
+            border-radius: 50%; width: 28px; height: 28px; text-align: center;
+            line-height: 28px; font-size: 14px; font-weight: bold;
+        }
+        #badge.zero { background: #94a3b8; }
+        .controls { display: flex; gap: 10px; margin: 20px 0; }
+        button { padding: 8px 16px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; }
+        .btn-short { background: #2563eb; color: white; }
+        .btn-long { background: #7c3aed; color: white; }
+        .btn-stop { background: #dc2626; color: white; }
+        #mode { font-weight: bold; color: #475569; }
+        #log { margin-top: 20px; font-size: 13px; color: #475569; max-height: 240px; overflow-y: auto; }
+        #log p { margin: 3px 0; font-family: ui-monospace, monospace; }
+    </style>
+</head>
+<body>
+    <h1>Сповіщення: <span id="badge" class="zero">0</span> непрочитаних</h1>
+    <p>Режим: <span id="mode">зупинено</span></p>
+
+    <div class="controls">
+        <button class="btn-short" onclick="startShortPolling()">Short Polling (5 с)</button>
+        <button class="btn-long" onclick="startLongPolling()">Long Polling</button>
+        <button class="btn-stop" onclick="stopPolling()">Зупинити</button>
+    </div>
+
+    <div id="log"></div>
+
+    <script>
+        const USER_ID = 1;
+        let isRunning = false;
+        let shortPollTimerId = null;
+        let pollAbortController = null;
+        let lastCheckedAt = new Date().toISOString();
+
+        function log(message) {
+            const el = document.getElementById('log');
+            const time = new Date().toLocaleTimeString('uk-UA');
+            el.innerHTML = `<p>${time} — ${message}</p>` + el.innerHTML;
+        }
+
+        function updateBadge(count) {
+            const badge = document.getElementById('badge');
+            badge.textContent = count;
+            badge.className = count === 0 ? 'zero' : '';
+        }
+
+        async function shortPollOnce() {
+            const res = await fetch(`/notifications/unread-count?userId=${USER_ID}`);
+            const { count } = await res.json();
+            updateBadge(count);
+            log(`[Short] отримано: ${count} непрочитаних`);
+        }
+
+        function startShortPolling() {
+            stopPolling();
+            isRunning = true;
+            document.getElementById('mode').textContent = 'Short Polling (кожні 5 с)';
+            shortPollOnce();
+            shortPollTimerId = setInterval(shortPollOnce, 5000);
+        }
+
+        async function longPollLoop() {
+            if (!isRunning) return;
+
+            pollAbortController = new AbortController();
+            try {
+                log('[Long] очікую відповіді від сервера...');
+
+                const res = await fetch(
+                    `/notifications/poll?userId=${USER_ID}&lastCheckedAt=${encodeURIComponent(lastCheckedAt)}`,
+                    { signal: pollAbortController.signal }
+                );
+
+                if (!res.ok) {
+                    log(`[Long] помилка ${res.status}, повтор через 3 с`);
+                    setTimeout(longPollLoop, 3000);
+                    return;
+                }
+
+                const notifications = await res.json();
+
+                if (notifications.length > 0) {
+                    log(`[Long] отримано нових нотифікацій: ${notifications.length}`);
+                    const latest = notifications[notifications.length - 1];
+                    lastCheckedAt = latest.createdAt;
+                } else {
+                    log('[Long] таймаут — нових подій немає, повторюю');
+                }
+
+                const countRes = await fetch(`/notifications/unread-count?userId=${USER_ID}`);
+                const { count } = await countRes.json();
+                updateBadge(count);
+            } catch (err) {
+                if (err.name === 'AbortError') return;
+                log(`[Long] помилка мережі: ${err.message}, повтор через 5 с`);
+                setTimeout(longPollLoop, 5000);
+                return;
+            }
+
+            longPollLoop();
+        }
+
+        function startLongPolling() {
+            stopPolling();
+            isRunning = true;
+            document.getElementById('mode').textContent = 'Long Polling (очікування події)';
+            longPollLoop();
+        }
+
+        function stopPolling() {
+            isRunning = false;
+            if (shortPollTimerId) {
+                clearInterval(shortPollTimerId);
+                shortPollTimerId = null;
+            }
+            if (pollAbortController) {
+                pollAbortController.abort();
+                pollAbortController = null;
+            }
+            document.getElementById('mode').textContent = 'зупинено';
+            log('— polling зупинено —');
+        }
+    </script>
+</body>
+</html>

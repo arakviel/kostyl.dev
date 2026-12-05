@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Нотифікації — SSE Demo</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; color: #1e293b; }
+        #badge {
+            display: inline-block; background: #ef4444; color: white;
+            border-radius: 50%; width: 28px; height: 28px; text-align: center;
+            line-height: 28px; font-size: 14px; font-weight: bold;
+        }
+        #badge.zero { background: #94a3b8; }
+        #status { font-size: 13px; margin: 6px 0; font-weight: 600; }
+        #status.connected { color: #16a34a; }
+        #status.disconnected { color: #dc2626; }
+        .controls { display: flex; gap: 10px; margin: 16px 0; }
+        button { padding: 8px 16px; border-radius: 6px; border: none; cursor: pointer; background: #2563eb; color: white; font-weight: 600; }
+        button.stop { background: #dc2626; }
+        #notifications { margin-top: 20px; }
+        .notification-item {
+            padding: 10px 12px; border-left: 3px solid #2563eb;
+            margin-bottom: 8px; background: #f8fafc; border-radius: 0 6px 6px 0;
+        }
+        .notification-item.unread { border-left-color: #dc2626; }
+    </style>
+</head>
+<body>
+    <h1>Сповіщення: <span id="badge" class="zero">0</span> непрочитаних</h1>
+    <p id="status" class="disconnected">Відключено</p>
+
+    <div class="controls">
+        <button onclick="connect()">Підключитися (SSE)</button>
+        <button class="stop" onclick="disconnect()">Відключитися</button>
+    </div>
+
+    <div id="notifications"></div>
+
+    <script>
+        const USER_ID = 1;
+        let eventSource = null;
+        let unreadCount = 0;
+
+        async function loadInitialUnreadCount() {
+            const res = await fetch(`/notifications/unread-count?userId=${USER_ID}`);
+            const data = await res.json();
+            unreadCount = data.count;
+            updateBadge();
+        }
+
+        function connect() {
+            if (eventSource) return;
+
+            loadInitialUnreadCount();
+            eventSource = new EventSource(`/notifications/stream?userId=${USER_ID}`);
+
+            eventSource.addEventListener('connected', () => {
+                const status = document.getElementById('status');
+                status.textContent = 'Підключено (SSE)';
+                status.className = 'connected';
+            });
+
+            eventSource.onmessage = (event) => {
+                const notification = JSON.parse(event.data);
+                addNotificationToUI(notification);
+                unreadCount++;
+                updateBadge();
+            };
+
+            eventSource.onerror = () => {
+                const status = document.getElementById('status');
+                status.textContent = 'Помилка з\'єднання, перепідключення...';
+                status.className = 'disconnected';
+            };
+        }
+
+        function disconnect() {
+            if (!eventSource) return;
+            eventSource.close();
+            eventSource = null;
+            const status = document.getElementById('status');
+            status.textContent = 'Відключено';
+            status.className = 'disconnected';
+        }
+
+        function addNotificationToUI(notification) {
+            const container = document.getElementById('notifications');
+            const el = document.createElement('div');
+            el.className = 'notification-item unread';
+
+            const title = document.createElement('strong');
+            title.textContent = notification.type;
+
+            const text = document.createTextNode(`: ${notification.message}`);
+            const br = document.createElement('br');
+            const time = document.createElement('small');
+            time.textContent = new Date(notification.createdAt).toLocaleTimeString('uk-UA');
+
+            el.append(title, text, br, time);
+            container.prepend(el);
+        }
+
+        function updateBadge() {
+            const badge = document.getElementById('badge');
+            badge.textContent = unreadCount;
+            badge.className = unreadCount === 0 ? 'zero' : '';
+        }
+    </script>
+</body>
+</html>

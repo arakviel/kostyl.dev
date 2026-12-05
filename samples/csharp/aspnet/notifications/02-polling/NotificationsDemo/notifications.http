@@ -1,0 +1,114 @@
+### Змінні
+@baseUrl = http://localhost:5000
+@userId = 1
+
+### 1. Створити першу нотифікацію
+POST {{baseUrl}}/notifications
+Content-Type: application/json
+
+{
+  "userId": {{userId}},
+  "type": "like",
+  "message": "Олена поставила лайк на вашу фотографію",
+  "actionUrl": "/posts/42"
+}
+
+###
+
+### 2. Ще одна нотифікація — коментар
+POST {{baseUrl}}/notifications
+Content-Type: application/json
+
+{
+  "userId": {{userId}},
+  "type": "comment",
+  "message": "Іван прокоментував: \"Чудове фото!\"",
+  "actionUrl": "/posts/42#comment-7"
+}
+
+###
+
+### 3. Системна нотифікація без посилання
+POST {{baseUrl}}/notifications
+Content-Type: application/json
+
+{
+  "userId": {{userId}},
+  "type": "system",
+  "message": "Ваш обліковий запис успішно верифіковано"
+}
+
+###
+
+### 4. Отримати всі нотифікації користувача
+GET {{baseUrl}}/notifications?userId={{userId}}
+
+###
+
+### 5. Отримати тільки непрочитані
+GET {{baseUrl}}/notifications?userId={{userId}}&onlyUnread=true
+
+###
+
+### 6. Перевірити кількість непрочитаних
+GET {{baseUrl}}/notifications/unread-count?userId={{userId}}
+
+###
+
+### 7. Позначити нотифікацію #1 як прочитану
+PATCH {{baseUrl}}/notifications/1/read
+
+###
+
+### 8. Перевірити: тепер непрочитаних має бути 2
+GET {{baseUrl}}/notifications/unread-count?userId={{userId}}
+
+###
+
+### 9. Позначити всі як прочитані
+PATCH {{baseUrl}}/notifications/read-all?userId={{userId}}
+
+###
+
+### 10. Тепер лічильник має бути 0
+GET {{baseUrl}}/notifications/unread-count?userId={{userId}}
+
+###
+
+### 11. Видалити нотифікацію #2
+DELETE {{baseUrl}}/notifications/2
+
+###
+
+### 12. Спробувати отримати видалену — має бути 404
+GET {{baseUrl}}/notifications/2
+
+###
+
+### 13. Масова нотифікація для кількох користувачів одразу
+POST {{baseUrl}}/notifications/bulk
+Content-Type: application/json
+
+{
+  "userIds": [1, 2, 3],
+  "type": "system",
+  "message": "Сайт буде недоступний 25 березня з 02:00 до 04:00 для планового обслуговування",
+  "actionUrl": null
+}
+
+###
+
+### 14. Перевірити: у userId=2 тепер є нотифікація
+GET {{baseUrl}}/notifications?userId=2
+
+###
+
+### 15. Спроба масового надсилання із порожнім списком — має бути 400
+POST {{baseUrl}}/notifications/bulk
+Content-Type: application/json
+
+{
+  "userIds": [],
+  "type": "system",
+  "message": "Тест"
+}
