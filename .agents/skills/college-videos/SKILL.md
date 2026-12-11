@@ -147,6 +147,7 @@ description: >-
 - Кожна сцена тримає фінальний стан щонайменше 1 с після останньої дії.
 - Остання сцена тримається ≥ 2 с після кінця голосу.
 - Орієнтир тривалості короткого відео 45–55 с; не стискати заради тривалості.
+- Тривалість ніколи не скорочувати, щоб укластись в орієнтир: краще довші паузи й рівномірне пояснення кожного пункту.
 
 ### 1.9. Звук
 
@@ -195,7 +196,20 @@ description: >-
 
 ## 3. Куди класти результат
 
-Репозиторій сайту: `/Users/arakviel/Work/kostyl.dev`. Поля `file:` і `poster:` блоку `VIDEO` — шляхи від `public/` (без початкового `/`):
+Репозиторій сайту: `/Users/arakviel/Work/kostyl.dev`.
+
+**Нові відео йдуть на YouTube (Unlisted), mp4 у `public/` не кладемо** (місце на хостингу обмежене). Цей порядок діє замість пунктів 1–3 нижче:
+
+1. Рендер лишається в `tools/hyperframes/<курс>/<id>/renders/` (git ігнорує mp4). Виміряти гучність.
+2. Після схвалення прев'ю: постер JPG покласти за полем `poster:`; відео завантажити як Unlisted (`python3 tools/youtube/youtube.py upload …`, або автор вручну в YouTube Studio). Інструкція: `tools/youtube/README.md`.
+3. Замінити коментар `<!-- VIDEO id: … -->` на:
+
+   ```md
+   ::youtube-video{id="<ID>" poster="/images/…-poster.jpg" title="<назва>"}
+   ::
+   ```
+
+**Тимчасово (з 2026-12-11), доки заважає добовий ліміт YouTube, нові відео публікуються по-старому** за пунктами нижче. mp4 у `public/videos/` є в `.gitignore`, тому новий файл додавати через `git add -f`; пізніше `youtube.py migrate` перенесе його на YouTube. Поля `file:` і `poster:` блоку `VIDEO` — шляхи від `public/` (без початкового `/`):
 
 - `file: /videos/csharp/fundamentals/console-io/input-loop.mp4` → `public/videos/csharp/fundamentals/console-io/input-loop.mp4`
 - `poster: /images/csharp/fundamentals/console-io/input-loop-poster.jpg` → `public/images/csharp/fundamentals/console-io/input-loop-poster.jpg`

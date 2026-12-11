@@ -147,3 +147,7 @@ temp/*.partial
 
 # Playwright MCP session logs and screenshots
 .playwright-mcp/
+
+# Lesson videos are hosted on YouTube (tools/youtube/); local copies stay out of git
+public/videos/**/*.mp4
+public/videos/**/*.webm
