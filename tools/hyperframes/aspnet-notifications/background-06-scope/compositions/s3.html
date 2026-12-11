@@ -1,0 +1,29 @@
+<template>
+<style>#s3-root{position:relative;width:1920px;height:1080px;overflow:hidden}
+#s3-root *{margin:0;padding:0;box-sizing:border-box}#s3-root .g{position:absolute;left:0;top:0;width:1920px;height:1080px}</style>
+<div id="s3-root" data-composition-id="s3" data-width="1920" data-height="1080" data-duration="5.84">
+<div id="s3-all" class="g"><div id="s3-cam" class="g">
+<div id="s3-e0" class="g"><div style="position:absolute;left:96px;top:70px"><div style="display:flex;gap:28px;align-items:center"><span style="font-family:'Outfit','Inter',sans-serif;font-weight:700;font-size:72px;color:#EDEFF7"><span class="w" style="display:inline-block">Хто</span> <span class="w" style="display:inline-block">перевіряє</span> <span class="w" style="display:inline-block">scope?</span></span><span style="font-family:'Outfit','Inter',sans-serif;font-weight:700;font-size:34px;color:#0A0B17;background:#F2B230;border-radius:10px;padding:6px 20px">причина</span></div><div style="font-family:'JetBrains Mono';font-size:32px;color:#8B90B0;margin-top:10px">ASPNETCORE_ENVIRONMENT</div></div></div>
+<div id="s3-e2" class="g"><div style="position:absolute;left:96px;top:300px;width:824px;height:500px;background:#0F1120;border:1px solid rgba(255,255,255,.1);border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.45)"></div></div>
+<div id="s3-e3" class="g"><div style="position:absolute;left:156px;top:350px;white-space:pre;line-height:1.3;font-size:54px;color:#EDEFF7;font-family:'Outfit','Inter',sans-serif;font-weight:700;">Development</div></div>
+<div id="s3-e4" class="g"><div style="position:absolute;left:156px;top:480px;white-space:pre;line-height:1.3;font-size:36px;color:#8B90B0;font-family:'JetBrains Mono';">перевірка scope</div></div>
+<div id="s3-e5" class="g"><div style="position:absolute;left:692px;top:460px;width:168px;height:84px;background:#4ADE9A;border-radius:42px"><div style="position:absolute;left:90px;top:6px;width:72px;height:72px;background:#EDEFF7;border-radius:36px;box-shadow:0 6px 14px rgba(0,0,0,.4)"></div></div></div>
+<div id="s3-e6" class="g"><div style="position:absolute;left:156px;top:640px;white-space:pre;line-height:1.3;font-size:40px;color:#FF4D6D;font-family:'JetBrains Mono';">помилка на старті</div></div>
+<div id="s3-e7" class="g"><svg style="position:absolute;left:764px;top:628px;overflow:visible;" width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#FF4D6D"/><path d="M24.0 24.0L56.0 56.0M56.0 24.0L24.0 56.0" stroke="#0A0B17" stroke-width="8.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div id="s3-e8" class="g"><div style="position:absolute;left:1000px;top:300px;width:824px;height:500px;background:#0F1120;border:1px solid rgba(255,255,255,.1);border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.45)"></div></div>
+<div id="s3-e9" class="g"><div style="position:absolute;left:1060px;top:350px;white-space:pre;line-height:1.3;font-size:54px;color:#EDEFF7;font-family:'Outfit','Inter',sans-serif;font-weight:700;">Production</div></div>
+<div id="s3-e10" class="g"><div style="position:absolute;left:1060px;top:480px;white-space:pre;line-height:1.3;font-size:36px;color:#8B90B0;font-family:'JetBrains Mono';">перевірка scope</div></div>
+<div id="s3-e11" class="g"><div style="position:absolute;left:1596px;top:460px;width:168px;height:84px;background:#3A3F5E;border-radius:42px"><div style="position:absolute;left:6px;top:6px;width:72px;height:72px;background:#EDEFF7;border-radius:36px;box-shadow:0 6px 14px rgba(0,0,0,.4)"></div></div></div>
+<div id="s3-e12" class="g"><div style="position:absolute;left:1060px;top:640px;white-space:pre;line-height:1.3;font-size:40px;color:#F2B230;font-family:'JetBrains Mono';">перевірки немає</div></div>
+<div id="s3-e13" class="g"><svg style="position:absolute;left:1668px;top:628px;overflow:visible;" width="80" height="80" viewBox="0 0 80 80"><path d="M40 6L78 72H2Z" fill="#F2B230"/><rect x="36" y="28" width="8" height="24" rx="4" fill="#0A0B17"/><circle cx="40" cy="62" r="5" fill="#0A0B17"/></svg></div>
+</div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script>(function(){const tl=gsap.timeline({paused:true});
+tl.fromTo("#s3-e0 .w",{opacity:0,y:8,filter:"blur(6px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.22,stagger:.06,ease:"expo.out"},0.05);
+tl.fromTo("#s3-e2,#s3-e3,#s3-e4,#s3-e5,#s3-e8,#s3-e9,#s3-e10,#s3-e11",{opacity:0,y:22},{opacity:1,y:0,duration:.45,ease:"expo.out",stagger:.012},0.000);
+tl.fromTo("#s3-e6,#s3-e7",{opacity:0,scale:.95},{opacity:1,scale:1,transformOrigin:"206px 670px",duration:.4,ease:"back.out(1.7)",stagger:.012},2.842);
+tl.fromTo("#s3-e12,#s3-e13",{opacity:0,scale:.95},{opacity:1,scale:1,transformOrigin:"1110px 670px",duration:.4,ease:"back.out(1.7)",stagger:.012},4.174);
+tl.fromTo("#s3-cam",{scale:1},{scale:1.022,transformOrigin:"50% 52%",duration:5.84,ease:"none"},0);
+tl.to("#s3-all",{opacity:0,filter:"blur(8px)",duration:0.22,ease:"power2.in"},5.620);
+window.__timelines=window.__timelines||{};window.__timelines["s3"]=tl;})();</script>
+</template>
