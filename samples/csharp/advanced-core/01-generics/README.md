@@ -9,7 +9,7 @@
 | `methods.cs`, `inference.cs`, `overloads.cs` | узагальнені методи, виведення типу, перевантаження |
 | `default.cs`, `maybe-default.cs` | `default(T)` і `T?` |
 | `equality.cs`, `class-equality.cs` | порівняння значень типу `T` |
-| `max.cs`, `base-class.cs`, `constructor.cs`, `enums.cs`, `type-parameter.cs` | обмеження |
+| `max.cs`, `base-class.cs`, `constructor.cs`, `enums.cs`, `order.cs`, `type-parameter.cs` | обмеження |
 | `struct-constraint.cs`, `allocations.cs` | обмеження проти параметра-інтерфейсу (`allocations.cs` — з `-c Release`) |
 | `interfaces.cs`, `two-arguments.cs`, `inheritance.cs` | узагальнені інтерфейси й наслідування |
 | `covariance.cs`, `contravariance.cs`, `array-covariance.cs` | варіантність |
