@@ -1,0 +1,20 @@
+<!-- size: 1240x320 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  table { width: 100%; border-collapse: collapse; font-size: 21px; }
+  th, td { border: 2px solid var(--ink); padding: 14px 18px; text-align: left; }
+  th { background: var(--grey); font-weight: 600; }
+  td { font-family: var(--mono); background: #fff; }
+  td.a { background: var(--blue); } td.b { background: var(--green); } td.c { background: var(--amber); }
+  .note { margin-top: 16px; font-size: 19px; }
+</style></head>
+<body>
+<table>
+  <tr><th>Файл у проєкті shop-app</th><th>Рядок namespace у файлі</th><th>Повне ім'я типу</th></tr>
+  <tr><td class="a">Program.cs</td><td class="b">(немає: top-level statements)</td><td class="c">—</td></tr>
+  <tr><td class="a">Models/Product.cs</td><td class="b">namespace ShopApp.Models;</td><td class="c">ShopApp.Models.Product</td></tr>
+  <tr><td class="a">Services/Cart.cs</td><td class="b">namespace ShopApp.Services;</td><td class="c">ShopApp.Services.Cart</td></tr>
+</table>
+<div class="note">Відповідність «папка → namespace» — домовленість: її дотримуються IDE й команди, але компілятор її не перевіряє.</div>
+</body></html>

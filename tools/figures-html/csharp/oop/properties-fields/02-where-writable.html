@@ -1,0 +1,21 @@
+<!-- size: 1240x375 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  table { width: 100%; border-collapse: collapse; font-size: 19px; }
+  th, td { border: 2px solid var(--ink); padding: 14px 12px; text-align: center; }
+  th { background: var(--grey); font-weight: 600; }
+  td.decl { font-family: var(--mono); text-align: left; background: #fff; }
+  .yes { background: var(--green); } .no { background: var(--red); }
+  .note { margin-top: 16px; font-size: 18px; }
+</style></head>
+<body>
+<table>
+  <tr><th>Оголошення</th><th>конструктор</th><th>ініціалізатор<br>об'єкта</th><th>методи класу</th><th>код поза класом</th></tr>
+  <tr><td class="decl">{ get; set; }</td><td class="yes">так</td><td class="yes">так</td><td class="yes">так</td><td class="yes">так</td></tr>
+  <tr><td class="decl">{ get; private set; }</td><td class="yes">так</td><td class="no">ні</td><td class="yes">так</td><td class="no">ні</td></tr>
+  <tr><td class="decl">{ get; init; }</td><td class="yes">так</td><td class="yes">так</td><td class="no">ні</td><td class="no">ні</td></tr>
+  <tr><td class="decl">{ get; }</td><td class="yes">так</td><td class="no">ні</td><td class="no">ні</td><td class="no">ні</td></tr>
+</table>
+<div class="note">Де можна записати значення властивості. Ініціалізатор об'єкта тут записаний у коді поза класом.</div>
+</body></html>

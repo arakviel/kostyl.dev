@@ -1,0 +1,33 @@
+<!-- size: 1240x430 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .row { align-items: center; gap: 90px; }
+  table { border-collapse: collapse; font-family: var(--mono); font-size: 24px; }
+  th { font-family: var(--sans); font-size: 18px; color: var(--muted); font-weight: normal; }
+  th, td { border: 1.5px solid var(--ink); padding: 10px 26px; text-align: left; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; margin-top: 30px; }
+  .legend li { margin: 0; }
+</style></head>
+<body>
+<div class="row">
+<pre class="code"><span class="t amber">enum Priority</span> : <span class="t grey">byte</span>
+{
+    <span class="t blue">Low</span> = <span class="t green">1</span>,
+    <span class="t blue">Normal</span>,
+    <span class="t blue">High</span>
+}</pre>
+<table>
+  <tr><th>ім'я в коді</th><th>значення в пам'яті</th></tr>
+  <tr><td>Priority.Low</td><td>1</td></tr>
+  <tr><td>Priority.Normal</td><td>2</td></tr>
+  <tr><td>Priority.High</td><td>3</td></tr>
+</table>
+</div>
+<ul class="legend">
+  <li><i class="amber"></i>новий значущий тип і його назва</li>
+  <li><i class="grey"></i>базовий тип; без запису це int</li>
+  <li><i class="blue"></i>іменовані константи</li>
+  <li><i class="green"></i>задане значення; далі на 1 більше</li>
+</ul>
+</body></html>

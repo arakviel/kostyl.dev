@@ -1,0 +1,45 @@
+<!-- size: 1240x425 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  svg { display: block; }
+  svg text { font-family: var(--mono); font-size: 19px; fill: var(--ink); }
+  svg text.small { font-family: var(--sans); font-size: 17px; fill: var(--muted); }
+  svg text.head { font-family: var(--sans); font-weight: 700; font-size: 20px; }
+  .box { stroke: var(--ink); stroke-width: 1.5; rx: 8px; }
+</style></head>
+<body>
+<svg width="1176" height="414" viewBox="0 0 1176 414">
+  <text class="head" x="20" y="28">Report.Print(): порядок кроків</text>
+  <rect class="box" x="20" y="48" width="360" height="62" fill="#E2E8F0"/>
+  <text x="200" y="86" text-anchor="middle">"== " + Title + " =="</text>
+  <rect class="box" x="20" y="126" width="360" height="62" fill="#E2E8F0"/>
+  <text x="200" y="164" text-anchor="middle">foreach ... in Lines()</text>
+  <rect class="box" x="20" y="204" width="360" height="62" fill="#E2E8F0"/>
+  <text x="200" y="242" text-anchor="middle">Footer()</text>
+  <text class="small" x="200" y="296" text-anchor="middle">не віртуальний: нащадки його не змінюють</text>
+
+  <text class="head" x="430" y="28">GradeReport</text>
+  <rect class="box" x="430" y="48" width="340" height="62" fill="#DBEAFE"/>
+  <text x="600" y="86" text-anchor="middle">Title =&gt; "Оцінки"</text>
+  <rect class="box" x="430" y="126" width="340" height="62" fill="#DBEAFE"/>
+  <text x="600" y="164" text-anchor="middle">Lines(): оцінки</text>
+  <rect class="box" x="430" y="204" width="340" height="62" fill="#FEF3C7"/>
+  <text x="600" y="242" text-anchor="middle">Footer(): середній бал</text>
+
+  <text class="head" x="816" y="28">AttendanceReport</text>
+  <rect class="box" x="816" y="48" width="340" height="62" fill="#DBEAFE"/>
+  <text x="986" y="86" text-anchor="middle">Title =&gt; "Відвідування"</text>
+  <rect class="box" x="816" y="126" width="340" height="62" fill="#DBEAFE"/>
+  <text x="986" y="164" text-anchor="middle">Lines(): присутність</text>
+  <rect class="box" x="816" y="204" width="340" height="62" fill="#FFFFFF" stroke-dasharray="7 5"/>
+  <text x="986" y="242" text-anchor="middle">Footer() з Report: "--"</text>
+
+  <rect class="box" x="20" y="336" width="40" height="26" fill="#DBEAFE"/>
+  <text class="small" x="74" y="356">abstract: крок обов'язковий</text>
+  <rect class="box" x="430" y="336" width="40" height="26" fill="#FEF3C7"/>
+  <text class="small" x="484" y="356">virtual: замінено за бажанням</text>
+  <rect class="box" x="816" y="336" width="40" height="26" fill="#FFFFFF" stroke-dasharray="7 5"/>
+  <text class="small" x="870" y="356">наслідувана реалізація</text>
+</svg>
+</body></html>

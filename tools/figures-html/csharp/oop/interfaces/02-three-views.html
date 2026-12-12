@@ -1,0 +1,43 @@
+<!-- size: 1240x420 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  svg { display: block; }
+  svg text { font-family: var(--mono); font-size: 20px; fill: var(--ink); }
+  svg text.small { font-family: var(--sans); font-size: 17px; fill: var(--muted); }
+  .box { stroke: var(--ink); stroke-width: 1.5; rx: 8px; }
+  .arrow { stroke: var(--ink); stroke-width: 2; fill: none; marker-end: url(#head); }
+</style></head>
+<body>
+<svg width="1176" height="364" viewBox="0 0 1176 364">
+  <defs>
+    <marker id="head" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L12,5 L0,10 z" fill="#1E293B"/>
+    </marker>
+  </defs>
+  <rect class="box" x="20" y="14" width="300" height="56" fill="#DBEAFE"/>
+  <text x="170" y="49" text-anchor="middle">Invoice invoice</text>
+  <text class="small" x="170" y="94" text-anchor="middle">бачить Number і Print()</text>
+
+  <rect class="box" x="20" y="142" width="300" height="56" fill="#E2E8F0"/>
+  <text x="170" y="177" text-anchor="middle">Document document</text>
+  <text class="small" x="170" y="222" text-anchor="middle">бачить лише Number</text>
+
+  <rect class="box" x="20" y="270" width="300" height="56" fill="#DCFCE7"/>
+  <text x="170" y="305" text-anchor="middle">IPrintable item</text>
+  <text class="small" x="170" y="350" text-anchor="middle">бачить лише Print()</text>
+
+  <rect class="box" x="700" y="56" width="456" height="244" fill="#FFFFFF"/>
+  <text x="928" y="92" text-anchor="middle">об'єкт типу Invoice</text>
+  <rect class="box" x="724" y="114" width="408" height="76" fill="#E2E8F0"/>
+  <text class="small" x="928" y="142" text-anchor="middle">частина з Document</text>
+  <text x="928" y="172" text-anchor="middle">Number = "А-17"</text>
+  <rect class="box" x="724" y="208" width="408" height="72" fill="#DCFCE7"/>
+  <text class="small" x="928" y="236" text-anchor="middle">реалізація IPrintable</text>
+  <text x="928" y="264" text-anchor="middle">Print()</text>
+
+  <path class="arrow" d="M320,42 L696,100"/>
+  <path class="arrow" d="M320,170 L696,166"/>
+  <path class="arrow" d="M320,298 L696,250"/>
+</svg>
+</body></html>

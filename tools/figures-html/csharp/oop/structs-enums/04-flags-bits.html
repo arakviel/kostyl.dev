@@ -1,0 +1,26 @@
+<!-- size: 1240x450 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  table { border-collapse: separate; border-spacing: 0 10px; font-family: var(--mono); font-size: 24px; }
+  th { font-family: var(--sans); font-size: 18px; color: var(--muted); font-weight: normal; padding: 0 0 2px; }
+  td { padding: 8px 0; }
+  td.name { padding-right: 36px; }
+  td.bit { border: 1.5px solid var(--ink); width: 96px; text-align: center; background: var(--grey); }
+  td.bit + td.bit { border-left: 0; }
+  td.on { background: var(--green); font-weight: bold; }
+  td.value { padding-left: 36px; }
+  tr.line td { border-top: 2px solid var(--ink); height: 4px; padding: 0; }
+</style></head>
+<body>
+<table>
+  <tr><th></th><th>Delete</th><th>Write</th><th>Read</th><th></th></tr>
+  <tr><td class="name">Access.Read</td><td class="bit">0</td><td class="bit">0</td><td class="bit on">1</td><td class="value">1</td></tr>
+  <tr><td class="name">Access.Write</td><td class="bit">0</td><td class="bit on">1</td><td class="bit">0</td><td class="value">2</td></tr>
+  <tr><td class="name">Access.Delete</td><td class="bit on">1</td><td class="bit">0</td><td class="bit">0</td><td class="value">4</td></tr>
+  <tr class="line"><td colspan="5"></td></tr>
+  <tr><td class="name">Read | Write</td><td class="bit">0</td><td class="bit on">1</td><td class="bit on">1</td><td class="value">3, увімкнено два прапорці</td></tr>
+  <tr><td class="name">(Read | Write) &amp; Delete</td><td class="bit">0</td><td class="bit">0</td><td class="bit">0</td><td class="value">0, прапорця Delete немає</td></tr>
+  <tr><td class="name">(Read | Write) &amp; ~Write</td><td class="bit">0</td><td class="bit">0</td><td class="bit on">1</td><td class="value">1, Write прибрано</td></tr>
+</table>
+</body></html>

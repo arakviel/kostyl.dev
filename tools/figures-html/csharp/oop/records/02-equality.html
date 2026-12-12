@@ -1,0 +1,31 @@
+<!-- size: 1240x345 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  h3 { margin: 0 0 18px; font-size: 22px; }
+  .obj { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .var { font-family: var(--mono); font-size: 22px; width: 86px; }
+  .arrow { font-size: 34px; color: var(--muted); }
+  .heap { border: 2px solid var(--ink); border-radius: 8px; padding: 14px 16px; font-family: var(--mono); font-size: 21px; }
+  .result { margin-top: 24px; font-family: var(--mono); font-size: 24px; padding: 12px 16px; border-radius: 8px; }
+  .note { font-size: 19px; color: var(--muted); margin-top: 12px; }
+</style></head>
+<body>
+<div class="grid">
+  <div>
+    <h3>class: порівнюються посилання</h3>
+    <div class="obj"><span class="var">first</span><span class="arrow">→</span><span class="heap blue">"Дощ", "Полин", 215</span></div>
+    <div class="obj"><span class="var">second</span><span class="arrow">→</span><span class="heap blue">"Дощ", "Полин", 215</span></div>
+    <div class="result red">first == second&nbsp;&nbsp;→&nbsp;&nbsp;False</div>
+    <div class="note">два посилання ведуть до різних об'єктів</div>
+  </div>
+  <div>
+    <h3>record: порівнюються дані</h3>
+    <div class="obj"><span class="var">first</span><span class="arrow">→</span><span class="heap green">"Дощ", "Полин", 215</span></div>
+    <div class="obj"><span class="var">second</span><span class="arrow">→</span><span class="heap green">"Дощ", "Полин", 215</span></div>
+    <div class="result green">first == second&nbsp;&nbsp;→&nbsp;&nbsp;True</div>
+    <div class="note">об'єктів так само два, але тип і всі поля збігаються</div>
+  </div>
+</div>
+</body></html>

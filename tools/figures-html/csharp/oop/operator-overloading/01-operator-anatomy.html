@@ -1,0 +1,22 @@
+<!-- size: 1240x395 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .code { font-size: 25px; line-height: 1.7; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; margin-top: 24px; }
+  .legend li { margin: 0; }
+</style></head>
+<body>
+<pre class="code"><span class="t grey">public static</span> <span class="t blue">Money</span> <span class="t amber">operator +</span>(<span class="t green">Money left</span>, <span class="t green">Money right</span>)
+{
+    return new Money(left.Amount + right.Amount);
+}
+
+Money total = <span class="t green">food</span> <span class="t amber">+</span> <span class="t green">taxi</span>;          // left = food, right = taxi</pre>
+<ul class="legend">
+  <li><i class="grey"></i>обидва модифікатори обов'язкові</li>
+  <li><i class="blue"></i>тип результату</li>
+  <li><i class="amber"></i>ключове слово operator і символ</li>
+  <li><i class="green"></i>операнди: параметри методу</li>
+</ul>
+</body></html>

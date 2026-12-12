@@ -1,0 +1,38 @@
+<!-- size: 1240x350 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .tables { display: flex; gap: 28px; }
+  table { border-collapse: collapse; width: 372px; font-family: var(--mono); font-size: 18px; }
+  caption { font-family: var(--sans); font-weight: 700; font-size: 20px; padding-bottom: 10px; text-align: left; }
+  td { border: 1.5px solid var(--ink); padding: 10px 12px; white-space: nowrap; }
+  td:first-child { color: var(--muted); }
+  p { color: var(--muted); font-size: 17px; margin: 22px 0 0; }
+</style></head>
+<body>
+<div class="tables">
+  <table>
+    <caption>class Person</caption>
+    <tr><td>ToString</td><td class="grey">Object.ToString</td></tr>
+    <tr><td>Equals</td><td class="grey">Object.Equals</td></tr>
+    <tr><td>GetHashCode</td><td class="grey">Object.GetHashCode</td></tr>
+    <tr><td>Introduce</td><td class="amber">Person.Introduce</td></tr>
+  </table>
+  <table>
+    <caption>Student : override</caption>
+    <tr><td>ToString</td><td class="grey">Object.ToString</td></tr>
+    <tr><td>Equals</td><td class="grey">Object.Equals</td></tr>
+    <tr><td>GetHashCode</td><td class="grey">Object.GetHashCode</td></tr>
+    <tr><td>Introduce</td><td class="blue">Student.Introduce</td></tr>
+  </table>
+  <table>
+    <caption>Teacher : new virtual</caption>
+    <tr><td>ToString</td><td class="grey">Object.ToString</td></tr>
+    <tr><td>Equals</td><td class="grey">Object.Equals</td></tr>
+    <tr><td>GetHashCode</td><td class="grey">Object.GetHashCode</td></tr>
+    <tr><td>Introduce</td><td class="amber">Person.Introduce</td></tr>
+    <tr><td>Introduce</td><td class="green">Teacher.Introduce</td></tr>
+  </table>
+</div>
+<p>Комірка — адреса реалізації. override переписує наявну комірку, new virtual додає нову. Finalize не показано.</p>
+</body></html>

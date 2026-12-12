@@ -1,0 +1,26 @@
+<!-- size: 1240x505 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .code { font-size: 23px; line-height: 1.6; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; margin-top: 24px; }
+  .legend li { margin: 0; }
+</style></head>
+<body>
+<pre class="code">class Person
+{
+    public <span class="t amber">virtual</span> <span class="t green">string Describe()</span> =&gt; $"ім'я: {Name}";
+}
+
+class Student : Person
+{
+    public <span class="t blue">override</span> <span class="t green">string Describe()</span> =&gt;
+        $"{<span class="t red">base.Describe()</span>}, курс: {Course}";
+}</pre>
+<ul class="legend">
+  <li><i class="amber"></i>virtual: реалізацію можна замінити</li>
+  <li><i class="blue"></i>override: ця реалізація замінює</li>
+  <li><i class="green"></i>той самий тип повернення, ім'я, параметри</li>
+  <li><i class="red"></i>виклик реалізації базового класу</li>
+</ul>
+</body></html>

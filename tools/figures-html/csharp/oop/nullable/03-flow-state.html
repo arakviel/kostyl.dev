@@ -1,0 +1,22 @@
+<!-- size: 1100x540 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .line { display: flex; align-items: center; height: 44px; }
+  .src { width: 660px; font-family: var(--mono); font-size: 23px; white-space: pre; }
+  .src .t { padding: 2px 0; border-radius: 3px; }
+  .state { font-size: 19px; padding: 5px 16px; border-radius: 8px; }
+</style></head>
+<body>
+<div class="line"><div class="src"><span class="t blue">string? city</span> = Console.ReadLine();</div><div class="state amber">city: можливо null</div></div>
+<div class="line"><div class="src"></div></div>
+<div class="line"><div class="src">if (<span class="t blue">city is null</span>)</div><div class="state amber">перевірка</div></div>
+<div class="line"><div class="src">{</div></div>
+<div class="line"><div class="src">    Console.WriteLine("місто не вказано");</div></div>
+<div class="line"><div class="src">    return;</div><div class="state grey">з null далі не пройти</div></div>
+<div class="line"><div class="src">}</div></div>
+<div class="line"><div class="src"></div></div>
+<div class="line"><div class="src">Console.WriteLine(<span class="t green">city.Length</span>);</div><div class="state green">city: не null</div></div>
+<div class="line"><div class="src"><span class="t blue">city = null</span>;</div><div class="state amber">city: знову null</div></div>
+<div class="line"><div class="src">Console.WriteLine(<span class="t red">city.Length</span>);</div><div class="state red">попередження CS8602</div></div>
+</body></html>

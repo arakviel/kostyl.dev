@@ -1,0 +1,25 @@
+<!-- size: 1240x420 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .code { font-size: 24px; line-height: 1.65; }
+  .legend { display: flex; gap: 36px; margin-top: 20px; }
+  .legend li { margin: 0; }
+</style></head>
+<body>
+<pre class="code">var (<span class="t blue">name</span>, <span class="t green">grade</span>) = <span class="t amber">student</span>;
+
+<span class="t grey">// компілятор викликає</span>
+<span class="t amber">student</span>.Deconstruct(out var <span class="t blue">name</span>, out var <span class="t green">grade</span>);
+
+public void Deconstruct(out string <span class="t blue">name</span>, out int <span class="t green">grade</span>)
+{
+    <span class="t blue">name</span> = Name;
+    <span class="t green">grade</span> = Grade;
+}</pre>
+<ul class="legend">
+  <li><i class="amber"></i>об'єкт, який розкладають</li>
+  <li><i class="blue"></i>перший out-параметр → перша змінна</li>
+  <li><i class="green"></i>другий → друга</li>
+</ul>
+</body></html>

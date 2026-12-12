@@ -1,0 +1,32 @@
+<!-- size: 1240x340 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  h2 { font-family: var(--mono); font-size: 24px; margin: 0 0 22px; font-weight: 400; }
+  .steps { display: flex; align-items: stretch; gap: 0; }
+  .step { width: 260px; border: 1.5px solid var(--ink); border-radius: 8px; padding: 16px 14px 18px; }
+  .n { font-size: 34px; font-weight: 700; line-height: 1; margin-bottom: 12px; }
+  .what { font-size: 19px; line-height: 1.4; min-height: 54px; }
+  .src { font-family: var(--mono); font-size: 16px; color: var(--muted); margin-top: 14px; white-space: pre; line-height: 1.45; }
+  .arrow { width: 40px; align-self: center; text-align: center; font-size: 30px; }
+  .d { background: var(--blue); } .b { background: var(--amber); }
+  .note { margin-top: 24px; display: flex; gap: 36px; }
+  .note span { display: flex; align-items: center; gap: 12px; }
+  .note i { width: 38px; height: 24px; border: 1.5px solid var(--ink); border-radius: 4px; }
+</style></head>
+<body>
+<h2>new Student("Олена")</h2>
+<div class="steps">
+  <div class="step d"><div class="n">1</div><div class="what">початкові значення полів Student</div><div class="src">_course = …</div></div>
+  <div class="arrow">→</div>
+  <div class="step b"><div class="n">2</div><div class="what">початкові значення полів Person</div><div class="src">_visits = …</div></div>
+  <div class="arrow">→</div>
+  <div class="step b"><div class="n">3</div><div class="what">тіло конструктора Person</div><div class="src">Person(name)</div></div>
+  <div class="arrow">→</div>
+  <div class="step d"><div class="n">4</div><div class="what">тіло конструктора Student</div><div class="src">Student(name)</div></div>
+</div>
+<div class="note">
+  <span><i class="d"></i>похідний клас</span>
+  <span><i class="b"></i>базовий клас</span>
+</div>
+</body></html>

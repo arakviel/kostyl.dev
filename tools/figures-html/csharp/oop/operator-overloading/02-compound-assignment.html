@@ -1,0 +1,57 @@
+<!-- size: 1240x400 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  h2 { font-size: 21px; margin: 0 0 6px; }
+  p { margin: 0 0 14px; font-size: 17px; color: var(--muted); }
+  svg { display: block; }
+  svg text { font-family: var(--mono); font-size: 19px; fill: var(--ink); }
+  svg text.small { font-family: var(--sans); font-size: 16px; fill: var(--muted); }
+  .box { stroke: var(--ink); stroke-width: 1.5; rx: 6px; }
+  .arrow { stroke: var(--ink); stroke-width: 2; fill: none; marker-end: url(#head); }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="head" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L12,5 L0,10 z" fill="#1E293B"/>
+    </marker>
+  </defs>
+</svg>
+<div class="cols">
+  <div>
+    <h2>Є лише operator +</h2>
+    <p>wallet += new Money(50m);</p>
+    <svg width="560" height="290" viewBox="0 0 560 290">
+      <rect class="box" x="10" y="40" width="150" height="54" fill="#E2E8F0"/>
+      <text x="85" y="74" text-anchor="middle">wallet</text>
+      <rect class="box" x="10" y="180" width="150" height="54" fill="#E2E8F0"/>
+      <text x="85" y="214" text-anchor="middle">saved</text>
+      <rect class="box" x="340" y="40" width="200" height="54" fill="#DCFCE7"/>
+      <text x="440" y="74" text-anchor="middle">Amount 150</text>
+      <rect class="box" x="340" y="180" width="200" height="54" fill="#DBEAFE"/>
+      <text x="440" y="214" text-anchor="middle">Amount 100</text>
+      <path class="arrow" d="M160,67 L336,67"/>
+      <path class="arrow" d="M160,207 L336,207"/>
+      <text class="small" x="440" y="124" text-anchor="middle">новий об'єкт</text>
+      <text class="small" x="440" y="264" text-anchor="middle">старий об'єкт без змін</text>
+    </svg>
+  </div>
+  <div>
+    <h2>C# 14: є власний operator +=</h2>
+    <p>wallet += 50m;</p>
+    <svg width="560" height="290" viewBox="0 0 560 290">
+      <rect class="box" x="10" y="40" width="150" height="54" fill="#E2E8F0"/>
+      <text x="85" y="74" text-anchor="middle">wallet</text>
+      <rect class="box" x="10" y="180" width="150" height="54" fill="#E2E8F0"/>
+      <text x="85" y="214" text-anchor="middle">saved</text>
+      <rect class="box" x="340" y="110" width="200" height="54" fill="#FEF3C7"/>
+      <text x="440" y="144" text-anchor="middle">Balance 150</text>
+      <path class="arrow" d="M160,67 L336,126"/>
+      <path class="arrow" d="M160,207 L336,148"/>
+      <text class="small" x="440" y="194" text-anchor="middle">той самий об'єкт, змінено</text>
+    </svg>
+  </div>
+</div>
+</body></html>

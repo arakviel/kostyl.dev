@@ -1,0 +1,44 @@
+<!-- size: 1240x420 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .code { font-size: 28px; line-height: 1.8; }
+  .row { gap: 60px; margin-top: 30px; }
+  .var { width: 558px; }
+  .name { font-family: var(--mono); font-size: 22px; margin-bottom: 10px; }
+  .cells { display: flex; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; }
+  .cell { flex: 1; text-align: center; padding: 16px 8px; }
+  .cell + .cell { border-left: 2px solid var(--ink); }
+  .cell b { display: block; font-family: var(--mono); font-size: 20px; font-weight: normal; color: var(--muted); }
+  .cell span { font-family: var(--mono); font-size: 34px; }
+  .note { font-size: 19px; color: var(--muted); margin-top: 12px; }
+  .legend { display: flex; gap: 40px; margin-top: 30px; }
+  .legend li { margin: 0; }
+</style></head>
+<body>
+<pre class="code"><span class="t amber">int?</span>          <span class="t blue">age</span> = <span class="t green">18</span>;
+<span class="t amber">Nullable&lt;int&gt;</span> <span class="t blue">age</span> = <span class="t green">18</span>;   // те саме повним записом</pre>
+<div class="row">
+  <div class="var">
+    <div class="name">int? age = 18;</div>
+    <div class="cells">
+      <div class="cell green"><b>HasValue</b><span>True</span></div>
+      <div class="cell green"><b>Value</b><span>18</span></div>
+    </div>
+    <div class="note">значення є: Value можна читати</div>
+  </div>
+  <div class="var">
+    <div class="name">int? unknown = null;</div>
+    <div class="cells">
+      <div class="cell red"><b>HasValue</b><span>False</span></div>
+      <div class="cell grey"><b>Value</b><span>0</span></div>
+    </div>
+    <div class="note">значення немає: читання Value кидає виняток</div>
+  </div>
+</div>
+<ul class="legend">
+  <li><i class="amber"></i>тип: структура Nullable&lt;T&gt;</li>
+  <li><i class="blue"></i>ім'я змінної</li>
+  <li><i class="green"></i>значення типу int</li>
+</ul>
+</body></html>

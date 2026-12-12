@@ -29,5 +29,6 @@
 | `stopwatch.cs` | поглиблений розділ: `Stopwatch`, Debug проти Release (`dotnet run -c Release stopwatch.cs`) |
 | `unused-result.cs` | поглиблений розділ: JIT викидає обчислення без використаного результату |
 | `errors/` | CS0136 (`for-shadow.cs`), CS0165 (`loop-unassigned.cs`), CS0029 (`while-int.cs`), CS0642 (`empty-for.cs`, `while-semicolon.cs`), CS0103 (`do-scope.cs`), CS1656 (`foreach-assign.cs`), CS1579 (`foreach-int.cs`), CS0159 і CS0164 (`goto-into.cs`), CS0652 (`byte-256.cs`), без попередження (`byte-255.cs`) |
+| `net11/` | поглиблений розділ: `break` і `continue` з міткою (C# 15, потрібен .NET 11 SDK; запуск з цієї папки) |
 | `tasks/` | розв'язки міні-завдань «Спробуйте» |
 | `practice/` | розв'язки практичних завдань (`deposit-guard.cs` — крок 3 завдання 3, `remove-fixed.cs` — крок 3 завдання 4) |

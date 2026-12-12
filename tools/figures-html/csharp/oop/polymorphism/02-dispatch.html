@@ -1,0 +1,43 @@
+<!-- size: 1240x400 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  svg { display: block; }
+  svg text { font-family: var(--mono); font-size: 20px; fill: var(--ink); }
+  svg text.small { font-family: var(--sans); font-size: 17px; fill: var(--muted); }
+  .box { stroke: var(--ink); stroke-width: 1.5; rx: 8px; }
+  .arrow { stroke: var(--ink); stroke-width: 2; fill: none; marker-end: url(#head); }
+</style></head>
+<body>
+<svg width="1176" height="340" viewBox="0 0 1176 340">
+  <defs>
+    <marker id="head" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L12,5 L0,10 z" fill="#1E293B"/>
+    </marker>
+  </defs>
+  <rect class="box" x="20" y="120" width="250" height="62" fill="#FEF3C7"/>
+  <text x="145" y="158" text-anchor="middle">Person person</text>
+  <text class="small" x="145" y="208" text-anchor="middle">тип змінної: Person</text>
+
+  <rect class="box" x="400" y="120" width="250" height="62" fill="#DBEAFE"/>
+  <text x="525" y="158" text-anchor="middle">об'єкт Student</text>
+  <text class="small" x="525" y="208" text-anchor="middle">тип об'єкта: Student</text>
+
+  <path class="arrow" d="M270,151 L396,151"/>
+
+  <rect class="box" x="820" y="20" width="336" height="112" fill="#FEF3C7"/>
+  <text class="small" x="988" y="52" text-anchor="middle">звичайний метод</text>
+  <text x="988" y="84" text-anchor="middle">Person.Walk()</text>
+  <text class="small" x="988" y="112" text-anchor="middle">вибрано за типом змінної</text>
+
+  <rect class="box" x="820" y="208" width="336" height="112" fill="#DBEAFE"/>
+  <text class="small" x="988" y="240" text-anchor="middle">віртуальний метод</text>
+  <text x="988" y="272" text-anchor="middle">Student.Introduce()</text>
+  <text class="small" x="988" y="300" text-anchor="middle">вибрано за типом об'єкта</text>
+
+  <path class="arrow" d="M145,120 C145,36 560,44 816,66"/>
+  <text x="480" y="36" text-anchor="middle">person.Walk()</text>
+  <path class="arrow" d="M650,151 C760,151 710,264 816,264"/>
+  <text x="630" y="300" text-anchor="middle">person.Introduce()</text>
+</svg>
+</body></html>

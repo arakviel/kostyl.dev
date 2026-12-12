@@ -1,0 +1,32 @@
+<!-- size: 1240x465 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .row { display: flex; gap: 48px; align-items: center; }
+  .code { font-size: 20px; line-height: 1.55; flex: none; }
+  .legend li { margin: 12px 0; }
+</style></head>
+<body>
+<div class="row">
+<pre class="code"><span class="t grey">private int _grade;</span>
+
+public <span class="t blue">int</span> <span class="t amber">Grade</span>
+{
+    <span class="t green">get</span>
+    {
+        return _grade;
+    }
+    <span class="t red">set</span>
+    {
+        _grade = <span class="t red">value</span>;
+    }
+}</pre>
+<ul class="legend">
+  <li><i class="grey"></i>поле, яке зберігає дані</li>
+  <li><i class="blue"></i>тип властивості</li>
+  <li><i class="amber"></i>ім'я властивості (PascalCase)</li>
+  <li><i class="green"></i>get: виконується під час читання</li>
+  <li><i class="red"></i>set і value: виконується під час запису</li>
+</ul>
+</div>
+</body></html>

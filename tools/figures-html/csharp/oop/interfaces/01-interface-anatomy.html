@@ -1,0 +1,28 @@
+<!-- size: 1240x610 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .code { font-size: 24px; line-height: 1.6; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; margin-top: 24px; }
+  .legend li { margin: 0; }
+</style></head>
+<body>
+<pre class="code"><span class="t amber">interface</span> <span class="t amber">IPrintable</span>
+{
+    <span class="t blue">void Print();</span>
+}
+
+class Invoice : <span class="t grey">Document</span>, <span class="t green">IPrintable</span>
+{
+    private readonly decimal _total;
+
+    <span class="t red">public</span> void Print() =&gt; Console.WriteLine($"рахунок {Number}: {_total} грн");
+}</pre>
+<ul class="legend">
+  <li><i class="amber"></i>оголошення інтерфейсу, назва з I</li>
+  <li><i class="blue"></i>член без тіла й модифікаторів</li>
+  <li><i class="grey"></i>базовий клас: лише один і першим</li>
+  <li><i class="green"></i>інтерфейси: після нього, скільки треба</li>
+  <li><i class="red"></i>реалізація відкрита, без override</li>
+</ul>
+</body></html>

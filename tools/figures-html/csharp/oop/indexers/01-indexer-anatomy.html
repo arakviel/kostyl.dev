@@ -1,0 +1,33 @@
+<!-- size: 1240x465 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .row { display: flex; gap: 48px; align-items: center; }
+  .code { font-size: 20px; line-height: 1.55; flex: none; }
+  .legend li { margin: 12px 0; }
+</style></head>
+<body>
+<div class="row">
+<pre class="code">public <span class="t blue">string</span> <span class="t amber">this</span>[<span class="t grey">int day</span>]
+{
+    <span class="t green">get</span>
+    {
+        return _lessons[<span class="t grey">day</span>];
+    }
+    <span class="t red">set</span>
+    {
+        _lessons[<span class="t grey">day</span>] = <span class="t red">value</span>;
+    }
+}
+
+<span class="t green">week[1]</span>                 // get, day = 1
+<span class="t red">week[1] = "Мережі"</span>      // set, day = 1</pre>
+<ul class="legend">
+  <li><i class="blue"></i>тип елемента</li>
+  <li><i class="amber"></i>this замість імені</li>
+  <li><i class="grey"></i>параметр: те, що пишуть у дужках</li>
+  <li><i class="green"></i>get: читання</li>
+  <li><i class="red"></i>set і value: запис</li>
+</ul>
+</div>
+</body></html>

@@ -1,0 +1,25 @@
+<!-- size: 1240x510 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .code { font-size: 25px; line-height: 1.65; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; margin-top: 24px; }
+  .legend li { margin: 0; }
+</style></head>
+<body>
+<pre class="code">class <span class="t blue">Student</span> : <span class="t amber">Person</span>
+{
+    public int Course { get; }
+
+    public Student(<span class="t green">string name</span>, int course) : <span class="t red">base(name)</span>
+    {
+        Course = course;
+    }
+}</pre>
+<ul class="legend">
+  <li><i class="blue"></i>derived class: похідний клас</li>
+  <li><i class="amber"></i>base class: базовий клас</li>
+  <li><i class="green"></i>параметр конструктора Student</li>
+  <li><i class="red"></i>виклик конструктора Person</li>
+</ul>
+</body></html>

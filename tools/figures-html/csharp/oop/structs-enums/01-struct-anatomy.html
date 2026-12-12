@@ -1,0 +1,27 @@
+<!-- size: 1240x570 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .code { font-size: 24px; line-height: 1.6; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; margin-top: 26px; }
+  .legend li { margin: 0; }
+</style></head>
+<body>
+<pre class="code"><span class="t red">readonly</span> <span class="t amber">struct Money</span> : <span class="t green">IEquatable&lt;Money&gt;</span>
+{
+    <span class="t blue">public decimal Amount { get; }</span>
+
+    <span class="t grey">public Money(decimal amount) =&gt; Amount = amount;</span>
+
+    public bool Equals(Money other) =&gt; Amount == other.Amount;
+
+    public <span class="t grey">override</span> string ToString() =&gt; $"{Amount} грн";
+}</pre>
+<ul class="legend">
+  <li><i class="amber"></i>struct: значущий тип</li>
+  <li><i class="red"></i>readonly: значення не змінюється</li>
+  <li><i class="green"></i>лише інтерфейси, базового класу немає</li>
+  <li><i class="blue"></i>властивості й поля, як у класі</li>
+  <li><i class="grey"></i>конструктор і перевизначення Object</li>
+</ul>
+</body></html>

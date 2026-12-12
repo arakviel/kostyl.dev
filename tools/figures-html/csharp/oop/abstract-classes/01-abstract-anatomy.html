@@ -1,0 +1,29 @@
+<!-- size: 1240x645 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .code { font-size: 23px; line-height: 1.6; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; margin-top: 24px; }
+  .legend li { margin: 0; }
+</style></head>
+<body>
+<pre class="code"><span class="t amber">abstract class</span> Shape
+{
+    public <span class="t blue">abstract</span> string Name { get<span class="t blue">;</span> }
+    public <span class="t blue">abstract</span> double Area { get<span class="t blue">;</span> }
+
+    public override string ToString() =&gt; <span class="t green">$"{Name}: площа {Area:F2}"</span>;
+}
+
+class Circle : Shape
+{
+    public <span class="t red">override</span> string Name =&gt; "круг";
+    public <span class="t red">override</span> double Area =&gt; Math.PI * _radius * _radius;
+}</pre>
+<ul class="legend">
+  <li><i class="amber"></i>клас, об'єктів якого не створюють</li>
+  <li><i class="blue"></i>член без реалізації: лише оголошення</li>
+  <li><i class="green"></i>готовий код, що спирається на нього</li>
+  <li><i class="red"></i>обов'язкова реалізація в нащадку</li>
+</ul>
+</body></html>

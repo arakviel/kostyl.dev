@@ -1,0 +1,41 @@
+<!-- size: 1240x420 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .code { font-size: 30px; }
+  .row { gap: 56px; margin-top: 30px; }
+  h3 { margin: 0 0 12px; font-size: 20px; }
+  .box { width: 560px; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; }
+  .line { font-family: var(--mono); font-size: 21px; padding: 11px 16px; }
+  .line + .line { border-top: 1.5px solid var(--grey); }
+  .legend { display: flex; gap: 36px; margin-top: 26px; }
+  .legend li { margin: 0; }
+</style></head>
+<body>
+<pre class="code"><span class="t amber">record</span> <span class="t blue">Track</span>(<span class="t green">string Title</span>, <span class="t green">string Artist</span>, <span class="t green">int Seconds</span>);</pre>
+<div class="row">
+  <div>
+    <h3>Дані: позиційні параметри стають властивостями</h3>
+    <div class="box">
+      <div class="line green">public string Title { get; init; }</div>
+      <div class="line green">public string Artist { get; init; }</div>
+      <div class="line green">public int Seconds { get; init; }</div>
+    </div>
+  </div>
+  <div>
+    <h3>Поведінка: її компілятор дописує сам</h3>
+    <div class="box">
+      <div class="line grey">конструктор і Deconstruct</div>
+      <div class="line grey">Equals, GetHashCode, ==, !=</div>
+      <div class="line grey">ToString з переліком властивостей</div>
+      <div class="line grey">копіювання для виразу with</div>
+    </div>
+  </div>
+</div>
+<ul class="legend">
+  <li><i class="amber"></i>ключове слово</li>
+  <li><i class="blue"></i>ім'я типу</li>
+  <li><i class="green"></i>позиційні параметри та властивості з них</li>
+  <li><i class="grey"></i>згенеровані члени</li>
+</ul>
+</body></html>

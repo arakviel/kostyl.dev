@@ -1,0 +1,43 @@
+<!-- size: 1240x500 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 56px; }
+  h3 { margin: 0; font-size: 22px; }
+  .case { border: 1.5px solid var(--grey); border-radius: 10px; padding: 16px 20px; height: 170px; }
+  .name { font-family: var(--mono); font-size: 20px; margin-bottom: 14px; }
+  .flow { display: flex; align-items: center; gap: 18px; }
+  .cells { display: flex; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; }
+  .cell { text-align: center; padding: 8px 22px; }
+  .cell + .cell { border-left: 2px solid var(--ink); }
+  .cell b { display: block; font-size: 16px; font-weight: normal; color: var(--muted); font-family: var(--mono); }
+  .cell span { font-family: var(--mono); font-size: 26px; }
+  .ref { border: 2px solid var(--ink); border-radius: 8px; padding: 18px 26px; font-family: var(--mono); font-size: 24px; }
+  .arrow { font-size: 40px; color: var(--muted); }
+  .heap { border: 2px solid var(--ink); border-radius: 8px; padding: 14px 20px; text-align: center; }
+  .heap b { display: block; font-size: 16px; font-weight: normal; color: var(--muted); }
+  .heap span { font-family: var(--mono); font-size: 24px; }
+  .none { border: 2px dashed #94A3B8; border-radius: 8px; padding: 22px 20px; color: var(--muted); font-size: 18px; }
+</style></head>
+<body>
+<div class="grid">
+  <h3>int? — значення лежить у самій змінній</h3>
+  <h3>string? — у змінній лежить посилання</h3>
+  <div class="case">
+    <div class="name">int? number = 5;</div>
+    <div class="flow"><div class="cells"><div class="cell green"><b>HasValue</b><span>True</span></div><div class="cell green"><b>Value</b><span>5</span></div></div></div>
+  </div>
+  <div class="case">
+    <div class="name">string? city = "Київ";</div>
+    <div class="flow"><div class="ref blue">•</div><div class="arrow">→</div><div class="heap blue"><b>об'єкт у купі</b><span>"Київ"</span></div></div>
+  </div>
+  <div class="case">
+    <div class="name">int? number = null;</div>
+    <div class="flow"><div class="cells"><div class="cell red"><b>HasValue</b><span>False</span></div><div class="cell grey"><b>Value</b><span>0</span></div></div></div>
+  </div>
+  <div class="case">
+    <div class="name">string? city = null;</div>
+    <div class="flow"><div class="ref red">null</div><div class="arrow">→</div><div class="none">об'єкта немає</div></div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,62 @@
+<!-- size: 1240x560 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  svg { display: block; }
+  svg text { font-family: var(--mono); font-size: 20px; fill: var(--ink); }
+  svg text.small { font-family: var(--sans); font-size: 18px; fill: var(--muted); }
+  .box { stroke: var(--ink); stroke-width: 1.5; }
+  .arrow { stroke: var(--ink); stroke-width: 2; fill: none; marker-end: url(#head); }
+</style></head>
+<body>
+<svg width="1176" height="504" viewBox="0 0 1176 504">
+  <defs>
+    <marker id="head" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L12,5 L0,10 z" fill="#1E293B"/>
+    </marker>
+  </defs>
+
+  <text x="8" y="28">new PointValue[1000]</text>
+  <text class="small" x="8" y="54">один об'єкт, 8024 Б</text>
+  <rect class="box" x="300" y="10" width="180" height="64" fill="#E2E8F0"/>
+  <text class="small" x="390" y="48" text-anchor="middle">службова, 24 Б</text>
+  <rect class="box" x="480" y="10" width="180" height="64" fill="#DCFCE7"/>
+  <text x="570" y="50" text-anchor="middle">X Y</text>
+  <rect class="box" x="660" y="10" width="180" height="64" fill="#DCFCE7"/>
+  <text x="750" y="50" text-anchor="middle">X Y</text>
+  <rect class="box" x="840" y="10" width="180" height="64" fill="#DCFCE7"/>
+  <text x="930" y="50" text-anchor="middle">X Y</text>
+  <text x="1070" y="50" text-anchor="middle">…</text>
+  <text class="small" x="570" y="102" text-anchor="middle">[0], 8 Б</text>
+  <text class="small" x="750" y="102" text-anchor="middle">[1], 8 Б</text>
+  <text class="small" x="930" y="102" text-anchor="middle">[2], 8 Б</text>
+
+  <text x="8" y="218">new PointObject[1000]</text>
+  <text class="small" x="8" y="244">1001 об'єкт, 32024 Б</text>
+  <rect class="box" x="300" y="200" width="180" height="64" fill="#E2E8F0"/>
+  <text class="small" x="390" y="238" text-anchor="middle">службова, 24 Б</text>
+  <rect class="box" x="480" y="200" width="180" height="64" fill="#DBEAFE"/>
+  <rect class="box" x="660" y="200" width="180" height="64" fill="#DBEAFE"/>
+  <rect class="box" x="840" y="200" width="180" height="64" fill="#DBEAFE"/>
+  <circle cx="570" cy="232" r="6" fill="#1E293B"/>
+  <circle cx="750" cy="232" r="6" fill="#1E293B"/>
+  <circle cx="930" cy="232" r="6" fill="#1E293B"/>
+  <text x="1070" y="240" text-anchor="middle">…</text>
+  <text class="small" x="570" y="190" text-anchor="middle">посилання, 8 Б</text>
+
+  <path class="arrow" d="M570,232 L400,372"/>
+  <path class="arrow" d="M750,232 L680,372"/>
+  <path class="arrow" d="M930,232 L960,372"/>
+
+  <rect class="box" x="270" y="376" width="260" height="84" fill="#FEF3C7"/>
+  <text class="small" x="400" y="406" text-anchor="middle">службова, 16 Б</text>
+  <text x="400" y="440" text-anchor="middle">X  Y</text>
+  <rect class="box" x="550" y="376" width="260" height="84" fill="#FEF3C7"/>
+  <text class="small" x="680" y="406" text-anchor="middle">службова, 16 Б</text>
+  <text x="680" y="440" text-anchor="middle">X  Y</text>
+  <rect class="box" x="830" y="376" width="260" height="84" fill="#FEF3C7"/>
+  <text class="small" x="960" y="406" text-anchor="middle">службова, 16 Б</text>
+  <text x="960" y="440" text-anchor="middle">X  Y</text>
+  <text class="small" x="680" y="492" text-anchor="middle">кожен об'єкт: 24 Б, разом з даними</text>
+</svg>
+</body></html>
