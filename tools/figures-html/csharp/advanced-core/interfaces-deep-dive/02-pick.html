@@ -1,0 +1,19 @@
+<!-- size: 1240x400 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .step { display: flex; align-items: center; gap: 22px; margin-bottom: 14px; }
+  .box { border: 2px solid var(--ink); border-radius: 8px; padding: 14px 20px; font-size: 21px; width: 650px; }
+  .yes { font-size: 21px; color: var(--muted); }
+  .out { border: 2px solid var(--ink); border-radius: 8px; padding: 14px 20px; font-size: 21px; width: 360px; }
+  .down { font-size: 22px; color: var(--muted); margin: 0 0 14px 34px; }
+  .lead { font-size: 22px; margin: 0 0 20px; }
+</style></head>
+<body>
+<p class="lead">Для класу, який назвав інтерфейс, компілятор шукає код кожного члена в такому порядку:</p>
+<div class="step"><div class="box">1. Явна реалізація або відкритий метод класу чи його базового класу</div><span class="yes">є →</span><div class="out t green">виконується він</div></div>
+<div class="down">↓ немає</div>
+<div class="step"><div class="box">2. Найконкретніша реалізація серед інтерфейсів</div><span class="yes">одна →</span><div class="out t blue">виконується вона</div></div>
+<div class="down">↓ жодної або дві рівноправні</div>
+<div class="step"><div class="box">3. Помилка компіляції</div><span class="yes">→</span><div class="out t red">CS0535 або CS8705</div></div>
+</body></html>

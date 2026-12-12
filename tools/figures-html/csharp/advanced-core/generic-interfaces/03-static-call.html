@@ -1,0 +1,30 @@
+<!-- size: 1240x338 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  h3 { margin: 0 0 16px; font-size: 22px; }
+  .code { font-size: 23px; }
+  .step { border: 2px solid var(--ink); border-radius: 8px; padding: 12px 16px; font-size: 19px; line-height: 1.5; margin-top: 8px; }
+  .arrow { text-align: center; font-size: 28px; color: var(--muted); height: 34px; }
+</style></head>
+<body>
+<div class="grid">
+  <div>
+    <h3>Член екземпляра</h3>
+    <pre class="code"><span class="t blue">shape</span>.Area()</pre>
+    <div class="arrow">↓</div>
+    <div class="step blue">є об'єкт: runtime дивиться на його фактичний тип</div>
+    <div class="arrow">↓</div>
+    <div class="step grey">Circle.Area() або Square.Area()</div>
+  </div>
+  <div>
+    <h3>static abstract</h3>
+    <pre class="code"><span class="t amber">T</span>.Create(size)</pre>
+    <div class="arrow">↓</div>
+    <div class="step amber">об'єкта немає: метод визначає аргумент типу T</div>
+    <div class="arrow">↓</div>
+    <div class="step grey">T = Circle → Circle.Create(size)</div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,26 @@
+<!-- size: 1240x420 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .r { display: grid; grid-template-columns: 430px 90px 1fr; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .call { font-family: var(--mono); font-size: 21px; padding: 10px 16px; border-radius: 8px; border: 2px solid var(--ink); }
+  .a { text-align: center; font-size: 32px; color: var(--muted); }
+  .code2 { font-family: var(--mono); font-size: 21px; padding: 10px 16px; border-radius: 8px; border: 2px solid var(--ink); }
+  .group { display: grid; grid-template-columns: 430px 90px 1fr; align-items: stretch; gap: 14px; }
+  .group .calls { display: flex; flex-direction: column; gap: 10px; }
+  .group .a, .group .code2 { display: flex; align-items: center; justify-content: center; }
+</style></head>
+<body>
+<div class="r"><div class="call blue">Show&lt;int&gt;(1)</div><div class="a">→</div><div class="code2 blue">Show[int]</div></div>
+<div class="r"><div class="call blue">Show&lt;double&gt;(2.5)</div><div class="a">→</div><div class="code2 blue">Show[double]</div></div>
+<div class="r"><div class="call blue">Show&lt;char&gt;('a')</div><div class="a">→</div><div class="code2 blue">Show[char]</div></div>
+<div class="group">
+  <div class="calls">
+    <div class="call green">Show&lt;string&gt;("рядок")</div>
+    <div class="call green">Show&lt;List&lt;int&gt;&gt;(…)</div>
+    <div class="call green">Show&lt;object&gt;(…)</div>
+  </div>
+  <div class="a">→</div>
+  <div class="code2 green">Show[System.__Canon]: одна копія на всі посилальні типи</div>
+</div>
+</body></html>

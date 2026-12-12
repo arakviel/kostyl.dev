@@ -1,0 +1,17 @@
+<!-- size: 1240x306 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .source { font-family: var(--mono); font-size: 24px; margin-bottom: 22px; }
+  .line { display: grid; grid-template-columns: 300px 40px 170px 1fr; align-items: center; gap: 18px; margin: 18px 0; }
+  .call { font-family: var(--mono); font-size: 21px; }
+  .arrow { font-size: 28px; color: var(--muted); }
+  .result { border: 2px solid var(--ink); border-radius: 8px; padding: 12px 0; text-align: center; font-family: var(--mono); font-size: 22px; }
+  .why { font-size: 19px; color: var(--muted); }
+</style></head>
+<body>
+<div class="source">int source = 300; перетворення в <b>byte</b> (діапазон 0…255)</div>
+<div class="line"><div class="call">T.CreateChecked</div><div class="arrow">→</div><div class="result red">виняток</div><div class="why">значення поза діапазоном: OverflowException</div></div>
+<div class="line"><div class="call">T.CreateSaturating</div><div class="arrow">→</div><div class="result amber">255</div><div class="why">притискає до найближчої межі типу</div></div>
+<div class="line"><div class="call">T.CreateTruncating</div><div class="arrow">→</div><div class="result grey">44</div><div class="why">лишає молодші біти: 300 − 256 = 44</div></div>
+</body></html>

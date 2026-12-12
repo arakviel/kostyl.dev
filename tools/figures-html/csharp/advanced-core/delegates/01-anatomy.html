@@ -1,0 +1,22 @@
+<!-- size: 1240x250 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .second { margin-top: 18px; border-top: 2px dashed var(--grey); padding-top: 18px; }
+</style></head>
+<body>
+<div class="row">
+<div>
+<pre class="code"><span class="t grey">delegate</span> <span class="t amber">bool</span> <span class="t blue">Rule</span>(<span class="t green">int number</span>);</pre>
+<pre class="code second"><span class="t blue">Rule</span> rule = <span class="t red">Checks.IsEven</span>;   // без дужок
+<span class="t amber">bool</span> answer = rule(<span class="t green">4</span>);    // виклик</pre>
+</div>
+<ul class="legend">
+  <li><i class="grey"></i>ключове слово</li>
+  <li><i class="amber"></i>тип результату</li>
+  <li><i class="blue"></i>назва типу делегата</li>
+  <li><i class="green"></i>параметри</li>
+  <li><i class="red"></i>метод як значення</li>
+</ul>
+</div>
+</body></html>

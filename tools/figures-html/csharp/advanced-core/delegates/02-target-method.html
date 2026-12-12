@@ -1,0 +1,17 @@
+<!-- size: 1240x360 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .line { display: grid; grid-template-columns: 110px 330px 70px 300px; align-items: center; gap: 18px; margin-bottom: 22px; }
+  .name { font-family: var(--mono); font-size: 22px; text-align: right; }
+  .delegate { border: 2px solid var(--ink); border-radius: 8px; font-family: var(--mono); font-size: 19px; }
+  .delegate div { padding: 9px 14px; }
+  .delegate div + div { border-top: 2px solid var(--ink); }
+  .arrow { font-size: 30px; color: var(--muted); text-align: center; }
+  .object { border: 2px solid var(--ink); border-radius: 8px; padding: 18px 14px; text-align: center; font-family: var(--mono); font-size: 20px; }
+</style></head>
+<body>
+<div class="line"><div class="name">first</div><div class="delegate"><div class="blue">Target</div><div class="grey">Method: Allows</div></div><div class="arrow">→</div><div class="object green">Gate, Limit = 10</div></div>
+<div class="line"><div class="name">second</div><div class="delegate"><div class="blue">Target</div><div class="grey">Method: Allows</div></div><div class="arrow">→</div><div class="object green">Gate, Limit = 100</div></div>
+<div class="line"><div class="name">even</div><div class="delegate"><div class="blue">Target: null</div><div class="grey">Method: IsEven</div></div><div></div><div class="name" style="text-align:left;font-size:19px;color:var(--muted)">статичний метод</div></div>
+</body></html>

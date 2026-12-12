@@ -1,0 +1,25 @@
+<!-- size: 1240x232 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+  h3 { margin: 0 0 18px; font-size: 21px; font-family: var(--mono); font-weight: normal; }
+  .line { display: flex; align-items: center; gap: 16px; font-family: var(--mono); font-size: 20px; margin-bottom: 20px; }
+  .name { width: 70px; text-align: right; }
+  .arrow { font-size: 28px; color: var(--muted); }
+  .object { border: 2px solid var(--ink); border-radius: 8px; padding: 14px 18px; }
+</style></head>
+<body>
+<div class="grid">
+  <div>
+    <h3>Notify copy = first;</h3>
+    <div class="line"><div class="name">first</div><div class="arrow">→</div><div class="object green">[Email]</div></div>
+    <div class="line"><div class="name">copy</div><div class="arrow">↗</div></div>
+  </div>
+  <div>
+    <h3>first += Channels.Sms;</h3>
+    <div class="line"><div class="name">first</div><div class="arrow">→</div><div class="object amber">[Email, Sms] — новий</div></div>
+    <div class="line"><div class="name">copy</div><div class="arrow">→</div><div class="object green">[Email] — той самий</div></div>
+  </div>
+</div>
+</body></html>

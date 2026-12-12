@@ -1,0 +1,26 @@
+<!-- size: 1240x496 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .second { margin-top: 18px; border-top: 2px dashed var(--grey); padding-top: 18px; }
+</style></head>
+<body>
+<div class="row">
+<div>
+<pre class="code">interface ICopyable&lt;<span class="t amber">TSelf</span>&gt;
+    where <span class="t blue">TSelf : ICopyable&lt;TSelf&gt;</span>
+{
+    <span class="t amber">TSelf</span> Copy();
+}</pre>
+<pre class="code second">class <span class="t green">Note</span> : ICopyable&lt;<span class="t green">Note</span>&gt;
+{
+    public <span class="t green">Note</span> Copy() =&gt; new Note(Text);
+}</pre>
+</div>
+<ul class="legend">
+  <li><i class="amber"></i>TSelf: тип, який реалізує інтерфейс</li>
+  <li><i class="blue"></i>TSelf сам має реалізувати ICopyable</li>
+  <li><i class="green"></i>клас передає в TSelf самого себе</li>
+</ul>
+</div>
+</body></html>

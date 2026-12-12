@@ -1,0 +1,20 @@
+<!-- size: 1240x370 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .scheme { display: grid; grid-template-columns: 420px 80px 1fr; align-items: center; row-gap: 22px; font-family: var(--mono); font-size: 20px; }
+  .call { border: 2px solid var(--ink); border-radius: 8px; padding: 13px 16px; }
+  .arrow { text-align: center; font-size: 30px; color: var(--muted); }
+  .inside { border: 2px solid var(--ink); border-radius: 8px; padding: 13px 16px; }
+  .no { border-style: dashed; color: var(--muted); }
+  .head { font-size: 19px; color: var(--muted); font-family: inherit; }
+</style></head>
+<body>
+<div class="scheme">
+  <div class="head">код поза класом</div><div></div><div class="head">клас Thermometer</div>
+  <div class="call green">thermometer.Changed += M</div><div class="arrow">→</div><div class="inside green">add: дописати M у приватне поле-делегат</div>
+  <div class="call green">thermometer.Changed -= M</div><div class="arrow">→</div><div class="inside green">remove: прибрати M з поля</div>
+  <div class="call red">thermometer.Changed = M</div><div class="arrow">✕</div><div class="inside no">CS0070: замінити весь список не можна</div>
+  <div class="call red">thermometer.Changed(5)</div><div class="arrow">✕</div><div class="inside no">CS0070: викликає лише сам клас</div>
+</div>
+</body></html>

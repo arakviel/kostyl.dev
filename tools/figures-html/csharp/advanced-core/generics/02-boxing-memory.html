@@ -1,0 +1,31 @@
+<!-- size: 1240x365 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  h3 { margin: 0 0 16px; font-size: 22px; }
+  .cells { display: flex; font-family: var(--mono); font-size: 21px; }
+  .cell { width: 118px; height: 56px; border: 2px solid var(--ink); border-right-width: 0; display: flex; align-items: center; justify-content: center; }
+  .cell:last-child { border-right-width: 2px; }
+  .arrows { display: flex; }
+  .arrows span { width: 118px; text-align: center; font-size: 34px; color: var(--muted); height: 48px; }
+  .boxes { display: flex; gap: 8px; font-family: var(--mono); font-size: 19px; }
+  .box { width: 110px; padding: 10px 0; border: 2px solid var(--ink); border-radius: 8px; text-align: center; line-height: 1.5; }
+  .note { font-size: 19px; color: var(--muted); margin-top: 20px; line-height: 1.6; }
+</style></head>
+<body>
+<div class="grid">
+  <div>
+    <h3>object[]: посилання на окремі об'єкти</h3>
+    <div class="cells"><div class="cell grey">ref</div><div class="cell grey">ref</div><div class="cell grey">ref</div></div>
+    <div class="arrows"><span>↓</span><span>↓</span><span>↓</span></div>
+    <div class="boxes"><div class="box amber">Int32<br>10</div><div class="box amber">Int32<br>20</div><div class="box amber">Int32<br>30</div></div>
+    <div class="note">кожне число запаковане в об'єкт:<br>24 байти в купі та 8 байтів на посилання</div>
+  </div>
+  <div>
+    <h3>int[]: значення всередині масиву</h3>
+    <div class="cells"><div class="cell green">10</div><div class="cell green">20</div><div class="cell green">30</div></div>
+    <div class="note">4 байти на число, окремих об'єктів немає,<br>приведення під час читання не потрібне</div>
+  </div>
+</div>
+</body></html>

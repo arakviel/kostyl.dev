@@ -1,0 +1,21 @@
+<!-- size: 1240x500 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .card { border: 2px solid var(--ink); border-radius: 10px; padding: 14px 18px; font-family: var(--mono); font-size: 20px; line-height: 1.7; }
+  .top { width: 420px; margin: 0 auto; text-align: left; }
+  .arrows { display: grid; grid-template-columns: 1fr 1fr 1fr; text-align: center; font-size: 36px; color: var(--muted); margin: 10px 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+  .cap { font-family: var(--sans); font-size: 18px; color: var(--muted); }
+  .note { text-align: center; font-size: 19px; color: var(--muted); margin-top: 22px; }
+</style></head>
+<body>
+<div class="card top amber"><div class="cap">відкритий тип (визначення)</div>Stack&lt;T&gt;<br>T[] _items<br>Push(T item)<br>static int _created</div>
+<div class="arrows"><span>↙</span><span>↓</span><span>↘</span></div>
+<div class="grid">
+  <div class="card blue"><div class="cap">закритий тип</div>Stack&lt;int&gt;<br>int[] _items<br>Push(int item)<br>свій _created</div>
+  <div class="card green"><div class="cap">закритий тип</div>Stack&lt;string&gt;<br>string[] _items<br>Push(string item)<br>свій _created</div>
+  <div class="card grey"><div class="cap">закритий тип</div>Stack&lt;Point&gt;<br>Point[] _items<br>Push(Point item)<br>свій _created</div>
+</div>
+<div class="note">код класу написаний один раз, а типів стільки, скільки різних аргументів</div>
+</body></html>

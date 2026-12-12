@@ -1,0 +1,17 @@
+<!-- size: 1240x200 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .scheme { display: grid; grid-template-columns: 250px 70px 330px 70px 320px; align-items: center; row-gap: 26px; font-family: var(--mono); font-size: 20px; }
+  .box { border: 2px solid var(--ink); border-radius: 8px; padding: 14px 16px; text-align: center; }
+  .arrow { text-align: center; font-size: 30px; color: var(--muted); }
+  .var { text-align: right; }
+  .gone { color: var(--muted); }
+</style></head>
+<body>
+<div class="scheme">
+  <div class="box blue" style="grid-row: span 2">station<br>Measured: 2 підписники</div>
+  <div class="arrow">→</div><div class="box green">Panel «головна»</div><div class="arrow">←</div><div>main</div>
+  <div class="arrow">→</div><div class="box amber">Panel «тимчасова»</div><div class="arrow gone">✕</div><div class="gone">temporary = null</div>
+</div>
+</body></html>

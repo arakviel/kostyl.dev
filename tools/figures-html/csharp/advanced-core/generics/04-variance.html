@@ -1,0 +1,20 @@
+<!-- size: 1240x365 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .r { display: grid; grid-template-columns: 290px 270px 130px 270px 1fr; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .name { font-size: 20px; font-weight: bold; }
+  .name small { display: block; font-weight: normal; color: var(--muted); font-size: 17px; margin-top: 4px; }
+  .b { border: 2px solid var(--ink); border-radius: 8px; padding: 14px 10px; font-family: var(--mono); font-size: 19px; text-align: center; }
+  .a { text-align: center; font-size: 34px; color: var(--ink); }
+  .a small { display: block; font-size: 16px; color: var(--muted); margin-top: -4px; }
+  .note { font-size: 18px; color: var(--muted); }
+  .sep { border-top: 2px dashed var(--grey); margin: 4px 0 22px; }
+</style></head>
+<body>
+<div class="r"><div class="name">класи<small>наслідування</small></div><div class="b blue">Dog</div><div class="a">→<small>це</small></div><div class="b blue">Animal</div><div class="note"></div></div>
+<div class="sep"></div>
+<div class="r"><div class="name">коваріантність<small>out: T лише віддають</small></div><div class="b green">IEnumerable&lt;Dog&gt;</div><div class="a">→<small>можна</small></div><div class="b green">IEnumerable&lt;Animal&gt;</div><div class="note">той самий напрям</div></div>
+<div class="r"><div class="name">контраваріантність<small>in: T лише приймають</small></div><div class="b amber">IComparer&lt;Dog&gt;</div><div class="a">←<small>можна</small></div><div class="b amber">IComparer&lt;Animal&gt;</div><div class="note">зворотний напрям</div></div>
+<div class="r"><div class="name">інваріантність<small>T і приймають, і віддають</small></div><div class="b red">List&lt;Dog&gt;</div><div class="a">≠<small>не можна</small></div><div class="b red">List&lt;Animal&gt;</div><div class="note">типи не пов'язані</div></div>
+</body></html>

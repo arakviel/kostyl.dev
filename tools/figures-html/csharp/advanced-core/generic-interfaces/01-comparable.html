@@ -1,0 +1,25 @@
+<!-- size: 1240x272 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  h3 { margin: 0 0 14px; font-size: 22px; font-family: var(--mono); }
+  .flow { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 20px; }
+  .box { border: 2px solid var(--ink); border-radius: 8px; padding: 14px 18px; text-align: center; line-height: 1.5; }
+  .arrow { font-size: 30px; color: var(--muted); }
+  .note { font-size: 19px; color: var(--muted); margin-top: 22px; line-height: 1.7; }
+</style></head>
+<body>
+<div class="grid">
+  <div>
+    <h3>IComparable: CompareTo(object)</h3>
+    <div class="flow"><div class="box grey">int<br>50000</div><div class="arrow">→</div><div class="box amber">об'єкт у купі<br>Int32 50000</div><div class="arrow">→</div><div class="box grey">CompareTo</div></div>
+    <div class="note">аргумент пакується під час кожного виклику;<br>тип перевіряється лише під час виконання</div>
+  </div>
+  <div>
+    <h3>IComparable&lt;int&gt;: CompareTo(int)</h3>
+    <div class="flow"><div class="box grey">int<br>50000</div><div class="arrow">→</div><div class="box green">CompareTo</div></div>
+    <div class="note">значення передається як є;<br>чужий тип не пройде build</div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,23 @@
+<!-- size: 1240x580 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .legend.wide { display: flex; flex-wrap: wrap; gap: 22px 26px; margin-top: 28px; }
+</style></head>
+<body>
+<pre class="code">interface ITicket
+{
+    <span class="t grey">private static int _issued;</span>
+    <span class="t blue">int Number { get; }</span>
+    <span class="t green">void Print() =&gt; Console.WriteLine(Format());</span>
+    <span class="t red">sealed string Code =&gt; $"T-{Number:D3}";</span>
+    <span class="t amber">private string Format() =&gt; $"квиток {Code}";</span>
+}</pre>
+<ul class="legend wide">
+  <li><i class="grey"></i>статичний стан, один на інтерфейс</li>
+  <li><i class="blue"></i>без тіла: реалізує клас</li>
+  <li><i class="green"></i>реалізація за замовчуванням</li>
+  <li><i class="red"></i>sealed: клас не замінить</li>
+  <li><i class="amber"></i>private: помічник інтерфейсу</li>
+</ul>
+</body></html>

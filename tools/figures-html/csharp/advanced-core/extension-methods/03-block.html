@@ -1,0 +1,20 @@
+<!-- size: 1240x490 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .legend.wide { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 28px; }
+</style></head>
+<body>
+<pre class="code"><span class="t red">extension</span>(<span class="t blue">string</span> <span class="t green">text</span>)
+{
+    public int <span class="t amber">WordCount</span> =&gt; <span class="t green">text</span>.Split(' ').Length;
+
+    public string <span class="t amber">Shorten</span>(int length) =&gt; ...;
+}</pre>
+<ul class="legend wide">
+  <li><i class="red"></i>блок розширення (C# 14)</li>
+  <li><i class="blue"></i>тип, який розширюють</li>
+  <li><i class="green"></i>отримувач, спільний для всього блоку</li>
+  <li><i class="amber"></i>властивість і метод</li>
+</ul>
+</body></html>

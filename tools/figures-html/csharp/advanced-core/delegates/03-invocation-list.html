@@ -1,0 +1,17 @@
+<!-- size: 1240x270 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .label { font-size: 20px; color: var(--muted); margin-bottom: 10px; }
+  .flow { display: flex; align-items: center; gap: 16px; font-family: var(--mono); font-size: 21px; margin-bottom: 30px; }
+  .name { width: 90px; font-size: 22px; }
+  .step { border: 2px solid var(--ink); border-radius: 8px; padding: 14px 26px; }
+  .gone { border-style: dashed; color: var(--muted); text-decoration: line-through; }
+  .arrow { font-size: 28px; color: var(--muted); }
+</style></head>
+<body>
+<div class="label">список викликів (invocation list): виконується зліва направо</div>
+<div class="flow"><div class="name">notify</div><div class="step green">Email</div><div class="arrow">→</div><div class="step blue">Sms</div><div class="arrow">→</div><div class="step green">Email</div></div>
+<div class="label">після notify -= Channels.Email прибрано останнє входження</div>
+<div class="flow"><div class="name">notify</div><div class="step green">Email</div><div class="arrow">→</div><div class="step blue">Sms</div><div class="arrow">→</div><div class="step gone">Email</div></div>
+</body></html>

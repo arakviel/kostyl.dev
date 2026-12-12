@@ -1,0 +1,26 @@
+<!-- size: 1240x280 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; }
+  h3 { margin: 0 0 20px; font-size: 21px; font-family: var(--mono); font-weight: normal; }
+  .line { display: flex; align-items: center; gap: 16px; font-family: var(--mono); font-size: 20px; margin-bottom: 18px; }
+  .box { border: 2px solid var(--ink); border-radius: 8px; padding: 10px 16px; }
+  .arrow { font-size: 28px; color: var(--muted); }
+</style></head>
+<body>
+<div class="grid">
+  <div>
+    <h3>for (int i = 0; ...) — одна змінна</h3>
+    <div class="line"><div class="box blue">actions[0]</div><div class="arrow">↘</div></div>
+    <div class="line"><div class="box blue">actions[1]</div><div class="arrow">→</div><div class="box red">i = 3</div></div>
+    <div class="line"><div class="box blue">actions[2]</div><div class="arrow">↗</div></div>
+  </div>
+  <div>
+    <h3>foreach (int value in ...) — три змінні</h3>
+    <div class="line"><div class="box blue">actions[0]</div><div class="arrow">→</div><div class="box green">value = 0</div></div>
+    <div class="line"><div class="box blue">actions[1]</div><div class="arrow">→</div><div class="box green">value = 1</div></div>
+    <div class="line"><div class="box blue">actions[2]</div><div class="arrow">→</div><div class="box green">value = 2</div></div>
+  </div>
+</div>
+</body></html>
