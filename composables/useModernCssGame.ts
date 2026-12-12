@@ -258,7 +258,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
     category: '@property',
     difficulty: 'Просунутий',
     story: 'Директива @property реєструє тип CSS-змінної (напр. <angle> або <color>), завдяки чому браузер може плавно її анімувати!',
-    task: 'Завершіть реєстрацію @property --angle: вкажіть тип <angle>, вимкніть успадкування та задайте початкове значення 0deg.',
+    task: 'Завершіть реєстрацію @property --angle: вкажіть тип <angle>, вимкніть наслідування та задайте початкове значення 0deg.',
     initialCode: `@property --angle {\n  \n}`,
     solution: `@property --angle {\n  syntax: "<angle>";\n  inherits: false;\n  initial-value: 0deg;\n}`,
     hints: ['Три обов’язкові поля: syntax: "<angle>"; inherits: false; initial-value: 0deg;'],
@@ -268,7 +268,7 @@ export const MODERN_CSS_LEVELS: QuestLevel[] = [
       const n = rawCss.toLowerCase()
       return [
         { label: 'Вказано кутовий тип для змінної', passed: n.includes('syntax') && n.includes('<angle>') },
-        { label: 'Налаштовано успадкування та початкове значення', passed: n.includes('inherits') && n.includes('initial-value') },
+        { label: 'Налаштовано наслідування та початкове значення', passed: n.includes('inherits') && n.includes('initial-value') },
       ]
     },
   },

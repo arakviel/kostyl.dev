@@ -1135,7 +1135,7 @@ export class User extends BaseEntity {
   // Методи Entity
   async archive(): Promise<void> {
     this.isArchived = true;
-    await this.save(); // Метод успадкований від BaseEntity
+    await this.save(); // Метод наслідуваний від BaseEntity
   }
 }
 

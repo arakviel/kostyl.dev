@@ -562,16 +562,16 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     },
   },
 
-  // 12. Фінальний бос: Каскад та Спадкування
+  // 12. Фінальний бос: Каскад та Наслідування
   {
     id: 12,
     slug: 'cascade-inheritance',
-    title: 'Фінальний бос: Спадкування',
+    title: 'Фінальний бос: Наслідування',
     category: 'Inheritance',
     difficulty: 'Просунутий',
     story:
-      'Властивості тексту (color, font-family) спадкуються дітьми, але посилання <a> та кнопки <button> у браузері мають власні дефолтні стилі й НЕ наслідують color автоматично.',
-    task: 'Задайте для .theme-card світлий колір тексту (наприклад, #f5f2eb), а посилання всередині (.theme-card a) змусьте явно успадковувати колір тексту від батьківської картки.',
+      'Властивості тексту (color, font-family) наслідуються дітьми, але посилання <a> та кнопки <button> у браузері мають власні дефолтні стилі й НЕ наслідують color автоматично.',
+    task: 'Задайте для .theme-card світлий колір тексту (наприклад, #f5f2eb), а посилання всередині (.theme-card a) змусьте явно наслідувати колір тексту від батьківської картки.',
     initialCode: `.theme-card {\n  \n}\n\n.theme-card a {\n  \n}`,
     solution: `.theme-card {\n  color: #f5f2eb;\n}\n\n.theme-card a {\n  color: inherit;\n}`,
     hints: [
@@ -580,10 +580,10 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
     ],
     html: `
       <div class="sheet">
-        <span class="label">Темна картка та спадкування</span>
+        <span class="label">Темна картка та наслідування</span>
         <div class="theme-card">
           <h3>Каскад під контролем</h3>
-          <p>Звичайний текст автоматично спадкує color від батька, а от <a href="#" onclick="return false;">це посилання</a> потребує inherit.</p>
+          <p>Звичайний текст автоматично наслідує color від батька, а от <a href="#" onclick="return false;">це посилання</a> потребує inherit.</p>
         </div>
       </div>
     `,
@@ -612,7 +612,7 @@ export const SELECTORS_LEVELS: QuestLevel[] = [
           passed: Boolean(getProp('.theme-card', 'color')) && cardColor !== 'rgb(41, 37, 36)',
         },
         {
-          label: 'Посилання явно успадковує колір від батька',
+          label: 'Посилання явно наслідує колір від батька',
           passed: rawInherit,
         },
         {

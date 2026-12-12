@@ -115,7 +115,7 @@ export const COLORS_LEVELS: QuestLevel[] = [
       const matched = st ? st.borderTopColor === st.color : false
 
       return [
-        { label: 'Рамка успадковує поточний колір тексту', passed: usesCurrent },
+        { label: 'Рамка наслідує поточний колір тексту', passed: usesCurrent },
         { label: 'Колір рамки автоматично збігається з кольором тексту', passed: matched },
       ]
     },
