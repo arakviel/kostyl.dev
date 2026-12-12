@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Той самий підрахунок частин SMS, що й у застосунку -->
+    <Compile Include="../SmsNotifier/Sms/SmsText.cs" Link="SmsText.cs" />
+  </ItemGroup>
+
+</Project>

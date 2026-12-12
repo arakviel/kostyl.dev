@@ -1,0 +1,25 @@
+@baseUrl = http://localhost:5150
+
+### Зареєструвати webhook бота
+POST {{baseUrl}}/viber/bot/webhook-registration
+
+### Deep link для прив’язки користувача
+GET {{baseUrl}}/viber/bot/link?userId=7
+
+### Хто підписаний на бота
+GET {{baseUrl}}/viber/bot/subscribers
+
+### Повідомлення від бота
+POST {{baseUrl}}/viber/bot/notify
+Content-Type: application/json
+
+{ "userId": 7, "text": "Замовлення №42 відправлено", "buttonText": "Відстежити", "buttonUrl": "https://example.com/orders/42" }
+
+### Business Message з SMS-резервом
+POST {{baseUrl}}/viber/business
+Content-Type: application/json
+
+{ "phone": "050 123 45 67", "text": "Замовлення №42 відправлено", "buttonText": "Відстежити", "buttonUrl": "https://example.com/orders/42", "smsText": "Замовлення 42 відправлено" }
+
+### Черга і статуси
+GET {{baseUrl}}/viber/messages

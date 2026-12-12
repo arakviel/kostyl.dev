@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:5140
+
+### Скільки SMS займе текст
+POST {{baseUrl}}/sms/preview
+Content-Type: application/json
+
+{ "text": "Ваше замовлення №42 відправлено" }
+
+### SMS через провайдера за замовчуванням
+POST {{baseUrl}}/sms
+Content-Type: application/json
+
+{ "phone": "050 123 45 67", "text": "Ваше замовлення №42 відправлено" }
+
+### Через конкретного провайдера
+POST {{baseUrl}}/sms
+Content-Type: application/json
+
+{ "phone": "+380501234567", "text": "Код підтвердження: 4821", "provider": "alphasms" }
+
+### Черга і статуси
+GET {{baseUrl}}/sms
