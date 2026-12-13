@@ -1,0 +1,31 @@
+<!-- size: 1240x384 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .node { border: 2px solid var(--ink); border-radius: 8px; padding: 12px 18px; font-size: 21px; width: max-content; margin: 0 auto; }
+  .mono { font-family: var(--mono); }
+  .pair { display: flex; gap: 40px; justify-content: center; }
+  .col { width: 560px; text-align: center; }
+  .edge { font-size: 20px; color: var(--muted); margin: 8px 0; text-align: center; }
+  .leaf { display: inline-block; border: 2px solid var(--ink); border-radius: 8px; padding: 10px 16px; font-size: 20px; }
+  .leaves { display: flex; gap: 30px; justify-content: center; }
+</style></head>
+<body>
+<div class="node t blue">прочитати <span class="mono">Value</span> один раз</div>
+<div class="edge">↓</div>
+<div class="node mono">Value &gt; 10 ?</div>
+<div class="pair">
+  <div class="col">
+    <div class="edge">так ↓</div>
+    <div class="node mono">Value &gt; 100 ?</div>
+    <div class="edge">так ↓ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ні ↓</div>
+    <div class="leaves"><span class="leaf t red">перегрів</span><span class="leaf t green">норма</span></div>
+  </div>
+  <div class="col">
+    <div class="edge">ні ↓</div>
+    <div class="node mono">Value &gt; 0 ?</div>
+    <div class="edge">так ↓ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ні ↓</div>
+    <div class="leaves"><span class="leaf t amber">холодно</span><span class="leaf t grey">вимкнено</span></div>
+  </div>
+</div>
+</body></html>

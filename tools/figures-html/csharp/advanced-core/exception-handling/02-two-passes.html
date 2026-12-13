@@ -1,0 +1,28 @@
+<!-- size: 1240x340 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .cols { display: flex; gap: 40px; }
+  .col { width: 560px; }
+  .title { font-size: 23px; font-weight: 600; margin: 0 0 16px; }
+  .frame { border: 2px solid var(--ink); border-radius: 8px; padding: 14px 18px; font-size: 20px; margin-bottom: 12px; }
+  .frame b { font-family: var(--mono); font-weight: 600; }
+  .step { display: block; margin-top: 8px; padding: 6px 10px; border-radius: 6px; }
+  .note { font-size: 20px; color: var(--muted); margin: 6px 0 0; }
+</style></head>
+<body>
+<div class="cols">
+  <div class="col">
+    <p class="title">Перший прохід: пошук</p>
+    <div class="frame"><b>Main</b><span class="step t blue">1. тип підходить, виконується фільтр</span></div>
+    <div class="frame"><b>Work</b><span class="step t grey">throw: кадр лишається на місці</span></div>
+    <p class="note">Стек цілий, локальні змінні доступні.</p>
+  </div>
+  <div class="col">
+    <p class="title">Другий прохід: розмотування</p>
+    <div class="frame"><b>Main</b><span class="step t green">3. виконується тіло catch</span></div>
+    <div class="frame"><b>Work</b><span class="step t amber">2. виконується finally, кадр зникає</span></div>
+    <p class="note">Починається лише тоді, коли catch уже знайдено.</p>
+  </div>
+</div>
+</body></html>
