@@ -1,0 +1,26 @@
+<!-- size: 1240x430 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .flow { display: flex; align-items: flex-start; gap: 0; }
+  .col { width: 236px; }
+  .col h3 { font-size: 19px; margin: 0 0 12px; font-family: var(--mono); height: 26px; }
+  .card { border: 1.8px solid var(--ink); border-radius: 8px; padding: 8px 14px; margin-bottom: 8px; font-family: var(--mono); font-size: 20px; height: 46px; }
+  .arrow { width: 76px; text-align: center; font-size: 34px; color: #2563EB; padding-top: 140px; }
+  .note { color: var(--muted); font-size: 18px; margin-top: 14px; }
+</style></head><body>
+<div class="flow">
+  <div class="col"><h3>students</h3>
+    <div class="card grey">Богдан 68</div><div class="card grey">Ірина 84</div><div class="card grey">Марко 77</div><div class="card grey">Софія 59</div><div class="card grey">Олена 91</div></div>
+  <div class="arrow">→</div>
+  <div class="col"><h3>Where &gt;= 75</h3>
+    <div class="card amber">Ірина 84</div><div class="card amber">Марко 77</div><div class="card amber">Олена 91</div></div>
+  <div class="arrow">→</div>
+  <div class="col"><h3>OrderByDescending</h3>
+    <div class="card blue">Олена 91</div><div class="card blue">Ірина 84</div><div class="card blue">Марко 77</div></div>
+  <div class="arrow">→</div>
+  <div class="col"><h3>Select Name</h3>
+    <div class="card green">Олена</div><div class="card green">Ірина</div><div class="card green">Марко</div></div>
+</div>
+<p class="note">Кожен оператор отримує послідовність і повертає нову. Вихідний список не змінюється.</p>
+</body></html>

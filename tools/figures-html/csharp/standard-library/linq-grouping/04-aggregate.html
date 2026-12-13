@@ -1,0 +1,26 @@
+<!-- size: 1240x300 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 24px; fill: var(--ink); }
+  .note { font-family: var(--sans); font-size: 18px; fill: var(--muted); }
+  rect { stroke: var(--ink); stroke-width: 2; }
+  path { stroke: var(--ink); stroke-width: 2; fill: none; }
+</style></head><body>
+<svg width="1176" height="244" viewBox="0 0 1176 244">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#1E293B" stroke-width="1.6"/></marker></defs>
+  <g text-anchor="middle">
+    <rect x="0" y="120" width="140" height="62" rx="8" fill="#E2E8F0"/><text x="70" y="159">1</text>
+    <rect x="330" y="120" width="140" height="62" rx="8" fill="#FEF3C7"/><text x="400" y="159">2</text>
+    <rect x="660" y="120" width="140" height="62" rx="8" fill="#FEF3C7"/><text x="730" y="159">6</text>
+    <rect x="990" y="120" width="140" height="62" rx="8" fill="#DCFCE7"/><text x="1060" y="159">24</text>
+    <rect x="200" y="14" width="70" height="52" rx="8" fill="#DBEAFE"/><text x="235" y="48">2</text>
+    <rect x="530" y="14" width="70" height="52" rx="8" fill="#DBEAFE"/><text x="565" y="48">3</text>
+    <rect x="860" y="14" width="70" height="52" rx="8" fill="#DBEAFE"/><text x="895" y="48">4</text>
+  </g>
+  <path d="M140 151 H328" marker-end="url(#a)"/><path d="M470 151 H658" marker-end="url(#a)"/><path d="M800 151 H988" marker-end="url(#a)"/>
+  <path d="M235 66 V151" marker-end="url(#a)"/><path d="M565 66 V151" marker-end="url(#a)"/><path d="M895 66 V151" marker-end="url(#a)"/>
+  <text class="note" x="0" y="212">seed = 1</text><text class="note" x="990" y="212">результат</text>
+  <text class="note" x="300" y="232">накопичувач множиться на черговий елемент</text>
+</svg>
+</body></html>

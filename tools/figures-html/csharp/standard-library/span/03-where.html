@@ -1,0 +1,24 @@
+<!-- size: 1240x430 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .row { display: flex; gap: 40px; }
+  .zone { border: 2px dashed var(--ink); border-radius: 14px; padding: 16px 18px; width: 560px; min-height: 300px; }
+  h3 { margin: 0 0 14px; font-size: 22px; }
+  .card { border: 1.8px solid var(--ink); border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; font-family: var(--mono); font-size: 20px; }
+  .note { color: var(--muted); font-size: 18px; margin-top: 16px; }
+</style></head><body>
+<div class="row">
+  <div class="zone"><h3>стек: живе, поки працює метод</h3>
+    <div class="card blue">Span&lt;T&gt;, ReadOnlySpan&lt;T&gt;</div>
+    <div class="card blue">stackalloc int[64]</div>
+    <div class="card blue">інші ref struct</div>
+  </div>
+  <div class="zone"><h3>купа: живе, поки є посилання</h3>
+    <div class="card grey">масиви та рядки</div>
+    <div class="card green">Memory&lt;T&gt; у полі класу чи списку</div>
+    <div class="card amber">масиви з ArrayPool</div>
+  </div>
+</div>
+<p class="note">Span може дивитися в обидві зони. Сам він у купу потрапити не може, тому не переживе стекову пам'ять.</p>
+</body></html>

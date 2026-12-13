@@ -1,0 +1,24 @@
+<!-- size: 1240x580 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  h3 { font-size: 22px; font-family: var(--mono); margin: 0 0 16px; }
+  table { border-collapse: separate; border-spacing: 6px 8px; font-family: var(--mono); font-size: 24px; }
+  td { min-width: 52px; height: 42px; text-align: center; padding: 0 10px; }
+  td.g { border: 1.8px solid var(--ink); border-radius: 8px; }
+  td.x { color: #DC2626; }
+  .note { color: var(--muted); font-size: 18px; margin-top: 14px; }
+</style></head><body>
+<h3>^(a+)+$ на тексті "aaaa!"</h3>
+<table>
+  <tr><td class="g blue">aaaa</td><td></td><td></td><td></td><td class="x">! не кінець, назад</td></tr>
+  <tr><td class="g blue">aaa</td><td class="g amber">a</td><td></td><td></td><td class="x">назад</td></tr>
+  <tr><td class="g blue">aa</td><td class="g amber">aa</td><td></td><td></td><td class="x">назад</td></tr>
+  <tr><td class="g blue">aa</td><td class="g amber">a</td><td class="g green">a</td><td></td><td class="x">назад</td></tr>
+  <tr><td class="g blue">a</td><td class="g amber">aaa</td><td></td><td></td><td class="x">назад</td></tr>
+  <tr><td class="g blue">a</td><td class="g amber">aa</td><td class="g green">a</td><td></td><td class="x">назад</td></tr>
+  <tr><td class="g blue">a</td><td class="g amber">a</td><td class="g green">aa</td><td></td><td class="x">назад</td></tr>
+  <tr><td class="g blue">a</td><td class="g amber">a</td><td class="g green">a</td><td class="g grey">a</td><td class="x">назад</td></tr>
+</table>
+<p class="note">Чотири літери — 8 способів поділу; кожна наступна літера подвоює їх кількість.</p>
+</body></html>

@@ -1,0 +1,33 @@
+<!-- size: 1240x720 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 21px; fill: var(--ink); }
+  .note { font-family: var(--sans); font-size: 18px; fill: var(--muted); }
+  .head { font-weight: bold; font-size: 23px; }
+  rect { stroke: var(--ink); stroke-width: 1.8; }
+  path { stroke-width: 2.5; fill: none; }
+  .call { stroke: #2563EB; } .back { stroke: #16A34A; }
+  .life { stroke: #CBD5E1; stroke-width: 2; stroke-dasharray: 6 6; }
+</style></head><body>
+<svg width="1176" height="664" viewBox="0 0 1176 664">
+  <defs>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#2563EB" stroke-width="1.8"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#16A34A" stroke-width="1.8"/></marker>
+  </defs>
+  <text class="head" x="40" y="26">цикл foreach</text><text class="head" x="760" y="26">метод Generate()</text>
+  <path class="life" d="M150 40 V640"/><path class="life" d="M870 40 V640"/>
+  <path class="call" d="M150 78 H866" marker-end="url(#c)"/><text x="330" y="68">MoveNext()</text>
+  <g transform="translate(720,92)"><rect width="420" height="70" rx="8" fill="#FEF3C7"/><text x="20" y="30">"до першого"</text><text x="20" y="58">yield return 1;</text></g>
+  <path class="back" d="M870 184 H154" marker-end="url(#b)"/><text x="330" y="176">true, Current = 1</text>
+  <g transform="translate(20,200)"><rect width="300" height="42" rx="8" fill="#E2E8F0"/><text x="18" y="28">отримано 1</text></g>
+  <path class="call" d="M150 270 H866" marker-end="url(#c)"/><text x="330" y="262">MoveNext()</text>
+  <g transform="translate(720,286)"><rect width="420" height="70" rx="8" fill="#FEF3C7"/><text x="20" y="30">"між першим і другим"</text><text x="20" y="58">yield return 2;</text></g>
+  <path class="back" d="M870 378 H154" marker-end="url(#b)"/><text x="330" y="370">true, Current = 2</text>
+  <g transform="translate(20,394)"><rect width="300" height="42" rx="8" fill="#E2E8F0"/><text x="18" y="28">отримано 2</text></g>
+  <path class="call" d="M150 464 H866" marker-end="url(#c)"/><text x="330" y="456">MoveNext()</text>
+  <g transform="translate(720,480)"><rect width="420" height="70" rx="8" fill="#FEF3C7"/><text x="20" y="30">"після другого"</text><text x="20" y="58">кінець методу</text></g>
+  <path class="back" d="M870 572 H154" marker-end="url(#b)"/><text x="330" y="564">false</text>
+  <text class="note" x="0" y="654">Між двома викликами MoveNext метод стоїть на місці; локальні змінні зберігаються.</text>
+</svg>
+</body></html>

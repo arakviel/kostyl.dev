@@ -1,0 +1,19 @@
+<!-- size: 1240x470 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  table { border-collapse: separate; border-spacing: 8px 10px; font-family: var(--mono); font-size: 22px; }
+  th { font-weight: normal; text-align: left; padding-right: 30px; white-space: nowrap; min-width: 230px; }
+  td { width: 92px; height: 46px; text-align: center; border: 1.8px solid var(--ink); border-radius: 8px; }
+  td.off { border: 1.8px dashed #CBD5E1; color: #94A3B8; }
+</style></head><body>
+<table>
+  <tr><th>numbers</th><td class="grey">1</td><td class="grey">2</td><td class="grey">3</td><td class="grey">4</td><td class="grey">5</td><td class="grey">6</td><td class="grey">7</td></tr>
+  <tr><th>Take(3)</th><td class="blue">1</td><td class="blue">2</td><td class="blue">3</td><td class="off">4</td><td class="off">5</td><td class="off">6</td><td class="off">7</td></tr>
+  <tr><th>Skip(3)</th><td class="off">1</td><td class="off">2</td><td class="off">3</td><td class="blue">4</td><td class="blue">5</td><td class="blue">6</td><td class="blue">7</td></tr>
+  <tr><th>Take(2..5)</th><td class="off">1</td><td class="off">2</td><td class="blue">3</td><td class="blue">4</td><td class="blue">5</td><td class="off">6</td><td class="off">7</td></tr>
+  <tr><th>TakeLast(2)</th><td class="off">1</td><td class="off">2</td><td class="off">3</td><td class="off">4</td><td class="off">5</td><td class="blue">6</td><td class="blue">7</td></tr>
+  <tr><th>Skip(3).Take(3)</th><td class="off">1</td><td class="off">2</td><td class="off">3</td><td class="green">4</td><td class="green">5</td><td class="green">6</td><td class="off">7</td></tr>
+  <tr><th>Chunk(3)</th><td class="amber">1</td><td class="amber">2</td><td class="amber">3</td><td class="blue">4</td><td class="blue">5</td><td class="blue">6</td><td class="green">7</td></tr>
+</table>
+</body></html>

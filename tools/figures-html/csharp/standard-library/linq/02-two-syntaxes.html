@@ -1,0 +1,17 @@
+<!-- size: 1240x330 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  table { border-collapse: separate; border-spacing: 0 10px; font-family: var(--mono); font-size: 23px; }
+  td { padding: 8px 18px; border: 1.8px solid var(--ink); white-space: nowrap; }
+  td.arrow { border: none; color: #2563EB; font-size: 30px; padding: 0 30px; }
+  th { font-family: var(--sans); font-size: 20px; text-align: left; padding: 0 0 4px; }
+</style></head><body>
+<table>
+  <tr><th>вираз запиту</th><th></th><th>виклики методів</th></tr>
+  <tr><td class="grey">from word in words</td><td class="arrow">→</td><td class="grey">words</td></tr>
+  <tr><td class="amber">where word.Length &gt;= 5</td><td class="arrow">→</td><td class="amber">.Where(word =&gt; word.Length &gt;= 5)</td></tr>
+  <tr><td class="blue">orderby word.Length</td><td class="arrow">→</td><td class="blue">.OrderBy(word =&gt; word.Length)</td></tr>
+  <tr><td class="green">select word.ToUpper()</td><td class="arrow">→</td><td class="green">.Select(word =&gt; word.ToUpper())</td></tr>
+</table>
+</body></html>

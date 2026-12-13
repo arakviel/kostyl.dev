@@ -1,0 +1,30 @@
+<!-- size: 1240x420 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 36px; fill: var(--ink); }
+  .note { font-family: var(--sans); font-size: 18px; fill: var(--muted); }
+  rect { stroke: var(--ink); stroke-width: 2; }
+  line { stroke: var(--ink); stroke-width: 1.5; }
+</style></head><body>
+<svg width="1176" height="364" viewBox="0 0 1176 364">
+  <g>
+    <rect x="40" y="80" width="56" height="80" rx="6" fill="#E2E8F0"/>
+    <rect x="104" y="80" width="420" height="80" rx="6" fill="#DBEAFE"/>
+    <rect x="532" y="80" width="56" height="80" rx="6" fill="#FEF3C7"/>
+    <rect x="596" y="80" width="256" height="80" rx="6" fill="#DCFCE7"/>
+    <rect x="860" y="80" width="80" height="80" rx="6" fill="#E2E8F0"/>
+  </g>
+  <g text-anchor="middle"><text x="68" y="134">^</text><text x="314" y="134">(?&lt;code&gt;\p{Lu}{2})</text><text x="560" y="134">-</text><text x="724" y="134">\d{2}</text><text x="900" y="134">\z</text></g>
+  <line x1="68" y1="160" x2="68" y2="200"/><line x1="314" y1="160" x2="314" y2="240"/><line x1="560" y1="160" x2="560" y2="200"/><line x1="724" y1="160" x2="724" y2="240"/><line x1="900" y1="160" x2="900" y2="200"/>
+  <g text-anchor="middle">
+    <text class="note" x="68" y="222">початок</text>
+    <text class="note" x="314" y="264">група з іменем code:</text><text class="note" x="314" y="290">рівно 2 великі літери</text>
+    <text class="note" x="560" y="222">сам дефіс</text>
+    <text class="note" x="724" y="264">рівно 2 цифри</text>
+    <text class="note" x="900" y="222">кінець</text>
+  </g>
+  <text class="note" x="40" y="44">шаблон коду групи на зразок КН-21</text>
+  <text class="note" x="40" y="350">Без ^ та \z шаблон знайшовся б і всередині довшого рядка.</text>
+</svg>
+</body></html>

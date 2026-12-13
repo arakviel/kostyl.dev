@@ -1,0 +1,33 @@
+<!-- size: 1240x500 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 21px; fill: var(--ink); }
+  .note { font-family: var(--sans); font-size: 18px; fill: var(--muted); }
+  .head { font-family: var(--sans); font-weight: bold; font-size: 22px; }
+  rect { stroke: var(--ink); stroke-width: 2; }
+  path { stroke: var(--ink); stroke-width: 2; fill: none; }
+</style></head><body>
+<svg width="1176" height="444" viewBox="0 0 1176 444">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#1E293B" stroke-width="1.6"/></marker></defs>
+  <text class="head" x="0" y="24">Відкладена послідовність</text>
+  <g transform="translate(0,74)"><rect width="220" height="62" rx="8" fill="#E2E8F0"/><text x="110" y="39" text-anchor="middle">source</text></g>
+  <g transform="translate(360,42)"><rect width="330" height="56" rx="8" fill="#FEF3C7"/><text x="165" y="36" text-anchor="middle">тіло методу</text></g>
+  <g transform="translate(360,116)"><rect width="330" height="56" rx="8" fill="#FEF3C7"/><text x="165" y="36" text-anchor="middle">тіло методу</text></g>
+  <g transform="translate(860,42)"><rect width="300" height="56" rx="8" fill="#DBEAFE"/><text x="150" y="36" text-anchor="middle">перший foreach</text></g>
+  <g transform="translate(860,116)"><rect width="300" height="56" rx="8" fill="#DBEAFE"/><text x="150" y="36" text-anchor="middle">другий foreach</text></g>
+  <path d="M220 96 L358 70" marker-end="url(#a)"/><path d="M220 116 L358 144" marker-end="url(#a)"/>
+  <path d="M690 70 H858" marker-end="url(#a)"/><path d="M690 144 H858" marker-end="url(#a)"/>
+  <text class="note" x="0" y="204">кожен перебір виконує метод заново і бачить поточний вміст source</text>
+
+  <text class="head" x="0" y="262">Матеріалізована: List&lt;T&gt;</text>
+  <g transform="translate(0,312)"><rect width="220" height="62" rx="8" fill="#E2E8F0"/><text x="110" y="39" text-anchor="middle">source</text></g>
+  <g transform="translate(300,315)"><rect width="230" height="56" rx="8" fill="#FEF3C7"/><text x="115" y="36" text-anchor="middle">тіло методу</text></g>
+  <g transform="translate(610,315)"><rect width="190" height="56" rx="8" fill="#DCFCE7"/><text x="95" y="36" text-anchor="middle">List</text></g>
+  <g transform="translate(860,280)"><rect width="300" height="56" rx="8" fill="#DBEAFE"/><text x="150" y="36" text-anchor="middle">перший foreach</text></g>
+  <g transform="translate(860,354)"><rect width="300" height="56" rx="8" fill="#DBEAFE"/><text x="150" y="36" text-anchor="middle">другий foreach</text></g>
+  <path d="M220 343 H298" marker-end="url(#a)"/><path d="M530 343 H608" marker-end="url(#a)"/>
+  <path d="M800 332 L858 310" marker-end="url(#a)"/><path d="M800 354 L858 380" marker-end="url(#a)"/>
+  <text class="note" x="0" y="438">метод виконано один раз; пізніші зміни source у списку не з'являються</text>
+</svg>
+</body></html>

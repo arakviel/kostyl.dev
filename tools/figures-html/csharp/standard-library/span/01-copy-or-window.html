@@ -1,0 +1,30 @@
+<!-- size: 1240x420 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 22px; fill: var(--ink); }
+  .head { font-family: var(--sans); font-weight: bold; font-size: 22px; }
+  .note { font-family: var(--sans); font-size: 18px; fill: var(--muted); }
+  rect { stroke: var(--ink); stroke-width: 2; }
+  path { stroke: #2563EB; stroke-width: 2.5; fill: none; }
+</style></head><body>
+<svg width="1176" height="364" viewBox="0 0 1176 364">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#2563EB" stroke-width="1.8"/></marker></defs>
+  <text class="head" x="0" y="24">line.Substring(0, 4)</text>
+  <text class="head" x="640" y="24">line.AsSpan(0, 4)</text>
+  <text class="note" x="0" y="60">рядок у купі</text>
+  <g fill="#E2E8F0"><rect x="0" y="72" width="330" height="56" rx="8"/></g><text x="20" y="108">"2026-12-13"</text>
+  <text class="note" x="0" y="272">новий рядок у купі</text>
+  <g fill="#FEE2E2"><rect x="0" y="188" width="330" height="56" rx="8"/></g><text x="20" y="224">"2026"  копія</text>
+  <path d="M165 128 V186" marker-end="url(#a)"/>
+  <text class="note" x="640" y="60">той самий рядок у купі</text>
+  <g fill="#E2E8F0"><rect x="640" y="72" width="420" height="56" rx="8"/></g>
+  <g fill="#DCFCE7"><rect x="650" y="80" width="68" height="40" rx="6"/></g>
+  <text x="658" y="108">2026</text><text x="732" y="108">-12-13</text>
+  <text class="note" x="640" y="272">span на стеку: посилання + довжина</text>
+  <g fill="#DBEAFE"><rect x="640" y="188" width="330" height="56" rx="8"/></g><text x="660" y="224">ref  |  Length = 4</text>
+  <path d="M684 188 V124" marker-end="url(#a)"/>
+  <text class="note" x="0" y="334">Substring виділяє пам'ять і копіює символи.</text>
+  <text class="note" x="640" y="334">Span нічого не копіює і не виділяє.</text>
+</svg>
+</body></html>

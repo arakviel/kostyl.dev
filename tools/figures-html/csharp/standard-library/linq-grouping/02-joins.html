@@ -1,0 +1,22 @@
+<!-- size: 1240x420 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  table { border-collapse: collapse; font-size: 21px; font-family: var(--mono); }
+  th, td { border: 1.5px solid var(--ink); padding: 9px 26px; text-align: center; white-space: nowrap; }
+  th { background: var(--grey); font-weight: bold; }
+  td.name { text-align: left; }
+  td.yes { background: var(--green); }
+  td.no { color: #94A3B8; }
+  .note { font-size: 18px; color: var(--muted); margin-top: 16px; }
+</style></head><body>
+<table>
+  <tr><th>студент</th><th>група</th><th>Join</th><th>LeftJoin</th><th>RightJoin</th><th>FullJoin (.NET 11)</th></tr>
+  <tr><td class="name">Олена</td><td class="name">КН-21, Петренко</td><td class="yes">є</td><td class="yes">є</td><td class="yes">є</td><td class="yes">є</td></tr>
+  <tr><td class="name">Ірина</td><td class="name">КН-21, Петренко</td><td class="yes">є</td><td class="yes">є</td><td class="yes">є</td><td class="yes">є</td></tr>
+  <tr><td class="name">Богдан</td><td class="name">КН-22, Коваль</td><td class="yes">є</td><td class="yes">є</td><td class="yes">є</td><td class="yes">є</td></tr>
+  <tr><td class="name">Юрій</td><td class="name red">null</td><td class="no">—</td><td class="yes">є</td><td class="no">—</td><td class="yes">є</td></tr>
+  <tr><td class="name red">null</td><td class="name">КН-23, Мельник</td><td class="no">—</td><td class="no">—</td><td class="yes">є</td><td class="yes">є</td></tr>
+</table>
+<p class="note">Перші два стовпці — можливі пари. Юрій посилається на групу, якої немає; у КН-23 немає студентів.</p>
+</body></html>

@@ -1,0 +1,24 @@
+<!-- size: 1240x420 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 21px; fill: var(--ink); }
+  .note { font-family: var(--sans); font-size: 17px; fill: var(--muted); }
+  .big { font-size: 34px; font-weight: bold; }
+  rect { stroke: var(--ink); stroke-width: 2; }
+  path { stroke: var(--ink); stroke-width: 2; fill: none; }
+</style></head><body>
+<svg width="1176" height="364" viewBox="0 0 1176 364">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#1E293B" stroke-width="1.6"/></marker></defs>
+  <g transform="translate(0,110)"><rect width="210" height="120" rx="10" fill="#E2E8F0"/><text class="big" x="105" y="56" text-anchor="middle">-2</text><text class="note" x="105" y="94" text-anchor="middle">об'єкт створено</text></g>
+  <g transform="translate(330,110)"><rect width="210" height="120" rx="10" fill="#DBEAFE"/><text class="big" x="105" y="56" text-anchor="middle">0</text><text class="note" x="105" y="94" text-anchor="middle">чекає MoveNext</text></g>
+  <g transform="translate(660,110)"><rect width="190" height="120" rx="10" fill="#FEF3C7"/><text class="big" x="95" y="56" text-anchor="middle">-1</text><text class="note" x="95" y="94" text-anchor="middle">виконується</text></g>
+  <g transform="translate(966,110)"><rect width="210" height="120" rx="10" fill="#DCFCE7"/><text class="big" x="105" y="56" text-anchor="middle">1</text><text class="note" x="105" y="94" text-anchor="middle">стоїть на yield</text></g>
+  <path d="M210 170 H328" marker-end="url(#a)"/><text class="note" x="212" y="158">GetEnumerator</text>
+  <path d="M540 170 H658" marker-end="url(#a)"/><text class="note" x="556" y="158">MoveNext</text>
+  <path d="M790 110 C 830 40, 1000 40, 1040 108" marker-end="url(#a)"/><text class="note" x="836" y="44">yield return: true</text>
+  <path d="M1040 232 C 1000 302, 830 302, 790 234" marker-end="url(#a)"/><text class="note" x="862" y="306">MoveNext</text>
+  <path d="M700 232 V312" marker-end="url(#a)"/><text class="note" x="560" y="338">тіло закінчилось: false</text>
+  <text class="note" x="0" y="362">номер у кожному прямокутнику — значення поля &lt;&gt;1__state</text>
+</svg>
+</body></html>

@@ -1,0 +1,23 @@
+<!-- size: 1240x400 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  h3 { font-size: 20px; font-family: var(--mono); margin: 0 0 12px; }
+  .line { display: flex; gap: 14px; align-items: center; margin-bottom: 30px; }
+  .box { border: 1.8px dashed var(--ink); border-radius: 10px; padding: 10px; display: flex; gap: 8px; min-height: 66px; min-width: 66px; align-items: center; }
+  .item { border: 1.8px solid var(--ink); border-radius: 8px; padding: 8px 14px; font-family: var(--mono); font-size: 20px; }
+  .note { color: var(--muted); font-size: 18px; margin: 0; }
+  .empty { color: var(--muted); font-size: 17px; padding: 0 8px; }
+</style></head><body>
+<h3>groups.Select(g =&gt; g.Students): три списки</h3>
+<div class="line">
+  <div class="box"><div class="item amber">Олена</div><div class="item amber">Ірина</div></div>
+  <div class="box"><div class="item blue">Богдан</div><div class="item blue">Марко</div><div class="item blue">Софія</div></div>
+  <div class="box"><span class="empty">порожній</span></div>
+</div>
+<h3>groups.SelectMany(g =&gt; g.Students): п'ять імен</h3>
+<div class="line">
+  <div class="item amber">Олена</div><div class="item amber">Ірина</div><div class="item blue">Богдан</div><div class="item blue">Марко</div><div class="item blue">Софія</div>
+</div>
+<p class="note">SelectMany прибирає один рівень вкладеності. Порожній список нічого не додає.</p>
+</body></html>

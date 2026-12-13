@@ -1,0 +1,22 @@
+<!-- size: 1240x440 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .flow { display: flex; align-items: center; }
+  h3 { font-size: 19px; margin: 0 0 12px; font-family: var(--mono); }
+  .card { border: 1.8px solid var(--ink); border-radius: 8px; padding: 8px 14px; margin-bottom: 8px; font-family: var(--mono); font-size: 20px; width: 270px; }
+  .group { border: 1.8px dashed var(--ink); border-radius: 12px; padding: 12px 12px 4px; margin-bottom: 14px; }
+  .key { font-family: var(--mono); font-size: 20px; font-weight: bold; margin-bottom: 10px; }
+  .arrow { font-size: 34px; color: #2563EB; padding: 0 70px; text-align: center; }
+  .arrow small { display: block; font-size: 18px; font-family: var(--mono); color: var(--muted); }
+</style></head><body>
+<div class="flow">
+  <div><h3>students</h3>
+    <div class="card amber">Олена КН-21</div><div class="card blue">Богдан КН-22</div><div class="card amber">Ірина КН-21</div><div class="card blue">Марко КН-22</div><div class="card amber">Софія КН-21</div></div>
+  <div class="arrow">→<small>GroupBy(s =&gt; s.Group)</small></div>
+  <div>
+    <div class="group"><div class="key">Key = "КН-21"</div><div class="card amber">Олена</div><div class="card amber">Ірина</div><div class="card amber">Софія</div></div>
+    <div class="group"><div class="key">Key = "КН-22"</div><div class="card blue">Богдан</div><div class="card blue">Марко</div></div>
+  </div>
+</div>
+</body></html>

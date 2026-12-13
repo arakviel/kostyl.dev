@@ -1,0 +1,33 @@
+<!-- size: 1240x640 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  svg { display: block; }
+  .i { fill: var(--blue); stroke: var(--ink); stroke-width: 2; }
+  .c { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+  text { font-family: var(--mono); font-size: 19px; fill: var(--ink); }
+  .note { font-family: var(--sans); font-size: 18px; fill: var(--muted); }
+  path { stroke: var(--ink); stroke-width: 1.8; fill: none; }
+  .d { stroke-dasharray: 7 6; }
+</style></head><body>
+<svg width="1176" height="584" viewBox="0 0 1176 584">
+  <path d="M588 62 V92 M588 92 H318 V120 M588 92 H900 V120"/>
+  <path d="M318 162 V192 M318 192 H118 V225 M318 192 V225 M318 192 H558 V225"/>
+  <path d="M820 162 V225"/>
+  <rect class="i" x="488" y="20" width="200" height="42" rx="7"/><text x="588" y="47" text-anchor="middle">IEnumerable&lt;T&gt;</text>
+  <rect class="i" x="218" y="120" width="200" height="42" rx="7"/><text x="318" y="147" text-anchor="middle">ICollection&lt;T&gt;</text>
+  <rect class="i" x="762" y="120" width="276" height="42" rx="7"/><text x="900" y="147" text-anchor="middle">IReadOnlyCollection&lt;T&gt;</text>
+  <rect class="i" x="28" y="225" width="180" height="42" rx="7"/><text x="118" y="252" text-anchor="middle">IList&lt;T&gt;</text>
+  <rect class="i" x="228" y="225" width="180" height="42" rx="7"/><text x="318" y="252" text-anchor="middle">ISet&lt;T&gt;</text>
+  <rect class="i" x="428" y="225" width="260" height="42" rx="7"/><text x="558" y="252" text-anchor="middle">IDictionary&lt;K,V&gt;</text>
+  <rect class="i" x="710" y="225" width="220" height="42" rx="7"/><text x="820" y="252" text-anchor="middle">IReadOnlyList&lt;T&gt;</text>
+  <path class="d" d="M118 267 V385 M318 267 V385 M558 267 V385 M820 267 V385 M1005 162 V385"/>
+  <rect class="c" x="28" y="385" width="180" height="96" rx="7"/><text x="118" y="420" text-anchor="middle">List&lt;T&gt;</text><text x="118" y="452" text-anchor="middle">T[]</text>
+  <rect class="c" x="228" y="385" width="180" height="96" rx="7"/><text x="318" y="420" text-anchor="middle">HashSet&lt;T&gt;</text><text x="318" y="452" text-anchor="middle">SortedSet&lt;T&gt;</text>
+  <rect class="c" x="428" y="385" width="260" height="128" rx="7"/><text x="558" y="418" text-anchor="middle">Dictionary</text><text x="558" y="448" text-anchor="middle">SortedDictionary</text><text x="558" y="478" text-anchor="middle">SortedList</text>
+  <rect class="c" x="730" y="385" width="180" height="96" rx="7"/><text x="820" y="420" text-anchor="middle">List&lt;T&gt;</text><text x="820" y="452" text-anchor="middle">T[]</text>
+  <rect class="c" x="930" y="385" width="200" height="128" rx="7"/><text x="1030" y="418" text-anchor="middle">Stack&lt;T&gt;</text><text x="1030" y="448" text-anchor="middle">Queue&lt;T&gt;</text><text x="1030" y="478" text-anchor="middle">LinkedList&lt;T&gt;</text>
+  <text class="note" x="28" y="546">Суцільна лінія: інтерфейс розширює інтерфейс. Пунктир: типи, які його реалізують.</text>
+  <text class="note" x="28" y="574">LinkedList реалізує також ICollection&lt;T&gt;. PriorityQueue не реалізує жодного з цих інтерфейсів.</text>
+</svg>
+</body></html>

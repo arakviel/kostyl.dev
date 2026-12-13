@@ -1,0 +1,27 @@
+<!-- size: 1240x600 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  h3 { font-size: 22px; margin: 0 0 12px; }
+  h3 + table { margin-bottom: 34px; }
+  table { border-collapse: separate; border-spacing: 8px 8px; font-family: var(--mono); font-size: 22px; }
+  th { font-weight: normal; text-align: left; padding-right: 18px; white-space: nowrap; }
+  td { width: 100px; height: 52px; text-align: center; border: 1.8px solid var(--ink); border-radius: 8px; }
+  td.none { border: none; }
+  .note { color: var(--muted); font-size: 18px; margin: 0; }
+  .time { font-family: var(--sans); font-size: 18px; color: var(--muted); }
+</style></head><body>
+<h3>Список на кожному кроці: спочатку весь перший крок, потім увесь другий</h3>
+<table>
+  <tr><th>Keep</th><td class="red">1</td><td class="green">2</td><td class="red">3</td><td class="green">4</td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td></tr>
+  <tr><th>Convert</th><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="amber">&lt;2&gt;</td><td class="amber">&lt;4&gt;</td><td class="none"></td><td class="none"></td></tr>
+  <tr><th>foreach</th><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="none"></td><td class="blue">&lt;2&gt;</td><td class="blue">&lt;4&gt;</td></tr>
+</table>
+<h3>Ітератори: кожен елемент проходить усі кроки</h3>
+<table>
+  <tr><th>Keep</th><td class="red">1</td><td class="green">2</td><td class="none"></td><td class="none"></td><td class="red">3</td><td class="green">4</td><td class="none"></td><td class="none"></td></tr>
+  <tr><th>Convert</th><td class="none"></td><td class="none"></td><td class="amber">&lt;2&gt;</td><td class="none"></td><td class="none"></td><td class="none"></td><td class="amber">&lt;4&gt;</td><td class="none"></td></tr>
+  <tr><th>foreach</th><td class="none"></td><td class="none"></td><td class="none"></td><td class="blue">&lt;2&gt;</td><td class="none"></td><td class="none"></td><td class="none"></td><td class="blue">&lt;4&gt;</td></tr>
+</table>
+<p class="note">Час іде зліва направо. Червоне число відкинуто умовою. Ітераторам не потрібні проміжні списки.</p>
+</body></html>

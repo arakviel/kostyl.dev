@@ -1,0 +1,21 @@
+<!-- size: 1240x430 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 22px; fill: var(--ink); }
+  .note { font-family: var(--sans); font-size: 18px; fill: var(--muted); }
+  rect { stroke: var(--ink); stroke-width: 2; }
+  path { stroke: #2563EB; stroke-width: 2.5; fill: none; }
+</style></head><body>
+<svg width="1176" height="374" viewBox="0 0 1176 374">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#2563EB" stroke-width="1.8"/></marker></defs>
+  <text x="240" y="26">cities : IEnumerable&lt;string&gt;</text>
+  <g fill="#E2E8F0"><rect x="240" y="42" width="220" height="72" rx="8"/><rect x="478" y="42" width="220" height="72" rx="8"/><rect x="716" y="42" width="220" height="72" rx="8"/></g>
+  <g text-anchor="middle"><text x="350" y="86">"Київ"</text><text x="588" y="86">"Львів"</text><text x="826" y="86">"Одеса"</text></g>
+  <path d="M250 230 C 250 180, 560 190, 580 118" marker-end="url(#a)"/>
+  <path d="M900 230 C 900 170, 380 200, 355 118" marker-end="url(#a)"/>
+  <g transform="translate(40,232)"><rect width="430" height="92" rx="8" fill="#DBEAFE"/><text x="20" y="36">first : IEnumerator&lt;string&gt;</text><text x="20" y="72">Current = "Львів"</text></g>
+  <g transform="translate(700,232)"><rect width="430" height="92" rx="8" fill="#DCFCE7"/><text x="20" y="36">second : IEnumerator&lt;string&gt;</text><text x="20" y="72">Current = "Київ"</text></g>
+  <text class="note" x="0" y="364">Колекція зберігає елементи. Позицію зберігає енумератор, тому перебори не заважають один одному.</text>
+</svg>
+</body></html>

@@ -1,0 +1,33 @@
+<!-- size: 1240x400 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  .row { justify-content: space-between; gap: 40px; }
+  h3 { margin: 0 0 16px; font-family: var(--mono); font-size: 24px; }
+  .cell { border: 2px solid var(--ink); border-radius: 7px; font-family: var(--mono); font-size: 23px; text-align: center; padding: 10px 0; }
+  .stack { width: 320px; display: flex; flex-direction: column; gap: 8px; }
+  .queue { display: flex; gap: 8px; }
+  .queue .cell { width: 150px; }
+  .note { font-size: 19px; color: var(--muted); margin: 14px 0 0; line-height: 1.6; }
+  .tags { display: flex; justify-content: space-between; width: 624px; font-size: 19px; margin-top: 12px; }
+</style></head><body>
+<div class="row">
+  <div>
+    <h3>Stack&lt;T&gt;</h3>
+    <div class="stack">
+      <div class="cell amber">товар</div>
+      <div class="cell grey">каталог</div>
+      <div class="cell grey">головна</div>
+    </div>
+    <p class="note">Push і Pop працюють<br>з верхнім елементом.<br>Останнім прийшов, першим вийшов.</p>
+  </div>
+  <div>
+    <h3>Queue&lt;T&gt;</h3>
+    <div class="queue">
+      <div class="cell amber">звіт</div><div class="cell grey">фото</div><div class="cell grey">квиток</div><div class="cell green">новий</div>
+    </div>
+    <div class="tags"><span>← Dequeue забирає з початку</span><span>Enqueue додає в кінець ←</span></div>
+    <p class="note">Першим прийшов, першим вийшов.</p>
+  </div>
+</div>
+</body></html>

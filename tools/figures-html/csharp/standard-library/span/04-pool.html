@@ -1,0 +1,20 @@
+<!-- size: 1240x340 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 22px; fill: var(--ink); }
+  .note { font-family: var(--sans); font-size: 18px; fill: var(--muted); }
+  rect { stroke: var(--ink); stroke-width: 2; }
+  path { stroke: var(--ink); stroke-width: 2; fill: none; }
+</style></head><body>
+<svg width="1176" height="284" viewBox="0 0 1176 284">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#1E293B" stroke-width="1.6"/></marker></defs>
+  <rect x="0" y="60" width="360" height="150" rx="12" fill="#FEF3C7"/><text x="30" y="100">ArrayPool.Shared</text>
+  <g fill="#E2E8F0"><rect x="30" y="126" width="88" height="56" rx="8"/><rect x="134" y="126" width="88" height="56" rx="8"/><rect x="238" y="126" width="88" height="56" rx="8"/></g>
+  <text x="46" y="162">128</text><text x="150" y="162">256</text><text x="254" y="162">512</text>
+  <rect x="780" y="60" width="396" height="150" rx="12" fill="#DBEAFE"/><text x="810" y="100">ваш код</text><text x="810" y="146">працює з масивом</text><text x="810" y="180">не менше запиту</text>
+  <path d="M360 100 H776" marker-end="url(#a)"/><text x="480" y="86">Rent(100)</text>
+  <path d="M780 176 H364" marker-end="url(#a)"/><text x="480" y="210">Return(array)</text>
+  <text class="note" x="0" y="262">Масив не видаляється, а чекає наступного Rent. Після Return посилання на нього більше не ваше.</text>
+</svg>
+</body></html>
