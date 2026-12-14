@@ -1,0 +1,33 @@
+<!-- size: 1040x490 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 18px; fill: var(--ink); }
+  .h { font-family: var(--sans); font-weight: 700; font-size: 19px; }
+  .note { font-family: var(--sans); font-size: 17px; fill: var(--muted); }
+  .box { stroke: var(--ink); stroke-width: 1.8; }
+  .zone { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .edge { stroke: var(--ink); stroke-width: 2; fill: none; marker-end: url(#a); }
+  .dead { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 1.8; stroke-dasharray: 5 4; }
+  .deadtext { fill: #94A3B8; }
+</style></head><body>
+<svg width="976" height="434" viewBox="0 0 976 434">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker></defs>
+<text class="h" x="10" y="24">корені</text>
+<rect class="box" x="10" y="44" width="210" height="46" rx="8" fill="#FEF3C7"/><text class="" x="115.0" y="73.0" text-anchor="middle">локальна змінна</text>
+<rect class="box" x="10" y="118" width="210" height="46" rx="8" fill="#FEF3C7"/><text class="" x="115.0" y="147.0" text-anchor="middle">static-поле</text>
+<rect class="box" x="10" y="192" width="210" height="46" rx="8" fill="#FEF3C7"/><text class="" x="115.0" y="221.0" text-anchor="middle">GC handle</text>
+<rect class="zone" x="300" y="34" width="660" height="330" rx="10"/><text class="note" x="320" y="58">купа</text>
+<rect class="box" x="340" y="76" width="130" height="46" rx="8" fill="#DCFCE7"/><text class="" x="405.0" y="105.0" text-anchor="middle">Order</text>
+<rect class="box" x="540" y="76" width="130" height="46" rx="8" fill="#DCFCE7"/><text class="" x="605.0" y="105.0" text-anchor="middle">Customer</text>
+<rect class="box" x="340" y="150" width="130" height="46" rx="8" fill="#DCFCE7"/><text class="" x="405.0" y="179.0" text-anchor="middle">Cache</text>
+<rect class="box" x="540" y="150" width="130" height="46" rx="8" fill="#DCFCE7"/><text class="" x="605.0" y="179.0" text-anchor="middle">byte[]</text>
+<rect class="box" x="340" y="224" width="130" height="46" rx="8" fill="#DCFCE7"/><text class="" x="405.0" y="253.0" text-anchor="middle">Stream</text>
+<path class="edge" d="M220 67 L338 93"/><path class="edge" d="M470 99 L538 99"/><path class="edge" d="M220 141 L338 172"/><path class="edge" d="M470 173 L538 173"/><path class="edge" d="M220 215 L338 244"/>
+<rect class="dead" x="720" y="250" width="100" height="46" rx="8"/><text class="deadtext" x="770.0" y="279.0" text-anchor="middle">Node</text>
+<rect class="dead" x="830" y="314" width="100" height="40" rx="8"/><text class="deadtext" x="880.0" y="340.0" text-anchor="middle">Node</text>
+<path class="edge" d="M822 270 C870 268 885 285 882 312" stroke-dasharray="5 4"/><path class="edge" d="M828 336 C780 340 765 320 768 298" stroke-dasharray="5 4"/>
+<text class="note" x="775" y="232" text-anchor="middle">сміття: цикл без коренів</text>
+<text class="note" x="10" y="410">Живе все, до чого веде стрілка від кореня. Два Node посилаються один на одного, але коренів не мають.</text>
+</svg>
+</body></html>

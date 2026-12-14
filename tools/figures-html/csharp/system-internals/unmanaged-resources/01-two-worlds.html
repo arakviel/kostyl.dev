@@ -1,0 +1,20 @@
+<!-- size: 1020x330 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 18px; fill: var(--ink); }
+  .h { font-family: var(--sans); font-weight: 700; font-size: 19px; }
+  .note { font-family: var(--sans); font-size: 17px; fill: var(--muted); }
+  .box { stroke: var(--ink); stroke-width: 1.8; }
+  .zone { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .edge { stroke: var(--ink); stroke-width: 2; fill: none; marker-end: url(#a); }
+</style></head><body>
+<svg width="956" height="274" viewBox="0 0 956 274">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker></defs>
+<rect class="zone" x="10" y="10" width="400" height="250" rx="10"/><text class="h" x="30" y="40">керована купа</text><text class="note" x="30" y="64">тут працює GC</text>
+<rect class="zone" x="520" y="10" width="420" height="250" rx="10"/><text class="h" x="540" y="40">операційна система</text><text class="note" x="540" y="64">тут GC нічого не бачить</text>
+<rect class="box" x="60" y="110" width="280" height="100" rx="8" fill="#DCFCE7"/><text class="" x="200.0" y="153.0" text-anchor="middle">FileStream</text><text class="note" x="200.0" y="179.0" text-anchor="middle">кілька десятків байтів</text>
+<rect class="box" x="580" y="110" width="300" height="100" rx="8" fill="#FEF3C7"/><text class="" x="730.0" y="153.0" text-anchor="middle">відкритий файл</text><text class="note" x="730.0" y="179.0" text-anchor="middle">дескриптор, блокування, буфер</text>
+<path class="edge" d="M342 160 L578 160"/><text class="note" x="465" y="146" text-anchor="middle">дескриптор</text>
+</svg>
+</body></html>

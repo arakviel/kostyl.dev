@@ -1,0 +1,21 @@
+<!-- size: 1144x230 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 18px; fill: var(--ink); }
+  .h { font-family: var(--sans); font-weight: 700; font-size: 19px; }
+  .note { font-family: var(--sans); font-size: 17px; fill: var(--muted); }
+  .box { stroke: var(--ink); stroke-width: 1.8; }
+  .zone { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .edge { stroke: var(--ink); stroke-width: 2; fill: none; marker-end: url(#a); }
+</style></head><body>
+<svg width="1080" height="174" viewBox="0 0 1080 174">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker></defs>
+<rect class="box" x="0" y="20" width="220" height="90" rx="8" fill="#DBEAFE"/><text class="h" x="110.0" y="58.0" text-anchor="middle">1-ше збирання</text><text class="note" x="110.0" y="84.0" text-anchor="middle">об'єкт недосяжний</text>
+<rect class="box" x="280" y="20" width="240" height="90" rx="8" fill="#FEF3C7"/><text class="h" x="400.0" y="58.0" text-anchor="middle">черга фіналізації</text><text class="note" x="400.0" y="84.0" text-anchor="middle">об'єкт знову живий</text>
+<rect class="box" x="580" y="20" width="220" height="90" rx="8" fill="#FEF3C7"/><text class="h" x="690.0" y="58.0" text-anchor="middle">потік фіналізатора</text><text class="note" x="690.0" y="84.0" text-anchor="middle">виконує ~T()</text>
+<rect class="box" x="860" y="20" width="220" height="90" rx="8" fill="#DCFCE7"/><text class="h" x="970.0" y="58.0" text-anchor="middle">2-ге збирання</text><text class="note" x="970.0" y="84.0" text-anchor="middle">пам'ять звільнено</text>
+<path class="edge" d="M222 65 L278 65"/><path class="edge" d="M522 65 L578 65"/><path class="edge" d="M802 65 L858 65"/>
+<text class="note" x="0" y="150">Об'єкт без фіналізатора зникає вже на першому кроці.</text>
+</svg>
+</body></html>

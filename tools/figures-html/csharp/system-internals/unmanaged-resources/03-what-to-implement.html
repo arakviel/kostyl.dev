@@ -1,0 +1,28 @@
+<!-- size: 1134x430 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 18px; fill: var(--ink); }
+  .h { font-family: var(--sans); font-weight: 700; font-size: 19px; }
+  .note { font-family: var(--sans); font-size: 17px; fill: var(--muted); }
+  .box { stroke: var(--ink); stroke-width: 1.8; }
+  .zone { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .edge { stroke: var(--ink); stroke-width: 2; fill: none; marker-end: url(#a); }
+</style></head><body>
+<svg width="1070" height="374" viewBox="0 0 1070 374">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker></defs>
+<text class="h" x="10" y="24">чим володіє клас</text><text class="h" x="470" y="24">що зробити</text>
+<rect class="box" x="10" y="40" width="390" height="70" rx="8" fill="#DCFCE7"/><text class="" x="205.0" y="68.0" text-anchor="middle">поле з IDisposable</text><text class="note" x="205.0" y="94.0" text-anchor="middle">StreamWriter, Connection</text>
+<rect class="box" x="470" y="40" width="590" height="70" rx="8" fill="#fff"/><text class="" x="765.0" y="81.0" text-anchor="middle">клас реалізує IDisposable і викликає Dispose поля</text>
+<path class="edge" d="M402 75 L468 75"/>
+<rect class="box" x="10" y="122" width="390" height="70" rx="8" fill="#DBEAFE"/><text class="" x="205.0" y="150.0" text-anchor="middle">дескриптор чи нативна пам'ять</text><text class="note" x="205.0" y="176.0" text-anchor="middle">IntPtr</text>
+<rect class="box" x="470" y="122" width="590" height="70" rx="8" fill="#fff"/><text class="" x="765.0" y="163.0" text-anchor="middle">обгортка SafeHandle; власного фіналізатора не треба</text>
+<path class="edge" d="M402 157 L468 157"/>
+<rect class="box" x="10" y="204" width="390" height="70" rx="8" fill="#FEF3C7"/><text class="" x="205.0" y="232.0" text-anchor="middle">підписка на чужу подію</text><text class="note" x="205.0" y="258.0" text-anchor="middle">source.Changed +=</text>
+<rect class="box" x="470" y="204" width="590" height="70" rx="8" fill="#fff"/><text class="" x="765.0" y="245.0" text-anchor="middle">відписка в Dispose</text>
+<path class="edge" d="M402 239 L468 239"/>
+<rect class="box" x="10" y="286" width="390" height="70" rx="8" fill="#E2E8F0"/><text class="" x="205.0" y="314.0" text-anchor="middle">лише керовані об'єкти</text><text class="note" x="205.0" y="340.0" text-anchor="middle">string, List, масиви</text>
+<rect class="box" x="470" y="286" width="590" height="70" rx="8" fill="#fff"/><text class="" x="765.0" y="327.0" text-anchor="middle">нічого: впорається GC</text>
+<path class="edge" d="M402 321 L468 321"/>
+</svg>
+</body></html>

@@ -1,0 +1,17 @@
+<!-- size: 1100x290 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 18px; fill: var(--ink); }
+  .h { font-family: var(--sans); font-weight: 700; font-size: 19px; }
+  .note { font-family: var(--sans); font-size: 17px; fill: var(--muted); }
+  .box { stroke: var(--ink); stroke-width: 1.8; }
+  .edge { stroke: var(--ink); stroke-width: 2; fill: none; marker-end: url(#a); }
+</style></head><body>
+<svg width="1036" height="234" viewBox="0 0 1036 234">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker></defs>
+<text class="h" x="0" y="46">прямий виклик</text><rect class="box" x="200" y="10" width="170" height="58" rx="8" fill="#DCFCE7"/><text class="" x="285.0" y="45.0" text-anchor="middle">виклик Add</text>
+<text class="h" x="0" y="146">Invoke</text><rect class="box" x="200" y="110" width="120" height="58" rx="8" fill="#FEF3C7"/><text class="" x="260.0" y="145.0" text-anchor="middle">object[]</text><path class="edge" d="M322 139 L346 139"/><rect class="box" x="348" y="110" width="200" height="58" rx="8" fill="#FEF3C7"/><text class="" x="448.0" y="145.0" text-anchor="middle">перевірка типів</text><path class="edge" d="M550 139 L574 139"/><rect class="box" x="576" y="110" width="120" height="58" rx="8" fill="#FEF3C7"/><text class="" x="636.0" y="145.0" text-anchor="middle">unboxing</text><path class="edge" d="M698 139 L722 139"/><rect class="box" x="724" y="110" width="150" height="58" rx="8" fill="#FEF3C7"/><text class="" x="799.0" y="145.0" text-anchor="middle">виклик Add</text><path class="edge" d="M876 139 L900 139"/><rect class="box" x="902" y="110" width="100" height="58" rx="8" fill="#FEF3C7"/><text class="" x="952.0" y="145.0" text-anchor="middle">boxing</text>
+<text class="note" x="200" y="202">Усе, крім самого виклику, — зайва робота.</text><text class="note" x="200" y="226">У прямому виклику типи перевіряє компілятор, один раз під час збирання.</text>
+</svg>
+</body></html>

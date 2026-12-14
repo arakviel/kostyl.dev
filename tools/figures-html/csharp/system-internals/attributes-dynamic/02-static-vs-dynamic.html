@@ -1,0 +1,26 @@
+<!-- size: 1004x316 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 18px; fill: var(--ink); }
+  .h { font-family: var(--sans); font-weight: 700; font-size: 19px; }
+  .note { font-family: var(--sans); font-size: 17px; fill: var(--muted); }
+  .box { stroke: var(--ink); stroke-width: 1.8; }
+  .edge { stroke: var(--ink); stroke-width: 2; fill: none; marker-end: url(#a); }
+</style></head><body>
+<svg width="940" height="260" viewBox="0 0 940 260">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker></defs>
+<text class="h" x="400" y="20" text-anchor="middle">компіляція</text><text class="h" x="800" y="20" text-anchor="middle">виконання</text>
+<path d="M600 0 L600 260" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text class="h" x="0" y="82">string text</text>
+<rect class="box" x="260" y="46" width="280" height="60" rx="8" fill="#DCFCE7"/><text class="note" x="400.0" y="82.0" text-anchor="middle">пошук Length і перевірка</text>
+<rect class="box" x="660" y="46" width="280" height="60" rx="8" fill="#DCFCE7"/><text class="note" x="800.0" y="82.0" text-anchor="middle">виклик</text>
+<path class="edge" d="M542 76 L658 76"/>
+<text class="h" x="0" y="192">dynamic text</text>
+<rect class="box" x="260" y="156" width="280" height="60" rx="8" fill="#E2E8F0"/><text class="note" x="400.0" y="192.0" text-anchor="middle">лише опис операції</text>
+<rect class="box" x="660" y="156" width="280" height="60" rx="8" fill="#FEF3C7"/><text class="note" x="800.0" y="192.0" text-anchor="middle">пошук Length, перевірка, виклик</text>
+<path class="edge" d="M542 186 L658 186"/>
+<text class="note" x="800" y="246" text-anchor="middle">помилка з'являється тут</text>
+<text class="note" x="400" y="134" text-anchor="middle">помилка з'являється тут</text>
+</svg>
+</body></html>

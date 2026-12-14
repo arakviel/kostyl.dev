@@ -1,0 +1,26 @@
+<!-- size: 1074x340 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 18px; fill: var(--ink); }
+  .h { font-family: var(--sans); font-weight: 700; font-size: 19px; }
+  .note { font-family: var(--sans); font-size: 17px; fill: var(--muted); }
+  .box { stroke: var(--ink); stroke-width: 1.8; }
+  .edge { stroke: var(--ink); stroke-width: 2; fill: none; marker-end: url(#a); }
+</style></head><body>
+<svg width="1010" height="284" viewBox="0 -2 1010 288">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker></defs>
+<rect class="box" x="0" y="0" width="230" height="80" rx="8" fill="#E2E8F0"/><text class="h" x="115.0" y="33.0" text-anchor="middle">ваш код</text><text class="" x="115.0" y="59.0" text-anchor="middle">Program.cs</text>
+<rect class="box" x="380" y="0" width="250" height="80" rx="8" fill="#DBEAFE"/><text class="h" x="505.0" y="33.0" text-anchor="middle">компілятор</text><text class="note" x="505.0" y="59.0" text-anchor="middle">синтаксис і типи</text>
+<rect class="box" x="780" y="0" width="230" height="80" rx="8" fill="#DCFCE7"/><text class="h" x="895.0" y="33.0" text-anchor="middle">збірка</text><text class="" x="895.0" y="59.0" text-anchor="middle">App.dll</text>
+<rect class="box" x="380" y="190" width="250" height="80" rx="8" fill="#FEF3C7"/><text class="h" x="505.0" y="223.0" text-anchor="middle">генератор</text><text class="note" x="505.0" y="249.0" text-anchor="middle">читає, не змінює</text>
+<rect class="box" x="780" y="190" width="230" height="80" rx="8" fill="#FEF3C7"/><text class="h" x="895.0" y="223.0" text-anchor="middle">новий код</text><text class="" x="895.0" y="249.0" text-anchor="middle">Book.g.cs</text>
+<path class="edge" d="M232 40 L378 40"/>
+<path class="edge" d="M632 40 L778 40"/>
+<path class="edge" d="M465 82 L465 188"/>
+<path class="edge" d="M632 230 L778 230"/>
+<path class="edge" d="M800 188 L615 84"/>
+<text class="note" x="452" y="140" text-anchor="end">модель коду</text>
+<text class="note" x="770" y="128">додається</text><text class="note" x="770" y="150">до компіляції</text>
+</svg>
+</body></html>

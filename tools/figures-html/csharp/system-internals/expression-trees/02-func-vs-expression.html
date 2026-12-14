@@ -1,0 +1,28 @@
+<!-- size: 1064x426 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../_style.css">
+<style>
+  text { font-family: var(--mono); font-size: 18px; fill: var(--ink); }
+  .h { font-family: var(--sans); font-weight: 700; font-size: 19px; }
+  .note { font-family: var(--sans); font-size: 17px; fill: var(--muted); }
+  .box { stroke: var(--ink); stroke-width: 1.8; }
+  .edge { stroke: var(--ink); stroke-width: 2; fill: none; marker-end: url(#a); }
+  .link { stroke: var(--ink); stroke-width: 2; fill: none; }
+</style></head><body>
+<svg width="1000" height="370" viewBox="0 -2 1000 374">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker></defs>
+<rect class="box" x="0" y="112" width="230" height="70" rx="8" fill="#E2E8F0"/><text class="h" x="115.0" y="140.0" text-anchor="middle">лямбда</text><text class="" x="115.0" y="166.0" text-anchor="middle">x =&gt; x * 2 + 1</text>
+<rect class="box" x="340" y="0" width="240" height="70" rx="8" fill="#DCFCE7"/><text class="h" x="460.0" y="28.0" text-anchor="middle">Func</text><text class="note" x="460.0" y="54.0" text-anchor="middle">готовий код IL</text>
+<rect class="box" x="340" y="224" width="240" height="70" rx="8" fill="#FEF3C7"/><text class="h" x="460.0" y="252.0" text-anchor="middle">Expression</text><text class="note" x="460.0" y="278.0" text-anchor="middle">дерево об'єктів</text>
+<path class="edge" d="M234 130 L336 45"/>
+<path class="edge" d="M234 164 L336 250"/>
+<rect class="box" x="700" y="0" width="290" height="70" rx="8" fill="#DCFCE7"/><text class="h" x="845.0" y="28.0" text-anchor="middle">виклик</text><text class="note" x="845.0" y="54.0" text-anchor="middle">виконати</text>
+<rect class="box" x="700" y="150" width="290" height="62" rx="8" fill="#DBEAFE"/><text class="note" x="845.0" y="187.0" text-anchor="middle">обійти й прочитати</text>
+<rect class="box" x="700" y="228" width="290" height="62" rx="8" fill="#DBEAFE"/><text class="note" x="845.0" y="265.0" text-anchor="middle">перекласти, наприклад, у SQL</text>
+<rect class="box" x="700" y="306" width="290" height="62" rx="8" fill="#DBEAFE"/><text class="note" x="845.0" y="343.0" text-anchor="middle">Compile() і виконати</text>
+<path class="edge" d="M584 35 L696 35"/>
+<path class="edge" d="M584 246 L696 185"/>
+<path class="edge" d="M584 259 L696 259"/>
+<path class="edge" d="M584 272 L696 334"/>
+</svg>
+</body></html>
