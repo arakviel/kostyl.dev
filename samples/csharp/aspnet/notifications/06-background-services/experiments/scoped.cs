@@ -8,27 +8,17 @@ var app = builder.Build();
 app.Lifetime.ApplicationStarted.Register(() =>
 {
     Console.WriteLine($"Застосунок стартував, середовище: {app.Environment.EnvironmentName}");
-    //sapp.Lifetime.StopApplication();
+    app.Lifetime.StopApplication();
 });
 app.Run();
 
-public class Repository
-{
-    public Guid Id = Guid.CreateVersion7();
-}
+public class Repository;
 
-//public class Worker(IServiceScopeFactory factory) : BackgroundService
 public class Worker(Repository repository) : BackgroundService
 {
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    protected override Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        int i = 0;
-        while(i < 3)
-        {
-            //await using var scope = factory.CreateAsyncScope();
-            //var repository = scope.ServiceProvider.GetRequiredService<Repository>();
-            Console.WriteLine($"Worker отримав Repository Id = {repository.Id}");
-            i++;
-        }
+        Console.WriteLine($"Worker отримав {repository.GetType().Name}");
+        return Task.CompletedTask;
     }
 }
