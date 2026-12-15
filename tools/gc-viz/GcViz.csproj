@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Без оптимізації змінна лишалася б коренем до кінця методу, і GC не зібрав би те, що показує сцена -->
+    <Optimize>true</Optimize>
+    <TieredCompilation>false</TieredCompilation>
+    <!-- Щоб фонові збирання не переміщували об'єкти посеред вимірювання -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+</Project>

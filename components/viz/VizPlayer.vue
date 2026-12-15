@@ -1,5 +1,5 @@
 <script setup>
-// Спільний плеєр покрокових анімацій (::linq-viz, ::mem-viz): вкладки, код, пояснення, керування.
+// Спільний плеєр покрокових анімацій (::linq-viz, ::mem-viz, ::gc-viz, ::threads-viz та інші): вкладки, код, пояснення, керування.
 // Саму сцену малює компонент-власник у слоті, а рух між кроками — через capture і play.
 import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
 
@@ -9,7 +9,7 @@ const props = defineProps({
   title: { type: String, default: '' },
   fallbackTitle: { type: String, default: '' },
   icon: { type: String, default: 'i-lucide-workflow' },
-  codeLines: { type: Function, required: true }, // (scene, step) => [{ text, on, dim }]
+  codeLines: { type: Function, required: true }, // (scene, step) => [{ text, on, dim, hold, tags }]
   capture: { type: Function, default: null }, // (root) => положення до зміни кроку
   play: { type: Function, default: null }, // (before, { root, scene, step, speed, forward })
 })
@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
 
     <template v-else>
       <div ref="code" class="lv-code">
-        <div v-for="(line, i) in lines" :key="`${scene.id}-${i}`" class="lv-line" :class="{ on: line.on, dim: line.dim }">{{ line.text }}</div>
+        <div v-for="(line, i) in lines" :key="`${scene.id}-${i}`" class="lv-line" :class="{ on: line.on, dim: line.dim, hold: line.hold, tagged: line.tags }"><span v-if="line.tags" class="lv-gutter"><i v-for="tag in line.tags" :key="tag" class="lv-tag" :class="`tag-${tag.toLowerCase()}`">{{ tag }}</i></span>{{ line.text }}</div>
       </div>
 
       <slot :scene="scene" :step="step" :index="index" />
@@ -262,6 +262,15 @@ onBeforeUnmount(() => {
 .lv-line { white-space: pre; min-height: 1.65em; padding: 0 16px; border-left: 3px solid transparent; transition: opacity 0.25s; }
 .lv-line.on { border-left-color: var(--lv-flow); background: var(--lv-flow-bg); }
 .lv-line.dim { opacity: 0.45; }
+/* рядок, на якому ітератор стоїть на паузі */
+.lv-line.hold { border-left-color: var(--lv-key); background: var(--lv-key-bg); }
+.lv-line.hold::after { content: 'пауза'; margin-left: 14px; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--lv-key); }
+
+/* жолоб із позначками потоків, які стоять на рядку */
+.lv-line.tagged { padding-left: 6px; }
+.lv-gutter { display: inline-flex; gap: 3px; width: 34px; margin-right: 8px; vertical-align: top; }
+.lv-tag { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; margin-top: 3px; border-radius: 4px; font-size: 10px; font-style: normal; font-weight: 700; color: var(--lv-bg); background: var(--lv-flow); }
+.lv-tag.tag-b { background: var(--lv-key); }
 
 .lv-label { font-size: 11px; line-height: 1.5; text-transform: uppercase; letter-spacing: 0.04em; color: var(--lv-muted); padding-top: 7px; }
 .lv-label b { display: block; text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; color: var(--lv-text); overflow-wrap: anywhere; }
