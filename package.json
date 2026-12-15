@@ -4,7 +4,7 @@
     "scripts": {
         "dev": "sh scripts/dev.sh",
         "build": "nuxt build",
-        "generate": "nuxt generate",
+        "generate": "nuxt generate && node scripts/postgenerate.mjs",
         "build:rn-preview": "pnpm --dir tools/rn-preview install && pnpm --dir tools/rn-preview build"
     },
     "dependencies": {

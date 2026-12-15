@@ -78,6 +78,8 @@ export default defineNuxtConfig({
         '/games/css-responsive',
         '/games/css-modern',
         '/games/css-forms',
+        // Крапка в адресі: обхід посилань вважає це файлом і пропускає сторінку
+        '/cpp/27a.ellipsis',
       ],
     },
   },
