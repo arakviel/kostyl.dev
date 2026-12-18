@@ -1,0 +1,15 @@
+<!-- size: 1240x380 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  table { border-collapse: separate; border-spacing: 0 10px; }
+  td { font-size: 24px; padding-right: 36px; font-family: var(--mono); white-space: pre; }
+  td.c { font-size: 20px; font-family: var(--sans); }
+  b.t { padding: 3px 2px; font-weight: 400; }
+</style>
+<table>
+<tr><td>mov rax, -1</td><td><b class="t grey">FFFFFFFF</b> <b class="t grey">FFFF</b> <b class="t grey">FF</b> <b class="t grey">FF</b></td><td class="c">усі біти 1</td></tr>
+<tr><td>mov al, 11h</td><td><b class="t grey">FFFFFFFF</b> <b class="t grey">FFFF</b> <b class="t grey">FF</b> <b class="t green">11</b></td><td class="c">змінено 1 байт</td></tr>
+<tr><td>mov ax, 2222h</td><td><b class="t grey">FFFFFFFF</b> <b class="t grey">FFFF</b> <b class="t blue">22</b> <b class="t blue">22</b></td><td class="c">змінено 2 байти</td></tr>
+<tr><td>mov eax, 33333333h</td><td><b class="t red">00000000</b> <b class="t amber">3333</b> <b class="t amber">33</b> <b class="t amber">33</b></td><td class="c">4 байти, а старші обнулено</td></tr>
+</table>

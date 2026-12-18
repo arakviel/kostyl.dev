@@ -1,0 +1,11 @@
+# ім'я;вхід;кількість кроків;регістри;QWORD стека
+compare;7 7 0;2;rax,efl;0
+compare;3 10 0;2;rax,efl;0
+compare;10 3 0;2;rax,efl;0
+compare;-1 1 0;2;rax,efl;0
+compare;-9223372036854775808 1 0;2;rax,efl;0
+compare;5 9 0;2;rax,efl;0
+compare;-1 -1 0;2;rax,efl;0
+squares;3 2 -3 4;25;rip,rax,r8,r9,efl;0
+calculator;2 20 3;6;rip,rax,rcx,rdx,r8,rdi,rsi,efl;0
+fill;4 7;10;rip,rax,rcx,rdi,efl;0

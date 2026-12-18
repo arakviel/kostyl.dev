@@ -1,0 +1,17 @@
+<!-- size: 1100x300 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  table { border-collapse: separate; border-spacing: 0 10px; width: 100%; }
+  th { text-align: left; font-size: 19px; color: var(--muted); font-weight: 600; }
+  td { font-size: 22px; padding: 8px 12px; }
+  td.m { font-family: var(--mono); }
+  tr.ok td { background: var(--green); } tr.bad td { background: var(--red); } tr.n td { background: var(--grey); }
+</style>
+<table>
+<tr><th>Момент (MASM, Windows)</th><th>RSP, остання цифра</th><th>Кратний 16?</th></tr>
+<tr class="ok"><td>у main перед call calc</td><td class="m">…0</td><td>так, так вимагає угода</td></tr>
+<tr class="n"><td>перша інструкція calc (call поклав 8 байтів)</td><td class="m">…8</td><td>ні, і це нормально</td></tr>
+<tr class="ok"><td>після sub rsp, 40 — перед call probe</td><td class="m">…0</td><td>так: 8 + 40 = 48</td></tr>
+<tr class="bad"><td>після sub rsp, 32 — перед call probe</td><td class="m">…8</td><td>ні: 8 + 32 = 40</td></tr>
+</table>

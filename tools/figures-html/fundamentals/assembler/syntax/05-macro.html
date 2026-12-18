@@ -1,0 +1,22 @@
+<!-- size: 1240x300 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  .row { gap: 40px; align-items: center; }
+  h3 { font-size: 21px; margin: 0 0 10px; }
+  .code { font-size: 25px; border: 1.5px solid var(--ink); border-radius: 8px; padding: 14px 20px; }
+  .arrow { font-size: 44px; }
+</style>
+<div class="row">
+  <div>
+    <h3>у файлі macro.asm</h3>
+<pre class="code"><span class="t blue">sum3 rax, rcx, rdx, r8</span></pre>
+  </div>
+  <div class="arrow">→</div>
+  <div>
+    <h3>після асемблювання (байти з лістингу)</h3>
+<pre class="code"><span class="t grey">48 8B C1</span>   <span class="t green">mov rax, rcx</span>
+<span class="t grey">48 03 C2</span>   <span class="t green">add rax, rdx</span>
+<span class="t grey">49 03 C0</span>   <span class="t green">add rax, r8 </span></pre>
+  </div>
+</div>

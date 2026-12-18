@@ -1,0 +1,17 @@
+<!-- size: 1240x380 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  table { border-collapse: collapse; width: 100%; }
+  th { font-size: 19px; text-align: left; padding: 6px 16px; }
+  td { font-size: 23px; padding: 14px 16px; border-top: 1.5px solid #CBD5E1; }
+  td.c { font-family: var(--mono); font-size: 23px; white-space: pre; }
+  b.t { padding: 4px 6px; border-radius: 4px; font-weight: 400; }
+</style>
+<table>
+  <tr><th>Що потрібно в RAX</th><th>MASM</th><th>NASM</th></tr>
+  <tr><td>значення змінної base, тобто 100</td><td class="c"><b class="t green">mov rax, base</b></td><td class="c"><b class="t green">mov rax, [base]</b></td></tr>
+  <tr><td>те саме з дужками в MASM</td><td class="c"><b class="t green">mov rax, [base]</b></td><td class="c">—</td></tr>
+  <tr><td>адреса змінної base</td><td class="c"><b class="t amber">mov rax, OFFSET base</b></td><td class="c"><b class="t amber">lea rax, [base]</b></td></tr>
+  <tr><td>значення за адресою з регістра RDX</td><td class="c"><b class="t blue">mov rax, [rdx]</b></td><td class="c"><b class="t blue">mov rax, [rdx]</b></td></tr>
+</table>

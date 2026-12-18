@@ -1,0 +1,17 @@
+<!-- size: 1000x330 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  .code { font-size: 34px; margin-bottom: 6px; }
+  .eq { font-family: var(--mono); font-size: 24px; margin: 4px 0 14px; }
+  .legend li { margin: 10px 0; }
+  .legend code { font-family: var(--mono); }
+</style>
+<pre class="code">mov eax, [<span class="t blue">rbx</span> + <span class="t green">rcx</span><span class="t amber">*4</span> + <span class="t red">8</span>]</pre>
+<p class="eq">ефективна адреса = <span class="t blue">база</span> + <span class="t green">індекс</span> · <span class="t amber">масштаб</span> + <span class="t red">зміщення</span></p>
+<ul class="legend">
+  <li><i class="blue"></i>база: будь-який 64-бітний регістр, тут адреса початку</li>
+  <li><i class="green"></i>індекс: регістр із номером елемента (крім RSP)</li>
+  <li><i class="amber"></i>масштаб: лише 1, 2, 4 або 8, тобто розмір елемента</li>
+  <li><i class="red"></i>зміщення: число зі знаком до 32 бітів, відоме під час асемблювання</li>
+</ul>

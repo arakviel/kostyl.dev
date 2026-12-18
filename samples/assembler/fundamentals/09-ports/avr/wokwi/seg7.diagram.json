@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "author": "kostyl.dev",
+  "editor": "wokwi",
+  "parts": [
+    {"type": "wokwi-arduino-uno", "id": "uno", "top": 200, "left": 0},
+    {"type": "wokwi-7segment", "id": "seg", "top": 0, "left": 340, "attrs": {"common": "cathode"}},
+    {"type": "wokwi-resistor", "id": "ra", "top": 20, "left": 200, "attrs": {"value": "220"}},
+    {"type": "wokwi-resistor", "id": "rb", "top": 46, "left": 200, "attrs": {"value": "220"}},
+    {"type": "wokwi-resistor", "id": "rc", "top": 72, "left": 200, "attrs": {"value": "220"}},
+    {"type": "wokwi-resistor", "id": "rd", "top": 98, "left": 200, "attrs": {"value": "220"}},
+    {"type": "wokwi-resistor", "id": "re", "top": 124, "left": 200, "attrs": {"value": "220"}},
+    {"type": "wokwi-resistor", "id": "rf", "top": 150, "left": 200, "attrs": {"value": "220"}},
+    {"type": "wokwi-resistor", "id": "rg", "top": 176, "left": 200, "attrs": {"value": "220"}}
+  ],
+  "connections": [
+    ["seg:COM.1", "uno:GND.1", "black", []],
+    ["uno:0", "ra:1", "green", []],
+    ["ra:2", "seg:A", "green", []],
+    ["uno:1", "rb:1", "green", []],
+    ["rb:2", "seg:B", "green", []],
+    ["uno:2", "rc:1", "green", []],
+    ["rc:2", "seg:C", "green", []],
+    ["uno:3", "rd:1", "green", []],
+    ["rd:2", "seg:D", "green", []],
+    ["uno:4", "re:1", "green", []],
+    ["re:2", "seg:E", "green", []],
+    ["uno:5", "rf:1", "green", []],
+    ["rf:2", "seg:F", "green", []],
+    ["uno:6", "rg:1", "green", []],
+    ["rg:2", "seg:G", "green", []]
+  ]
+}

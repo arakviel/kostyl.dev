@@ -1,0 +1,17 @@
+# усе, що створює build
+build/
+
+# Visual Studio
+.vs/
+x64/
+Debug/
+Release/
+
+# об'єктні файли, програми та звіти поза build/
+*.obj
+*.o
+*.exe
+*.pdb
+*.ilk
+*.lst
+*.map

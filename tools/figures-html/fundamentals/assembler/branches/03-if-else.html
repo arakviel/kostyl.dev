@@ -1,0 +1,30 @@
+<!-- size: 860x590 -->
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>.code{font-size:22px} h3{margin:0 0 14px;font-size:20px}</style>
+<div class="row">
+<div><h3>C#</h3><pre class="code">long mark;
+if (<span class="t amber">score &gt;= 90</span>)
+    <span class="t green">mark = 5;</span>
+else if (<span class="t amber">score &gt;= 75</span>)
+    <span class="t blue">mark = 4;</span>
+else if (<span class="t amber">score &gt;= 60</span>)
+    <span class="t grey">mark = 3;</span>
+else
+    <span class="t red">mark = 2;</span></pre></div>
+<div><h3>Асемблер (MASM)</h3><pre class="code">    <span class="t green">mov rax, 5</span>
+    <span class="t amber">cmp rcx, 90</span>
+    <span class="t amber">jge finish</span>
+    <span class="t blue">mov rax, 4</span>
+    <span class="t amber">cmp rcx, 75</span>
+    <span class="t amber">jge finish</span>
+    <span class="t grey">mov rax, 3</span>
+    <span class="t amber">cmp rcx, 60</span>
+    <span class="t amber">jge finish</span>
+    <span class="t red">mov rax, 2</span>
+finish:</pre></div>
+</div>
+<ul class="legend" style="display:flex;gap:34px;margin-top:8px">
+<li><i class="amber"></i>перевірка й вихід</li><li><i class="green"></i>5</li><li><i class="blue"></i>4</li><li><i class="grey"></i>3</li><li><i class="red"></i>2</li>
+</ul>

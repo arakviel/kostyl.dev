@@ -1,0 +1,16 @@
+<!-- size: 1240x340 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  .code { font-size: 25px; margin-bottom: 18px; }
+  .sum { font-family: var(--mono); font-size: 28px; margin: 6px 0 18px; }
+  .legend li { margin: 8px 0; }
+</style>
+<pre class="code">  401d88:  03 05 <span class="t amber">82 03 24 00</span>      add eax, [rip+<span class="t amber">0x240382</span>]   # <span class="t green">642110</span> &lt;numbers&gt;
+  <span class="t blue">401d8e</span>:  4c 8d 05 7b 03 24 00   lea r8,  [rip+0x24037b]   # 642110 &lt;numbers&gt;</pre>
+<p class="sum"><span class="t blue">0x401d8e</span> + <span class="t amber">0x240382</span> = <span class="t green">0x642110</span></p>
+<ul class="legend">
+  <li><i class="blue"></i>RIP під час виконання add: адреса наступної інструкції</li>
+  <li><i class="amber"></i>зміщення в коді інструкції, 4 байти в порядку little-endian</li>
+  <li><i class="green"></i>адреса змінної numbers</li>
+</ul>

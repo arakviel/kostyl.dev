@@ -1,0 +1,32 @@
+<!-- size: 1240x450 -->
+<!DOCTYPE html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  .row { gap: 40px; }
+  .code { font-size: 23px; line-height: 1.9; }
+  table { border-collapse: collapse; font-size: 20px; }
+  td, th { border: 1.5px solid var(--ink); padding: 6px 16px; text-align: left; }
+  .sum { margin-top: 20px; font-size: 21px; line-height: 1.7; }
+</style>
+<div class="row">
+<pre class="code">delay_ms:
+    <span class="t grey">ldi r24, low(3999) </span>   ; 1
+    <span class="t grey">ldi r25, high(3999)</span>   ; 1
+wait_1ms:
+    <span class="t blue">sbiw r24, 1        </span>   ; 2
+    <span class="t blue">brne wait_1ms      </span>   ; 2 або 1
+    <span class="t amber">dec r18            </span>   ; 1
+    <span class="t amber">brne delay_ms      </span>   ; 2 або 1
+    ret</pre>
+<div>
+<table>
+<tr><th>Частина</th><th>Тактів на 1 мс</th></tr>
+<tr><td class="grey">два ldi</td><td>2</td></tr>
+<tr><td class="blue">внутрішній цикл, 3999 проходів</td><td>3999 · 4 − 1 = 15995</td></tr>
+<tr><td class="amber">dec і brne</td><td>1 + 2 = 3</td></tr>
+<tr><th>разом</th><th>16000</th></tr>
+</table>
+<div class="sum">16000 тактів при 16 МГц = 1 мс.<br>Останній brne без переходу коротший на такт.</div>
+</div>
+</div>

@@ -1,0 +1,14 @@
+<!-- size: 1240x330 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  .code { font-size: 30px; border: 1.5px solid var(--ink); border-radius: 8px; padding: 12px 24px; }
+  .legend li { font-size: 21px; margin: 10px 0; }
+</style>
+<pre class="code">-2.5f  =  <span class="t red">1</span> <span class="t blue">10000000</span> <span class="t amber">01000000000000000000000</span>  =  0xC0200000</pre>
+<ul class="legend">
+  <li><i class="red"></i>знак, 1 біт: 1 означає «мінус»</li>
+  <li><i class="blue"></i>порядок, 8 бітів: записано 128, справжній показник степеня 128 − 127 = 1</li>
+  <li><i class="amber"></i>мантиса, 23 біти: дробова частина числа 1.01 у двійковій системі, тобто 1,25</li>
+  <li><i class="grey"></i>разом: −1,25 · 2¹ = −2,5</li>
+</ul>

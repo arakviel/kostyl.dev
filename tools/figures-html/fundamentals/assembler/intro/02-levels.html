@@ -1,0 +1,28 @@
+<!-- size: 1240x490 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 56px; }
+  h3 { margin: 0 0 8px; font-size: 20px; }
+  .code { font-size: 21px; line-height: 1.55; border: 1.5px solid var(--ink); border-radius: 8px; padding: 12px 18px; height: 178px; }
+</style>
+<div class="grid">
+  <div><h3>C#</h3><pre class="code">static long Calc(long a,
+    long b, long c)
+{
+    return <span class="t amber">a + b - c</span>;
+}</pre></div>
+  <div><h3>C++</h3><pre class="code">long long calc(long long a,
+    long long b, long long c)
+{
+    return <span class="t amber">a + b - c</span>;
+}</pre></div>
+  <div><h3>Асемблер x86-64 (NASM, Linux)</h3><pre class="code"><span class="t blue">mov rax, rdi</span>
+<span class="t green">add rax, rsi</span>
+<span class="t amber">sub rax, rdx</span>
+<span class="t grey">ret</span></pre></div>
+  <div><h3>Машинний код (байти в пам’яті)</h3><pre class="code"><span class="t blue">48 89 F8</span>
+<span class="t green">48 01 F0</span>
+<span class="t amber">48 29 D0</span>
+<span class="t grey">C3</span></pre></div>
+</div>

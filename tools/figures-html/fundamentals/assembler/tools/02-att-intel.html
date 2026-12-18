@@ -1,0 +1,19 @@
+<!-- size: 1240x470 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  .code { font-size: 34px; border: 1.5px solid var(--ink); border-radius: 8px; padding: 12px 24px; margin-bottom: 8px; }
+  h3 { margin: 14px 0 8px; font-size: 21px; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 10px; }
+  .legend li { font-size: 19px; margin: 8px 0; }
+</style>
+<h3>Intel (MASM, NASM, GNU as з .intel_syntax)</h3>
+<pre class="code"><span class="t blue">mov</span>  <span class="t green">rax</span>, <span class="t amber">[rsi+rcx*8+16]</span></pre>
+<h3>AT&amp;T (GNU as за замовчуванням, objdump, GDB)</h3>
+<pre class="code"><span class="t blue">movq</span> <span class="t amber">16(%rsi,%rcx,8)</span>, <span class="t green">%rax</span></pre>
+<ul class="legend">
+  <li><i class="blue"></i>мнемоніка (в AT&amp;T з суфіксом розміру q)</li>
+  <li><i class="green"></i>приймач: ліворуч в Intel, праворуч в AT&amp;T</li>
+  <li><i class="amber"></i>адреса: база + індекс*масштаб + зміщення</li>
+  <li><i class="grey"></i>регістри з %, числа з $</li>
+</ul>

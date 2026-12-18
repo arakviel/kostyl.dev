@@ -1,0 +1,23 @@
+<!-- size: 1240x430 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  .row > div { flex: 1; }
+  h3 { font-size: 22px; margin: 0 0 12px; }
+  .code { font-size: 24px; border: 1.5px solid var(--ink); border-radius: 8px; padding: 14px 18px; min-height: 196px; }
+  p { font-size: 19px; line-height: 1.5; margin: 14px 0 0; }
+</style>
+<div class="row">
+  <div>
+    <h3>x86-64 (CISC)</h3>
+<pre class="code"><span class="t amber">add rax, [total]</span></pre>
+    <p>Одна інструкція читає пам'ять і додає.<br>Довжина інструкцій різна: від 1 до 15 байтів.</p>
+  </div>
+  <div>
+    <h3>ARM64 (RISC)</h3>
+<pre class="code"><span class="t blue">adrp x9, total</span>
+<span class="t blue">ldr  x10, [x9, :lo12:total]</span>
+<span class="t green">add  x0, x0, x10</span></pre>
+    <p>Адреса й читання — окремі інструкції, додавання працює лише з регістрами.<br>Кожна інструкція займає 4 байти.</p>
+  </div>
+</div>

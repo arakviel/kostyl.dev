@@ -1,0 +1,17 @@
+<!-- size: 1240x400 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  .bits { display: grid; grid-template-columns: repeat(8, 1fr); font-family: var(--mono); text-align: center; border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; }
+  .bits span { padding: 12px 0; font-size: 24px; border-left: 1.5px solid var(--ink); }
+  .bits span:first-child { border-left: 0; }
+  .row2 { display: grid; grid-template-columns: repeat(8, 1fr); margin-top: 10px; font-family: var(--mono); font-size: 24px; text-align: center; }
+  .row2 span { padding: 8px 0; margin: 0 2px; border-radius: 6px; border: 1.5px solid var(--ink); }
+  p { font-size: 20px; margin: 0 0 8px; }
+</style>
+<p>RAX, 8 байтів (зліва старший)</p>
+<div class="bits"><span class="grey">байт 7</span><span class="grey">байт 6</span><span class="grey">байт 5</span><span class="grey">байт 4</span><span class="grey">байт 3</span><span class="grey">байт 2</span><span class="amber">байт 1</span><span class="green">байт 0</span></div>
+<div class="row2"><span style="grid-column: 1 / 9" class="grey">RAX — 64 біти</span></div>
+<div class="row2"><span style="grid-column: 5 / 9" class="blue">EAX — 32 біти</span></div>
+<div class="row2"><span style="grid-column: 7 / 9" class="blue">AX — 16 бітів</span></div>
+<div class="row2"><span style="grid-column: 7 / 8" class="amber">AH</span><span style="grid-column: 8 / 9" class="green">AL</span></div>

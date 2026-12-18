@@ -1,0 +1,16 @@
+<!-- size: 1240x330 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  table { border-collapse: separate; border-spacing: 0 12px; }
+  td { font-size: 24px; font-family: var(--mono); padding-right: 26px; white-space: pre; }
+  td.c { font-family: var(--sans); font-size: 20px; }
+  b.t { padding: 4px 8px; border-radius: 6px; border: 1.5px solid var(--ink); font-weight: 400; }
+</style>
+<table>
+<tr><td></td><td class="c">RDX (копії знакового біта)</td><td class="c">RAX</td></tr>
+<tr><td class="c">RAX = 17, cqo</td><td><b class="t blue">0000 0000 0000 0000</b></td><td><b class="t grey">0000 0000 0000 0011</b></td></tr>
+<tr><td class="c">RAX = −17, cqo</td><td><b class="t red">FFFF FFFF FFFF FFFF</b></td><td><b class="t grey">FFFF FFFF FFFF FFEF</b></td></tr>
+<tr><td class="c">RAX = −17, mov rdx, 0</td><td><b class="t amber">0000 0000 0000 0000</b></td><td><b class="t grey">FFFF FFFF FFFF FFEF</b></td></tr>
+</table>
+<p style="font-size:19px;margin:8px 0 0">Останній рядок — помилка: пара RDX:RAX читається як велике додатне число.</p>

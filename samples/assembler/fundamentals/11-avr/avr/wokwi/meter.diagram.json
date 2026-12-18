@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "author": "kostyl.dev",
+  "editor": "wokwi",
+  "parts": [
+    {"type": "wokwi-arduino-uno", "id": "uno", "top": 140, "left": 0},
+    {"type": "wokwi-potentiometer", "id": "pot1", "top": 10, "left": 0, "attrs": {"value": "512"}},
+    {"type": "wokwi-resistor", "id": "r1", "top": 60, "left": 130, "attrs": {"value": "220"}},
+    {"type": "wokwi-led", "id": "led1", "top": 20, "left": 240, "attrs": {"color": "red"}}
+  ],
+  "connections": [
+    ["pot1:VCC", "uno:5V", "red", []],
+    ["pot1:GND", "uno:GND.2", "black", []],
+    ["pot1:SIG", "uno:A0", "blue", []],
+    ["uno:6", "r1:1", "green", []],
+    ["r1:2", "led1:A", "green", []],
+    ["led1:C", "uno:GND.1", "black", []]
+  ]
+}

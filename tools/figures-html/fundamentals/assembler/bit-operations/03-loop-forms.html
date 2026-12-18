@@ -1,0 +1,36 @@
+<!-- size: 1240x700 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  .grid { display: grid; grid-template-columns: 560px 560px; gap: 22px 40px; }
+  .code { font-variant-ligatures: none; font-size: 21px; line-height: 1.6; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 14px 18px; }
+  h3 { grid-column: 1 / 3; margin: 6px 0 -8px; font-size: 20px; }
+</style>
+<div class="grid">
+<h3>Лічильник відомий наперед: повторити n разів</h3>
+<pre class="code">// C#
+for (long k = <span class="t blue">n</span>; <span class="t amber">k != 0</span>; <span class="t green">k--</span>)
+{
+    // тіло циклу
+}</pre>
+<pre class="code">    mov r9, <span class="t blue">n</span>
+    <span class="t amber">test r9, r9</span>
+    <span class="t amber">jz done</span>        <span class="t grey">; n = 0</span>
+next:
+    <span class="t grey">; тіло циклу</span>
+    <span class="t green">dec r9</span>
+    <span class="t amber">jnz next</span>
+done:</pre>
+<h3>Повторювати, поки виконується умова</h3>
+<pre class="code">// C#
+while (<span class="t amber">x &lt; limit</span>)
+{
+    <span class="t green">x += step</span>;
+}</pre>
+<pre class="code">next:
+    <span class="t amber">cmp r9, limit</span>
+    <span class="t amber">jge done</span>       <span class="t grey">; умова хибна</span>
+    <span class="t green">add r9, step</span>
+    jmp next
+done:</pre>
+</div>

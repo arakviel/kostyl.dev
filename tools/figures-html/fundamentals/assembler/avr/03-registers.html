@@ -1,0 +1,28 @@
+<!-- size: 1240x490 -->
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  .grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-bottom: 22px; }
+  .reg { font-family: var(--mono); font-size: 21px; text-align: center; padding: 11px 0; border: 1.5px solid var(--ink); border-radius: 6px; }
+  .reg small { display: block; font-family: var(--sans); font-size: 14px; color: var(--muted); line-height: 1.3; }
+  .legend li { margin: 8px 0; }
+</style>
+<div class="grid" id="grid"></div>
+<ul class="legend">
+  <li><i class="grey"></i>r0–r15: лише операції регістр–регістр; у r1:r0 потрапляє добуток mul</li>
+  <li><i class="blue"></i>r16–r31: ще й константи — ldi, subi, andi, ori, cpi</li>
+  <li><i class="green"></i>r24–r31: чотири пари для 16-бітних adiw і sbiw</li>
+  <li><i class="amber"></i>X, Y, Z (r26–r31): пари, що тримають адресу для ld і st</li>
+</ul>
+<script>
+  const names = {26: 'XL', 27: 'XH', 28: 'YL', 29: 'YH', 30: 'ZL', 31: 'ZH'};
+  const grid = document.getElementById('grid');
+  for (let i = 0; i < 32; i++) {
+    const cell = document.createElement('div');
+    const color = i < 16 ? 'grey' : i < 24 ? 'blue' : i < 26 ? 'green' : 'amber';
+    cell.className = 'reg ' + color;
+    cell.innerHTML = 'r' + i + '<small>' + (names[i] || (i === 0 ? 'mul: молодший' : i === 1 ? 'mul: старший' : '&nbsp;')) + '</small>';
+    grid.appendChild(cell);
+  }
+</script>

@@ -1,0 +1,5 @@
+# ім'я;вхід;кількість кроків;регістри;скільки QWORD стека
+mulrep;5 3 0;13;rax,r9,efl;0
+wide;0 ffffffffffffffff 0 1;6;rax,efl;0
+shifts;181 0 0;6;rax,efl;0
+predict;150 0 0;5;rax,efl;0

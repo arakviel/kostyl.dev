@@ -49,6 +49,10 @@ kostyl.dev
 Пам'ять процесів, сканування, вказівники, асемблер і налагоджувач; практика на власній грі та AssaultCube для Windows, Linux і macOS.
 ::
 
+::card{title="Асемблер" to="/fundamentals/assembler/intro" icon="i-lucide-cpu"}
+Низькорівневе програмування x86-64: MASM і NASM, регістри, пам'ять, дебагер; приклади для Windows, Linux і macOS.
+::
+
 ::card{title="JavaScript API" to="/javascript/events/intro" icon="i-simple-icons-javascript"}
 Глибоке занурення в Browser API: події, робота з DOM та мережеві запити.
 ::

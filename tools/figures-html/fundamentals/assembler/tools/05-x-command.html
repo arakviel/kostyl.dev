@@ -1,0 +1,16 @@
+<!-- size: 1240x330 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  .code { font-size: 40px; border: 1.5px solid var(--ink); border-radius: 8px; padding: 14px 24px; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 14px; }
+  .legend li { font-size: 20px; margin: 9px 0; }
+</style>
+<pre class="code">(gdb) <span class="t grey">x</span>/<span class="t blue">4</span><span class="t green">d</span><span class="t amber">g</span> <span class="t red">$rdi</span></pre>
+<ul class="legend">
+  <li><i class="grey"></i>x: показати пам'ять (examine)</li>
+  <li><i class="blue"></i>скільки одиниць показати</li>
+  <li><i class="green"></i>формат: d десяткове, x шістнадцяткове, i інструкції</li>
+  <li><i class="amber"></i>розмір: b 1 байт, h 2, w 4, g 8 байтів</li>
+  <li><i class="red"></i>адреса: регістр, змінна з &amp;, вираз</li>
+</ul>

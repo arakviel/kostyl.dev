@@ -1,0 +1,4 @@
+# ім'я;вхід;кількість кроків;регістри;QWORD стека
+stack;7 5 20;8;rax,rcx,rdx,r8,r9,rdi,rsi,rsp,rip;4
+calls;2 30 15;9;rax,rsp,rip;3
+frame;10 4 3;14;rax,rbp,rsp,rip;4

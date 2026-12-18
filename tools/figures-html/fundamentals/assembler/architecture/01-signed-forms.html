@@ -1,0 +1,16 @@
+<!-- size: 1240x330 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  table { border-collapse: collapse; width: 100%; }
+  td { padding: 9px 14px; font-size: 21px; }
+  td.n { font-family: var(--mono); font-size: 30px; white-space: pre; }
+  tr + tr td { border-top: 1.5px solid #CBD5E1; }
+  b.t { padding: 2px 6px; border-radius: 4px; font-weight: 400; }
+</style>
+<table>
+  <tr><td>+5, однаково в обох кодах</td><td class="n"><b class="t blue">0</b> <b class="t grey">000 0101</b></td><td>0x05</td></tr>
+  <tr><td>−5 прямим кодом: знак і модуль</td><td class="n"><b class="t red">1</b> <b class="t grey">000 0101</b></td><td>0x85</td></tr>
+  <tr><td>−5 доповняльним кодом</td><td class="n"><b class="t red">1</b> <b class="t amber">111 1011</b></td><td>0xFB</td></tr>
+  <tr><td>прямий код має два нулі: +0 і −0</td><td class="n"><b class="t blue">0</b> <b class="t grey">000 0000</b>   <b class="t red">1</b> <b class="t grey">000 0000</b></td><td>0x00, 0x80</td></tr>
+</table>

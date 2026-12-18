@@ -1,0 +1,39 @@
+<!-- size: 1240x620 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  .row { gap: 40px; }
+  .row > div { flex: 1; }
+  h3 { margin: 0 0 8px; font-size: 21px; }
+  .code { font-size: 24px; line-height: 1.6; border: 1.5px solid var(--ink); border-radius: 8px; padding: 14px 20px; height: 440px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0 36px; margin-top: 10px; }
+</style>
+<div class="row">
+  <div><h3>MASM: calc.asm</h3><pre class="code"><span class="t blue">.code</span>
+
+<span class="t green">calc PROC</span>
+    <span class="t amber">mov rax, rcx</span>
+    <span class="t amber">add rax, rdx</span>
+    <span class="t amber">sub rax, r8</span>
+    <span class="t amber">ret</span>
+<span class="t green">calc ENDP</span>
+
+<span class="t red">END</span></pre></div>
+  <div><h3>NASM: calc.asm</h3><pre class="code"><span class="t blue">section .text</span>
+<span class="t green">global calc</span>
+
+<span class="t green">calc:</span>
+    <span class="t amber">mov rax, rdi</span>
+    <span class="t amber">add rax, rsi</span>
+    <span class="t amber">sub rax, rdx</span>
+    <span class="t amber">ret</span>
+
+<span class="t grey">section .note.GNU-stack ...</span></pre></div>
+</div>
+<ul class="legend">
+  <li><i class="blue"></i>секція коду</li>
+  <li><i class="green"></i>ім’я та межі функції</li>
+  <li><i class="amber"></i>інструкції процесора</li>
+  <li><i class="red"></i>кінець файлу (MASM)</li>
+  <li><i class="grey"></i>службовий рядок для Linux</li>
+</ul>

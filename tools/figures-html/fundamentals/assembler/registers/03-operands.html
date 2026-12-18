@@ -1,0 +1,19 @@
+<!-- size: 1240x400 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  table { border-collapse: collapse; width: 100%; font-size: 21px; }
+  th, td { border: 1.5px solid var(--ink); padding: 10px 16px; text-align: left; }
+  th { background: var(--grey); }
+  td.n { font-family: var(--mono); font-size: 22px; }
+  td.ok { background: var(--green); } td.no { background: var(--red); }
+</style>
+<table>
+<tr><th>Приймач, джерело</th><th>Приклад mov</th><th>Дозволено</th></tr>
+<tr><td>регістр, регістр</td><td class="n">mov rax, rdx</td><td class="ok">так</td></tr>
+<tr><td>регістр, число</td><td class="n">mov rax, 10</td><td class="ok">так</td></tr>
+<tr><td>регістр, пам'ять</td><td class="n">mov rax, [total]</td><td class="ok">так</td></tr>
+<tr><td>пам'ять, регістр</td><td class="n">mov [total], rax</td><td class="ok">так</td></tr>
+<tr><td>пам'ять, число</td><td class="n">mov qword [total], 10</td><td class="ok">так, із зазначенням розміру</td></tr>
+<tr><td>пам'ять, пам'ять</td><td class="n">mov [total], [visits]</td><td class="no">ні, потрібен проміжний регістр</td></tr>
+</table>

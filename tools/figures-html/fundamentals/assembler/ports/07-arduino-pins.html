@@ -1,0 +1,18 @@
+<!-- size: 1240x272 -->
+<!DOCTYPE html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_style.css">
+<style>
+  table { border-collapse: collapse; font-family: var(--mono); font-size: 22px; }
+  th, td { border: 1.5px solid var(--ink); padding: 8px 0; width: 108px; text-align: center; }
+  th.port { width: 150px; }
+  td.off { color: #94A3B8; }
+  .note { font-size: 19px; margin-top: 18px; color: var(--muted); }
+</style>
+<table>
+  <tr><th class="port">біт</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr>
+  <tr><th class="port blue">порт B</th><td class="off">—</td><td class="off">—</td><td class="amber">13, L</td><td>12</td><td>11</td><td>10</td><td>9</td><td>8</td></tr>
+  <tr><th class="port green">порт C</th><td class="off">—</td><td class="off">—</td><td>A5</td><td>A4</td><td>A3</td><td>A2</td><td>A1</td><td>A0</td></tr>
+  <tr><th class="port grey">порт D</th><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td class="amber">2</td><td>1, TX</td><td>0, RX</td></tr>
+</table>
+<div class="note">У клітинках — номер виводу на платі Arduino Uno. Біти 6 і 7 порту B зайняті кварцовим резонатором, біт 6 порту C — скиданням.</div>
