@@ -9,7 +9,7 @@ const props = defineProps({
   title: { type: String, default: '' },
   fallbackTitle: { type: String, default: '' },
   icon: { type: String, default: 'i-lucide-workflow' },
-  codeLines: { type: Function, required: true }, // (scene, step) => [{ text, on, dim, hold, tags }]
+  codeLines: { type: Function, required: true }, // (scene, step) => [{ text, tokens?, on, dim, hold, tags }]
   capture: { type: Function, default: null }, // (root) => положення до зміни кроку
   play: { type: Function, default: null }, // (before, { root, scene, step, speed, forward })
 })
@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
 
     <template v-else>
       <div ref="code" class="lv-code">
-        <div v-for="(line, i) in lines" :key="`${scene.id}-${i}`" class="lv-line" :class="{ on: line.on, dim: line.dim, hold: line.hold, tagged: line.tags }"><span v-if="line.tags" class="lv-gutter"><i v-for="tag in line.tags" :key="tag" class="lv-tag" :class="`tag-${tag.toLowerCase()}`">{{ tag }}</i></span>{{ line.text }}</div>
+        <div v-for="(line, i) in lines" :key="`${scene.id}-${i}`" class="lv-line" :class="{ on: line.on, dim: line.dim, hold: line.hold, tagged: line.tags }"><span v-if="line.tags" class="lv-gutter"><i v-for="tag in line.tags" :key="tag" class="lv-tag" :class="`tag-${tag.toLowerCase()}`">{{ tag }}</i></span><template v-if="line.tokens"><span v-for="(token, j) in line.tokens" :key="j" class="lv-tok" :style="{ '--l': token.l, '--d': token.d }">{{ token.c }}</span></template><template v-else>{{ line.text }}</template></div>
       </div>
 
       <slot :scene="scene" :step="step" :index="index" />
@@ -261,6 +261,9 @@ onBeforeUnmount(() => {
 .lv-code { padding: 10px 0; border-bottom: 1px solid var(--lv-border); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.65; overflow: auto; max-height: min(440px, 48vh); }
 .lv-line { white-space: pre; min-height: 1.65em; padding: 0 16px; border-left: 3px solid transparent; transition: opacity 0.25s; }
 .lv-line.on { border-left-color: var(--lv-flow); background: var(--lv-flow-bg); }
+/* підсвітка синтаксису: кольори світлої й темної теми приходять разом із даними */
+.lv-tok { color: var(--l); }
+.dark .lv-tok { color: var(--d); }
 .lv-line.dim { opacity: 0.45; }
 /* рядок, на якому ітератор стоїть на паузі */
 .lv-line.hold { border-left-color: var(--lv-key); background: var(--lv-key-bg); }

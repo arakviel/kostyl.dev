@@ -1,0 +1,3155 @@
+{
+ "title": "Вісім параметрів: регістри та стек",
+ "pace": 2200,
+ "scenes": [
+  {
+   "id": "masm",
+   "name": "MASM (Windows)",
+   "code": [
+    "; calc(a1, ..., a8): вісім параметрів як цифри одного десяткового числа",
+    ".code",
+    "",
+    "calc PROC",
+    "    mov rax, rcx                ; a1: RCX",
+    "    imul rax, rax, 10",
+    "    add rax, rdx                ; a2: RDX",
+    "    imul rax, rax, 10",
+    "    add rax, r8                 ; a3: R8",
+    "    imul rax, rax, 10",
+    "    add rax, r9                 ; a4: R9",
+    "    imul rax, rax, 10",
+    "    add rax, [rsp+40]           ; a5: стек, над тіньовим простором",
+    "    imul rax, rax, 10",
+    "    add rax, [rsp+48]           ; a6",
+    "    imul rax, rax, 10",
+    "    add rax, [rsp+56]           ; a7",
+    "    imul rax, rax, 10",
+    "    add rax, [rsp+64]           ; a8",
+    "    ret",
+    "calc ENDP",
+    "",
+    "END"
+   ],
+   "roles": {
+    "rax": "результат",
+    "rsp": "вершина стека"
+   },
+   "steps": [
+    {
+     "line": 4,
+     "note": "calc щойно викликана. Параметри a1...a4 лежать у регістрах, a5...a8 у пам'яті. Підсвічена інструкція виконається наступною.",
+     "regs": {
+      "rax": "0000000000000005",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 5,
+     "note": "mov скопіювала a1 з RCX у RAX: RAX = 1.",
+     "regs": {
+      "rax": "0000000000000001",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 6,
+     "note": "imul помножила RAX на 10: RAX = 10.",
+     "regs": {
+      "rax": "000000000000000a",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 7,
+     "note": "add додала a2 із RDX: RAX = 12.",
+     "regs": {
+      "rax": "000000000000000c",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 8,
+     "note": "imul помножила RAX на 10: RAX = 120.",
+     "regs": {
+      "rax": "0000000000000078",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 9,
+     "note": "add додала a3 із R8: RAX = 123.",
+     "regs": {
+      "rax": "000000000000007b",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 10,
+     "note": "imul помножила RAX на 10: RAX = 1230.",
+     "regs": {
+      "rax": "00000000000004ce",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 11,
+     "note": "add додала a4 із R9: RAX = 1234.",
+     "regs": {
+      "rax": "00000000000004d2",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 12,
+     "note": "imul помножила RAX на 10: RAX = 12340.",
+     "regs": {
+      "rax": "0000000000003034",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 13,
+     "note": "add додала a5 із стека, [rsp+40]: RAX = 12345. Цей параметр лежить у стеку, і читання не змінює його.",
+     "regs": {
+      "rax": "0000000000003039",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 14,
+     "note": "imul помножила RAX на 10: RAX = 123450.",
+     "regs": {
+      "rax": "000000000001e23a",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 15,
+     "note": "add додала a6 із стека, [rsp+48]: RAX = 123456. Цей параметр лежить у стеку, і читання не змінює його.",
+     "regs": {
+      "rax": "000000000001e240",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 16,
+     "note": "imul помножила RAX на 10: RAX = 1234560.",
+     "regs": {
+      "rax": "000000000012d680",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 17,
+     "note": "add додала a7 із стека, [rsp+56]: RAX = 1234567. Цей параметр лежить у стеку, і читання не змінює його.",
+     "regs": {
+      "rax": "000000000012d687",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 18,
+     "note": "imul помножила RAX на 10: RAX = 12345670.",
+     "regs": {
+      "rax": "0000000000bc6146",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 19,
+     "note": "add додала a8 із стека, [rsp+64]: RAX = 12345678. Цей параметр лежить у стеку, і читання не змінює його.",
+     "regs": {
+      "rax": "0000000000bc614e",
+      "rsp": "000000bb2c0ff7f8"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff637180a88",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff6372f9048",
+       "label": "тіньовий простір (RCX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000000bb2c0ff8a8",
+       "label": "тіньовий простір (RDX)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff6372c85e0",
+       "label": "тіньовий простір (R8)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff63728b1e2",
+       "label": "тіньовий простір (R9)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "a5",
+       "changed": false
+      },
+      {
+       "address": "RSP+48",
+       "value": "0000000000000006",
+       "label": "a6",
+       "changed": false
+      },
+      {
+       "address": "RSP+56",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+64",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    [
+     {
+      "c": "; calc(a1, ..., a8): вісім параметрів як цифри одного десяткового числа",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": ".code",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "calc",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "PROC",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rcx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "                ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a1: RCX",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "imul",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "10",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "add",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rdx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "                ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a2: RDX",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "imul",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "10",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "add",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r8",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "                 ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a3: R8",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "imul",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "10",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "add",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r9",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "                 ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a4: R9",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "imul",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "10",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "add",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsp",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "+",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "40",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "]           ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a5: стек, над тіньовим простором",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "imul",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "10",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "add",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsp",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "+",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "48",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "]           ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a6",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "imul",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "10",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "add",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsp",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "+",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "56",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "]           ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a7",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "imul",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "10",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "add",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsp",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "+",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "64",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "]           ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a8",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "ret",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     }
+    ],
+    [
+     {
+      "c": "calc",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "ENDP",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "END",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "nasm",
+   "name": "NASM (Linux)",
+   "code": [
+    "; calc(a1, ..., a8): вісім параметрів як цифри одного десяткового числа",
+    "section .text",
+    "global calc",
+    "",
+    "calc:",
+    "    mov rax, rdi                ; a1: RDI",
+    "    imul rax, rax, 10",
+    "    add rax, rsi                ; a2: RSI",
+    "    imul rax, rax, 10",
+    "    add rax, rdx                ; a3: RDX",
+    "    imul rax, rax, 10",
+    "    add rax, rcx                ; a4: RCX",
+    "    imul rax, rax, 10",
+    "    add rax, r8                 ; a5: R8",
+    "    imul rax, rax, 10",
+    "    add rax, r9                 ; a6: R9",
+    "    imul rax, rax, 10",
+    "    add rax, [rsp+8]            ; a7: стек, одразу над адресою повернення",
+    "    imul rax, rax, 10",
+    "    add rax, [rsp+16]           ; a8",
+    "    ret",
+    "",
+    "section .note.GNU-stack noalloc noexec nowrite progbits"
+   ],
+   "roles": {
+    "rax": "результат",
+    "rsp": "вершина стека"
+   },
+   "steps": [
+    {
+     "line": 5,
+     "note": "calc щойно викликана. Параметри a1...a6 лежать у регістрах, a7 і a8 у пам'яті. Підсвічена інструкція виконається наступною.",
+     "regs": {
+      "rax": "0000000000000001",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 6,
+     "note": "mov скопіювала a1 з RDI у RAX: RAX = 1.",
+     "regs": {
+      "rax": "0000000000000001",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 7,
+     "note": "imul помножила RAX на 10: RAX = 10.",
+     "regs": {
+      "rax": "000000000000000a",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 8,
+     "note": "add додала a2 із RSI: RAX = 12.",
+     "regs": {
+      "rax": "000000000000000c",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 9,
+     "note": "imul помножила RAX на 10: RAX = 120.",
+     "regs": {
+      "rax": "0000000000000078",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 10,
+     "note": "add додала a3 із RDX: RAX = 123.",
+     "regs": {
+      "rax": "000000000000007b",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 11,
+     "note": "imul помножила RAX на 10: RAX = 1230.",
+     "regs": {
+      "rax": "00000000000004ce",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 12,
+     "note": "add додала a4 із RCX: RAX = 1234.",
+     "regs": {
+      "rax": "00000000000004d2",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 13,
+     "note": "imul помножила RAX на 10: RAX = 12340.",
+     "regs": {
+      "rax": "0000000000003034",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 14,
+     "note": "add додала a5 із R8: RAX = 12345.",
+     "regs": {
+      "rax": "0000000000003039",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 15,
+     "note": "imul помножила RAX на 10: RAX = 123450.",
+     "regs": {
+      "rax": "000000000001e23a",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 16,
+     "note": "add додала a6 із R9: RAX = 123456.",
+     "regs": {
+      "rax": "000000000001e240",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 17,
+     "note": "imul помножила RAX на 10: RAX = 1234560.",
+     "regs": {
+      "rax": "000000000012d680",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 18,
+     "note": "add додала a7 із стека, [rsp+8]: RAX = 1234567. Цей параметр лежить у стеку, і читання не змінює його.",
+     "regs": {
+      "rax": "000000000012d687",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 19,
+     "note": "imul помножила RAX на 10: RAX = 12345670.",
+     "regs": {
+      "rax": "0000000000bc6146",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 20,
+     "note": "add додала a8 із стека, [rsp+16]: RAX = 12345678. Цей параметр лежить у стеку, і читання не змінює його.",
+     "regs": {
+      "rax": "0000000000bc614e",
+      "rsp": "00007fffffffd518"
+     },
+     "changed": [
+      "rax"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555522d",
+       "label": "адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000007",
+       "label": "a7",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000008",
+       "label": "a8",
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    [
+     {
+      "c": "; calc(a1, ..., a8): вісім параметрів як цифри одного десяткового числа",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "section",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": ".text",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ],
+    [
+     {
+      "c": "global",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "calc",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "calc",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": ":",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rdi",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "                ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a1: RDI",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "imul",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "10",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "add",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsi",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "                ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a2: RSI",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "imul",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "10",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "add",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rdx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "                ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a3: RDX",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "imul",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "10",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "add",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rcx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "                ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a4: RCX",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "imul",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "10",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "add",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r8",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "                 ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a5: R8",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "imul",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "10",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "add",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r9",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "                 ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a6: R9",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "imul",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "10",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "add",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsp",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "+",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "8",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "]            ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a7: стек, одразу над адресою повернення",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "imul",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "10",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "add",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsp",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "+",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "16",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "]           ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; a8",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "ret",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "section",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": ".note.GNU-stack",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "noalloc",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "noexec",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "nowrite",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "progbits",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ]
+   ]
+  }
+ ]
+}

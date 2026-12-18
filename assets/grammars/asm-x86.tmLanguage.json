@@ -1,0 +1,142 @@
+{
+  "name": "nasm",
+  "displayName": "Assembly (MASM, NASM, ARM64)",
+  "aliases": [
+    "masm",
+    "armasm"
+  ],
+  "scopeName": "source.asm.kostyl",
+  "patterns": [
+    {
+      "match": "(;|//).*$",
+      "name": "comment.line.asm"
+    },
+    {
+      "match": "\\\"[^\\\"]*\\\"|'[^']*'",
+      "name": "string.quoted.asm"
+    },
+    {
+      "match": "^(\\s*[0-9A-F]{8}\\s+)([\\w$@?]+)\\s+((?i:PROC|ENDP))\\b",
+      "captures": {
+        "2": {
+          "name": "entity.name.function.asm"
+        },
+        "3": {
+          "name": "support.type.directive.asm"
+        }
+      }
+    },
+    {
+      "match": "^(\\s*(?:[0-9A-F]{8}\\s+(?:[0-9A-F]{2}/?\\s+)*|\\d{1,6}\\s+(?:[0-9A-F]{8}\\s+[0-9A-F]+\\s+)?|[0-9a-f]+:\\s+[0-9a-f]{8}\\s+))(?!(?i:end|proc|endp|section|segment|global|extern|extrn|public|bits|default|include|includelib|option|times|db|dw|dd|dq|equ|resb|resw|resd|resq)\\b)(?![\\w$@?]+\\s+(?i:PROC|ENDP)\\b)([A-Za-z]\\w*)(?![\\w.:])",
+      "captures": {
+        "2": {
+          "name": "keyword.control.mnemonic.asm"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(\\.?(?i:global|globl|extern|public))\\s+([\\w.$@?]+)",
+      "captures": {
+        "1": {
+          "name": "support.type.directive.asm"
+        },
+        "2": {
+          "name": "entity.name.function.asm"
+        }
+      }
+    },
+    {
+      "match": "^\\s*([\\w$@?]+)\\s+((?i:PROC|ENDP|MACRO|STRUCT|ENDS))\\b",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.asm"
+        },
+        "2": {
+          "name": "support.type.directive.asm"
+        }
+      }
+    },
+    {
+      "match": "^\\s*([\\w$@?]+)\\s+((?i:db|dw|dd|dq|equ|resb|resw|resd|resq|byte|word|dword|qword|sbyte|sword|sdword|sqword|real4|real8))\\b",
+      "captures": {
+        "1": {
+          "name": "variable.other.asm"
+        },
+        "2": {
+          "name": "support.type.directive.asm"
+        }
+      }
+    },
+    {
+      "match": "^\\s*((?i:section|segment|bits|default|include|includelib|option|title|end|times|db|dw|dd|dq|resb|resw|resd|resq))\\b",
+      "captures": {
+        "1": {
+          "name": "support.type.directive.asm"
+        }
+      }
+    },
+    {
+      "match": "(?<![\\w)\\]])\\.[A-Za-z_][\\w.?-]*(?![\\w.?:-])",
+      "name": "support.type.directive.asm"
+    },
+    {
+      "match": "(?<![\\w.])([\\w.$@?]*[A-Za-z_][\\w.$@?]*):(?!\\w)",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.asm"
+        }
+      }
+    },
+    {
+      "match": "<([\\w.$@?]+)>",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.asm"
+        }
+      }
+    },
+    {
+      "match": "^\\s*((?i:rep|repe|repne|repz|repnz|lock))\\s+([A-Za-z]+)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.mnemonic.asm"
+        },
+        "2": {
+          "name": "keyword.control.mnemonic.asm"
+        }
+      }
+    },
+    {
+      "match": "^\\s*([A-Za-z][\\w.]*)(?![\\w.])",
+      "captures": {
+        "1": {
+          "name": "keyword.control.mnemonic.asm"
+        }
+      }
+    },
+    {
+      "match": "(?<=:)\\s+([A-Za-z]\\w*)(?![\\w.:])",
+      "captures": {
+        "1": {
+          "name": "keyword.control.mnemonic.asm"
+        }
+      }
+    },
+    {
+      "match": "\\b(?i:[re]?(?:ax|bx|cx|dx|si|di|bp|sp|ip|flags)|[abcd][lh]|sil|dil|bpl|spl|r(?:[12]?\\d|3[01])[dwbl]?|[xyz]mm\\d+|x(?:[12]?\\d|30)|w(?:[12]?\\d|30)|[cdefgs]s|lr|pc|sreg|xzr|wzr)\\b",
+      "name": "variable.language.register.asm"
+    },
+    {
+      "match": "\\b(?i:ptr|offset|byte|word|dword|qword|xmmword|ymmword|near|far|rel|noalloc|noexec|nowrite|progbits|nobits)\\b",
+      "name": "support.type.directive.asm"
+    },
+    {
+      "match": "%\\w+",
+      "name": "support.type.directive.asm"
+    },
+    {
+      "match": "#?\\b(?i:0x[0-9a-f_]+|0b[01_]+|[0-9][0-9a-f_]*h|[01_]+b|\\d+)\\b",
+      "name": "constant.numeric.asm"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# Зняте в simavr 1.6 з avr-gdb (crok = stepi). Значення десяткові.
+# flags: pc(слова) r16 r17 sreg
+flags|0 0 0 0
+flags|1 200 0 0
+flags|2 200 100 0
+flags|3 44 100 1
+flags|4 100 100 1
+flags|5 200 100 12
+flags|6 5 100 12
+flags|7 0 100 2
+flags|8 3 100 2
+flags|9 3 100 53
+flags|10 255 100 53
+flags|11 0 100 35
+flags|12 15 100 35
+flags|13 15 1 35
+flags|14 16 1 32
+# stack: pc(слова) r16 r17 r18 sreg sp [0x08FD] [0x08FE] [0x08FF]
+stack|0 0 0 0 0 2303 0 0 0
+stack|1 255 0 0 0 2303 0 0 0
+stack|2 255 0 0 0 2303 0 0 0
+stack|3 8 0 0 0 2303 0 0 0
+stack|4 8 0 0 0 2303 0 0 0
+stack|5 7 0 0 0 2303 0 0 0
+stack|6 7 85 0 0 2303 0 0 0
+stack|9 7 85 0 0 2301 0 0 7
+stack|10 7 85 0 0 2300 85 0 7
+stack|11 7 7 0 0 2300 85 0 7
+stack|12 14 7 0 0 2300 85 0 7
+stack|13 21 7 0 32 2300 85 0 7
+stack|14 21 85 0 32 2301 85 0 7
+stack|7 21 85 0 32 2303 85 0 7
+stack|8 21 85 21 32 2303 85 0 7

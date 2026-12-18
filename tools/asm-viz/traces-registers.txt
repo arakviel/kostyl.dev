@@ -1,0 +1,13 @@
+# RAX функції calc з лекції 4 (запис у частини регістра) перед кожною інструкцією: трек|a b c|rax.
+# Перші чотири значення записані з cdb (Windows, ml64) і GDB (Linux, nasm) через
+# tools/asm-check/run.sh 04-registers; останнє — результат функції, який вивела програма (858993459).
+masm|1 0 0|0000000000000000
+masm|1 0 0|ffffffffffffffff
+masm|1 0 0|ffffffffffffff11
+masm|1 0 0|ffffffffffff2222
+masm|1 0 0|0000000033333333
+nasm|1 0 0|0000000000000001
+nasm|1 0 0|ffffffffffffffff
+nasm|1 0 0|ffffffffffffff11
+nasm|1 0 0|ffffffffffff2222
+nasm|1 0 0|0000000033333333

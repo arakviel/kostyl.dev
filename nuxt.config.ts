@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 export default defineNuxtConfig({
   extends: ['docus'],
 
@@ -144,6 +145,8 @@ export default defineNuxtConfig({
             'rust',
             'go',
             'asm',
+            // власна граматика MASM/NASM/ARM64: мнемоніки, директиви, регістри (```masm, ```nasm, ```armasm)
+            JSON.parse(readFileSync(new URL('./assets/grammars/asm-x86.tmLanguage.json', import.meta.url), 'utf-8')),
             // Markup/Documentation
             'markdown',
             'http',

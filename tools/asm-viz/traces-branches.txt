@@ -1,0 +1,350 @@
+# Регістри функцій лекції 7: cdb (Windows, ml64) і GDB (Linux, nasm), tools/asm-check/run.sh 07-branches,
+# кроки задано в samples/assembler/fundamentals/07-branches/trace.list. Формат: TRACE|трек|приклад|вхід|вивід дебагера.
+TRACE|masm|compare|7 7 0|rax=0000000000000000 efl=00000246
+TRACE|masm|compare|7 7 0|rax=0000000000000007 efl=00000246
+TRACE|masm|compare|7 7 0|rax=0000000000000007 efl=00000246
+TRACE|masm|compare|3 10 0|rax=0000000000000000 efl=00000246
+TRACE|masm|compare|3 10 0|rax=0000000000000003 efl=00000246
+TRACE|masm|compare|3 10 0|rax=0000000000000003 efl=00000297
+TRACE|masm|compare|10 3 0|rax=0000000000000000 efl=00000246
+TRACE|masm|compare|10 3 0|rax=000000000000000a efl=00000246
+TRACE|masm|compare|10 3 0|rax=000000000000000a efl=00000202
+TRACE|masm|compare|-1 1 0|rax=0000000000000000 efl=00000246
+TRACE|masm|compare|-1 1 0|rax=ffffffffffffffff efl=00000246
+TRACE|masm|compare|-1 1 0|rax=ffffffffffffffff efl=00000282
+TRACE|masm|compare|-9223372036854775808 1 0|rax=0000000000000000 efl=00000246
+TRACE|masm|compare|-9223372036854775808 1 0|rax=8000000000000000 efl=00000246
+TRACE|masm|compare|-9223372036854775808 1 0|rax=8000000000000000 efl=00000a16
+TRACE|masm|compare|5 9 0|rax=0000000000000000 efl=00000246
+TRACE|masm|compare|5 9 0|rax=0000000000000005 efl=00000246
+TRACE|masm|compare|5 9 0|rax=0000000000000005 efl=00000297
+TRACE|masm|compare|-1 -1 0|rax=0000000000000000 efl=00000246
+TRACE|masm|compare|-1 -1 0|rax=ffffffffffffffff efl=00000246
+TRACE|masm|compare|-1 -1 0|rax=ffffffffffffffff efl=00000246
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b40 rax=00000214a758dbb0 r8=7ffffffffffffffc r9=0000009c30eff738 efl=00000202
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b47 rax=0000000000000000 r8=7ffffffffffffffc r9=0000009c30eff738 efl=00000202
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b4e rax=0000000000000000 r8=0000000000000000 r9=0000009c30eff738 efl=00000202
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b51 rax=0000000000000000 r8=0000000000000000 r9=0000009c30eff738 efl=00000293
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b53 rax=0000000000000000 r8=0000000000000000 r9=0000009c30eff738 efl=00000293
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b57 rax=0000000000000000 r8=0000000000000000 r9=0000000000000002 efl=00000293
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b5b rax=0000000000000000 r8=0000000000000000 r9=0000000000000004 efl=00000292
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b5e rax=0000000000000004 r8=0000000000000000 r9=0000000000000004 efl=00000202
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b61 rax=0000000000000004 r8=0000000000000001 r9=0000000000000004 efl=00000202
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b4e rax=0000000000000004 r8=0000000000000001 r9=0000000000000004 efl=00000202
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b51 rax=0000000000000004 r8=0000000000000001 r9=0000000000000004 efl=00000293
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b53 rax=0000000000000004 r8=0000000000000001 r9=0000000000000004 efl=00000293
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b57 rax=0000000000000004 r8=0000000000000001 r9=fffffffffffffffd efl=00000293
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b5b rax=0000000000000004 r8=0000000000000001 r9=0000000000000009 efl=00000292
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b5e rax=000000000000000d r8=0000000000000001 r9=0000000000000009 efl=00000202
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b61 rax=000000000000000d r8=0000000000000002 r9=0000000000000009 efl=00000202
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b4e rax=000000000000000d r8=0000000000000002 r9=0000000000000009 efl=00000202
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b51 rax=000000000000000d r8=0000000000000002 r9=0000000000000009 efl=00000297
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b53 rax=000000000000000d r8=0000000000000002 r9=0000000000000009 efl=00000297
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b57 rax=000000000000000d r8=0000000000000002 r9=0000000000000004 efl=00000297
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b5b rax=000000000000000d r8=0000000000000002 r9=0000000000000010 efl=00000296
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b5e rax=000000000000001d r8=0000000000000002 r9=0000000000000010 efl=00000206
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b61 rax=000000000000001d r8=0000000000000003 r9=0000000000000010 efl=00000206
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b4e rax=000000000000001d r8=0000000000000003 r9=0000000000000010 efl=00000206
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b51 rax=000000000000001d r8=0000000000000003 r9=0000000000000010 efl=00000246
+TRACE|masm|squares|3 2 -3 4|rip=00007ff778bb0b63 rax=000000000000001d r8=0000000000000003 r9=0000000000000010 efl=00000246
+TRACE|masm|calculator|2 20 3|rip=00007ff7e70afe80 rax=0000000000000000 rcx=0000000000000002 rdx=0000000000000014 r8=0000000000000003 rdi=0000020ad07e38c0 rsi=0000000000000000 efl=00000246
+TRACE|masm|calculator|2 20 3|rip=00007ff7e70afe84 rax=0000000000000000 rcx=0000000000000002 rdx=0000000000000014 r8=0000000000000003 rdi=0000020ad07e38c0 rsi=0000000000000000 efl=00000293
+TRACE|masm|calculator|2 20 3|rip=00007ff7e70afe86 rax=0000000000000000 rcx=0000000000000002 rdx=0000000000000014 r8=0000000000000003 rdi=0000020ad07e38c0 rsi=0000000000000000 efl=00000293
+TRACE|masm|calculator|2 20 3|rip=00007ff7e70afe8d rax=00007ff7e70afeb4 rcx=0000000000000002 rdx=0000000000000014 r8=0000000000000003 rdi=0000020ad07e38c0 rsi=0000000000000000 efl=00000293
+TRACE|masm|calculator|2 20 3|rip=00007ff7e70afe9c rax=00007ff7e70afeb4 rcx=0000000000000002 rdx=0000000000000014 r8=0000000000000003 rdi=0000020ad07e38c0 rsi=0000000000000000 efl=00000293
+TRACE|masm|calculator|2 20 3|rip=00007ff7e70afe9f rax=0000000000000014 rcx=0000000000000002 rdx=0000000000000014 r8=0000000000000003 rdi=0000020ad07e38c0 rsi=0000000000000000 efl=00000293
+TRACE|masm|calculator|2 20 3|rip=00007ff7e70afea3 rax=000000000000003c rcx=0000000000000002 rdx=0000000000000014 r8=0000000000000003 rdi=0000020ad07e38c0 rsi=0000000000000000 efl=00000292
+TRACE|masm|fill|4 7|rip=00007ff63b4e0c50 rax=0000017f325cdb90 rcx=0000017f325cdb90 rdi=0000017f325d38b0 efl=00000202
+TRACE|masm|fill|4 7|rip=00007ff63b4e0c53 rax=0000017f325cdb90 rcx=0000017f325cdb90 rdi=0000017f325d38b0 efl=00000202
+TRACE|masm|fill|4 7|rip=00007ff63b4e0c56 rax=0000017f325cdb90 rcx=0000017f325cdb90 rdi=0000017f325cdb90 efl=00000202
+TRACE|masm|fill|4 7|rip=00007ff63b4e0c59 rax=0000000000000007 rcx=0000017f325cdb90 rdi=0000017f325cdb90 efl=00000202
+TRACE|masm|fill|4 7|rip=00007ff63b4e0c5c rax=0000000000000007 rcx=0000000000000004 rdi=0000017f325cdb90 efl=00000202
+TRACE|masm|fill|4 7|rip=00007ff63b4e0c5d rax=0000000000000007 rcx=0000000000000004 rdi=0000017f325cdb90 efl=00000202
+TRACE|masm|fill|4 7|rip=00007ff63b4e0c5d rax=0000000000000007 rcx=0000000000000003 rdi=0000017f325cdb98 efl=00000202
+TRACE|masm|fill|4 7|rip=00007ff63b4e0c5d rax=0000000000000007 rcx=0000000000000002 rdi=0000017f325cdba0 efl=00000202
+TRACE|masm|fill|4 7|rip=00007ff63b4e0c5d rax=0000000000000007 rcx=0000000000000001 rdi=0000017f325cdba8 efl=00000202
+TRACE|masm|fill|4 7|rip=00007ff63b4e0c60 rax=0000000000000007 rcx=0000000000000000 rdi=0000017f325cdbb0 efl=00000202
+TRACE|masm|fill|4 7|rip=00007ff63b4e0c63 rax=0000000000000007 rcx=0000000000000000 rdi=0000017f325d38b0 efl=00000202
+TRACE|nasm|compare|7 7 0|rax=0000000000000007
+TRACE|nasm|compare|7 7 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|compare|7 7 0|rax=0000000000000007
+TRACE|nasm|compare|7 7 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|compare|7 7 0|rax=0000000000000007
+TRACE|nasm|compare|7 7 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|compare|3 10 0|rax=0000000000000003
+TRACE|nasm|compare|3 10 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|compare|3 10 0|rax=0000000000000003
+TRACE|nasm|compare|3 10 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|compare|3 10 0|rax=0000000000000003
+TRACE|nasm|compare|3 10 0|eflags         0x297               [ CF PF AF SF IF ]
+TRACE|nasm|compare|10 3 0|rax=000000000000000a
+TRACE|nasm|compare|10 3 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|compare|10 3 0|rax=000000000000000a
+TRACE|nasm|compare|10 3 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|compare|10 3 0|rax=000000000000000a
+TRACE|nasm|compare|10 3 0|eflags         0x202               [ IF ]
+TRACE|nasm|compare|-1 1 0|rax=ffffffffffffffff
+TRACE|nasm|compare|-1 1 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|compare|-1 1 0|rax=ffffffffffffffff
+TRACE|nasm|compare|-1 1 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|compare|-1 1 0|rax=ffffffffffffffff
+TRACE|nasm|compare|-1 1 0|eflags         0x282               [ SF IF ]
+TRACE|nasm|compare|-9223372036854775808 1 0|rax=8000000000000000
+TRACE|nasm|compare|-9223372036854775808 1 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|compare|-9223372036854775808 1 0|rax=8000000000000000
+TRACE|nasm|compare|-9223372036854775808 1 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|compare|-9223372036854775808 1 0|rax=8000000000000000
+TRACE|nasm|compare|-9223372036854775808 1 0|eflags         0xa16               [ PF AF IF OF ]
+TRACE|nasm|compare|5 9 0|rax=0000000000000005
+TRACE|nasm|compare|5 9 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|compare|5 9 0|rax=0000000000000005
+TRACE|nasm|compare|5 9 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|compare|5 9 0|rax=0000000000000005
+TRACE|nasm|compare|5 9 0|eflags         0x297               [ CF PF AF SF IF ]
+TRACE|nasm|compare|-1 -1 0|rax=ffffffffffffffff
+TRACE|nasm|compare|-1 -1 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|compare|-1 -1 0|rax=ffffffffffffffff
+TRACE|nasm|compare|-1 -1 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|compare|-1 -1 0|rax=ffffffffffffffff
+TRACE|nasm|compare|-1 -1 0|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d40
+TRACE|nasm|squares|3 2 -3 4|rax=000055555556c2c0
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|eflags         0x202               [ IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d45
+TRACE|nasm|squares|3 2 -3 4|rax=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|eflags         0x202               [ IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d4b
+TRACE|nasm|squares|3 2 -3 4|rax=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|eflags         0x202               [ IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d4e
+TRACE|nasm|squares|3 2 -3 4|rax=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|eflags         0x293               [ CF AF SF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d50
+TRACE|nasm|squares|3 2 -3 4|rax=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|eflags         0x293               [ CF AF SF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d54
+TRACE|nasm|squares|3 2 -3 4|rax=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000002
+TRACE|nasm|squares|3 2 -3 4|eflags         0x293               [ CF AF SF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d58
+TRACE|nasm|squares|3 2 -3 4|rax=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000004
+TRACE|nasm|squares|3 2 -3 4|eflags         0x292               [ AF SF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d5b
+TRACE|nasm|squares|3 2 -3 4|rax=0000000000000004
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000000
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000004
+TRACE|nasm|squares|3 2 -3 4|eflags         0x202               [ IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d5e
+TRACE|nasm|squares|3 2 -3 4|rax=0000000000000004
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000001
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000004
+TRACE|nasm|squares|3 2 -3 4|eflags         0x202               [ IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d4b
+TRACE|nasm|squares|3 2 -3 4|rax=0000000000000004
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000001
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000004
+TRACE|nasm|squares|3 2 -3 4|eflags         0x202               [ IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d4e
+TRACE|nasm|squares|3 2 -3 4|rax=0000000000000004
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000001
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000004
+TRACE|nasm|squares|3 2 -3 4|eflags         0x293               [ CF AF SF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d50
+TRACE|nasm|squares|3 2 -3 4|rax=0000000000000004
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000001
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000004
+TRACE|nasm|squares|3 2 -3 4|eflags         0x293               [ CF AF SF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d54
+TRACE|nasm|squares|3 2 -3 4|rax=0000000000000004
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000001
+TRACE|nasm|squares|3 2 -3 4|r9=fffffffffffffffd
+TRACE|nasm|squares|3 2 -3 4|eflags         0x293               [ CF AF SF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d58
+TRACE|nasm|squares|3 2 -3 4|rax=0000000000000004
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000001
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000009
+TRACE|nasm|squares|3 2 -3 4|eflags         0x292               [ AF SF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d5b
+TRACE|nasm|squares|3 2 -3 4|rax=000000000000000d
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000001
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000009
+TRACE|nasm|squares|3 2 -3 4|eflags         0x202               [ IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d5e
+TRACE|nasm|squares|3 2 -3 4|rax=000000000000000d
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000002
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000009
+TRACE|nasm|squares|3 2 -3 4|eflags         0x202               [ IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d4b
+TRACE|nasm|squares|3 2 -3 4|rax=000000000000000d
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000002
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000009
+TRACE|nasm|squares|3 2 -3 4|eflags         0x202               [ IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d4e
+TRACE|nasm|squares|3 2 -3 4|rax=000000000000000d
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000002
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000009
+TRACE|nasm|squares|3 2 -3 4|eflags         0x297               [ CF PF AF SF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d50
+TRACE|nasm|squares|3 2 -3 4|rax=000000000000000d
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000002
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000009
+TRACE|nasm|squares|3 2 -3 4|eflags         0x297               [ CF PF AF SF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d54
+TRACE|nasm|squares|3 2 -3 4|rax=000000000000000d
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000002
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000004
+TRACE|nasm|squares|3 2 -3 4|eflags         0x297               [ CF PF AF SF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d58
+TRACE|nasm|squares|3 2 -3 4|rax=000000000000000d
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000002
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000010
+TRACE|nasm|squares|3 2 -3 4|eflags         0x296               [ PF AF SF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d5b
+TRACE|nasm|squares|3 2 -3 4|rax=000000000000001d
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000002
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000010
+TRACE|nasm|squares|3 2 -3 4|eflags         0x206               [ PF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d5e
+TRACE|nasm|squares|3 2 -3 4|rax=000000000000001d
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000003
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000010
+TRACE|nasm|squares|3 2 -3 4|eflags         0x206               [ PF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d4b
+TRACE|nasm|squares|3 2 -3 4|rax=000000000000001d
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000003
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000010
+TRACE|nasm|squares|3 2 -3 4|eflags         0x206               [ PF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d4e
+TRACE|nasm|squares|3 2 -3 4|rax=000000000000001d
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000003
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000010
+TRACE|nasm|squares|3 2 -3 4|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|squares|3 2 -3 4|rip=0000555555555d60
+TRACE|nasm|squares|3 2 -3 4|rax=000000000000001d
+TRACE|nasm|squares|3 2 -3 4|r8=0000000000000003
+TRACE|nasm|squares|3 2 -3 4|r9=0000000000000010
+TRACE|nasm|squares|3 2 -3 4|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|calculator|2 20 3|rip=0000555555555240
+TRACE|nasm|calculator|2 20 3|rax=0000000000000002
+TRACE|nasm|calculator|2 20 3|rcx=0000000000000014
+TRACE|nasm|calculator|2 20 3|rdx=0000000000000003
+TRACE|nasm|calculator|2 20 3|r8=0000000000000000
+TRACE|nasm|calculator|2 20 3|rdi=0000000000000002
+TRACE|nasm|calculator|2 20 3|rsi=0000000000000014
+TRACE|nasm|calculator|2 20 3|eflags         0x246               [ PF ZF IF ]
+TRACE|nasm|calculator|2 20 3|rip=0000555555555244
+TRACE|nasm|calculator|2 20 3|rax=0000000000000002
+TRACE|nasm|calculator|2 20 3|rcx=0000000000000014
+TRACE|nasm|calculator|2 20 3|rdx=0000000000000003
+TRACE|nasm|calculator|2 20 3|r8=0000000000000000
+TRACE|nasm|calculator|2 20 3|rdi=0000000000000002
+TRACE|nasm|calculator|2 20 3|rsi=0000000000000014
+TRACE|nasm|calculator|2 20 3|eflags         0x293               [ CF AF SF IF ]
+TRACE|nasm|calculator|2 20 3|rip=0000555555555246
+TRACE|nasm|calculator|2 20 3|rax=0000000000000002
+TRACE|nasm|calculator|2 20 3|rcx=0000000000000014
+TRACE|nasm|calculator|2 20 3|rdx=0000000000000003
+TRACE|nasm|calculator|2 20 3|r8=0000000000000000
+TRACE|nasm|calculator|2 20 3|rdi=0000000000000002
+TRACE|nasm|calculator|2 20 3|rsi=0000000000000014
+TRACE|nasm|calculator|2 20 3|eflags         0x293               [ CF AF SF IF ]
+TRACE|nasm|calculator|2 20 3|rip=000055555555524d
+TRACE|nasm|calculator|2 20 3|rax=0000555555558010
+TRACE|nasm|calculator|2 20 3|rcx=0000000000000014
+TRACE|nasm|calculator|2 20 3|rdx=0000000000000003
+TRACE|nasm|calculator|2 20 3|r8=0000000000000000
+TRACE|nasm|calculator|2 20 3|rdi=0000000000000002
+TRACE|nasm|calculator|2 20 3|rsi=0000000000000014
+TRACE|nasm|calculator|2 20 3|eflags         0x293               [ CF AF SF IF ]
+TRACE|nasm|calculator|2 20 3|rip=000055555555525c
+TRACE|nasm|calculator|2 20 3|rax=0000555555558010
+TRACE|nasm|calculator|2 20 3|rcx=0000000000000014
+TRACE|nasm|calculator|2 20 3|rdx=0000000000000003
+TRACE|nasm|calculator|2 20 3|r8=0000000000000000
+TRACE|nasm|calculator|2 20 3|rdi=0000000000000002
+TRACE|nasm|calculator|2 20 3|rsi=0000000000000014
+TRACE|nasm|calculator|2 20 3|eflags         0x293               [ CF AF SF IF ]
+TRACE|nasm|calculator|2 20 3|rip=000055555555525f
+TRACE|nasm|calculator|2 20 3|rax=0000000000000014
+TRACE|nasm|calculator|2 20 3|rcx=0000000000000014
+TRACE|nasm|calculator|2 20 3|rdx=0000000000000003
+TRACE|nasm|calculator|2 20 3|r8=0000000000000000
+TRACE|nasm|calculator|2 20 3|rdi=0000000000000002
+TRACE|nasm|calculator|2 20 3|rsi=0000000000000014
+TRACE|nasm|calculator|2 20 3|eflags         0x293               [ CF AF SF IF ]
+TRACE|nasm|calculator|2 20 3|rip=0000555555555263
+TRACE|nasm|calculator|2 20 3|rax=000000000000003c
+TRACE|nasm|calculator|2 20 3|rcx=0000000000000014
+TRACE|nasm|calculator|2 20 3|rdx=0000000000000003
+TRACE|nasm|calculator|2 20 3|r8=0000000000000000
+TRACE|nasm|calculator|2 20 3|rdi=0000000000000002
+TRACE|nasm|calculator|2 20 3|rsi=0000000000000014
+TRACE|nasm|calculator|2 20 3|eflags         0x292               [ AF SF IF ]
+TRACE|nasm|fill|4 7|rip=0000555555555d00
+TRACE|nasm|fill|4 7|rax=000055555556c2c0
+TRACE|nasm|fill|4 7|rcx=000055555556c2e8
+TRACE|nasm|fill|4 7|rdi=000055555556c2c0
+TRACE|nasm|fill|4 7|eflags         0x202               [ IF ]
+TRACE|nasm|fill|4 7|rip=0000555555555d03
+TRACE|nasm|fill|4 7|rax=0000000000000007
+TRACE|nasm|fill|4 7|rcx=000055555556c2e8
+TRACE|nasm|fill|4 7|rdi=000055555556c2c0
+TRACE|nasm|fill|4 7|eflags         0x202               [ IF ]
+TRACE|nasm|fill|4 7|rip=0000555555555d06
+TRACE|nasm|fill|4 7|rax=0000000000000007
+TRACE|nasm|fill|4 7|rcx=0000000000000004
+TRACE|nasm|fill|4 7|rdi=000055555556c2c0
+TRACE|nasm|fill|4 7|eflags         0x202               [ IF ]
+TRACE|nasm|fill|4 7|rip=0000555555555d07
+TRACE|nasm|fill|4 7|rax=0000000000000007
+TRACE|nasm|fill|4 7|rcx=0000000000000004
+TRACE|nasm|fill|4 7|rdi=000055555556c2c0
+TRACE|nasm|fill|4 7|eflags         0x202               [ IF ]
+TRACE|nasm|fill|4 7|rip=0000555555555d07
+TRACE|nasm|fill|4 7|rax=0000000000000007
+TRACE|nasm|fill|4 7|rcx=0000000000000003
+TRACE|nasm|fill|4 7|rdi=000055555556c2c8
+TRACE|nasm|fill|4 7|eflags         0x202               [ IF ]
+TRACE|nasm|fill|4 7|rip=0000555555555d07
+TRACE|nasm|fill|4 7|rax=0000000000000007
+TRACE|nasm|fill|4 7|rcx=0000000000000002
+TRACE|nasm|fill|4 7|rdi=000055555556c2d0
+TRACE|nasm|fill|4 7|eflags         0x202               [ IF ]
+TRACE|nasm|fill|4 7|rip=0000555555555d07
+TRACE|nasm|fill|4 7|rax=0000000000000007
+TRACE|nasm|fill|4 7|rcx=0000000000000001
+TRACE|nasm|fill|4 7|rdi=000055555556c2d8
+TRACE|nasm|fill|4 7|eflags         0x202               [ IF ]
+TRACE|nasm|fill|4 7|rip=0000555555555d0a
+TRACE|nasm|fill|4 7|rax=0000000000000007
+TRACE|nasm|fill|4 7|rcx=0000000000000000
+TRACE|nasm|fill|4 7|rdi=000055555556c2e0
+TRACE|nasm|fill|4 7|eflags         0x202               [ IF ]
+TRACE|nasm|fill|4 7|rip=00005555555552bb
+TRACE|nasm|fill|4 7|rax=0000000000000007
+TRACE|nasm|fill|4 7|rcx=0000000000000000
+TRACE|nasm|fill|4 7|rdi=000055555556c2e0
+TRACE|nasm|fill|4 7|eflags         0x202               [ IF ]
+TRACE|nasm|fill|4 7|rip=00005555555552bf
+TRACE|nasm|fill|4 7|rax=00007fffffffd570
+TRACE|nasm|fill|4 7|rcx=0000000000000000
+TRACE|nasm|fill|4 7|rdi=000055555556c2e0
+TRACE|nasm|fill|4 7|eflags         0x202               [ IF ]
+TRACE|nasm|fill|4 7|rip=00005555555552c3
+TRACE|nasm|fill|4 7|rax=00007fffffffd570
+TRACE|nasm|fill|4 7|rcx=0000000000000000
+TRACE|nasm|fill|4 7|rdi=000055555556c2e0
+TRACE|nasm|fill|4 7|eflags         0x202               [ IF ]

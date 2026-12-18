@@ -1,0 +1,7322 @@
+{
+ "title": "Перемикання контексту: RSP, RBX і два стеки",
+ "pace": 2200,
+ "scenes": [
+  {
+   "id": "masm",
+   "name": "MASM (Windows)",
+   "code": [
+    "; calc(a, b, c): перемикається на другий стек і назад. Повертає значення RBX,",
+    "; яке перед перемиканням було 0x1111, а на другому стеку змінилося на 0x2222.",
+    "; Для стислості switch_context тут без xmm6-xmm15.",
+    ".data?",
+    "align 16",
+    "stack_b  BYTE 4096 DUP (?)",
+    "stack_b_top LABEL BYTE",
+    "ctx_a    QWORD ?                    ; збережений RSP першого стека",
+    "ctx_b    QWORD ?                    ; збережений RSP другого стека",
+    "",
+    ".code",
+    "",
+    "calc PROC",
+    "    push rbx",
+    "    lea rax, stack_b_top",
+    "    lea rdx, b_entry",
+    "    mov qword ptr [rax - 8], 0      ; «адреса повернення» для b_entry",
+    "    mov [rax - 16], rdx             ; її зніме ret у switch_context",
+    "    sub rax, 80                     ; під нею вісім нульових регістрів",
+    "    mov ctx_b, rax",
+    "    mov rbx, 1111h",
+    "    lea rcx, ctx_a",
+    "    lea rdx, ctx_b",
+    "    call switch_context             ; керування переходить до b_entry",
+    "    mov rax, rbx                    ; повернулися: RBX відновлено зі стека",
+    "    pop rbx",
+    "    ret",
+    "calc ENDP",
+    "",
+    "b_entry PROC",
+    "    mov rbx, 2222h",
+    "    lea rcx, ctx_b",
+    "    lea rdx, ctx_a",
+    "    call switch_context             ; назад до calc",
+    "    ud2                             ; сюди керування не повертається",
+    "b_entry ENDP",
+    "",
+    "switch_context PROC",
+    "    push rbp",
+    "    push rbx",
+    "    push rdi",
+    "    push rsi",
+    "    push r12",
+    "    push r13",
+    "    push r14",
+    "    push r15",
+    "    mov [rcx], rsp",
+    "    mov rsp, [rdx]",
+    "    pop r15",
+    "    pop r14",
+    "    pop r13",
+    "    pop r12",
+    "    pop rsi",
+    "    pop rdi",
+    "    pop rbx",
+    "    pop rbp",
+    "    ret",
+    "switch_context ENDP",
+    "",
+    "END"
+   ],
+   "roles": {
+    "rip": "наступна інструкція",
+    "rsp": "вершина стека",
+    "rbx": "регістр, який треба зберегти",
+    "rbp": "базовий регістр кадру"
+   },
+   "steps": [
+    {
+     "line": 20,
+     "note": "calc працює на стеку A. Стек B вона вже підготувала: на дні лежить адреса входу в b_entry, під нею 8 нульових регістрів, а адресу вершини записано в ctx_b. RBX поки містить значення з main.",
+     "regs": {
+      "rip": "00007ff7f772fec6",
+      "rsp": "0000005aa20ffb90",
+      "rbx": "00000232b1dd1e10",
+      "rbp": "0000000000000000"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff7f77209e5",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f7899048",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000005aa20ffbc8",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f78683a0",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f77bfa3e",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 21,
+     "note": "mov записала в RBX число 0x1111: це значення співпрограми A, яке перемикання не має втратити.",
+     "regs": {
+      "rip": "00007ff7f772fecd",
+      "rsp": "0000005aa20ffb90",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rbx"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff7f77209e5",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f7899048",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000005aa20ffbc8",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f78683a0",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f77bfa3e",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 22,
+     "note": "lea підготувала аргументи: адресу, куди зберегти поточний RSP, і адресу, звідки взяти новий.",
+     "regs": {
+      "rip": "00007ff7f772fed4",
+      "rsp": "0000005aa20ffb90",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff7f77209e5",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f7899048",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000005aa20ffbc8",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f78683a0",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f77bfa3e",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 23,
+     "note": "lea підготувала аргументи: адресу, куди зберегти поточний RSP, і адресу, звідки взяти новий.",
+     "regs": {
+      "rip": "00007ff7f772fedb",
+      "rsp": "0000005aa20ffb90",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff7f77209e5",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f7899048",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000005aa20ffbc8",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f78683a0",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f77bfa3e",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 38,
+     "note": "call поклала на стек A адресу повернення в calc і перейшла до switch_context. Саме цю адресу зніме ret, коли хтось перемкнеться назад на стек A.",
+     "regs": {
+      "rip": "00007ff7f772ff01",
+      "rsp": "0000005aa20ffb88",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff7f772fee0",
+       "label": "адреса повернення в calc",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f77209e5",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff7f7899048",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000005aa20ffbc8",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f78683a0",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 39,
+     "note": "push rbp: RSP зменшився на 8, а RBP записано на вершину стека A.",
+     "regs": {
+      "rip": "00007ff7f772ff02",
+      "rsp": "0000005aa20ffb80",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff7f772fee0",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff7f77209e5",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f7899048",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000005aa20ffbc8",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 40,
+     "note": "push rbx: RSP зменшився на 8, а RBX записано на вершину стека A. У RBX зараз 0x1111: це значення збережеться разом зі стеком A.",
+     "regs": {
+      "rip": "00007ff7f772ff03",
+      "rsp": "0000005aa20ffb78",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f772fee0",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f77209e5",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f7899048",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 41,
+     "note": "push rdi: RSP зменшився на 8, а RDI записано на вершину стека A.",
+     "regs": {
+      "rip": "00007ff7f772ff04",
+      "rsp": "0000005aa20ffb70",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00000232b1de38d0",
+       "label": "збережений rdi",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff7f772fee0",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f77209e5",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 42,
+     "note": "push rsi: RSP зменшився на 8, а RSI записано на вершину стека A.",
+     "regs": {
+      "rip": "00007ff7f772ff05",
+      "rsp": "0000005aa20ffb68",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "00000232b1de38d0",
+       "label": "збережений rdi",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f772fee0",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 43,
+     "note": "push r12: RSP зменшився на 8, а R12 записано на вершину стека A.",
+     "regs": {
+      "rip": "00007ff7f772ff07",
+      "rsp": "0000005aa20ffb60",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00000232b1de38d0",
+       "label": "збережений rdi",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f772fee0",
+       "label": "адреса повернення в calc",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 44,
+     "note": "push r13: RSP зменшився на 8, а R13 записано на вершину стека A.",
+     "regs": {
+      "rip": "00007ff7f772ff09",
+      "rsp": "0000005aa20ffb58",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00000232b1de38d0",
+       "label": "збережений rdi",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 45,
+     "note": "push r14: RSP зменшився на 8, а R14 записано на вершину стека A.",
+     "regs": {
+      "rip": "00007ff7f772ff0b",
+      "rsp": "0000005aa20ffb50",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r14",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00000232b1de38d0",
+       "label": "збережений rdi",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 46,
+     "note": "push r15: RSP зменшився на 8, а R15 записано на вершину стека A.",
+     "regs": {
+      "rip": "00007ff7f772ff0d",
+      "rsp": "0000005aa20ffb48",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r15",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r14",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00000232b1de38d0",
+       "label": "збережений rdi",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 47,
+     "note": "Поточний RSP записано в ctx_a: стек заморожено разом зі збереженими регістрами. RSP ще вказує на нього.",
+     "regs": {
+      "rip": "00007ff7f772ff10",
+      "rsp": "0000005aa20ffb48",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r15",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r14",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00000232b1de38d0",
+       "label": "збережений rdi",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 48,
+     "note": "RSP узято з ctx_b: вершина стека тепер в іншій ділянці пам'яті. Рядки стека справа показують уже стек B, і всі наступні pop та ret працюють із ним.",
+     "regs": {
+      "rip": "00007ff7f772ff13",
+      "rsp": "00007ff7f789ca40",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "r15: початкове значення 0",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "r14: початкове значення 0",
+       "changed": true
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "r13: початкове значення 0",
+       "changed": true
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "r12: початкове значення 0",
+       "changed": true
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "rsi: початкове значення 0",
+       "changed": true
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "rdi: початкове значення 0",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 49,
+     "note": "pop r15: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00007ff7f772ff15",
+      "rsp": "00007ff7f789ca48",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "r14: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "r13: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "r12: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "rsi: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "rdi: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "rbx: початкове значення 0",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 50,
+     "note": "pop r14: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00007ff7f772ff17",
+      "rsp": "00007ff7f789ca50",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "r13: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "r12: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "rsi: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "rdi: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "rbx: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "rbp: початкове значення 0",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 51,
+     "note": "pop r13: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00007ff7f772ff19",
+      "rsp": "00007ff7f789ca58",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "r12: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "rsi: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "rdi: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "rbx: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "rbp: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f7712f45",
+       "label": "адреса входу b_entry",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 52,
+     "note": "pop r12: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00007ff7f772ff1b",
+      "rsp": "00007ff7f789ca60",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "rsi: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "rdi: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "rbx: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "rbp: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f7712f45",
+       "label": "адреса входу b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 53,
+     "note": "pop rsi: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00007ff7f772ff1c",
+      "rsp": "00007ff7f789ca68",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "rdi: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "rbx: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "rbp: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff7f7712f45",
+       "label": "адреса входу b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000005aa20ffb48",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 54,
+     "note": "pop rdi: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00007ff7f772ff1d",
+      "rsp": "00007ff7f789ca70",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "rbx: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "rbp: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f7712f45",
+       "label": "адреса входу b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000005aa20ffb48",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f789ca40",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 55,
+     "note": "pop rbx: зі стека знято 0x0, RSP збільшився на 8. RBX став нулем: це початкове значення з підготовленого кадру стека B.",
+     "regs": {
+      "rip": "00007ff7f772ff1e",
+      "rsp": "00007ff7f789ca78",
+      "rbx": "0000000000000000",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp",
+      "rbx"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "rbp: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff7f7712f45",
+       "label": "адреса входу b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000005aa20ffb48",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f789ca40",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 56,
+     "note": "pop rbp: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00007ff7f772ff1f",
+      "rsp": "00007ff7f789ca80",
+      "rbx": "0000000000000000",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff7f7712f45",
+       "label": "адреса входу b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000005aa20ffb48",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff7f789ca40",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": -1,
+     "note": "ret зняла зі стека B адресу 0x7ff7f7712f45 і перейшла на неї.",
+     "regs": {
+      "rip": "00007ff7f7712f45",
+      "rsp": "00007ff7f789ca88",
+      "rbx": "0000000000000000",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000005aa20ffb48",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f789ca40",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 30,
+     "note": "Перехідник лінкера виконав jmp на b_entry. Він є лише в debug-збірці (інкрементальне зв'язування); у release-збірці ret одразу потрапила б у b_entry.",
+     "regs": {
+      "rip": "00007ff7f772fee5",
+      "rsp": "00007ff7f789ca88",
+      "rbx": "0000000000000000",
+      "rbp": "0000000000000000"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000005aa20ffb48",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f789ca40",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 31,
+     "note": "b_entry записала в RBX число 0x2222. Стека A це не стосується: його RBX лежить у збережених регістрах.",
+     "regs": {
+      "rip": "00007ff7f772feec",
+      "rsp": "00007ff7f789ca88",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rbx"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000005aa20ffb48",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f789ca40",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 32,
+     "note": "lea підготувала аргументи: адресу, куди зберегти поточний RSP, і адресу, звідки взяти новий.",
+     "regs": {
+      "rip": "00007ff7f772fef3",
+      "rsp": "00007ff7f789ca88",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000005aa20ffb48",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f789ca40",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 33,
+     "note": "lea підготувала аргументи: адресу, куди зберегти поточний RSP, і адресу, звідки взяти новий.",
+     "regs": {
+      "rip": "00007ff7f772fefa",
+      "rsp": "00007ff7f789ca88",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000005aa20ffb48",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f789ca40",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 38,
+     "note": "call поклала на стек B адресу повернення в b_entry. switch_context виконається так само, але тепер перемикатиме з B на A.",
+     "regs": {
+      "rip": "00007ff7f772ff01",
+      "rsp": "00007ff7f789ca80",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff7f772feff",
+       "label": "адреса повернення в b_entry",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000005aa20ffb48",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff7f789ca40",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 39,
+     "note": "push rbp: RSP зменшився на 8, а RBP записано на вершину стека B.",
+     "regs": {
+      "rip": "00007ff7f772ff02",
+      "rsp": "00007ff7f789ca78",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff7f772feff",
+       "label": "адреса повернення в b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000005aa20ffb48",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f789ca40",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 40,
+     "note": "push rbx: RSP зменшився на 8, а RBX записано на вершину стека B. У RBX зараз 0x2222: це значення збережеться разом зі стеком B.",
+     "regs": {
+      "rip": "00007ff7f772ff03",
+      "rsp": "00007ff7f789ca70",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000002222",
+       "label": "збережений rbx = 0x2222",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f772feff",
+       "label": "адреса повернення в b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000005aa20ffb48",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f789ca40",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 41,
+     "note": "push rdi: RSP зменшився на 8, а RDI записано на вершину стека B.",
+     "regs": {
+      "rip": "00007ff7f772ff04",
+      "rsp": "00007ff7f789ca68",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений rdi",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000002222",
+       "label": "збережений rbx = 0x2222",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff7f772feff",
+       "label": "адреса повернення в b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000005aa20ffb48",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 42,
+     "note": "push rsi: RSP зменшився на 8, а RSI записано на вершину стека B.",
+     "regs": {
+      "rip": "00007ff7f772ff05",
+      "rsp": "00007ff7f789ca60",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений rdi",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000002222",
+       "label": "збережений rbx = 0x2222",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f772feff",
+       "label": "адреса повернення в b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 43,
+     "note": "push r12: RSP зменшився на 8, а R12 записано на вершину стека B.",
+     "regs": {
+      "rip": "00007ff7f772ff07",
+      "rsp": "00007ff7f789ca58",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений rdi",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000002222",
+       "label": "збережений rbx = 0x2222",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f772feff",
+       "label": "адреса повернення в b_entry",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 44,
+     "note": "push r13: RSP зменшився на 8, а R13 записано на вершину стека B.",
+     "regs": {
+      "rip": "00007ff7f772ff09",
+      "rsp": "00007ff7f789ca50",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "збережений rdi",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000002222",
+       "label": "збережений rbx = 0x2222",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 45,
+     "note": "push r14: RSP зменшився на 8, а R14 записано на вершину стека B.",
+     "regs": {
+      "rip": "00007ff7f772ff0b",
+      "rsp": "00007ff7f789ca48",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r14",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "збережений rdi",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000002222",
+       "label": "збережений rbx = 0x2222",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 46,
+     "note": "push r15: RSP зменшився на 8, а R15 записано на вершину стека B.",
+     "regs": {
+      "rip": "00007ff7f772ff0d",
+      "rsp": "00007ff7f789ca40",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r15",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r14",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "збережений rdi",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 47,
+     "note": "Поточний RSP записано в ctx_b: стек заморожено разом зі збереженими регістрами. RSP ще вказує на нього.",
+     "regs": {
+      "rip": "00007ff7f772ff10",
+      "rsp": "00007ff7f789ca40",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r15",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r14",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "збережений rdi",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 48,
+     "note": "RSP узято з ctx_a: повернулися на стек A. Рядки стека знову показують його: збережені регістри та адресу повернення в calc.",
+     "regs": {
+      "rip": "00007ff7f772ff13",
+      "rsp": "0000005aa20ffb48",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r15",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r14",
+       "changed": true
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": true
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": true
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": true
+      },
+      {
+       "address": "RSP+40",
+       "value": "00000232b1de38d0",
+       "label": "збережений rdi",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 49,
+     "note": "pop r15: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00007ff7f772ff15",
+      "rsp": "0000005aa20ffb50",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r14",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00000232b1de38d0",
+       "label": "збережений rdi",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 50,
+     "note": "pop r14: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00007ff7f772ff17",
+      "rsp": "0000005aa20ffb58",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00000232b1de38d0",
+       "label": "збережений rdi",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 51,
+     "note": "pop r13: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00007ff7f772ff19",
+      "rsp": "0000005aa20ffb60",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00000232b1de38d0",
+       "label": "збережений rdi",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f772fee0",
+       "label": "адреса повернення в calc",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 52,
+     "note": "pop r12: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00007ff7f772ff1b",
+      "rsp": "0000005aa20ffb68",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений rsi",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00000232b1de38d0",
+       "label": "збережений rdi",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f772fee0",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 53,
+     "note": "pop rsi: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00007ff7f772ff1c",
+      "rsp": "0000005aa20ffb70",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00000232b1de38d0",
+       "label": "збережений rdi",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff7f772fee0",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f77209e5",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 54,
+     "note": "pop rdi: зі стека знято 0x232b1de38d0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00007ff7f772ff1d",
+      "rsp": "0000005aa20ffb78",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f772fee0",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f77209e5",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f7899048",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 55,
+     "note": "pop rbx: зі стека знято 0x1111, RSP збільшився на 8. RBX знову 0x1111: значення, яке A зберегла перед перемиканням.",
+     "regs": {
+      "rip": "00007ff7f772ff1e",
+      "rsp": "0000005aa20ffb80",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp",
+      "rbx"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff7f772fee0",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff7f77209e5",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f7899048",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000005aa20ffbc8",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 56,
+     "note": "pop rbp: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00007ff7f772ff1f",
+      "rsp": "0000005aa20ffb88",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff7f772fee0",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f77209e5",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff7f7899048",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000005aa20ffbc8",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f78683a0",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 24,
+     "note": "ret зняла зі стека A адресу повернення: керування знову в calc, одразу після call switch_context.",
+     "regs": {
+      "rip": "00007ff7f772fee0",
+      "rsp": "0000005aa20ffb90",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff7f77209e5",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f7899048",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000005aa20ffbc8",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f78683a0",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f77bfa3e",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 25,
+     "note": "RAX = RBX = 0x1111 (4369): значення, яке calc перед перемиканням поклала в RBX, пережило поїздку на інший стек.",
+     "regs": {
+      "rip": "00007ff7f772fee3",
+      "rsp": "0000005aa20ffb90",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00000232b1dd1e10",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff7f77209e5",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007ff7f7899048",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000005aa20ffbc8",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f78683a0",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f77bfa3e",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 26,
+     "note": "pop rbx: зі стека знято 0x232b1dd1e10, RSP збільшився на 8. RBX повернув значення з main.",
+     "regs": {
+      "rip": "00007ff7f772fee4",
+      "rsp": "0000005aa20ffb98",
+      "rbx": "00000232b1dd1e10",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp",
+      "rbx"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ff7f77209e5",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007ff7f7899048",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000005aa20ffbc8",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007ff7f78683a0",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007ff7f77bfa3e",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007ff7f7899030",
+       "label": "",
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    [
+     {
+      "c": "; calc(a, b, c): перемикається на другий стек і назад. Повертає значення RBX,",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "; яке перед перемиканням було 0x1111, а на другому стеку змінилося на 0x2222.",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "; Для стислості switch_context тут без xmm6-xmm15.",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": ".data?",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ],
+    [
+     {
+      "c": "align",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "16",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "stack_b",
+      "l": "#001080",
+      "d": "#9CDCFE"
+     },
+     {
+      "c": "  ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "BYTE",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "4096",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": " DUP (?)",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "stack_b_top",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " LABEL ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "BYTE",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ],
+    [
+     {
+      "c": "ctx_a",
+      "l": "#001080",
+      "d": "#9CDCFE"
+     },
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "QWORD",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ?                    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; збережений RSP першого стека",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "ctx_b",
+      "l": "#001080",
+      "d": "#9CDCFE"
+     },
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "QWORD",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ?                    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; збережений RSP другого стека",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [],
+    [
+     {
+      "c": ".code",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "calc",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "PROC",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "lea",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", stack_b_top",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "lea",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rdx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", b_entry",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#001080",
+      "d": "#9CDCFE"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "qword",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "ptr",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": " - ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "8",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "], ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "0",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "      ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; «адреса повернення» для b_entry",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": " - ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "16",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "], ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rdx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "             ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; її зніме ret у switch_context",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "sub",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "80",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "                     ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; під нею вісім нульових регістрів",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ctx_b, ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "1111h",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "lea",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rcx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ctx_a",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "lea",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rdx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ctx_b",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "call",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " switch_context             ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; керування переходить до b_entry",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "                    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; повернулися: RBX відновлено зі стека",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "ret",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     }
+    ],
+    [
+     {
+      "c": "calc",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "ENDP",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "b_entry",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "PROC",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "2222h",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "lea",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rcx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ctx_b",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "lea",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rdx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ctx_a",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "call",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " switch_context             ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; назад до calc",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "ud2",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": "                             ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; сюди керування не повертається",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "b_entry",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "ENDP",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "switch_context",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "PROC",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbp",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rdi",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsi",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r12",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r13",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r14",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r15",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rcx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "], ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsp",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsp",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rdx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "]",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r15",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r14",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r13",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r12",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsi",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rdi",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbp",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "ret",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     }
+    ],
+    [
+     {
+      "c": "switch_context",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "ENDP",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "END",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "nasm",
+   "name": "NASM (Linux)",
+   "code": [
+    "; calc(a, b, c): перемикається на другий стек і назад. Повертає значення RBX,",
+    "; яке перед перемиканням було 0x1111, а на другому стеку змінилося на 0x2222.",
+    "section .bss",
+    "align 16",
+    "stack_b: resb 4096",
+    "stack_b_top:",
+    "ctx_a:   resq 1                     ; збережений RSP першого стека",
+    "ctx_b:   resq 1                     ; збережений RSP другого стека",
+    "",
+    "section .text",
+    "global calc",
+    "",
+    "calc:",
+    "    push rbx",
+    "    lea rax, [rel stack_b_top]",
+    "    lea rdx, [rel b_entry]",
+    "    mov qword [rax - 8], 0          ; «адреса повернення» для b_entry",
+    "    mov [rax - 16], rdx             ; її зніме ret у switch_context",
+    "    sub rax, 64                     ; під нею шість нульових регістрів",
+    "    mov [rel ctx_b], rax",
+    "    mov rbx, 0x1111",
+    "    lea rdi, [rel ctx_a]",
+    "    lea rsi, [rel ctx_b]",
+    "    call switch_context             ; керування переходить до b_entry",
+    "    mov rax, rbx                    ; повернулися: RBX відновлено зі стека",
+    "    pop rbx",
+    "    ret",
+    "",
+    "b_entry:",
+    "    mov rbx, 0x2222",
+    "    lea rdi, [rel ctx_b]",
+    "    lea rsi, [rel ctx_a]",
+    "    call switch_context             ; назад до calc",
+    "    ud2                             ; сюди керування не повертається",
+    "",
+    "switch_context:",
+    "    push rbp",
+    "    push rbx",
+    "    push r12",
+    "    push r13",
+    "    push r14",
+    "    push r15",
+    "    mov [rdi], rsp",
+    "    mov rsp, [rsi]",
+    "    pop r15",
+    "    pop r14",
+    "    pop r13",
+    "    pop r12",
+    "    pop rbx",
+    "    pop rbp",
+    "    ret",
+    "",
+    "section .note.GNU-stack noalloc noexec nowrite progbits"
+   ],
+   "roles": {
+    "rip": "наступна інструкція",
+    "rsp": "вершина стека",
+    "rbx": "регістр, який треба зберегти",
+    "rbp": "базовий регістр кадру"
+   },
+   "steps": [
+    {
+     "line": 20,
+     "note": "calc працює на стеку A. Стек B вона вже підготувала: на дні лежить адреса входу в b_entry, під нею 6 нульових регістрів, а адресу вершини записано в ctx_b. RBX поки містить значення з main.",
+     "regs": {
+      "rip": "0000555555555266",
+      "rsp": "00007fffffffd560",
+      "rbx": "00007fffffffd6b8",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000555555555205",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000005",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000007",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000002",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "207f6ce1ca94a300",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 21,
+     "note": "mov записала в RBX число 0x1111: це значення співпрограми A, яке перемикання не має втратити.",
+     "regs": {
+      "rip": "000055555555526b",
+      "rsp": "00007fffffffd560",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rbx"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000555555555205",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000005",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000007",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000002",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "207f6ce1ca94a300",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 22,
+     "note": "lea підготувала аргументи: адресу, куди зберегти поточний RSP, і адресу, звідки взяти новий.",
+     "regs": {
+      "rip": "0000555555555272",
+      "rsp": "00007fffffffd560",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000555555555205",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000005",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000007",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000002",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "207f6ce1ca94a300",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 23,
+     "note": "lea підготувала аргументи: адресу, куди зберегти поточний RSP, і адресу, звідки взяти новий.",
+     "regs": {
+      "rip": "0000555555555279",
+      "rsp": "00007fffffffd560",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000555555555205",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000005",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000007",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000002",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "207f6ce1ca94a300",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 36,
+     "note": "call поклала на стек A адресу повернення в calc і перейшла до switch_context. Саме цю адресу зніме ret, коли хтось перемкнеться назад на стек A.",
+     "regs": {
+      "rip": "000055555555529d",
+      "rsp": "00007fffffffd558",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555527e",
+       "label": "адреса повернення в calc",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000555555555205",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000005",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000007",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000002",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 37,
+     "note": "push rbp: RSP зменшився на 8, а RBP записано на вершину стека A.",
+     "regs": {
+      "rip": "000055555555529e",
+      "rsp": "00007fffffffd550",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007fffffffd590",
+       "label": "збережений rbp",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "000055555555527e",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000555555555205",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000005",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000007",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 38,
+     "note": "push rbx: RSP зменшився на 8, а RBX записано на вершину стека A. У RBX зараз 0x1111: це значення збережеться разом зі стеком A.",
+     "regs": {
+      "rip": "000055555555529f",
+      "rsp": "00007fffffffd548",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007fffffffd590",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000055555555527e",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000555555555205",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 39,
+     "note": "push r12: RSP зменшився на 8, а R12 записано на вершину стека A.",
+     "regs": {
+      "rip": "00005555555552a1",
+      "rsp": "00007fffffffd540",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000001",
+       "label": "збережений r12",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007fffffffd590",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "000055555555527e",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000555555555205",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 40,
+     "note": "push r13: RSP зменшився на 8, а R13 записано на вершину стека A.",
+     "regs": {
+      "rip": "00005555555552a3",
+      "rsp": "00007fffffffd538",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000001",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007fffffffd590",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "000055555555527e",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 41,
+     "note": "push r14: RSP зменшився на 8, а R14 записано на вершину стека A.",
+     "regs": {
+      "rip": "00005555555552a5",
+      "rsp": "00007fffffffd530",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000555555557d90",
+       "label": "збережений r14",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000001",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007fffffffd590",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "000055555555527e",
+       "label": "адреса повернення в calc",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 42,
+     "note": "push r15: RSP зменшився на 8, а R15 записано на вершину стека A.",
+     "regs": {
+      "rip": "00005555555552a7",
+      "rsp": "00007fffffffd528",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ffff7ffd000",
+       "label": "збережений r15",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000555555557d90",
+       "label": "збережений r14",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000001",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007fffffffd590",
+       "label": "збережений rbp",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 43,
+     "note": "Поточний RSP записано в ctx_a: стек заморожено разом зі збереженими регістрами. RSP ще вказує на нього.",
+     "regs": {
+      "rip": "00005555555552aa",
+      "rsp": "00007fffffffd528",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ffff7ffd000",
+       "label": "збережений r15",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000555555557d90",
+       "label": "збережений r14",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000001",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007fffffffd590",
+       "label": "збережений rbp",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 44,
+     "note": "RSP узято з ctx_b: вершина стека тепер в іншій ділянці пам'яті. Рядки стека справа показують уже стек B, і всі наступні pop та ret працюють із ним.",
+     "regs": {
+      "rip": "00005555555552ad",
+      "rsp": "0000555555559240",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "r15: початкове значення 0",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "r14: початкове значення 0",
+       "changed": true
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "r13: початкове значення 0",
+       "changed": true
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "r12: початкове значення 0",
+       "changed": true
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "rbx: початкове значення 0",
+       "changed": true
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "rbp: початкове значення 0",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 45,
+     "note": "pop r15: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00005555555552af",
+      "rsp": "0000555555559248",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "r14: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "r13: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "r12: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "rbx: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "rbp: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000555555555283",
+       "label": "адреса входу b_entry",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 46,
+     "note": "pop r14: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00005555555552b1",
+      "rsp": "0000555555559250",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "r13: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "r12: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "rbx: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "rbp: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000555555555283",
+       "label": "адреса входу b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 47,
+     "note": "pop r13: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00005555555552b3",
+      "rsp": "0000555555559258",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "r12: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "rbx: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "rbp: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000555555555283",
+       "label": "адреса входу b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007fffffffd528",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 48,
+     "note": "pop r12: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00005555555552b5",
+      "rsp": "0000555555559260",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "rbx: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "rbp: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000555555555283",
+       "label": "адреса входу b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007fffffffd528",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000555555559240",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 49,
+     "note": "pop rbx: зі стека знято 0x0, RSP збільшився на 8. RBX став нулем: це початкове значення з підготовленого кадру стека B.",
+     "regs": {
+      "rip": "00005555555552b6",
+      "rsp": "0000555555559268",
+      "rbx": "0000000000000000",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp",
+      "rbx"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "rbp: початкове значення 0",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000555555555283",
+       "label": "адреса входу b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007fffffffd528",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000555555559240",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 50,
+     "note": "pop rbp: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00005555555552b7",
+      "rsp": "0000555555559270",
+      "rbx": "0000000000000000",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp",
+      "rbp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000555555555283",
+       "label": "адреса входу b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007fffffffd528",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000555555559240",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 29,
+     "note": "ret зняла зі стека B адресу 0x555555555283 і перейшла на неї. Виконується b_entry, яку ніхто не викликав: керування отримано «поверненням» у підготовлений кадр.",
+     "regs": {
+      "rip": "0000555555555283",
+      "rsp": "0000555555559278",
+      "rbx": "0000000000000000",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007fffffffd528",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000555555559240",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 30,
+     "note": "b_entry записала в RBX число 0x2222. Стека A це не стосується: його RBX лежить у збережених регістрах.",
+     "regs": {
+      "rip": "0000555555555288",
+      "rsp": "0000555555559278",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rbx"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007fffffffd528",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000555555559240",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 31,
+     "note": "lea підготувала аргументи: адресу, куди зберегти поточний RSP, і адресу, звідки взяти новий.",
+     "regs": {
+      "rip": "000055555555528f",
+      "rsp": "0000555555559278",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007fffffffd528",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000555555559240",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 32,
+     "note": "lea підготувала аргументи: адресу, куди зберегти поточний RSP, і адресу, звідки взяти новий.",
+     "regs": {
+      "rip": "0000555555555296",
+      "rsp": "0000555555559278",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007fffffffd528",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000555555559240",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 36,
+     "note": "call поклала на стек B адресу повернення в b_entry. switch_context виконається так само, але тепер перемикатиме з B на A.",
+     "regs": {
+      "rip": "000055555555529d",
+      "rsp": "0000555555559270",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555529b",
+       "label": "адреса повернення в b_entry",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007fffffffd528",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000555555559240",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 37,
+     "note": "push rbp: RSP зменшився на 8, а RBP записано на вершину стека B.",
+     "regs": {
+      "rip": "000055555555529e",
+      "rsp": "0000555555559268",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "000055555555529b",
+       "label": "адреса повернення в b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007fffffffd528",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000555555559240",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 38,
+     "note": "push rbx: RSP зменшився на 8, а RBX записано на вершину стека B. У RBX зараз 0x2222: це значення збережеться разом зі стеком B.",
+     "regs": {
+      "rip": "000055555555529f",
+      "rsp": "0000555555559260",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000002222",
+       "label": "збережений rbx = 0x2222",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000055555555529b",
+       "label": "адреса повернення в b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007fffffffd528",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000555555559240",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 39,
+     "note": "push r12: RSP зменшився на 8, а R12 записано на вершину стека B.",
+     "regs": {
+      "rip": "00005555555552a1",
+      "rsp": "0000555555559258",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000002222",
+       "label": "збережений rbx = 0x2222",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "000055555555529b",
+       "label": "адреса повернення в b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007fffffffd528",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 40,
+     "note": "push r13: RSP зменшився на 8, а R13 записано на вершину стека B.",
+     "regs": {
+      "rip": "00005555555552a3",
+      "rsp": "0000555555559250",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000002222",
+       "label": "збережений rbx = 0x2222",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "000055555555529b",
+       "label": "адреса повернення в b_entry",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "фальшива адреса повернення",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 41,
+     "note": "push r14: RSP зменшився на 8, а R14 записано на вершину стека B.",
+     "regs": {
+      "rip": "00005555555552a5",
+      "rsp": "0000555555559248",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r14",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000002222",
+       "label": "збережений rbx = 0x2222",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "000055555555529b",
+       "label": "адреса повернення в b_entry",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 42,
+     "note": "push r15: RSP зменшився на 8, а R15 записано на вершину стека B.",
+     "regs": {
+      "rip": "00005555555552a7",
+      "rsp": "0000555555559240",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r15",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r14",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000002222",
+       "label": "збережений rbx = 0x2222",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 43,
+     "note": "Поточний RSP записано в ctx_b: стек заморожено разом зі збереженими регістрами. RSP ще вказує на нього.",
+     "regs": {
+      "rip": "00005555555552aa",
+      "rsp": "0000555555559240",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r15",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r14",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000000",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000002222",
+       "label": "збережений rbx = 0x2222",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000000",
+       "label": "збережений rbp",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 44,
+     "note": "RSP узято з ctx_a: повернулися на стек A. Рядки стека знову показують його: збережені регістри та адресу повернення в calc.",
+     "regs": {
+      "rip": "00005555555552ad",
+      "rsp": "00007fffffffd528",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007ffff7ffd000",
+       "label": "збережений r15",
+       "changed": true
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000555555557d90",
+       "label": "збережений r14",
+       "changed": true
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": true
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000001",
+       "label": "збережений r12",
+       "changed": true
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": true
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007fffffffd590",
+       "label": "збережений rbp",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 45,
+     "note": "pop r15: зі стека знято 0x7ffff7ffd000, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00005555555552af",
+      "rsp": "00007fffffffd530",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000555555557d90",
+       "label": "збережений r14",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000001",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007fffffffd590",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "000055555555527e",
+       "label": "адреса повернення в calc",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 46,
+     "note": "pop r14: зі стека знято 0x555555557d90, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00005555555552b1",
+      "rsp": "00007fffffffd538",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000000",
+       "label": "збережений r13",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000001",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007fffffffd590",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "000055555555527e",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 47,
+     "note": "pop r13: зі стека знято 0x0, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00005555555552b3",
+      "rsp": "00007fffffffd540",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000000001",
+       "label": "збережений r12",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007fffffffd590",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "000055555555527e",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000555555555205",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 48,
+     "note": "pop r12: зі стека знято 0x1, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00005555555552b5",
+      "rsp": "00007fffffffd548",
+      "rbx": "0000000000002222",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000000000001111",
+       "label": "збережений rbx = 0x1111",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007fffffffd590",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "000055555555527e",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000555555555205",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000005",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 49,
+     "note": "pop rbx: зі стека знято 0x1111, RSP збільшився на 8. RBX знову 0x1111: значення, яке A зберегла перед перемиканням.",
+     "regs": {
+      "rip": "00005555555552b6",
+      "rsp": "00007fffffffd550",
+      "rbx": "0000000000001111",
+      "rbp": "0000000000000000"
+     },
+     "changed": [
+      "rsp",
+      "rbx"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007fffffffd590",
+       "label": "збережений rbp",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "000055555555527e",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000555555555205",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000005",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000007",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 50,
+     "note": "pop rbp: зі стека знято 0x7fffffffd590, RSP збільшився на 8.",
+     "regs": {
+      "rip": "00005555555552b7",
+      "rsp": "00007fffffffd558",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp",
+      "rbp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "000055555555527e",
+       "label": "адреса повернення в calc",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000555555555205",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000005",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000007",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "0000000000000002",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 24,
+     "note": "ret зняла зі стека A адресу повернення: керування знову в calc, одразу після call switch_context.",
+     "regs": {
+      "rip": "000055555555527e",
+      "rsp": "00007fffffffd560",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000555555555205",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000005",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000007",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000002",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "207f6ce1ca94a300",
+       "label": "",
+       "changed": true
+      }
+     ]
+    },
+    {
+     "line": 25,
+     "note": "RAX = RBX = 0x1111 (4369): значення, яке calc перед перемиканням поклала в RBX, пережило поїздку на інший стек.",
+     "regs": {
+      "rip": "0000555555555281",
+      "rsp": "00007fffffffd560",
+      "rbx": "0000000000001111",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "00007fffffffd6b8",
+       "label": "RBX із main (push у calc)",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000555555555205",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000005",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000007",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "0000000000000002",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "207f6ce1ca94a300",
+       "label": "",
+       "changed": false
+      }
+     ]
+    },
+    {
+     "line": 26,
+     "note": "pop rbx: зі стека знято 0x7fffffffd6b8, RSP збільшився на 8. RBX повернув значення з main.",
+     "regs": {
+      "rip": "0000555555555282",
+      "rsp": "00007fffffffd568",
+      "rbx": "00007fffffffd6b8",
+      "rbp": "00007fffffffd590"
+     },
+     "changed": [
+      "rsp",
+      "rbx"
+     ],
+     "stack": [
+      {
+       "address": "RSP+0",
+       "value": "0000555555555205",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+8",
+       "value": "0000000000000005",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+16",
+       "value": "0000000000000007",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+24",
+       "value": "0000000000000002",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+32",
+       "value": "207f6ce1ca94a300",
+       "label": "",
+       "changed": false
+      },
+      {
+       "address": "RSP+40",
+       "value": "00007fffffffd630",
+       "label": "",
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    [
+     {
+      "c": "; calc(a, b, c): перемикається на другий стек і назад. Повертає значення RBX,",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "; яке перед перемиканням було 0x1111, а на другому стеку змінилося на 0x2222.",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "section",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": ".bss",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ],
+    [
+     {
+      "c": "align",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "16",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "stack_b",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": ": ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "resb",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "4096",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "stack_b_top",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": ":",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "ctx_a",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": ":   ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "resq",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "1",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "                     ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; збережений RSP першого стека",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "ctx_b",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": ":   ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "resq",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "1",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "                     ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; збережений RSP другого стека",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "section",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": ".text",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ],
+    [
+     {
+      "c": "global",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "calc",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "calc",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": ":",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "lea",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rel",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " stack_b_top]",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "lea",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rdx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rel",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " b_entry]",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#001080",
+      "d": "#9CDCFE"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "qword",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": " - ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "8",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "], ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "0",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "          ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; «адреса повернення» для b_entry",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": " - ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "16",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "], ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rdx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "             ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; її зніме ret у switch_context",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "sub",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "64",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     },
+     {
+      "c": "                     ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; під нею шість нульових регістрів",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rel",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ctx_b], ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "0x1111",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "lea",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rdi",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rel",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ctx_a]",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "lea",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsi",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rel",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ctx_b]",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "call",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " switch_context             ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; керування переходить до b_entry",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rax",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "                    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; повернулися: RBX відновлено зі стека",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "ret",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "b_entry",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": ":",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "0x2222",
+      "l": "#098658",
+      "d": "#B5CEA8"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "lea",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rdi",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rel",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ctx_b]",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "lea",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsi",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rel",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ctx_a]",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "call",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " switch_context             ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; назад до calc",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "ud2",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": "                             ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "; сюди керування не повертається",
+      "l": "#008000",
+      "d": "#6A9955"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "switch_context",
+      "l": "#795E26",
+      "d": "#DCDCAA"
+     },
+     {
+      "c": ":",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbp",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r12",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r13",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r14",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "push",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r15",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rdi",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "], ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsp",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "mov",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsp",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": ", [",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rsi",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     },
+     {
+      "c": "]",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r15",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r14",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r13",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "r12",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbx",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "pop",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "rbp",
+      "l": "#0000FF",
+      "d": "#569CD6"
+     }
+    ],
+    [
+     {
+      "c": "    ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "ret",
+      "l": "#AF00DB",
+      "d": "#C586C0"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "section",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": ".note.GNU-stack",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "noalloc",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "noexec",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "nowrite",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     },
+     {
+      "c": " ",
+      "l": "#000000",
+      "d": "#D4D4D4"
+     },
+     {
+      "c": "progbits",
+      "l": "#267F99",
+      "d": "#4EC9B0"
+     }
+    ]
+   ]
+  }
+ ]
+}
