@@ -66,7 +66,7 @@ export interface QuestLevel {
 
 export interface QuestGameMeta {
   id: string
-  mark: string
+  icon: string
   name: string
   subtitle: string
   route: string
@@ -79,7 +79,7 @@ export interface QuestGameMeta {
 export const CSS_QUEST_GAMES: QuestGameMeta[] = [
   {
     id: 'selectors',
-    mark: 'S#',
+    icon: 'i-lucide-crosshair',
     name: 'SelectorQuest',
     subtitle: 'Селектори та специфічність',
     route: '/games/css-selectors',
@@ -90,7 +90,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'box-model',
-    mark: '[]',
+    icon: 'i-lucide-box',
     name: 'BoxQuest',
     subtitle: 'Блокова модель та Box Sizing',
     route: '/games/css-box-model',
@@ -101,7 +101,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'sizing',
-    mark: '↔',
+    icon: 'i-lucide-ruler',
     name: 'SizeQuest',
     subtitle: 'Одиниці та функції розмірів',
     route: '/games/css-sizing',
@@ -112,7 +112,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'typography',
-    mark: 'Aa',
+    icon: 'i-lucide-type',
     name: 'TypoQuest',
     subtitle: 'CSS Типографіка',
     route: '/games/css-typography',
@@ -123,7 +123,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'colors',
-    mark: '◐',
+    icon: 'i-lucide-palette',
     name: 'ColorQuest',
     subtitle: 'Кольори, градієнти та фони',
     route: '/games/css-colors',
@@ -134,7 +134,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'shadows',
-    mark: '◩',
+    icon: 'i-lucide-layers-2',
     name: 'ShadowLab',
     subtitle: 'Тіні, фільтри та Glassmorphism',
     route: '/games/css-shadows',
@@ -145,7 +145,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'flexbox',
-    mark: '🤖',
+    icon: 'i-lucide-bot',
     name: 'FlexBots',
     subtitle: 'Flexbox — роботи на платформах',
     route: '/games/css-flexbox',
@@ -156,7 +156,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'grid',
-    mark: '⊞',
+    icon: 'i-lucide-grid-3x3',
     name: 'GridCity',
     subtitle: 'CSS Grid — 2D-будівництво',
     route: '/games/css-grid',
@@ -167,7 +167,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'positioning',
-    mark: '🕵',
+    icon: 'i-lucide-search',
     name: 'PosDetective',
     subtitle: 'Позиціонування та z-index',
     route: '/games/css-positioning',
@@ -178,7 +178,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'motion',
-    mark: '▶',
+    icon: 'i-lucide-play',
     name: 'MotionStudio',
     subtitle: 'Анімації, transform та transition',
     route: '/games/css-motion',
@@ -189,7 +189,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'responsive',
-    mark: '📱',
+    icon: 'i-lucide-smartphone',
     name: 'ResponsiveLab',
     subtitle: 'Media & Container Queries',
     route: '/games/css-responsive',
@@ -200,7 +200,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'modern',
-    mark: '⚡',
+    icon: 'i-lucide-zap',
     name: 'ModernCSS',
     subtitle: 'Nesting, :has(), @layer, @scope',
     route: '/games/css-modern',
@@ -211,7 +211,7 @@ export const CSS_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'forms',
-    mark: '♿',
+    icon: 'i-lucide-accessibility',
     name: 'FormClinic',
     subtitle: 'Форми, стани та A11y',
     route: '/games/css-forms',

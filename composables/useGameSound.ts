@@ -1,4 +1,4 @@
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 
 const STORAGE_KEY = 'kostyl-games-sound-muted'
 
@@ -89,7 +89,7 @@ export function playLevelComplete() {
 }
 
 export function useGameSound() {
-  ensureInit()
+  onMounted(ensureInit)
 
   function toggleMute() {
     isMuted.value = !isMuted.value

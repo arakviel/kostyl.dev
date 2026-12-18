@@ -27,7 +27,7 @@ export interface HtmlQuestLevel {
 export const HTML_QUEST_GAMES: QuestGameMeta[] = [
   {
     id: 'markup',
-    mark: '<>',
+    icon: 'i-lucide-code-xml',
     name: 'MarkupForge',
     subtitle: 'Структура та форматування HTML',
     route: '/games/html-markup',
@@ -38,7 +38,7 @@ export const HTML_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'tables',
-    mark: '⊞',
+    icon: 'i-lucide-table',
     name: 'TableLink Lab',
     subtitle: 'Посилання, медіа, списки й таблиці',
     route: '/games/html-tables',
@@ -49,7 +49,7 @@ export const HTML_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'html-forms',
-    mark: '☑',
+    icon: 'i-lucide-square-check',
     name: 'FormBuilder',
     subtitle: 'HTML-форми та нативна валідація',
     route: '/games/html-forms',
@@ -60,7 +60,7 @@ export const HTML_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'semantic',
-    mark: '§',
+    icon: 'i-lucide-section',
     name: 'SemanticRescue',
     subtitle: 'Семантика HTML5 та мультимедіа',
     route: '/games/html-semantic',
@@ -71,7 +71,7 @@ export const HTML_QUEST_GAMES: QuestGameMeta[] = [
   },
   {
     id: 'seo',
-    mark: '🔎',
+    icon: 'i-lucide-file-search',
     name: 'SeoBot Lab',
     subtitle: 'Meta, Open Graph, Microdata, JSON-LD',
     route: '/games/html-seo',
@@ -273,7 +273,7 @@ export function buildSeoPreviewHtml(rawHtml: string): string {
           <div class="tg-site">kostyl.dev ${ogType ? `· ${escapeHtml(ogType)}` : ''}</div>
           <div class="tg-title">${escapeHtml(ogTitle)}</div>
           <div class="tg-desc">${escapeHtml(ogDesc)}</div>
-          ${ogImage ? `<div class="tg-img">🖼 og:image → ${escapeHtml(ogImage)}</div>` : ''}
+          ${ogImage ? `<div class="tg-img">og:image → ${escapeHtml(ogImage)}</div>` : ''}
         </div>
       </div>
 

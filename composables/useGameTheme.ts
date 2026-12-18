@@ -1,4 +1,4 @@
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 
 const STORAGE_KEY = 'kostyl-games-color-theme'
 
@@ -24,7 +24,7 @@ function initTheme() {
 }
 
 export function useGameTheme() {
-  initTheme()
+  onMounted(initTheme)
 
   function toggleGameTheme() {
     gameTheme.value = gameTheme.value === 'dark' ? 'light' : 'dark'

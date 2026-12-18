@@ -68,18 +68,17 @@ onMounted(() => {
     <div class="hub-wrap">
       <div class="hub-top-actions">
         <NuxtLink to="/html-css/intro-html-structure" class="hub-back ag-pressable">
-          ← До курсу HTML &amp; CSS
+          <UIcon name="i-lucide-arrow-left" /> До курсу HTML &amp; CSS
         </NuxtLink>
         <div class="hub-controls">
           <button
             type="button"
             class="ag-icon-btn ag-pressable"
-            :class="{ 'is-active': !isMuted }"
             :title="isMuted ? 'Увімкнути звук в іграх' : 'Вимкнути звук в іграх'"
             :aria-label="isMuted ? 'Увімкнути звук в іграх' : 'Вимкнути звук в іграх'"
             @click="toggleMute"
           >
-            {{ isMuted ? '🔇' : '🔊' }}
+            <UIcon :name="isMuted ? 'i-lucide-volume-x' : 'i-lucide-volume-2'" />
           </button>
           <button
             type="button"
@@ -88,7 +87,7 @@ onMounted(() => {
             :aria-label="gameTheme === 'dark' ? 'Світла тема' : 'Темна тема'"
             @click="toggleGameTheme"
           >
-            {{ gameTheme === 'dark' ? '☀️' : '🌙' }}
+            <UIcon :name="gameTheme === 'dark' ? 'i-lucide-sun' : 'i-lucide-moon'" />
           </button>
         </div>
       </div>
@@ -154,7 +153,7 @@ onMounted(() => {
           :style="{ '--card-accent': g.accent }"
         >
           <div class="hub-card-top">
-            <span class="hub-mark" :style="{ background: g.accent }">{{ g.mark }}</span>
+            <span class="hub-mark" :style="{ background: g.accent }"><UIcon :name="g.icon" /></span>
             <span class="hub-track" :data-track="g.track">{{ g.track }}</span>
           </div>
           <h2>{{ g.name }}</h2>
@@ -203,6 +202,7 @@ onMounted(() => {
 .hub-back {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   padding: 7px 12px;
   border-radius: 10px;
   font-size: 0.86rem;
@@ -241,6 +241,8 @@ onMounted(() => {
 
 .hub-hero h1 {
   margin: 0 0 12px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   font-size: clamp(2rem, 4.2vw, 2.85rem);
   color: var(--ag-text);
 }
@@ -286,7 +288,7 @@ onMounted(() => {
 .hub-bar-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #ff9f0a, #007aff, #30d158);
+  background: var(--ag-tint);
   transition: width 360ms var(--ag-spring);
 }
 
@@ -336,8 +338,17 @@ onMounted(() => {
   box-shadow: var(--ag-shadow-sm);
 }
 
+.hub-card:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  .hub-card:hover:not(:active) {
+    transform: translateY(-2px);
+  }
+}
+
 .hub-card:hover {
-  transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--card-accent, #007aff) 42%, var(--ag-border));
   box-shadow: var(--ag-shadow-md);
 }
@@ -357,8 +368,7 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  font-weight: 800;
-  font-size: 0.96rem;
+  font-size: 20px;
   box-shadow: 0 4px 12px color-mix(in srgb, var(--card-accent, #007aff) 35%, transparent);
 }
 
@@ -370,7 +380,7 @@ onMounted(() => {
   padding: 3px 9px;
   border-radius: 999px;
   background: color-mix(in srgb, #007aff 12%, transparent);
-  color: #007aff;
+  color: color-mix(in oklab, #007aff 75%, var(--ag-text));
 }
 
 .hub-track[data-track='HTML'] {

@@ -266,8 +266,8 @@ export const FORMS_A11Y_LEVELS: QuestLevel[] = [
     initialCode: ``,
     solution: `form:has(:invalid) {\n  border-color: #ef4444;\n}`,
     hints: ['form:has(:invalid) { border-color: #ef4444; }'],
-    html: `<form class="sheet" onsubmit="return false;" style="border:2px solid #cbd5e1;"><input class="field" type="email" value="bad-email" required /></form>`,
-    baseCss: CLINIC_BASE,
+    html: `<form class="sheet" onsubmit="return false;"><input class="field" type="email" value="bad-email" required /></form>`,
+    baseCss: `${CLINIC_BASE}\n.sheet { border: 2px solid #cbd5e1; }`,
     check: ({ rawCss, doc, win }) => {
       const f = doc?.querySelector('form')
       const bc = f && win ? win.getComputedStyle(f).borderColor : ''
