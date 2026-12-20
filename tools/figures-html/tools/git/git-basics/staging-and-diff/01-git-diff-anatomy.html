@@ -1,0 +1,36 @@
+<!-- size: 1220x420 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .diff-line { font-family: var(--mono); font-size: 17px; padding: 2px 10px; border-radius: 4px; white-space: pre; }
+    .d-meta { background: #e2e8f0; color: #334155; font-weight: 700; }
+    .d-hunk { background: #dbeafe; color: #1d4ed8; font-weight: 700; }
+    .d-del { background: #fee2e2; color: #b91c1c; }
+    .d-add { background: #dcfce7; color: #15803d; }
+    .d-ctx { color: #475569; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Читання реального виводу git diff index.html</p>
+    <div class="diff-line d-meta"><span class="badge-num b-blue">1</span>diff --git a/index.html b/index.html</div>
+    <div class="diff-line d-hunk"><span class="badge-num b-amber">2</span>@@ -16,7 +16,7 @@</div>
+    <div class="diff-line d-ctx">       &lt;button class="nav-toggle" type="button" ...&gt;Меню&lt;/button&gt;</div>
+    <div class="diff-line d-ctx">       &lt;nav class="site-nav" aria-label="Основна навігація"&gt;</div>
+    <div class="diff-line d-ctx">         &lt;a href="index.html" aria-current="page"&gt;Головна&lt;/a&gt;</div>
+    <div class="diff-line d-del"><span class="badge-num b-red">3</span>-        &lt;a href="articles.html"&gt;Нотатки&lt;/a&gt;</div>
+    <div class="diff-line d-add"><span class="badge-num b-green">4</span>+        &lt;a href="articles.html"&gt;Статті&lt;/a&gt;</div>
+    <div class="diff-line d-ctx">         &lt;a href="about.html"&gt;Про журнал&lt;/a&gt;</div>
+    <div class="diff-line d-ctx">         &lt;a href="contacts.html"&gt;Контакти&lt;/a&gt;</div>
+    <ul class="legend" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px;">
+      <li style="margin: 0; font-size: 14px;"><i class="blue"></i><span><strong>1.</strong> Порівнюваний файл</span></li>
+      <li style="margin: 0; font-size: 14px;"><i class="amber"></i><span><strong>2.</strong> Рядки старої (-) і нової (+) версій</span></li>
+      <li style="margin: 0; font-size: 14px;"><i class="red"></i><span><strong>3.</strong> Видалений рядок</span></li>
+      <li style="margin: 0; font-size: 14px;"><i class="green"></i><span><strong>4.</strong> Доданий рядок</span></li>
+    </ul>
+  </div>
+</body>
+</html>

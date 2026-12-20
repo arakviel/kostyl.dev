@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нотатки — dev-notes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="Логотип Нотатки розробника" width="28" height="28">
+        <span>dev-notes</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false">Меню</button>
+      <nav class="site-nav" aria-label="Основна навігація">
+        <a href="index.html">Головна</a>
+        <a href="articles.html" aria-current="page">Нотатки</a>
+        <a href="about.html">Про журнал</a>
+        <a href="contacts.html">Контакти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Усі нотатки</h1>
+    <div class="filters" role="group" aria-label="Фільтр за темою">
+      <button class="filter-btn active" type="button" data-topic="all">Усі</button>
+      <button class="filter-btn" type="button" data-topic="cli">CLI</button>
+      <button class="filter-btn" type="button" data-topic="git">Git</button>
+      <button class="filter-btn" type="button" data-topic="web">Web</button>
+    </div>
+
+    <section class="cards" id="articles-list">
+      <article class="card" data-topic="cli">
+        <span class="tag">CLI</span>
+        <h2>Навігація файловим деревом без миші</h2>
+        <p>Команди pwd, ls, cd та перевірка поточної папки перед зміною файлів.</p>
+      </article>
+      <article class="card" data-topic="cli">
+        <span class="tag">CLI</span>
+        <h2>Пошук рядків і пайпи</h2>
+        <p>Поєднання grep, find і wc для швидкого аналізу структури проєкту.</p>
+      </article>
+      <article class="card" data-topic="git">
+        <span class="tag">Git</span>
+        <h2>Чому атомарні коміти економлять години</h2>
+        <p>Одна логічна зміна в одному коміті спрощує code review і git revert.</p>
+      </article>
+      <article class="card" data-topic="git">
+        <span class="tag">Git</span>
+        <h2>Як читати git diff без паніки</h2>
+        <p>Розбір заголовків фрагментів, доданих і видалених рядків перед комітом.</p>
+      </article>
+      <article class="card" data-topic="web">
+        <span class="tag">Web</span>
+        <h2>Відносні та абсолютні шляхи у статичних сайтах</h2>
+        <p>Перевірка шляхів до стилів і зображень перед публікацією на GitHub Pages.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>dev-notes · Iryna Bondar · Навчальний статичний проєкт</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

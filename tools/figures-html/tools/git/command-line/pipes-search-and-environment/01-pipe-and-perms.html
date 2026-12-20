@@ -1,0 +1,28 @@
+<!-- size: 1240x320 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+</head>
+<body>
+  <div class="card" style="margin-bottom: 14px;">
+    <p class="card-title">Анатомія пайплайна (stdout → stdin → файл)</p>
+    <pre class="code" style="font-size: 25px; margin-bottom: 14px;"><span class="t blue">grep -rn 'href="contacts.html"' ./*.html</span>  <span class="t amber">|</span>  <span class="t green">wc -l</span>  <span class="t red">&gt;</span>  <span class="t grey">report.txt</span></pre>
+    <ul class="legend" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0;">
+      <li style="margin: 0; font-size: 14px;"><i class="blue"></i><span>Пошук рядків<br>(4 збіги у stdout)</span></li>
+      <li style="margin: 0; font-size: 14px;"><i class="amber"></i><span>Пайп <code>|</code><br>передає текст у stdin</span></li>
+      <li style="margin: 0; font-size: 14px;"><i class="green"></i><span>Підрахунок рядків<br>(повертає <code>4</code>)</span></li>
+      <li style="margin: 0; font-size: 14px;"><i class="red"></i><span><code>&gt;</code> перезаписує,<br><code>&gt;&gt;</code> дописує файл</span></li>
+    </ul>
+  </div>
+  <div class="card">
+    <p class="card-title">Розбір прав доступу в Linux / macOS (ls -la)</p>
+    <pre class="code" style="font-size: 26px; display: inline-block; margin-right: 28px;"><span class="t grey">-</span><span class="t blue">rwx</span><span class="t green">r-x</span><span class="t amber">r--</span>  script.sh</pre>
+    <span class="pill grey">тип: - файл, d папка</span>
+    <span class="pill blue">власник: rwx (7)</span>
+    <span class="pill green">група: r-x (5)</span>
+    <span class="pill amber">інші: r-- (4)</span>
+  </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!-- size: 1240x330 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Порівняння способів автентифікації на GitHub</p>
+    <table class="tbl" style="font-size: 14.5px;">
+      <thead><tr><th>Спосіб</th><th>Як працює</th><th>Сильні сторони</th><th>Обмеження</th></tr></thead>
+      <tbody>
+        <tr><td><strong>HTTPS + GCM</strong></td><td>Вхід через браузер (Git Credential Manager)</td><td>Найпростіший старт на Windows і macOS</td><td>Звичайний пароль не працює з 2021</td></tr>
+        <tr><td><strong>Fine-grained PAT</strong></td><td>Токен із мінімальними правами на репо</td><td>Точний доступ + строк дії</td><td>Треба оновлювати після закінчення</td></tr>
+        <tr><td><strong>SSH (<code>ed25519</code>)</strong></td><td>Пара ключів (приватний локально, публічний на GitHub)</td><td>Працює без повторного введення токенів</td><td>Потрібно один раз згенерувати й додати</td></tr>
+        <tr><td><strong>GitHub CLI (<code>gh</code>)</strong></td><td><code>gh auth login</code> (OAuth у браузері)</td><td>Одночасно налаштовує Git і CLI для PR</td><td>Додатковий інструмент для встановлення</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

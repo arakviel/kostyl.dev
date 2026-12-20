@@ -1,0 +1,164 @@
+=== git config ===
+user.name=Iryna Bondar
+user.email=iryna@example.com
+init.defaultbranch=main
+core.editor=code --wait
+core.autocrlf=input
+=== git init & status ===
+Initialized empty Git repository in /private/var/folders/2c/wf2_2n4x0fjcnqph_ywntqcm0000gn/T/dev-notes-m1m2.AWO7MQ/home/projects/dev-notes/.git/
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.env.example
+	about.html
+	articles.html
+	contacts.html
+	css/
+	images/
+	index.html
+	js/
+
+nothing added to commit but untracked files present (use "git add" to track)
+=== .gitignore ===
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.env.example
+	.gitignore
+	about.html
+	articles.html
+	contacts.html
+	css/
+	images/
+	index.html
+	js/
+
+nothing added to commit but untracked files present (use "git add" to track)
+=== initial commit ===
+A  .env.example
+A  .gitignore
+A  about.html
+A  articles.html
+A  contacts.html
+A  css/style.css
+A  images/cover.svg
+A  images/logo.svg
+A  index.html
+A  js/main.js
+[main (root-commit) 664aa27] Add initial dev-notes static site
+ 10 files changed, 467 insertions(+)
+ create mode 100644 .env.example
+ create mode 100644 .gitignore
+ create mode 100644 about.html
+ create mode 100644 articles.html
+ create mode 100644 contacts.html
+ create mode 100644 css/style.css
+ create mode 100644 images/cover.svg
+ create mode 100644 images/logo.svg
+ create mode 100644 index.html
+ create mode 100644 js/main.js
+On branch main
+nothing to commit, working tree clean
+=== edit nav + styles & git diff ===
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   css/style.css
+	modified:   index.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+diff --git a/index.html b/index.html
+index 0d7f6d2..95197d5 100644
+--- a/index.html
++++ b/index.html
+@@ -16,7 +16,7 @@
+       <button class="nav-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false">Меню</button>
+       <nav class="site-nav" aria-label="Основна навігація">
+         <a href="index.html" aria-current="page">Головна</a>
+-        <a href="articles.html">Нотатки</a>
++        <a href="articles.html">Статті</a>
+         <a href="about.html">Про журнал</a>
+         <a href="contacts.html">Контакти</a>
+       </nav>
+=== stage & restore --staged ===
+M  css/style.css
+M  index.html
+ M css/style.css
+M  index.html
+diff --git a/index.html b/index.html
+index 0d7f6d2..95197d5 100644
+--- a/index.html
++++ b/index.html
+@@ -16,7 +16,7 @@
+       <button class="nav-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false">Меню</button>
+       <nav class="site-nav" aria-label="Основна навігація">
+         <a href="index.html" aria-current="page">Головна</a>
+-        <a href="articles.html">Нотатки</a>
++        <a href="articles.html">Статті</a>
+         <a href="about.html">Про журнал</a>
+         <a href="contacts.html">Контакти</a>
+       </nav>
+=== atomic commits ===
+[main 4d2ab9e] Rename navigation label in index.html
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[main 88e3939] Darken primary accent color
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+=== git log & git show ===
+88e3939 Darken primary accent color
+4d2ab9e Rename navigation label in index.html
+664aa27 Add initial dev-notes static site
+commit 88e3939fc2b96694ee406680755d5bc06382cabe
+Author: Iryna Bondar <iryna@example.com>
+Date:   Tue Dec 1 10:35:00 2026 +0200
+
+    Darken primary accent color
+
+ css/style.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+        <a href="articles.html">Статті</a>
+      <a class="btn" href="articles.html">Переглянути всі нотатки</a>
+=== git rm --cached demo ===
+[main c7e5902] Add temporary local config
+ 1 file changed, 1 insertion(+)
+ create mode 100644 config.local.txt
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   .gitignore
+
+no changes added to commit (use "git add" and/or "git commit -a")
+rm 'config.local.txt'
+[main 4670d9b] Stop tracking local config file
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 config.local.txt
+.env.example
+.gitignore
+about.html
+articles.html
+contacts.html
+css/style.css
+images/cover.svg
+images/logo.svg
+index.html
+js/main.js
+=== git objects (.git internals) ===
+commit
+tree 0bc6d852d6394ff98fc8c519f4ea0f5f85b88c23
+parent c7e5902ee03dbba8bc2d7659792ea23f2b8fba77
+author Iryna Bondar <iryna@example.com> 1796115300 +0200
+committer Iryna Bondar <iryna@example.com> 1796115300 +0200
+
+Stop tracking local config file
+4670d9b (HEAD -> main) Stop tracking local config file
+c7e5902 Add temporary local config
+88e3939 Darken primary accent color
+4d2ab9e Rename navigation label in index.html
+664aa27 Add initial dev-notes static site

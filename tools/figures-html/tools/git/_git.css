@@ -1,0 +1,113 @@
+/* Спільний стиль HTML-схем курсу tools/git: світлий фон, палітра SKILL.md */
+@import url("../../_style.css");
+
+body {
+  padding: 24px 28px;
+  font-size: 16px;
+}
+
+.card {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 16px 20px;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ink);
+  white-space: nowrap;
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.tbl th,
+.tbl td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid #cbd5e1;
+  vertical-align: middle;
+}
+
+.tbl th {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  background: #f1f5f9;
+}
+
+.tbl td.mono,
+.mono {
+  font-family: var(--mono);
+}
+
+.tree {
+  font-family: var(--mono);
+  font-size: 18px;
+  line-height: 1.65;
+  white-space: pre;
+  margin: 0;
+}
+
+.caption {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.t {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1.5px solid rgba(30, 41, 59, 0.25);
+}
+
+.badge-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.b-blue { background: #2563eb; }
+.b-green { background: #16a34a; }
+.b-amber { background: #d97706; }
+.b-red { background: #dc2626; }

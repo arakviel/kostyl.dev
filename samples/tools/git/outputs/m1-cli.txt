@@ -1,0 +1,56 @@
+=== git and shell versions ===
+git version 2.54.0 (Apple Git-157)
+GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)
+=== pwd / ls / cd ===
+/var/folders/2c/wf2_2n4x0fjcnqph_ywntqcm0000gn/T/dev-notes-m1m2.AWO7MQ/home/projects/dev-notes
+about.html
+articles.html
+contacts.html
+css
+images
+index.html
+js
+.
+..
+.env.example
+about.html
+articles.html
+contacts.html
+css
+images
+index.html
+js
+total 32
+-rw-r--r--@ 1 arakviel  staff  1723 Dec 20 12:35 about.html
+-rw-r--r--@ 1 arakviel  staff  3322 Dec 20 12:35 articles.html
+-rw-r--r--@ 1 arakviel  staff  1695 Dec 20 12:35 contacts.html
+drwxr-xr-x@ 3 arakviel  staff    96 Dec 20 12:35 css
+drwxr-xr-x@ 4 arakviel  staff   128 Dec 20 12:35 images
+-rw-r--r--@ 1 arakviel  staff  2744 Dec 20 12:35 index.html
+drwxr-xr-x@ 3 arakviel  staff    96 Dec 20 12:35 js
+=== missing file & exit code ===
+cat: index.html: No such file or directory
+exit=1
+exit=0
+=== mkdir -p, touch, cp, mv, rm ===
+-rw-r--r--@ 1 arakviel  staff  2744 Dec 20 12:35 index-backup.html
+-rw-r--r--@ 1 arakviel  staff     0 Dec 20 12:35 notes-draft.html
+
+assets/icons:
+total 0
+=== grep, find, wc, pipes ===
+./.env.example
+./about.html
+./articles.html
+./contacts.html
+./css/style.css
+./images/cover.svg
+./images/logo.svg
+./index.html
+./js/main.js
+17:      <nav class="site-nav" aria-label="Основна навігація">
+./about.html:21:        <a href="contacts.html">Контакти</a>
+./articles.html:21:        <a href="contacts.html">Контакти</a>
+./contacts.html:21:        <a href="contacts.html" aria-current="page">Контакти</a>
+./index.html:21:        <a href="contacts.html">Контакти</a>
+4

@@ -1,0 +1,34 @@
+<!-- size: 1220x340 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+</head>
+<body>
+  <div class="grid-2">
+    <div class="card">
+      <p class="card-title"><span class="badge-num b-blue">1</span>.github/CODEOWNERS</p>
+      <pre class="tree" style="font-size: 15px;"><span style="color:#64748b;"># Власники всього репозиторію</span>
+*              @arakviel
+
+<span style="color:#64748b;"># Стилі та верстка</span>
+/css/          @frontend-team
+/index.html    @arakviel</pre>
+      <p class="caption">Автоматично запитує рев'ю у власників відповідної папки.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span class="badge-num b-green">2</span>.github/workflows/check.yml</p>
+      <pre class="tree" style="font-size: 14px;">on: [pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test -f index.html
+      - run: "! grep -rn '&lt;&lt;&lt;&lt;&lt;&lt;&lt;' *.html"</pre>
+      <p class="caption">Блокує забуті маркери конфліктів у кожному PR.</p>
+    </div>
+  </div>
+</body>
+</html>

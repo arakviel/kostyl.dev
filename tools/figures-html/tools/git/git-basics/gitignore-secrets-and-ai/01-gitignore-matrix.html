@@ -1,0 +1,37 @@
+<!-- size: 1220x360 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+</head>
+<body>
+  <div class="grid-2">
+    <div class="card">
+      <p class="card-title">Файл .gitignore у корені dev-notes</p>
+      <pre class="tree" style="font-size: 16px;"><span style="color:#64748b;"># Файли ОС</span>
+.DS_Store
+Thumbs.db
+<span style="color:#64748b;"># Редактор і тимчасові файли</span>
+.vscode/
+*.tmp
+*.log
+<span style="color:#64748b;"># Секрети (лише локально)</span>
+<span class="t red">.env</span></pre>
+    </div>
+    <div class="card">
+      <p class="card-title">Чи потрапить файл у git status?</p>
+      <table class="tbl" style="font-size: 14px;">
+        <thead><tr><th>Файл</th><th>Стан</th><th>Результат</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">draft.tmp</td><td>новий (untracked)</td><td><span class="pill green">ігнорується</span></td></tr>
+          <tr><td class="mono">.env</td><td>новий (untracked)</td><td><span class="pill green">ігнорується</span></td></tr>
+          <tr><td class="mono">.env.example</td><td>шаблон без секретів</td><td><span class="pill blue">відстежується</span></td></tr>
+          <tr><td class="mono">config.local.txt</td><td><strong>вже закомічено!</strong></td><td><span class="pill red">і надалі tracked</span></td></tr>
+        </tbody>
+      </table>
+      <p class="caption">Правило <code>.gitignore</code> діє лише на невідстежувані файли.</p>
+    </div>
+  </div>
+</body>
+</html>

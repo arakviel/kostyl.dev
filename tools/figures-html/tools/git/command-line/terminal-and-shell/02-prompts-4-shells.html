@@ -1,0 +1,37 @@
+<!-- size: 1240x330 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .shell-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .prompt-line { font-family: var(--mono); font-size: 17px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; white-space: nowrap; }
+    .meta { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="shell-grid">
+    <div class="card">
+      <p class="card-title"><span class="badge-num b-blue">1</span>Git Bash (Windows)</p>
+      <div class="prompt-line"><span class="t green">iryna@PC</span> <span class="t amber">MINGW64</span> <span class="t blue">~/projects/dev-notes</span> $</div>
+      <div class="meta">Позначка <strong>MINGW64</strong> підтверджує Git Bash, а не PowerShell.</div>
+    </div>
+    <div class="card">
+      <p class="card-title"><span class="badge-num b-amber">2</span>PowerShell (Windows)</p>
+      <div class="prompt-line"><span class="t amber">PS</span> <span class="t blue">C:\Users\iryna\projects\dev-notes</span>&gt;</div>
+      <div class="meta">Префікс <strong>PS</strong> і зворотні риски у шляху Windows.</div>
+    </div>
+    <div class="card">
+      <p class="card-title"><span class="badge-num b-green">3</span>bash (Linux)</p>
+      <div class="prompt-line"><span class="t green">iryna@ubuntu</span>:<span class="t blue">~/projects/dev-notes</span>$</div>
+      <div class="meta">Знак <code>$</code> означає звичайного користувача (<code>#</code> — root).</div>
+    </div>
+    <div class="card">
+      <p class="card-title"><span class="badge-num b-red">4</span>zsh (macOS)</p>
+      <div class="prompt-line"><span class="t green">iryna@MacBook</span> <span class="t blue">dev-notes</span> %</div>
+      <div class="meta">Символ <code>%</code> наприкінці — типовий маркер <strong>zsh</strong>.</div>
+    </div>
+  </div>
+</body>
+</html>

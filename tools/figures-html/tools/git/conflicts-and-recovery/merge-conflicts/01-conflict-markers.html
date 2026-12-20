@@ -1,0 +1,31 @@
+<!-- size: 1220x390 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .cline { font-family: var(--mono); font-size: 17px; padding: 3px 12px; border-radius: 4px; white-space: pre; }
+    .c-ctx { color: #475569; }
+    .c-mark { background: #fee2e2; color: #b91c1c; font-weight: 700; }
+    .c-head { background: #dbeafe; color: #1d4ed8; }
+    .c-in { background: #fef3c7; color: #92400e; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Анатомія конфліктної ділянки в index.html</p>
+    <div class="cline c-ctx">        &lt;a href="about.html"&gt;Про журнал&lt;/a&gt;</div>
+    <div class="cline c-mark"><span class="badge-num b-red">1</span>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</div>
+    <div class="cline c-head"><span class="badge-num b-blue">2</span>        &lt;a href="contacts.html"&gt;Написати нам&lt;/a&gt;</div>
+    <div class="cline c-mark"><span class="badge-num b-red">3</span>=======</div>
+    <div class="cline c-in"><span class="badge-num b-amber">4</span>        &lt;a href="contacts.html"&gt;Зв'язок&lt;/a&gt;</div>
+    <div class="cline c-mark"><span class="badge-num b-red">5</span>&gt;&gt;&gt;&gt;&gt;&gt;&gt; 81c7a24</div>
+    <ul class="legend" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px;">
+      <li style="margin: 0; font-size: 14px;"><i class="red"></i><span><strong>1, 3, 5.</strong> Службові маркери (усі видалити!)</span></li>
+      <li style="margin: 0; font-size: 14px;"><i class="blue"></i><span><strong>2.</strong> Ваша локальна версія (<code>HEAD</code>)</span></li>
+      <li style="margin: 0; font-size: 14px;"><i class="amber"></i><span><strong>4.</strong> Вхідна версія з <code>origin/main</code></span></li>
+    </ul>
+  </div>
+</body>
+</html>

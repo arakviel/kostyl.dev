@@ -1,0 +1,24 @@
+<!-- size: 1220x300 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Закінчення рядків (CRLF vs LF) між Windows, Linux і macOS</p>
+    <table class="tbl">
+      <thead>
+        <tr><th>Середовище</th><th>Символи кінця рядка</th><th>Рекомендоване <code>core.autocrlf</code></th><th>Роль <code>.gitattributes</code></th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Windows</strong></td><td class="mono"><span class="t amber">\r\n</span> (CRLF)</td><td class="mono"><span class="t blue">true</span></td><td rowspan="3" class="mono"><span class="t green">* text=auto eol=lf</span><br><span style="font-family: var(--sans); font-size: 13px; color: var(--muted);">Єдине правило в репозиторії<br>для всієї команди</span></td></tr>
+        <tr><td><strong>Linux</strong></td><td class="mono"><span class="t green">\n</span> (LF)</td><td class="mono"><span class="t blue">input</span></td></tr>
+        <tr><td><strong>macOS</strong></td><td class="mono"><span class="t green">\n</span> (LF)</td><td class="mono"><span class="t blue">input</span></td></tr>
+      </tbody>
+    </table>
+    <p class="caption">Без узгоджених закінчень рядків <code>git diff</code> може показувати весь файл як змінений через невидимий символ <code>\r</code>.</p>
+  </div>
+</body>
+</html>

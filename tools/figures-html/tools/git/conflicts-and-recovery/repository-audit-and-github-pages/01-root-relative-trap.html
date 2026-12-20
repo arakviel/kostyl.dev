@@ -1,0 +1,28 @@
+<!-- size: 1280x310 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+</head>
+<body>
+  <div class="grid-2">
+    <div class="card">
+      <p class="card-title"><span class="badge-num b-red">1</span>ПОМИЛКА: root-relative шлях</p>
+      <pre class="tree" style="font-size: 13px;">&lt;link href="<span class="t red">/css/style.css</span>" rel="stylesheet"&gt;
+
+Локально:   http://localhost:8000<span class="t green">/css/style.css</span>
+GitHub:     https://arakviel.github.io<span class="t red">/css/style.css</span> (404!)</pre>
+      <p class="caption">Браузер відкидає підпапку <code>/dev-notes-demo/</code>.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span class="badge-num b-green">2</span>ПРАВИЛЬНО: відносний шлях</p>
+      <pre class="tree" style="font-size: 13px;">&lt;link href="<span class="t green">css/style.css</span>" rel="stylesheet"&gt;
+
+Локально:   http://localhost:8000<span class="t green">/css/style.css</span>
+GitHub:     https://arakviel.github.io/dev-notes-demo/<span class="t green">css/style.css</span></pre>
+      <p class="caption">Працює і локально, і у підпапці GitHub Pages.</p>
+    </div>
+  </div>
+</body>
+</html>

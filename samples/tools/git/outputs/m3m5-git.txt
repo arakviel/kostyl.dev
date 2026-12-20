@@ -1,0 +1,159 @@
+=== Module 3: remote add, push, clone, fetch, pull ===
+origin	https://github.com/iryna-bondar/dev-notes.git (fetch)
+origin	https://github.com/iryna-bondar/dev-notes.git (push)
+branch 'main' set up to track 'origin/main'.
+[main ce83b2f] Refine wording on about page
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+On branch main
+Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+
+nothing to commit, working tree clean
+ce83b2f Refine wording on about page
+Updating acd23a2..ce83b2f
+Fast-forward
+ about.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ce83b2f (HEAD -> main, origin/main, origin/HEAD) Refine wording on about page
+acd23a2 Add initial dev-notes static site
+ce83b2f Refine wording on about page
+acd23a2 Add initial dev-notes static site
+=== Module 4: branch, switch, diff main...branch, local merge ===
+* fix-mobile-nav
+  main
+[fix-mobile-nav e5dd368] Improve mobile navigation spacing
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+e5dd368 Improve mobile navigation spacing
+diff --git a/css/style.css b/css/style.css
+index 516d305..0800810 100644
+--- a/css/style.css
++++ b/css/style.css
+@@ -186,7 +186,8 @@ body {
+     right: 0;
+     background: var(--surface);
+     border-bottom: 1px solid var(--border);
+-    padding: 12px 20px 18px;
++    padding: 16px 20px 20px;
++    gap: 10px;
+   }
+ 
+   .site-nav.open {
+branch 'fix-mobile-nav' set up to track 'origin/fix-mobile-nav'.
+Your branch is up to date with 'origin/main'.
+Updating ce83b2f..e5dd368
+Fast-forward
+ css/style.css | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+Deleted branch fix-mobile-nav (was e5dd368).
+=== Module 4: git stash demo ===
+Saved working directory and index state On main: wip: contacts heading
+stash@{0}: On main: wip: contacts heading
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   contacts.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (7e974383027a9eabe5dce43b960ee9f15d21724d)
+=== Module 5: divergent history, rejected push, conflict ===
+[main 81c7a24] Rename contacts link label
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[main 3d83d2b] Update contacts link label
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+To https://github.com/iryna-bondar/dev-notes.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/iryna-bondar/dev-notes.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+exit=1
+From /var/folders/2c/wf2_2n4x0fjcnqph_ywntqcm0000gn/T//dev-notes-m3m5.w1QZa1/remotes/dev-notes
+   e5dd368..81c7a24  main       -> origin/main
+Auto-merging index.html
+CONFLICT (content): Merge conflict in index.html
+Automatic merge failed; fix conflicts and then commit the result.
+exit=1
+On branch main
+Your branch and 'origin/main' have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   index.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+        <span>dev-notes</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false">Меню</button>
+      <nav class="site-nav" aria-label="Основна навігація">
+        <a href="index.html" aria-current="page">Головна</a>
+        <a href="articles.html">Нотатки</a>
+        <a href="about.html">Про журнал</a>
+<<<<<<< HEAD
+        <a href="contacts.html">Написати нам</a>
+=======
+        <a href="contacts.html">Зв'язок</a>
+On branch main
+Your branch and 'origin/main' have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+All conflicts fixed but you are still merging.
+  (use "git commit" to conclude merge)
+
+Changes to be committed:
+	modified:   index.html
+
+[main 807aabe] Merge remote changes and keep second contacts label
+*   807aabe Merge remote changes and keep second contacts label
+|\  
+| * 81c7a24 Rename contacts link label
+* | 3d83d2b Update contacts link label
+|/  
+* e5dd368 Improve mobile navigation spacing
+* ce83b2f Refine wording on about page
+* acd23a2 Add initial dev-notes static site
+=== Module 5: restore, revert, reset, reflog ===
+diff --git a/css/style.css b/css/style.css
+index 0800810..0fa01b0 100644
+--- a/css/style.css
++++ b/css/style.css
+@@ -1,5 +1,5 @@
+ :root {
+-  --bg: #f8fafc;
++  --bg: #ff00ff;
+   --surface: #ffffff;
+   --ink: #0f172a;
+   --muted: #475569;
+[main f6a431e] Change background color to dark
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+commit f6a431e51a6e8a0c503da613e598f8bf6d38900b
+Author: Iryna Bondar <iryna@example.com>
+Date:   Fri Dec 4 11:00:00 2026 +0200
+
+    Change background color to dark
+
+ css/style.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[main 594e187] Revert "Change background color to dark"
+ Date: Fri Dec 4 11:10:00 2026 +0200
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+594e187 Revert "Change background color to dark"
+f6a431e Change background color to dark
+807aabe Merge remote changes and keep second contacts label
+3d83d2b Update contacts link label
+594e187 HEAD@{0}: revert: Revert "Change background color to dark"
+f6a431e HEAD@{1}: commit: Change background color to dark
+807aabe HEAD@{2}: commit (merge): Merge remote changes and keep second contacts label
+3d83d2b HEAD@{3}: commit: Update contacts link label
+e5dd368 HEAD@{4}: pull: Fast-forward

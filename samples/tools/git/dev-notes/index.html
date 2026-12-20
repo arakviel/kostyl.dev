@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нотатки розробника — головна</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="Логотип Нотатки розробника" width="28" height="28">
+        <span>dev-notes</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false">Меню</button>
+      <nav class="site-nav" aria-label="Основна навігація">
+        <a href="index.html" aria-current="page">Головна</a>
+        <a href="articles.html">Нотатки</a>
+        <a href="about.html">Про журнал</a>
+        <a href="contacts.html">Контакти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Короткі інженерні нотатки про інструменти розробки</h1>
+      <p>Практичні замітки про командний рядок, контроль версій, вебверстку та налагодження без зайвої теорії.</p>
+      <a class="btn" href="articles.html">Переглянути всі нотатки</a>
+    </section>
+
+    <section class="cards" aria-label="Останні нотатки">
+      <article class="card">
+        <span class="tag">CLI</span>
+        <h2>Навігація файловим деревом без миші</h2>
+        <p>Як працюють відносні шляхи, символи крапки й автодоповнення Tab.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Git</span>
+        <h2>Чому атомарні коміти економлять години</h2>
+        <p>Розподіл змін на логічні кроки полегшує пошук регресій та відкат.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Web</span>
+        <h2>Відносні та абсолютні шляхи у статичних сайтах</h2>
+        <p>Чому посилання вигляду /css/style.css ламаються при публікації у підпапці.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>dev-notes · Iryna Bondar · Навчальний статичний проєкт</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

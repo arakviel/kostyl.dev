@@ -1,0 +1,25 @@
+=== pwsh version ===
+7.4.2
+=== pwd / ls ===
+/tmp/dev-notes-pwsh
+about.html
+articles.html
+contacts.html
+css
+images
+index.html
+js
+=== Get-ChildItem -Force ===
+.env.example
+about.html
+articles.html
+contacts.html
+css
+images
+index.html
+js
+=== missing file & exit codes ===
+ok=True
+dollar-q=True
+=== Select-String & Measure-Object ===
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped

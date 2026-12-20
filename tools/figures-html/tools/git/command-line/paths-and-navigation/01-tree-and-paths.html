@@ -1,0 +1,45 @@
+<!-- size: 1240x520 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .layout { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: stretch; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <div class="card">
+      <p class="card-title">Дерево проєкту dev-notes</p>
+      <pre class="tree">dev-notes/
+├── <span class="t green">index.html</span>
+├── articles.html
+├── about.html
+├── contacts.html
+├── css/
+│   └── <span class="t blue">style.css</span>
+├── js/
+│   └── main.js
+└── images/
+    ├── logo.svg
+    └── cover.svg</pre>
+    </div>
+    <div class="card">
+      <p class="card-title">Один файл style.css у чотирьох середовищах</p>
+      <table class="tbl">
+        <thead>
+          <tr><th>Середовище</th><th>Абсолютний шлях</th><th>Відносний із dev-notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>PowerShell / Windows</strong></td><td class="mono">C:\Users\iryna\projects\dev-notes\css\style.css</td><td class="mono"><span class="t blue">css\style.css</span></td></tr>
+          <tr><td><strong>Git Bash (Windows)</strong></td><td class="mono">/c/Users/iryna/projects/dev-notes/css/style.css</td><td class="mono"><span class="t blue">css/style.css</span></td></tr>
+          <tr><td><strong>bash (Linux)</strong></td><td class="mono">/home/iryna/projects/dev-notes/css/style.css</td><td class="mono"><span class="t blue">css/style.css</span></td></tr>
+          <tr><td><strong>zsh (macOS)</strong></td><td class="mono">/Users/iryna/projects/dev-notes/css/style.css</td><td class="mono"><span class="t blue">css/style.css</span></td></tr>
+        </tbody>
+      </table>
+      <p class="caption">У Git Bash диск <code>C:</code> відображається як <code>/c</code>, а зворотна риска <code>\</code> є символом екранування, тому в bash/zsh використовують лише пряму риску <code>/</code>.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!-- size: 1240x430 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Відповідники файлових команд: bash / zsh та PowerShell</p>
+    <table class="tbl">
+      <thead>
+        <tr><th>Дія</th><th>Git Bash / bash / zsh</th><th>PowerShell (Windows)</th><th>Увага</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Показати поточну папку</td><td class="mono"><span class="t blue">pwd</span></td><td class="mono">Get-Location (pwd)</td><td>Обидва показують шлях</td></tr>
+        <tr><td>Показати вміст (+ приховані)</td><td class="mono"><span class="t blue">ls -la</span></td><td class="mono">Get-ChildItem -Force</td><td><code>-a</code> ≠ <code>-Force</code></td></tr>
+        <tr><td>Створити вкладені папки</td><td class="mono"><span class="t green">mkdir -p assets/icons</span></td><td class="mono">New-Item -ItemType Directory -Force</td><td><code>mkdir -p</code> не ламає існуюче</td></tr>
+        <tr><td>Створити порожній файл</td><td class="mono"><span class="t green">touch draft.html</span></td><td class="mono">New-Item -ItemType File draft.html</td><td><code>touch</code> не затирає файл</td></tr>
+        <tr><td>Вивести текст файла</td><td class="mono"><span class="t grey">cat index.html</span></td><td class="mono">Get-Content index.html</td><td>Зручно для малих файлів</td></tr>
+        <tr><td>Копіювати / перемістити</td><td class="mono"><span class="t amber">cp -r / mv -i</span></td><td class="mono">Copy-Item -Recurse / Move-Item</td><td>Перезаписує без запиту</td></tr>
+        <tr><td>Видалити без кошика</td><td class="mono"><span class="t red">rm / rm -r</span></td><td class="mono">Remove-Item / -Recurse</td><td>Завжди <code>pwd</code> і <code>ls</code> перед тим</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
