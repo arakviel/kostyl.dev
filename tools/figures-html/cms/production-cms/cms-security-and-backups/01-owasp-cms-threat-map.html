@@ -1,0 +1,63 @@
+<!-- size: 1280x630 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { border-radius: 14px; border: 2px solid var(--red-bd); background: var(--red-bg); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .top { display: flex; align-items: center; gap: 8px; }
+    .code-id { background: var(--red); color: #fff; font-family: var(--mono); font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 6px; }
+    .card h2 { margin: 0; font-size: 13.8px; color: var(--ink); line-height: 1.25; }
+    .risk { font-size: 11.6px; color: var(--text); line-height: 1.38; }
+    .fix { margin-top: auto; background: #fff; border: 1.5px solid var(--green-bd); border-radius: 9px; padding: 8px 10px; font-size: 11.4px; color: #14532D; line-height: 1.38; }
+    .fix b { display: block; font-size: 10.4px; text-transform: uppercase; color: #15803D; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Шість критичних загроз OWASP Top 10 для сучасної CMS</h1>
+    <p>Типовий вектор атаки на вебпортал і конкретний механізм захисту в Payload CMS 3 + Next.js 16</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="top"><span class="code-id">A01</span><h2>Broken Access Control / IDOR</h2></div>
+      <div class="risk">Витік чернеток через <code>?draft=true</code>, редагування чужого курсу або підміна <code>role: 'admin'</code>.</div>
+      <div class="fix"><b>У Payload 3</b>Явний <code>overrideAccess: false</code> + <code>user</code> у Local API та <code>role.access.update</code> лише для <code>admin</code>.</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><span class="code-id">A03</span><h2>SQL Injection &amp; Stored XSS</h2></div>
+      <div class="risk">Конкатенація SQL або вставка <code>&lt;script&gt;</code> у HTML-поле / завантажений файл <code>.svg</code>.</div>
+      <div class="fix"><b>У Payload 3</b>Параметризовані запити Drizzle ORM, рендер Lexical AST у JSX (0 <code>dangerouslySetInnerHTML</code>), заборона <code>.svg</code>.</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><span class="code-id">A05</span><h2>Security Misconfiguration</h2></div>
+      <div class="risk">Fallback <code>PAYLOAD_SECRET || 'dev'</code>, відкритий порт БД <code>0.0.0.0:5439</code>, увімкнений <code>push: true</code> у проді.</div>
+      <div class="fix"><b>У Payload 3</b>Zod fail-fast (<code>src/env.ts</code>), bind <code>127.0.0.1</code>, <code>push: false</code> + міграції, заголовки HSTS/CSP.</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><span class="code-id">A06</span><h2>Vulnerable Components</h2></div>
+      <div class="risk">Десятки закинутих плагінів або застарілих npm-пакетів із відомими CVE.</div>
+      <div class="fix"><b>У Payload 3</b>Мінімальний список залежностей у Git, <code>pnpm audit --prod</code> у CI та оновлення через PR.</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><span class="code-id">A07</span><h2>Auth Failures &amp; Brute Force</h2></div>
+      <div class="risk">Підбір пароля адміністратора на <code>/api/users/login</code>, слабкі cookie сесії.</div>
+      <div class="fix"><b>У Payload 3</b><code>maxLoginAttempts</code> + <code>lockTime</code>, HttpOnly + Secure + SameSite cookies, rate limiting.</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><span class="code-id">A10</span><h2>SSRF (Server-Side Forgery)</h2></div>
+      <div class="risk">Адміністратор або вебхук примушує сервер запросити <code>http://169.254.169.254/</code> чи внутрішній Redis.</div>
+      <div class="fix"><b>У Payload 3</b>Allow-list доменів для вебхуків, заборона приватних IP (<code>127.*</code>, <code>10.*</code>, <code>169.254.*</code>).</div>
+    </div>
+  </div>
+</body>
+</html>

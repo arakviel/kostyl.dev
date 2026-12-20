@@ -1,0 +1,15 @@
+<article class="dp-card {{post_class}}">
+  <div class="dp-meta">
+    {{#primary_tag}}
+      <a class="dp-tag" href="{{url}}">{{name}}</a>
+    {{/primary_tag}}
+    <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="DD MMM YYYY"}}</time>
+    {{#match visibility "members"}}<span class="dp-lock-sm">Members</span>{{/match}}
+  </div>
+  <h3><a href="{{url}}">{{title}}</a></h3>
+  <p class="dp-excerpt">{{excerpt words="24"}}</p>
+  <div class="dp-card-foot">
+    <span class="dp-author">{{#primary_author}}{{name}}{{/primary_author}}</span>
+    {{#if @custom.show_reading_time}}<span class="dp-time">{{reading_time}}</span>{{/if}}
+  </div>
+</article>

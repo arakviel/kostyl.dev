@@ -1,0 +1,45 @@
+---
+interface Props {
+  tone?: string
+  title: string
+}
+
+const { tone = 'info', title } = Astro.props
+const cls = tone === 'tip' ? 'tip' : tone === 'warning' ? 'warning' : 'info'
+---
+
+<aside class={`mdoc-callout ${cls}`}>
+  <div class="mdoc-callout-title">{title}</div>
+  <div class="mdoc-callout-body">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .mdoc-callout {
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 20px 0;
+    border-left: 4px solid var(--blue);
+    background: var(--blue-bg);
+  }
+  .mdoc-callout.tip {
+    border-left-color: var(--green);
+    background: var(--green-bg);
+  }
+  .mdoc-callout.warning {
+    border-left-color: var(--amber);
+    background: var(--amber-bg);
+  }
+  .mdoc-callout-title {
+    font-weight: 800;
+    font-size: 14.5px;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+  .mdoc-callout-body :global(p) {
+    margin: 0;
+    font-size: 14.5px;
+    color: #1e293b;
+  }
+</style>

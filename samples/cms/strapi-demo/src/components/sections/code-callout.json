@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_sections_code_callouts",
+  "info": {
+    "displayName": "Блок коду / Callout",
+    "icon": "code"
+  },
+  "options": {},
+  "attributes": {
+    "tone": {
+      "type": "enumeration",
+      "enum": ["info", "tip", "warning"],
+      "default": "info"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "language": {
+      "type": "string",
+      "default": "ts"
+    },
+    "snippet": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

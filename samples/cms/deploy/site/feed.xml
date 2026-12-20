@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+    <title>Код і Нотатки</title>
+    <link href="http://127.0.0.1:3000/kod-i-notatki/feed.xml" rel="self" />
+    <link href="http://127.0.0.1:3000/kod-i-notatki" />
+    <updated>2026-12-18T10:38:46+02:00</updated>
+    <author>
+        <name>Олександр Коваленко</name>
+    </author>
+    <id>http://127.0.0.1:3000/kod-i-notatki</id>
+
+    <entry>
+        <title>Чому локальний SQLite у desktop CMS не любить синхронізацію у двох вікнах</title>
+        <author>
+            <name>Олександр Коваленко</name>
+        </author>
+        <link href="http://127.0.0.1:3000/kod-i-notatki/chomu-lokalnyi-sqlite-ne-lyubyt-dva-vikna/"/>
+        <id>http://127.0.0.1:3000/kod-i-notatki/chomu-lokalnyi-sqlite-ne-lyubyt-dva-vikna/</id>
+
+        <updated>2026-12-17T10:38:46+02:00</updated>
+            <summary type="html">
+                <![CDATA[
+                    Як влаштовано локальний файл db.sqlite У Publii 0.48 увесь структурований контент сайту зберігається у шести таблицях SQLite (posts, tags, posts_tags, authors, posts_images, posts_additional_data). SELECT p.id, p.title, t.name AS tag FROM posts p JOIN posts_tags pt ON pt.post_id = p.id JOIN tags t ON t.id =&hellip;
+                ]]>
+            </summary>
+        <content type="html">
+            <![CDATA[
+                <h2 id="як-влаштовано-локальний-файл-dbsqlite">Як влаштовано локальний файл db.sqlite</h2>
+<p>У <strong>Publii 0.48</strong> увесь структурований контент сайту зберігається у шести таблицях SQLite (<code>posts</code>, <code>tags</code>, <code>posts_tags</code>, <code>authors</code>, <code>posts_images</code>, <code>posts_additional_data</code>).</p><h3 id="основні-правила-безпечної-синхронізації">Основні правила безпечної синхронізації</h3>
+<ul>
+<li>Завжди повністю закривайте Publii (<code>Cmd+Q</code> / <code>Alt+F4</code>) перед зміною пристрою.</li>
+<li>Дочекайтеся завершення синхронізації <strong>Dropbox</strong> або <strong>Google Drive</strong>.</li>
+<li>Перед оновленням теми створюйте <code>.tar</code>-архів у <code>Tools → Backups</code>.</li>
+</ul>
+<pre><code class="language-sql">SELECT p.id, p.title, t.name AS tag
+FROM posts p
+JOIN posts_tags pt ON pt.post_id = p.id
+JOIN tags t ON t.id = pt.tag_id
+WHERE p.status LIKE &#39;published%&#39;;
+</code></pre>
+<blockquote>
+<p>Ніколи не відкривайте один і той самий сайт одночасно у двох примірниках Publii через спільну хмарну папку.</p></blockquote>
+
+            ]]>
+        </content>
+    </entry>
+    <entry>
+        <title>Оптимізація зображень у Publii 0.48: WebP проти AVIF</title>
+        <author>
+            <name>Олександр Коваленко</name>
+        </author>
+        <link href="http://127.0.0.1:3000/kod-i-notatki/optimaizaciya-zobrazhen-u-publii-048-webp-proti-avif/"/>
+        <id>http://127.0.0.1:3000/kod-i-notatki/optimaizaciya-zobrazhen-u-publii-048-webp-proti-avif/</id>
+
+        <updated>2026-12-16T10:38:46+02:00</updated>
+            <summary type="html">
+                <![CDATA[
+                    У версії Publii 0.48 з'явилася нативна підтримка формату AVIF поруч із WebP, що зменшує розмір медіафайлів на 25-40% без помітної втрати якості.
+                ]]>
+            </summary>
+        <content type="html">
+            <![CDATA[
+                
+  <p>
+    У версії Publii 0.48 з'явилася нативна підтримка формату AVIF поруч із WebP, що зменшує розмір медіафайлів на 25-40% без помітної втрати якості.
+  </p>
+            ]]>
+        </content>
+    </entry>
+    <entry>
+        <title>Як працює архітектура статичних CMS у 2026 році</title>
+        <author>
+            <name>Олександр Коваленко</name>
+        </author>
+        <link href="http://127.0.0.1:3000/kod-i-notatki/yak-pracyuie-arhitektura-statichnih-cms-u-2026-roci/"/>
+        <id>http://127.0.0.1:3000/kod-i-notatki/yak-pracyuie-arhitektura-statichnih-cms-u-2026-roci/</id>
+
+        <updated>2026-12-14T10:38:46+02:00</updated>
+            <summary type="html">
+                <![CDATA[
+                    Статичні системи управління контентом генерують готовий HTML, CSS та оптимізовані зображення AVIF/WebP локально ще до завантаження на сервер. Коли браузер відкриває статтю, CDN-вузол віддає вже скомпільований файл index.html за 20–40 мс без жодного запиту до серверної бази даних. sqlite3 input/db.sqlite "SELECT id, slug, status FROM&hellip;
+                ]]>
+            </summary>
+        <content type="html">
+            <![CDATA[
+                
+  <p>
+    Статичні системи управління контентом генерують готовий HTML, CSS та оптимізовані зображення AVIF/WebP локально ще до завантаження на сервер.
+  </p>
+
+  <p>
+    Коли браузер відкриває статтю, CDN-вузол віддає вже скомпільований файл <code>index.html</code> за 20–40 мс без жодного запиту до серверної бази даних.
+  </p>
+<pre class="line-numbers  language-bash"><code>sqlite3 input/db.sqlite "SELECT id, slug, status FROM posts WHERE status LIKE 'published%';"</code></pre>
+            ]]>
+        </content>
+    </entry>
+</feed>

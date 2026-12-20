@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_sections_hero_banners",
+  "info": {
+    "displayName": "Hero-банер",
+    "icon": "landscape"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "ctaLabel": {
+      "type": "string"
+    },
+    "ctaUrl": {
+      "type": "string"
+    }
+  }
+}

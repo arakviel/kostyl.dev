@@ -1,0 +1,13 @@
+name: 'Олександр Коваленко'
+super: true
+id: 9b4e1a10-2026-4c00-a001-000000000001
+password_hash: $2y$12$kIIZ3gnCXWNjXPcBHvlciOu5ATP4ob4MMfEi31rAciyPZHv2qgjXG
+preferences:
+  locale: uk
+  collections:
+    pages:
+      view: tree
+    articles:
+      view: list
+    courses:
+      view: list

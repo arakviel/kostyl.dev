@@ -1,0 +1,80 @@
+<!-- size: 1280x630 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .st { border-radius: 15px; border: 2px solid; padding: 15px; display: flex; flex-direction: column; gap: 9px; }
+    .st.s1 { border-color: var(--amber); background: var(--amber-bg); }
+    .st.s2 { border-color: var(--violet); background: var(--violet-bg); }
+    .st.s3 { border-color: var(--blue); background: var(--blue-bg); }
+    .st.s4 { border-color: var(--green); background: var(--green-bg); }
+    .hdr-row { display: flex; align-items: center; gap: 8px; }
+    .badge { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+    .s1 .badge { background: var(--amber); }
+    .s2 .badge { background: var(--violet); }
+    .s3 .badge { background: var(--blue); }
+    .s4 .badge { background: var(--green); }
+    .st h2 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--ink); }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; font-size: 12px; line-height: 1.4; }
+    .card b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 3px; }
+    .order { margin-top: auto; background: #0F172A; color: #E2E8F0; border-radius: 9px; padding: 9px 11px; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+    .note-bar {
+      margin-top: 15px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-size: 12.4px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--text);
+    }
+    .note-bar b { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Конвеєр ETL-міграції: WordPress (EAV) → Payload CMS 3 (PostgreSQL 16)</h1>
+    <p>Ідемпотентний TypeScript-скрипт гарантує, що повторний запуск не створює дублікатів і не ламає SEO</p>
+  </div>
+
+  <div class="stages">
+    <div class="st s1">
+      <div class="hdr-row"><span class="badge">1</span><h2>Extract</h2></div>
+      <div class="card"><b>Джерела</b>WP REST API (<code>/wp-json/wp/v2/</code>), XML-експорт або read-only SQL-дамп MySQL.</div>
+      <div class="card"><b>Що фіксуємо</b>Зовнішній ключ <code>legacyId</code> (старий <code>wp_posts.ID</code>) і старий URL для редиректу.</div>
+      <div class="order">raw/courses.json<br/>raw/categories.json<br/>raw/uploads/*<br/>raw/sitemap-urls.txt</div>
+    </div>
+
+    <div class="st s2">
+      <div class="hdr-row"><span class="badge">2</span><h2>Transform</h2></div>
+      <div class="card"><b>Очищення HTML</b>Вирізаємо шорткоди <code>[vc_row]</code>, inline-стилі та сміттєві <code>&lt;div&gt;</code>-обгортки конструкторів.</div>
+      <div class="card"><b>Типізація та Lexical</b>Парсимо рядки EAV у числа/ENUM; конвертуємо HTML у валідний AST-формат Lexical JSON.</div>
+      <div class="order">sanitizeShortcodes()<br/>Number(meta.credits)<br/>htmlToLexical(body)<br/>slugifyUk(title)</div>
+    </div>
+
+    <div class="st s3">
+      <div class="hdr-row"><span class="badge">3</span><h2>Load (Local API)</h2></div>
+      <div class="card"><b>Суворий порядок FK</b>Спочатку довідники й медіа, потім основні сутності з прив'язкою ID.</div>
+      <div class="card"><b>Ідемпотентність</b>Пошук за <code>legacyId</code> або <code>slug</code>: оновлюємо існуючий запис замість дубля.</div>
+      <div class="order">1. Categories<br/>2. Users (authors)<br/>3. Media (sharp)<br/>4. Courses + Lexical</div>
+    </div>
+
+    <div class="st s4">
+      <div class="hdr-row"><span class="badge">4</span><h2>Verify &amp; SEO</h2></div>
+      <div class="card"><b>Мапа 301-редиректів</b>Прямий редирект <code>/?p=42 → /courses/...</code> без ланцюжків <code>A→B→C</code>.</div>
+      <div class="card"><b>Автоперевірка</b>Прогін <code>curl -I</code> або Playwright по всіх URL зі старого <code>sitemap.xml</code>.</div>
+      <div class="order">0 × 404 Not Found<br/>0 × Redirect chains<br/>row count match ✓<br/>cold archive 6 міс.</div>
+    </div>
+  </div>
+
+  <div class="note-bar">
+    <span><b>Порада для великих порталів:</b> запускайте етап 1–3 у тестовому Docker-середовищі, звіряйте кількість рядків і 20 випадкових сторінок вручну.</span>
+    <span><b>Rollback:</b> 1 правило Nginx / Edge</span>
+  </div>
+</body>
+</html>

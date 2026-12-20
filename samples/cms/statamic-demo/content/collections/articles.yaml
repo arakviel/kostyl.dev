@@ -1,0 +1,11 @@
+title: 'Статті'
+template: default
+layout: layout
+taxonomies:
+  - categories
+dated: true
+route: '/articles/{year}/{slug}'
+sort_dir: desc
+date_behavior:
+  past: public
+  future: unlisted

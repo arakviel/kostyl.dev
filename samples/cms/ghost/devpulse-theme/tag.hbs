@@ -1,0 +1,20 @@
+{{!< default}}
+
+{{#tag}}
+<section class="dp-hero dp-hero-compact">
+  <div class="dp-container">
+    <span class="dp-pill">Рубрика · {{plural ../pagination.total empty="0 статей" singular="% стаття" plural="% статті"}}</span>
+    <h1>{{name}}</h1>
+    {{#if description}}<p class="dp-lead">{{description}}</p>{{/if}}
+  </div>
+</section>
+{{/tag}}
+
+<section class="dp-container dp-feed">
+  <div class="dp-grid">
+    {{#foreach posts}}
+      {{> "post-card"}}
+    {{/foreach}}
+  </div>
+  {{pagination}}
+</section>

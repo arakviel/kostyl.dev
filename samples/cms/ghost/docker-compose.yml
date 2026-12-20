@@ -1,0 +1,56 @@
+services:
+  ghost:
+    image: ghost:6.85.0
+    restart: unless-stopped
+    ports:
+      - "2368:2368"
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    environment:
+      url: http://localhost:2368
+      NODE_ENV: production
+      database__client: mysql
+      database__connection__host: db
+      database__connection__user: ghost
+      database__connection__password: ghost_dev_password
+      database__connection__database: ghost_devpulse
+      mail__transport: SMTP
+      mail__from: "'DevPulse' <noreply@devpulse.local>"
+      mail__options__host: mailpit
+      mail__options__port: 1025
+      mail__options__secure: "false"
+      mail__options__ignoreTLS: "true"
+      # Вимикаємо перевірку доставки пошти для локального Mailpit
+      security__staffDeviceVerification: "false"
+    volumes:
+      - ghost_content:/var/lib/ghost/content
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_dev_password
+      MYSQL_DATABASE: ghost_devpulse
+      MYSQL_USER: ghost
+      MYSQL_PASSWORD: ghost_dev_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "ghost", "-pghost_dev_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+volumes:
+  ghost_content:
+  mysql_data:

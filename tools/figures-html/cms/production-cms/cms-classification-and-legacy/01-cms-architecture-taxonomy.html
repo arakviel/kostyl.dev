@@ -1,0 +1,81 @@
+<!-- size: 1280x690 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; }
+    .cls { border-radius: 14px; border: 2px solid; padding: 14px 13px; display: flex; flex-direction: column; gap: 9px; }
+    .c1 { border-color: var(--red);    background: var(--red-bg); }
+    .c2 { border-color: var(--amber);  background: var(--amber-bg); }
+    .c3 { border-color: var(--cyan);   background: var(--cyan-bg); }
+    .c4 { border-color: var(--violet); background: var(--violet-bg); }
+    .c5 { border-color: var(--blue);   background: var(--blue-bg); }
+    .cls h2 { margin: 0; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .p-sm { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    .c1 .p-sm { color: var(--red); }
+    .c2 .p-sm { color: var(--amber); }
+    .c3 .p-sm { color: var(--cyan); }
+    .c4 .p-sm { color: var(--violet); }
+    .c5 .p-sm { color: var(--blue); }
+    .kv { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 9px; font-size: 11.8px; color: var(--text); line-height: 1.38; }
+    .kv b { display: block; font-size: 10.5px; text-transform: uppercase; color: var(--subtle); margin-bottom: 2px; }
+    .ex { margin-top: auto; background: #0F172A; color: #E2E8F0; border-radius: 8px; padding: 8px 9px; font-size: 11.5px; font-family: var(--mono); line-height: 1.38; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Класифікація CMS за архітектурою, сховищем та моделлю доставки</h1>
+    <p>П’ять ключових класів систем управління контентом в інженерній практиці</p>
+  </div>
+
+  <div class="grid">
+    <div class="cls c1">
+      <div class="p-sm">Клас 1 • Legacy</div>
+      <h2>Монолітна (Coupled)</h2>
+      <div class="kv"><b>Сховище</b>MySQL / MariaDB (часто EAV-таблиці)</div>
+      <div class="kv"><b>Рендеринг</b>Серверний PHP на кожен HTTP-запит</div>
+      <div class="kv"><b>Особливість</b>Тісний зв’язок ядра, тем і плагінів у єдиному просторі</div>
+      <div class="ex">WordPress 7.2<br/>Drupal 11<br/>Joomla 5</div>
+    </div>
+
+    <div class="cls c2">
+      <div class="p-sm">Клас 2 • Files</div>
+      <h2>Flat-File / Desktop</h2>
+      <div class="kv"><b>Сховище</b>YAML + Markdown на диску або локальний SQLite</div>
+      <div class="kv"><b>Рендеринг</b>Статична генерація або SSR з індексом кешу</div>
+      <div class="kv"><b>Особливість</b>Нульова залежність від зовнішнього сервера БД</div>
+      <div class="ex">Publii 0.48<br/>Statamic 6<br/>Kirby</div>
+    </div>
+
+    <div class="cls c3">
+      <div class="p-sm">Клас 3 • Git</div>
+      <h2>Git-first CMS</h2>
+      <div class="kv"><b>Сховище</b>Файли .mdoc / .mdx / .yaml прямо в Git</div>
+      <div class="kv"><b>Рендеринг</b>Build-time SSG (Astro 7, 0 KB JS) + CDN</div>
+      <div class="kv"><b>Особливість</b>Правки через гілки GitHub та Pull Requests</div>
+      <div class="ex">Keystatic 0.6<br/>+ Astro 7.5<br/>Decap CMS</div>
+    </div>
+
+    <div class="cls c4">
+      <div class="p-sm">Клас 4 • API-first</div>
+      <h2>Окремий Headless</h2>
+      <div class="kv"><b>Сховище</b>SQL-БД або хмарний SaaS Content Lake</div>
+      <div class="kv"><b>Рендеринг</b>Будь-який зовнішній клієнт (Web / Mobile)</div>
+      <div class="kv"><b>Особливість</b>Окремий сервер API (REST, GraphQL, WebSockets)</div>
+      <div class="ex">Directus 12<br/>Strapi 5<br/>Contentful</div>
+    </div>
+
+    <div class="cls c5">
+      <div class="p-sm">Клас 5 • Embedded</div>
+      <h2>Code-first у фреймворку</h2>
+      <div class="kv"><b>Сховище</b>Нормалізована PostgreSQL 16 (Drizzle ORM)</div>
+      <div class="kv"><b>Рендеринг</b>Next.js App Router (Local API, SSR/ISR) + REST/GraphQL/MCP</div>
+      <div class="kv"><b>Особливість</b>1 процес, 0 HTTP hop, end-to-end TypeScript</div>
+      <div class="ex">Payload CMS 3<br/>+ Next.js 16<br/>+ PostgreSQL</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!-- size: 1280x690 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .er { display: grid; grid-template-columns: 270px 1fr 270px; gap: 18px; align-items: start; }
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .tbl { border: 2px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+    .tbl.main { border-color: var(--blue); }
+    .tbl.ver { border-color: var(--amber); }
+    .tbl.blk { border-color: var(--green); }
+    .tbl.sys { border-color: var(--violet); }
+    .th { padding: 8px 12px; font-family: var(--mono); font-size: 12px; font-weight: 800; color: #fff; background: #0F172A; display: flex; justify-content: space-between; }
+    .main .th { background: var(--blue); }
+    .ver .th { background: var(--amber); }
+    .blk .th { background: var(--green); }
+    .sys .th { background: var(--violet); }
+    .row { padding: 5px 12px; font-family: var(--mono); font-size: 11px; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-between; gap: 8px; }
+    .row b { color: var(--ink); }
+    .row span { color: var(--muted); }
+    .row.fk b { color: var(--blue); }
+    .row.pk b { color: #B45309; }
+    .rel-note { margin-top: 14px; border-radius: 11px; background: var(--surface); border: 1.5px solid var(--line); padding: 11px 16px; font-size: 12.2px; color: var(--text); display: flex; justify-content: space-between; gap: 16px; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>ER-схема реальної бази payload_courses (PostgreSQL 16 + Drizzle ORM)</h1>
+    <p>26 нормалізованих таблиць із зовнішніми ключами ON DELETE SET NULL / CASCADE замість однієї таблиці EAV</p>
+  </div>
+
+  <div class="er">
+    <div class="stack">
+      <div class="tbl">
+        <div class="th"><span>categories</span><span>1:N</span></div>
+        <div class="row pk"><b>PK id</b><span>integer</span></div>
+        <div class="row"><b>slug</b><span>varchar UNIQUE</span></div>
+        <div class="row"><b>title</b><span>varchar</span></div>
+      </div>
+
+      <div class="tbl">
+        <div class="th"><span>media</span><span>1:N</span></div>
+        <div class="row pk"><b>PK id</b><span>integer</span></div>
+        <div class="row"><b>filename</b><span>varchar</span></div>
+        <div class="row"><b>mime_type</b><span>varchar</span></div>
+        <div class="row"><b>sizes_*</b><span>400 / 800 px</span></div>
+      </div>
+
+      <div class="tbl">
+        <div class="th"><span>users</span><span>1:N</span></div>
+        <div class="row pk"><b>PK id</b><span>integer</span></div>
+        <div class="row"><b>email</b><span>varchar UNIQUE</span></div>
+        <div class="row"><b>role</b><span>enum_users_role</span></div>
+        <div class="row"><b>+ users_sessions</b><span>auth sessions</span></div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="tbl main">
+        <div class="th"><span>public.courses</span><span>Основна колекція</span></div>
+        <div class="row pk"><b>PK id</b><span>integer</span></div>
+        <div class="row"><b>slug</b><span>varchar UNIQUE (btree)</span></div>
+        <div class="row"><b>title / summary</b><span>varchar</span></div>
+        <div class="row"><b>content</b><span>jsonb (Lexical AST)</span></div>
+        <div class="row"><b>level</b><span>enum_courses_level</span></div>
+        <div class="row"><b>credits / estimated_hours</b><span>numeric</span></div>
+        <div class="row"><b>_status</b><span>enum_courses_status</span></div>
+        <div class="row fk"><b>FK category_id</b><span>-&gt; categories.id (SET NULL)</span></div>
+        <div class="row fk"><b>FK cover_id</b><span>-&gt; media.id (SET NULL)</span></div>
+        <div class="row fk"><b>FK meta_image_id</b><span>-&gt; media.id (SET NULL)</span></div>
+        <div class="row fk"><b>FK instructor_id</b><span>-&gt; users.id (SET NULL)</span></div>
+        <div class="row"><b>created_at / updated_at</b><span>timestamptz(3)</span></div>
+      </div>
+
+      <div class="tbl blk">
+        <div class="th"><span>courses_blocks_*</span><span>ON DELETE CASCADE</span></div>
+        <div class="row fk"><b>FK _parent_id</b><span>-&gt; courses.id</span></div>
+        <div class="row"><b>courses_blocks_callout</b><span>блок примітки</span></div>
+        <div class="row"><b>courses_blocks_curriculum_modules</b><span>+ дочірні modules</span></div>
+        <div class="row"><b>courses_blocks_faq_section</b><span>+ дочірні items</span></div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="tbl ver">
+        <div class="th"><span>_courses_v (+ blocks)</span><span>Версії / Drafts</span></div>
+        <div class="row pk"><b>PK id</b><span>integer</span></div>
+        <div class="row fk"><b>FK parent_id</b><span>-&gt; courses.id</span></div>
+        <div class="row"><b>version_*</b><span>повний знімок полів</span></div>
+        <div class="row"><b>autosave</b><span>boolean (800 мс)</span></div>
+        <div class="row"><b>latest</b><span>boolean (btree)</span></div>
+      </div>
+
+      <div class="tbl sys">
+        <div class="th"><span>Службові таблиці</span><span>Ядро CMS</span></div>
+        <div class="row"><b>payload_migrations</b><span>SQL-історія міграцій</span></div>
+        <div class="row"><b>payload_jobs (+ log)</b><span>черга публікацій</span></div>
+        <div class="row"><b>payload_locked_documents</b><span>захист від перезапису</span></div>
+        <div class="row"><b>payload_mcp_api_keys</b><span>токени AI-агентів</span></div>
+        <div class="row"><b>site_settings</b><span>синглтон Global</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rel-note">
+    <span><b>Dev vs Prod:</b> <code>push: true</code> синхронізує схему миттєво лише локально; на staging/prod використовується виключно <code>push: false</code> + <code>payload migrate</code>.</span>
+    <span><b>26 таблиць</b> • PostgreSQL 16</span>
+  </div>
+</body>
+</html>

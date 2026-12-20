@@ -1,0 +1,20 @@
+{{!< default}}
+
+{{#author}}
+<section class="dp-hero dp-hero-compact">
+  <div class="dp-container">
+    <span class="dp-pill">Автор редакції</span>
+    <h1>{{name}}</h1>
+    {{#if bio}}<p class="dp-lead">{{bio}}</p>{{/if}}
+  </div>
+</section>
+{{/author}}
+
+<section class="dp-container dp-feed">
+  <div class="dp-grid">
+    {{#foreach posts}}
+      {{> "post-card"}}
+    {{/foreach}}
+  </div>
+  {{pagination}}
+</section>

@@ -1,0 +1,95 @@
+<!-- size: 1280x650 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../../_cms.css" />
+  <style>
+    .canvas { width: 1280px; padding: 28px 34px 26px; }
+    .title { text-align: center; font-size: 25px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; margin-bottom: 6px; }
+    .subtitle { text-align: center; font-size: 14.5px; color: var(--muted); margin-bottom: 20px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { border-radius: 14px; border: 2px solid; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+    .c1 { border-color: var(--blue); }
+    .c2 { border-color: var(--green); }
+    .c3 { border-color: var(--violet); }
+    .ch { padding: 12px 16px; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+    .c1 .ch { background: var(--blue); }
+    .c2 .ch { background: var(--green); }
+    .c3 .ch { background: var(--violet); }
+    .ch-title { font-size: 16px; font-weight: 800; }
+    .ch-cmd { font-family: var(--mono); font-size: 11.5px; background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 6px; }
+    .cb { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .path { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 700; }
+    pre.code { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 11px 13px; font-family: var(--mono); font-size: 11.5px; line-height: 1.55; white-space: pre; overflow: hidden; }
+    .k { color: #7dd3fc; } .s { color: #86efac; } .fn { color: #fcd34d; }
+    .antlers { background: var(--panel); border: 1.5px solid var(--line); border-radius: 9px; padding: 9px 12px; font-family: var(--mono); font-size: 12px; color: var(--ink); }
+    .antlers strong { display: block; font-family: var(--sans); font-size: 11.5px; color: var(--muted); margin-bottom: 3px; }
+    .desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="title">Три точки розширення Antlers у Statamic 6: Tags, Modifiers і Query Scopes</div>
+    <div class="subtitle">Усі класи в app/Tags, app/Modifiers та app/Scopes реєструються автоматично без ручних записів у конфігах</div>
+
+    <div class="grid3">
+      <div class="card c1">
+        <div class="ch"><span class="ch-title">1. Custom Tag</span><span class="ch-cmd">make:tag</span></div>
+        <div class="cb">
+          <div class="path">app/Tags/ReadingTime.php</div>
+          <pre class="code"><span class="k">class</span> <span class="fn">ReadingTime</span> <span class="k">extends</span> Tags
+{
+  <span class="k">public function</span> <span class="fn">index</span>(): int
+  {
+    <span class="k">return</span> ceil($words / 180);
+  }
+  <span class="k">public function</span> <span class="fn">badge</span>(): string
+  {
+    <span class="k">return</span> <span class="s">"~{$m} хв читання"</span>;
+  }
+}</pre>
+          <div class="antlers"><strong>Виклик в Antlers:</strong>{{ reading_time:badge }}</div>
+          <div class="desc">Генерує динамічні дані, викликає зовнішні сервіси або обчислює похідні метрики з поточного <code>$this->context</code>.</div>
+        </div>
+      </div>
+
+      <div class="card c2">
+        <div class="ch"><span class="ch-title">2. Custom Modifier</span><span class="ch-cmd">make:modifier</span></div>
+        <div class="cb">
+          <div class="path">app/Modifiers/UkPlural.php</div>
+          <pre class="code"><span class="k">class</span> <span class="fn">UkPlural</span> <span class="k">extends</span> Modifier
+{
+  <span class="k">public function</span> <span class="fn">index</span>($val, $p)
+  {
+    $forms = explode(<span class="s">','</span>, $p[0]);
+    <span class="k">return</span> <span class="s">"{$val} {$word}"</span>;
+  }
+}</pre>
+          <div class="antlers"><strong>Виклик в Antlers:</strong>{{ credits | uk_plural:'кредит,кредити,кредитів' }}</div>
+          <div class="desc">Трансформує значення будь-якої змінної по конвеєру (<code>|</code>): відмінювання, форматування цін, маскування email.</div>
+        </div>
+      </div>
+
+      <div class="card c3">
+        <div class="ch"><span class="ch-title">3. Query Scope</span><span class="ch-cmd">make:scope</span></div>
+        <div class="cb">
+          <div class="path">app/Scopes/ActiveCourses.php</div>
+          <pre class="code"><span class="k">class</span> <span class="fn">ActiveCourses</span> <span class="k">extends</span> Scope
+{
+  <span class="k">public function</span> <span class="fn">apply</span>($q, $v)
+  {
+    $q-&gt;<span class="fn">where</span>(<span class="s">'published'</span>, true);
+    <span class="k">if</span> ($v[<span class="s">'only_free'</span>]) {
+      $q-&gt;<span class="fn">where</span>(<span class="s">'is_free'</span>, true);
+    }
+  }
+}</pre>
+          <div class="antlers"><strong>Виклик в Antlers:</strong>{{ collection:courses query_scope="active_courses" only_free="true" }}</div>
+          <div class="desc">Інкапсулює складні умови фільтрації колекцій у PHP — працює однаково для Stache і PostgreSQL Eloquent!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

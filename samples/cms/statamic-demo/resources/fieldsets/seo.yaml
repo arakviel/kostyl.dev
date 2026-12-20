@@ -1,0 +1,35 @@
+title: 'SEO та Open Graph'
+fields:
+  -
+    handle: meta_title
+    field:
+      type: text
+      display: 'SEO-заголовок (Meta Title)'
+      character_limit: 65
+      validate:
+        - 'max:65'
+      width: 50
+  -
+    handle: meta_description
+    field:
+      type: textarea
+      display: 'Опис для пошуковиків (Meta Description)'
+      character_limit: 160
+      validate:
+        - 'max:160'
+      width: 50
+  -
+    handle: og_image
+    field:
+      type: assets
+      container: assets
+      max_files: 1
+      display: 'Зображення Open Graph (1200x630)'
+      width: 50
+  -
+    handle: noindex
+    field:
+      type: toggle
+      display: 'Заборонити індексацію (noindex)'
+      default: false
+      width: 50

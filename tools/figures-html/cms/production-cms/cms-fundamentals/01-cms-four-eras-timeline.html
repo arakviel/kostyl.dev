@@ -1,0 +1,66 @@
+<!-- size: 1280x640 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .eras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .era { border-radius: 15px; border: 2px solid; padding: 15px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .era.e1 { border-color: var(--line);   background: var(--surface); }
+    .era.e2 { border-color: var(--red);    background: var(--red-bg); }
+    .era.e3 { border-color: var(--amber);  background: var(--amber-bg); }
+    .era.e4 { border-color: var(--blue);   background: var(--blue-bg); }
+    .yr { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--muted); }
+    .era h2 { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .box { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; font-size: 12.2px; color: var(--text); line-height: 1.4; }
+    .box b { display: block; color: var(--ink); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+    .tag { margin-top: auto; font-size: 11.8px; font-weight: 700; padding: 7px 10px; border-radius: 8px; background: #fff; border: 1.5px solid var(--line); text-align: center; }
+    .e1 .tag { color: #334155; }
+    .e2 .tag { border-color: var(--red-bd); color: var(--red); }
+    .e3 .tag { border-color: var(--amber-bd); color: #B45309; }
+    .e4 .tag { border-color: var(--blue-bd); color: var(--blue); }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Чотири епохи еволюції систем управління контентом (1995–2026)</h1>
+    <p>Як змінювався баланс між швидкістю доставки, безпекою, типізацією даних і зручністю для редакції</p>
+  </div>
+
+  <div class="eras">
+    <div class="era e1">
+      <span class="yr">1995–2002 • Покоління 1</span>
+      <h2>Ручний HTML, FTP та CGI-скрипти</h2>
+      <div class="box"><b>Архітектура</b>Статичні файли HTML редагувалися вручну розробником і заливалися по FTP.</div>
+      <div class="box"><b>Ключова проблема</b>Будь-яка правка коми вимагала участі програміста; дублювання шапки й меню на кожній сторінці.</div>
+      <div class="tag">0% автономності редакції</div>
+    </div>
+
+    <div class="era e2">
+      <span class="yr">2003–2014 • Покоління 2</span>
+      <h2>Моноліти LAMP (WordPress, Drupal, Joomla)</h2>
+      <div class="box"><b>Архітектура</b>PHP-ядро + MySQL + шаблони в одному сервері. Весь HTML генерується на кожен запит.</div>
+      <div class="box"><b>Ключова проблема</b>Схемна ентропія (EAV <code>wp_postmeta</code>), вразливі плагіни, глобальний стан, важкий CI/CD.</div>
+      <div class="tag">Технічний борг 2000-х</div>
+    </div>
+
+    <div class="era e3">
+      <span class="yr">2015–2022 • Покоління 3</span>
+      <h2>Jamstack і класичний Headless (API-first)</h2>
+      <div class="box"><b>Архітектура</b>Розділення на два сервери: CMS віддає JSON (REST/GraphQL), окремий фронтенд рендерить UI.</div>
+      <div class="box"><b>Ключова проблема</b>Подвійний деплой, мережева затримка HTTP-запитів, ручна синхронізація типів і CORS.</div>
+      <div class="tag">2 сервери + HTTP hop</div>
+    </div>
+
+    <div class="era e4">
+      <span class="yr">2023–2026 • Покоління 4</span>
+      <h2>Code-first, Composable та Git-first CMS</h2>
+      <div class="box"><b>Архітектура</b>Payload 3 усередині Next.js 16 (Local API + Drizzle + PostgreSQL), Directus 12, Keystatic + Astro 7.</div>
+      <div class="box"><b>Головний прорив</b>End-to-end TypeScript, нормалізовані SQL-міграції в Git, Live Preview, 0 HTTP-оверхеду та MCP.</div>
+      <div class="tag">Промисловий стандарт 2026</div>
+    </div>
+  </div>
+</body>
+</html>

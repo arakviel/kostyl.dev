@@ -1,0 +1,71 @@
+<!-- size: 1280x620 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1.24fr 1fr; gap: 22px; align-items: stretch; }
+  .code-panel {
+    background: #0F172A; border: 1.5px solid #334155; border-radius: 14px;
+    padding: 14px 16px; color: #E2E8F0; font-family: var(--mono);
+    font-size: 11.6px; line-height: 1.50; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .code-hdr { font-size: 11.8px; color: #94A3B8; font-weight: 700; margin-bottom: 5px; }
+  .blk { border-left: 4px solid transparent; padding: 4px 0 4px 10px; margin: 2px 0; white-space: pre; border-radius: 0 6px 6px 0; }
+  .blk.b { border-color: #3B82F6; background: rgba(59,130,246,0.13); color: #BFDBFE; }
+  .blk.g { border-color: #22C55E; background: rgba(34,197,94,0.13);  color: #BBF7D0; }
+  .blk.a { border-color: #F59E0B; background: rgba(245,158,11,0.13); color: #FDE68A; }
+  .blk.v { border-color: #A855F7; background: rgba(168,85,247,0.13); color: #E9D5FF; }
+  .cards { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .callout { border-radius: 11px; padding: 11px 14px; border: 1.5px solid var(--line); border-left-width: 5px; }
+  .callout h3 { margin: 0 0 3px; font-size: 13.8px; font-weight: 800; }
+  .callout p { margin: 0; font-size: 12.2px; color: var(--text); line-height: 1.42; }
+  .callout.b { background: var(--blue-bg);   border-color: var(--blue-bd);   border-left-color: var(--blue); }   .callout.b h3 { color: var(--blue); }
+  .callout.g { background: var(--green-bg);  border-color: var(--green-bd);  border-left-color: var(--green); }  .callout.g h3 { color: var(--green); }
+  .callout.a { background: var(--amber-bg);  border-color: var(--amber-bd);  border-left-color: var(--amber); }  .callout.a h3 { color: var(--amber); }
+  .callout.v { background: var(--violet-bg); border-color: var(--violet-bd); border-left-color: var(--violet); } .callout.v h3 { color: var(--violet); }
+</style>
+<div class="hdr">
+  <h1>Анатомія шаблону Antlers <span class="mono" style="font-size:20px">courses/index.antlers.html</span></h1>
+  <p>Як парні теги колекцій, авторесайз Glide, таксономії та конвеєрні модифікатори працюють без PHP-коду</p>
+</div>
+<div class="grid">
+  <div class="code-panel">
+    <div class="code-hdr">resources/views/courses/index.antlers.html</div>
+    <div class="blk b">{{ collection:courses sort="title:asc" }}
+  &lt;article class="card"&gt;</div>
+    <div class="blk g">    {{ if cover_image }}
+      &lt;img src="{{ glide:cover_image width='800' height='450'
+                   fit='crop_focal' format='webp' }}" alt="{{ title }}"&gt;
+    {{ /if }}</div>
+    <div class="blk a">    {{ categories }}
+      &lt;span class="tag"&gt;{{ title }}&lt;/span&gt;
+    {{ /categories }}
+    &lt;h3&gt;&lt;a href="{{ url }}"&gt;{{ title }}&lt;/a&gt;&lt;/h3&gt;
+    &lt;p&gt;{{ summary | truncate:130:... }}&lt;/p&gt;</div>
+    <div class="blk v">    {{ if is_free }}
+      &lt;span class="badge-free"&gt;Безкоштовно&lt;/span&gt;
+    {{ else }}
+      &lt;span class="badge-paid"&gt;{{ price_uah }} грн&lt;/span&gt;
+    {{ /if }}
+  &lt;/article&gt;
+{{ /collection:courses }}</div>
+  </div>
+
+  <div class="cards">
+    <div class="callout b">
+      <h3>1. Тег колекції ({{ collection:courses }})</h3>
+      <p>Зчитує опубліковані курси зі Stache із сортуванням, фільтрацією (<span class="mono">taxonomy:categories</span>) і пагінацією без написання контролера.</p>
+    </div>
+    <div class="callout g">
+      <h3>2. Нативний Glide + Focal Point</h3>
+      <p>Параметр <span class="mono">fit='crop_focal'</span> обрізає кадр точно навколо фокусної точки з CP, а <span class="mono">format='webp'</span> миттєво конвертує і кешує картинку.</p>
+    </div>
+    <div class="callout a">
+      <h3>3. Розгортання таксономій і модифікатори</h3>
+      <p>Парний тег <span class="mono">{{ categories }}</span> автоматично підтягує пов'язані терміни, а пайп <span class="mono">| truncate:130:...</span> акуратно обрізає довгий анонс.</p>
+    </div>
+    <div class="callout v">
+      <h3>4. Умовний рендеринг полів Blueprint</h3>
+      <p>Усі поля з <span class="mono">course.yaml</span> (<span class="mono">is_free</span>, <span class="mono">price_uah</span>, <span class="mono">credits</span>) доступні напряму за їхнім <span class="mono">handle</span>.</p>
+    </div>
+  </div>
+</div>

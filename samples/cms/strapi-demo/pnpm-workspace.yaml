@@ -1,0 +1,6 @@
+allowBuilds:
+  better-sqlite3: true
+  '@swc/core': true
+  esbuild: true
+  sharp: true
+  core-js-pure: true

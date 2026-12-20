@@ -1,0 +1,132 @@
+<!-- size: 1280x710 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../../_cms.css" />
+  <style>
+    .canvas { width: 1280px; padding: 30px 34px 28px; }
+    .title { text-align: center; font-size: 25px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; margin-bottom: 6px; }
+    .subtitle { text-align: center; font-size: 14.5px; color: var(--muted); margin-bottom: 22px; }
+    .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
+    .tables { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .tbl { background: #fff; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .tbl.primary { grid-column: 1 / -1; border-color: var(--blue); }
+    .tbl-h { padding: 9px 14px; font-family: var(--mono); font-size: 14px; font-weight: 800; color: #fff; display: flex; justify-content: space-between; }
+    .tbl.primary .tbl-h { background: var(--blue); }
+    .tbl.t2 { border-color: var(--green); }
+    .tbl.t2 .tbl-h { background: var(--green); }
+    .tbl.t3 { border-color: var(--amber); }
+    .tbl.t3 .tbl-h { background: var(--amber); }
+    .tbl.t4 { border-color: var(--violet); }
+    .tbl.t4 .tbl-h { background: var(--violet); }
+    .tbl.t5 { border-color: var(--cyan); }
+    .tbl.t5 .tbl-h { background: var(--cyan); }
+    .cols { padding: 8px 14px 10px; font-family: var(--mono); font-size: 12px; line-height: 1.65; color: var(--ink); }
+    .col-row { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed #e2e8f0; padding: 2px 0; }
+    .col-row:last-child { border-bottom: none; }
+    .col-type { color: var(--muted); }
+    .badge-pk { background: #dbeafe; color: #1d4ed8; font-weight: 700; padding: 0 5px; border-radius: 4px; font-size: 10.5px; }
+    .badge-idx { background: #dcfce7; color: #15803d; font-weight: 700; padding: 0 5px; border-radius: 4px; font-size: 10.5px; }
+    .badge-json { background: #fef3c7; color: #b45309; font-weight: 700; padding: 0 5px; border-radius: 4px; font-size: 10.5px; }
+
+    .json-card { background: #0f172a; border-radius: 14px; padding: 18px 20px; color: #e2e8f0; border: 2px solid #334155; }
+    .json-title { font-size: 15px; font-weight: 800; color: #f8fafc; margin-bottom: 4px; }
+    .json-sub { font-size: 12.5px; color: #94a3b8; margin-bottom: 12px; }
+    pre.code { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; margin: 0; background: #1e293b; padding: 14px 16px; border-radius: 10px; border-left: 4px solid #f59e0b; white-space: pre; overflow: hidden; }
+    .k { color: #7dd3fc; }
+    .s { color: #86efac; }
+    .n { color: #fcd34d; }
+    .ops { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .op { background: #1e293b; border-radius: 9px; padding: 9px 12px; border: 1px solid #334155; }
+    .op code.block { font-family: var(--mono); font-size: 12px; color: #fbbf24; display: block; margin-bottom: 2px; }
+    .op code.inline { font-family: var(--mono); font-size: 11.5px; color: #7dd3fc; display: inline; }
+    .op span { font-size: 12px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="title">Схема таблиць statamic/eloquent-driver 5.14 у PostgreSQL 16</div>
+    <div class="subtitle">Індексовані системні колонки для маршрутизації + бінарна колонка JSONB data для гнучких полів Blueprint</div>
+
+    <div class="grid">
+      <div class="tables">
+        <div class="tbl primary">
+          <div class="tbl-h"><span>entries</span><span>UuidEntryModel</span></div>
+          <div class="cols">
+            <div class="col-row"><span>id <span class="badge-pk">PK</span></span><span class="col-type">varchar(255) / uuid</span></div>
+            <div class="col-row"><span>site · collection · blueprint <span class="badge-idx">IDX</span></span><span class="col-type">varchar</span></div>
+            <div class="col-row"><span>uri · date · order · origin_id <span class="badge-idx">IDX</span></span><span class="col-type">varchar / int</span></div>
+            <div class="col-row"><span>published · slug</span><span class="col-type">boolean / varchar</span></div>
+            <div class="col-row"><span><strong>data</strong> <span class="badge-json">JSONB + GIN</span></span><span class="col-type">усі кастомні поля Blueprint</span></div>
+          </div>
+        </div>
+
+        <div class="tbl t2">
+          <div class="tbl-h"><span>taxonomy_terms</span><span>TermModel</span></div>
+          <div class="cols">
+            <div class="col-row"><span>id <span class="badge-pk">PK</span></span><span class="col-type">bigint</span></div>
+            <div class="col-row"><span>taxonomy · slug · site <span class="badge-idx">IDX</span></span><span class="col-type">varchar</span></div>
+            <div class="col-row"><span><strong>data</strong> <span class="badge-json">JSONB</span></span><span class="col-type">title, опис, SEO</span></div>
+          </div>
+        </div>
+
+        <div class="tbl t3">
+          <div class="tbl-h"><span>form_submissions</span><span>SubmissionModel</span></div>
+          <div class="cols">
+            <div class="col-row"><span>id <span class="badge-pk">PK</span></span><span class="col-type">varchar (timestamp)</span></div>
+            <div class="col-row"><span>form <span class="badge-idx">IDX</span></span><span class="col-type">varchar ('enrollment')</span></div>
+            <div class="col-row"><span><strong>data</strong> <span class="badge-json">JSONB</span></span><span class="col-type">ПІБ, email, курс</span></div>
+          </div>
+        </div>
+
+        <div class="tbl t4">
+          <div class="tbl-h"><span>revisions</span><span>RevisionModel</span></div>
+          <div class="cols">
+            <div class="col-row"><span>key <span class="badge-idx">IDX</span></span><span class="col-type">collections/courses/...</span></div>
+            <div class="col-row"><span>action · user · message</span><span class="col-type">publish / working</span></div>
+            <div class="col-row"><span><strong>attributes</strong> <span class="badge-json">JSONB</span></span><span class="col-type">повний знімок версії</span></div>
+          </div>
+        </div>
+
+        <div class="tbl t5">
+          <div class="tbl-h"><span>assets_meta</span><span>AssetModel</span></div>
+          <div class="cols">
+            <div class="col-row"><span>container · path <span class="badge-idx">IDX</span></span><span class="col-type">assets / courses/...</span></div>
+            <div class="col-row"><span>filename · folder</span><span class="col-type">varchar</span></div>
+            <div class="col-row"><span><strong>data</strong> <span class="badge-json">JSONB</span></span><span class="col-type">alt, focus, width/height</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="json-card">
+        <div class="json-title">Анатомія колонки entries.data (PostgreSQL JSONB)</div>
+        <div class="json-sub">На відміну від EAV-таблиці wp_postmeta у WordPress, усі поля запису зберігаються одним бінарним JSONB-документом без JOIN</div>
+        <pre class="code">{
+  <span class="k">"title"</span>: <span class="s">"Сучасні системи управління контентом"</span>,
+  <span class="k">"level"</span>: <span class="s">"intermediate"</span>,
+  <span class="k">"ects"</span>: <span class="n">4</span>,
+  <span class="k">"is_free"</span>: <span class="n">true</span>,
+  <span class="k">"cover_image"</span>: <span class="s">"courses/cms-cover.png"</span>,
+  <span class="k">"categories"</span>: [<span class="s">"cms"</span>, <span class="s">"backend"</span>],
+  <span class="k">"content"</span>: [
+    { <span class="k">"type"</span>: <span class="s">"paragraph"</span>, <span class="k">"content"</span>: [...] },
+    { <span class="k">"type"</span>: <span class="s">"set"</span>, <span class="k">"attrs"</span>: { <span class="k">"values"</span>: { <span class="k">"type"</span>: <span class="s">"callout"</span> } } }
+  ]
+}</pre>
+
+        <div class="ops">
+          <div class="op">
+            <code class="block">WHERE data-&gt;&gt;'level' = 'intermediate'</code>
+            <span>Текстове вилучення ключа (прискорюється B-tree expression-індексом).</span>
+          </div>
+          <div class="op">
+            <code class="block">WHERE data @&gt; '{"categories": ["backend"]}'::jsonb</code>
+            <span>Оператор входження JSONB (миттєво працює через GIN-індекс <code class="inline">jsonb_path_ops</code>).</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

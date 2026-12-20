@@ -1,0 +1,150 @@
+title: 'Курс'
+tabs:
+  main:
+    display: 'Основне'
+    sections:
+      -
+        display: 'Паспорт курсу'
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: 'Назва курсу'
+              localizable: true
+              validate:
+                - required
+                - 'max:120'
+              width: 66
+          -
+            handle: level
+            field:
+              type: select
+              display: 'Рівень складності'
+              options:
+                beginner: 'Початковий (2 курс)'
+                intermediate: 'Середній (3 курс)'
+                advanced: 'Просунутий (4 курс)'
+              default: intermediate
+              width: 33
+          -
+            handle: summary
+            field:
+              type: textarea
+              display: 'Короткий опис'
+              localizable: true
+              validate:
+                - required
+                - 'max:260'
+          -
+            handle: credits
+            field:
+              type: integer
+              display: 'Кредити ECTS'
+              default: 3
+              validate:
+                - required
+                - 'min:1'
+                - 'max:10'
+              width: 33
+          -
+            handle: is_free
+            field:
+              type: toggle
+              display: 'Безкоштовний для студентів'
+              default: true
+              width: 33
+          -
+            handle: price_uah
+            field:
+              type: integer
+              display: 'Вартість (грн)'
+              if:
+                is_free: 'equals false'
+              width: 33
+          -
+            handle: cover_image
+            field:
+              type: assets
+              container: assets
+              max_files: 1
+              display: 'Обкладинка курсу'
+              width: 50
+          -
+            handle: categories
+            field:
+              type: terms
+              taxonomies:
+                - categories
+              display: 'Категорії'
+              width: 50
+  curriculum:
+    display: 'Програма (Bard)'
+    sections:
+      -
+        fields:
+          -
+            handle: content
+            field:
+              type: bard
+              display: 'Детальна програма та матеріали'
+              localizable: true
+              buttons:
+                - h2
+                - h3
+                - bold
+                - italic
+                - unorderedlist
+                - orderedlist
+                - link
+                - code
+                - quote
+              sets:
+                blocks:
+                  display: 'Навчальні блоки'
+                  sets:
+                    callout:
+                      display: 'Важлива примітка (Callout)'
+                      fields:
+                        -
+                          handle: tone
+                          field:
+                            type: select
+                            display: 'Тип блоку'
+                            options:
+                              info: 'Інформація'
+                              tip: 'Порада'
+                              warning: 'Увага'
+                            default: info
+                            width: 33
+                        -
+                          handle: note_text
+                          field:
+                            type: textarea
+                            display: 'Текст примітки'
+                            validate:
+                              - required
+                            width: 66
+                    code_block:
+                      display: 'Приклад коду'
+                      fields:
+                        -
+                          handle: language
+                          field:
+                            type: text
+                            display: 'Мова'
+                            default: bash
+                            width: 25
+                        -
+                          handle: code
+                          field:
+                            type: code
+                            display: 'Лістинг коду'
+                            width: 75
+  seo:
+    display: 'SEO'
+    sections:
+      -
+        fields:
+          -
+            import: seo

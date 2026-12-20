@@ -1,0 +1,8 @@
+# Постійний редирект старої адреси статті на нову (301)
+/old-static-cms-guide/  /yak-pracyuie-arhitektura-statichnih-cms-u-2026-roci/  301
+
+# Коротке посилання на RSS-стрічку (302)
+/rss  /feed.xml  302
+
+# Редирект підкаталогу блогу на тег Publii
+/guides/publii/*  /tags/publii/  301

@@ -1,0 +1,78 @@
+<!-- size: 1280x550 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 12px; overflow: hidden; border: 1.8px solid var(--line); }
+  th { background: #0F172A; color: #fff; font-size: 13px; font-weight: 700; padding: 11px 12px; text-align: left; }
+  td { padding: 11px 12px; font-size: 12.5px; line-height: 1.4; border-top: 1px solid var(--line); background: #fff; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--surface); }
+  .plat { font-weight: 800; font-size: 13.5px; color: var(--ink); display: block; margin-bottom: 2px; }
+  .ok { color: #15803D; font-weight: 700; }
+  .warn { color: #B45309; font-weight: 700; }
+</style>
+<div class="hdr">
+  <h1>Порівняння платформ хостингу для статичних вебсайтів (2026)</h1>
+  <p>Ключові ліміти безкоштовних тарифів, підтримка заголовків безпеки, редиректів та інтеграція з Publii</p>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th style="width:18%">Платформа</th>
+      <th style="width:17%">Безкоштовний трафік</th>
+      <th style="width:16%">Заголовки / Редиректи</th>
+      <th style="width:16%">TLS і власний домен</th>
+      <th style="width:16%">Зв’язка з Publii</th>
+      <th style="width:17%">Оптимальний кейс</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="plat" style="color:var(--amber)">Cloudflare Pages</span><span class="pill amber">Безліміт</span></td>
+      <td><span class="ok">Необмежений</span> трафік і запити</td>
+      <td><span class="ok">_headers</span>, <span class="ok">_redirects</span>, Workers</td>
+      <td>Авто TLS 1.3 + HTTP/3 + Apex CNAME</td>
+      <td>Git Repo / GitHub Actions / R2</td>
+      <td>Продакшн-сайти з високим трафіком за 0 $</td>
+    </tr>
+    <tr>
+      <td><span class="plat" style="color:var(--blue)">GitHub Pages</span><span class="pill blue">Навчання / OSS</span></td>
+      <td>100 ГБ/міс (м’який ліміт), 1 ГБ репо</td>
+      <td><span class="warn">Немає _headers</span> і 301-редиректів</td>
+      <td>Авто Let’s Encrypt (A/CNAME)</td>
+      <td><span class="ok">Нативна кнопка</span> у Server</td>
+      <td>Портфоліо, документація, курсові проєкти</td>
+    </tr>
+    <tr>
+      <td><span class="plat" style="color:var(--cyan)">Netlify</span><span class="pill" style="background:var(--cyan);color:#fff">Jamstack</span></td>
+      <td>100 ГБ/міс, 300 хв білду</td>
+      <td><span class="ok">_headers</span>, <span class="ok">_redirects</span>, Forms</td>
+      <td>Авто Let’s Encrypt + Branch previews</td>
+      <td><span class="ok">Нативна кнопка</span> у Server</td>
+      <td>Швидкий деплой із формами та прев’ю PR</td>
+    </tr>
+    <tr>
+      <td><span class="plat" style="color:var(--violet)">Vercel</span><span class="pill violet">Frontend Cloud</span></td>
+      <td>100 ГБ/міс (Hobby — некомерц.)</td>
+      <td><span class="ok">vercel.json</span> (headers + redirects)</td>
+      <td>Авто TLS + Edge Network</td>
+      <td>Git Repo / CLI</td>
+      <td>Next.js, Astro, комерційні frontend-проєкти</td>
+    </tr>
+    <tr>
+      <td><span class="plat" style="color:var(--green)">S3 / R2 + CloudFront</span><span class="pill green">Cloud Object</span></td>
+      <td>Pay-as-you-go (копійки за ГБ; R2 — 0 $ egress)</td>
+      <td>Через CloudFront Functions / Rules</td>
+      <td>ACM / Cloudflare SSL</td>
+      <td><span class="ok">Нативна кнопка</span> S3-compatible</td>
+      <td>Корпоративна інфраструктура AWS / Cloudflare</td>
+    </tr>
+    <tr>
+      <td><span class="plat">VPS (Nginx / Caddy)</span><span class="pill slate">Self-hosted</span></td>
+      <td>За тарифом VPS (від 4–5 €/міс)</td>
+      <td><span class="ok">100% контроль</span> (CSP, HSTS, Brotli)</td>
+      <td>Caddy (авто ACME) / Certbot</td>
+      <td><span class="ok">SFTP (SSH-ключ)</span> або Rsync</td>
+      <td>Повний суверенітет даних, інтранет, нестандартні правила</td>
+    </tr>
+  </tbody>
+</table>

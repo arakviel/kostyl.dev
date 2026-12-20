@@ -1,0 +1,113 @@
+<!-- size: 1280x560 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .col {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #FFFFFF;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .col-h {
+    padding: 12px 14px;
+    color: #fff;
+    text-align: center;
+  }
+  .col-h h2 { margin: 0 0 2px; font-size: 16px; font-weight: 800; }
+  .col-h span { font-size: 11.5px; opacity: 0.92; }
+  .col-b {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1;
+  }
+  .step {
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    line-height: 1.35;
+    text-align: center;
+    border: 1.3px solid var(--line);
+    background: var(--surface);
+  }
+  .step strong { display: block; color: var(--ink); font-size: 13px; margin-bottom: 1px; }
+  .down { text-align: center; font-size: 15px; font-weight: 800; line-height: 1; }
+  .ex {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    font-size: 11.8px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .ex strong { color: var(--ink); }
+  .c-blue   { border-color: var(--blue); }   .c-blue .col-h   { background: var(--blue); }   .c-blue .down   { color: var(--blue); }
+  .c-amber  { border-color: var(--amber); }  .c-amber .col-h  { background: var(--amber); }  .c-amber .down  { color: var(--amber); }
+  .c-green  { border-color: var(--green); }  .c-green .col-h  { background: var(--green); }  .c-green .down  { color: var(--green); }
+  .c-violet { border-color: var(--violet); } .c-violet .col-h { background: var(--violet); } .c-violet .down { color: var(--violet); }
+</style>
+<div class="hdr">
+  <h1>Чотири архітектурні класи CMS: шлях обробки запиту</h1>
+  <p>Як відрізняється ланцюжок доставки контенту від сховища до браузера читача у кожному класі систем</p>
+</div>
+<div class="cols">
+  <div class="col c-blue">
+    <div class="col-h"><h2>1. Монолітні (Coupled)</h2><span>БД + SSR у єдиному застосунку</span></div>
+    <div class="col-b">
+      <div class="step"><strong>HTTP-запит читача</strong>GET /article-slug</div>
+      <div class="down">↓</div>
+      <div class="step" style="background:var(--blue-bg);border-color:var(--blue-bd)"><strong>Серверний Runtime</strong>PHP / Node / Python + плагіни</div>
+      <div class="down">↓</div>
+      <div class="step"><strong>Запити до БД (MySQL/PG)</strong>Збірка HTML на льоту</div>
+      <div class="down">↓</div>
+      <div class="step"><strong>Динамічний HTML</strong>Кеш потрібен для піків</div>
+      <div class="ex"><strong>Приклади:</strong> Ghost 6, Wagtail 8, legacy WordPress / Drupal</div>
+    </div>
+  </div>
+
+  <div class="col c-amber">
+    <div class="col-h"><h2>2. Flat-File CMS</h2><span>YAML / Markdown + Git без БД</span></div>
+    <div class="col-b">
+      <div class="step"><strong>HTTP-запит читача</strong>GET /article-slug</div>
+      <div class="down">↓</div>
+      <div class="step" style="background:var(--amber-bg);border-color:var(--amber-bd)"><strong>Індекс у пам’яті (Stache)</strong>Читання файлів з диска / кешу</div>
+      <div class="down">↓</div>
+      <div class="step"><strong>Шаблонізатор (Antlers/Blade)</strong>Повне версіонування у Git</div>
+      <div class="down">↓</div>
+      <div class="step"><strong>Готовий HTML / Static Cache</strong>Опційно мігрує на SQL</div>
+      <div class="ex"><strong>Приклади:</strong> Statamic 6, Kirby, Grav</div>
+    </div>
+  </div>
+
+  <div class="col c-green">
+    <div class="col-h"><h2>3. Статичні (Jamstack)</h2><span>Пререндеринг під час Build</span></div>
+    <div class="col-b">
+      <div class="step" style="background:var(--green-bg);border-color:var(--green-bd)"><strong>Build-time (ПК або CI/CD)</strong>SQLite / Git → HTML + AVIF</div>
+      <div class="down">↓</div>
+      <div class="step"><strong>Деплой на Edge CDN</strong>Атомарний реліз статики</div>
+      <div class="down">↓</div>
+      <div class="step"><strong>HTTP-запит читача</strong>Без коду й БД на сервері</div>
+      <div class="down">↓</div>
+      <div class="step"><strong>Миттєвий HTML з CDN</strong>Мінімальний TTFB і ризик</div>
+      <div class="ex"><strong>Приклади:</strong> Publii 0.48, Keystatic + Astro 7, Hugo</div>
+    </div>
+  </div>
+
+  <div class="col c-violet">
+    <div class="col-h"><h2>4. Headless / API-First</h2><span>Контент як JSON для всіх платформ</span></div>
+    <div class="col-b">
+      <div class="step"><strong>CMA + Сховище (PG / Lake)</strong>Структуровані колекції</div>
+      <div class="down">↓</div>
+      <div class="step" style="background:var(--violet-bg);border-color:var(--violet-bd)"><strong>Content API (REST / GraphQL)</strong>JSON / Portable Text / SDK</div>
+      <div class="down">↓</div>
+      <div class="step"><strong>Незалежні клієнти</strong>Next.js / Vue / Mobile / IoT</div>
+      <div class="down">↓</div>
+      <div class="step"><strong>Omnichannel доставка</strong>Повна свобода фронтенду</div>
+      <div class="ex"><strong>Приклади:</strong> Directus 12, Strapi 5, Payload 3, Sanity 7</div>
+    </div>
+  </div>
+</div>

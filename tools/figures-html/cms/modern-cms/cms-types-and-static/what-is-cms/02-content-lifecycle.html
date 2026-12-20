@@ -1,0 +1,95 @@
+<!-- size: 1280x420 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .states {
+    display: grid;
+    grid-template-columns: 1fr 44px 1fr 44px 1fr 44px 1fr 44px 1fr;
+    align-items: center;
+    margin-top: 12px;
+  }
+  .st {
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+    border: 2px solid var(--line);
+    min-height: 152px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+  .st h3 { margin: 0; font-size: 15px; font-weight: 800; }
+  .st .en { font-family: var(--mono); font-size: 11.5px; opacity: 0.85; }
+  .st p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.35; }
+  .st.s1 { background: var(--surface);  border-color: #64748B; } .st.s1 h3 { color: #334155; }
+  .st.s2 { background: var(--amber-bg); border-color: var(--amber); } .st.s2 h3 { color: var(--amber); }
+  .st.s3 { background: var(--violet-bg);border-color: var(--violet);} .st.s3 h3 { color: var(--violet);}
+  .st.s4 { background: var(--green-bg); border-color: var(--green); } .st.s4 h3 { color: var(--green); }
+  .st.s5 { background: var(--blue-bg);  border-color: var(--blue);  } .st.s5 h3 { color: var(--blue);  }
+  .arr { display: flex; justify-content: center; }
+  .loops {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .loop-pill {
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+</style>
+<div class="hdr">
+  <h1>Життєвий цикл публікації контенту (Content Workflow)</h1>
+  <p>Формальні стани матеріалу запобігають потраплянню незавершених або неперевірених текстів у продакшн</p>
+</div>
+<div class="states">
+  <div class="st s1">
+    <span class="pill slate" style="margin:0 auto">1</span>
+    <h3>Чернетка</h3>
+    <div class="en">draft</div>
+    <p>Невидима на сайті; автозбереження і приватне прев’ю</p>
+  </div>
+  <div class="arr"><svg width="36" height="18" viewBox="0 0 36 18"><line x1="2" y1="9" x2="26" y2="9" stroke="#64748B" stroke-width="2.5"/><polygon points="24,4 34,9 24,14" fill="#64748B"/></svg></div>
+  <div class="st s2">
+    <span class="pill amber" style="margin:0 auto">2</span>
+    <h3>На перевірці</h3>
+    <div class="en">in_review</div>
+    <p>Фактчекінг, коректура, перевірка SEO та зображень</p>
+  </div>
+  <div class="arr"><svg width="36" height="18" viewBox="0 0 36 18"><line x1="2" y1="9" x2="26" y2="9" stroke="#D97706" stroke-width="2.5"/><polygon points="24,4 34,9 24,14" fill="#D97706"/></svg></div>
+  <div class="st s3">
+    <span class="pill violet" style="margin:0 auto">3</span>
+    <h3>Заплановано</h3>
+    <div class="en">scheduled</div>
+    <p>Очікує точний час публікації (<span class="mono">publish_at</span>)</p>
+  </div>
+  <div class="arr"><svg width="36" height="18" viewBox="0 0 36 18"><line x1="2" y1="9" x2="26" y2="9" stroke="#7C3AED" stroke-width="2.5"/><polygon points="24,4 34,9 24,14" fill="#7C3AED"/></svg></div>
+  <div class="st s4">
+    <span class="pill green" style="margin:0 auto">4</span>
+    <h3>Опубліковано</h3>
+    <div class="en">published</div>
+    <p>Доступно читачам, у sitemap.xml, RSS та API</p>
+  </div>
+  <div class="arr"><svg width="36" height="18" viewBox="0 0 36 18"><line x1="2" y1="9" x2="26" y2="9" stroke="#16A34A" stroke-width="2.5"/><polygon points="24,4 34,9 24,14" fill="#16A34A"/></svg></div>
+  <div class="st s5">
+    <span class="pill blue" style="margin:0 auto">5</span>
+    <h3>Архів</h3>
+    <div class="en">archived</div>
+    <p>Знято зі стрічки, збережено в історії версій</p>
+  </div>
+</div>
+<div class="loops">
+  <div class="loop-pill card soft-red">
+    <span class="pill red">Повернення</span>
+    <span><strong>На перевірці → Чернетка:</strong> головний редактор повертає статтю на доопрацювання із зауваженнями.</span>
+  </div>
+  <div class="loop-pill card soft-blue">
+    <span class="pill blue">Нова ревізія</span>
+    <span><strong>Опубліковано → Чернетка v2:</strong> правки готуються у новій ревізії, не ламаючи поточну живу сторінку.</span>
+  </div>
+</div>

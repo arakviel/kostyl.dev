@@ -1,0 +1,66 @@
+<!-- size: 1280x550 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; align-items: stretch; }
+  .col { border-radius: 14px; padding: 16px; border: 2px solid; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .c1 { background: #FEF2F2; border-color: #DC2626; }
+  .c2 { background: #FFFBEB; border-color: #D97706; }
+  .c3 { background: #F0FDF4; border-color: #16A34A; }
+  .head { display: flex; justify-content: space-between; align-items: center; }
+  .head h2 { margin: 0; font-size: 16px; font-weight: 800; color: var(--ink); }
+  .ttfb { font-family: var(--mono); font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; color: #fff; }
+  .c1 .ttfb { background: #DC2626; }
+  .c2 .ttfb { background: #D97706; }
+  .c3 .ttfb { background: #16A34A; }
+  .steps { display: flex; flex-direction: column; gap: 7px; }
+  .st { background: #fff; border: 1.5px solid var(--line); border-radius: 9px; padding: 8px 11px; font-size: 12.4px; color: var(--text); }
+  .st strong { color: var(--ink); }
+  .st.skip { background: #F8FAFC; border-style: dashed; color: #94A3B8; text-decoration: line-through; }
+  .foot { font-size: 12px; color: var(--muted); line-height: 1.4; border-top: 1px solid rgba(15,23,42,0.08); padding-top: 8px; }
+</style>
+<div class="hdr">
+  <h1>Три режими віддачі сторінок у Statamic 6: шлях HTTP-запиту та TTFB</h1>
+  <p>Як Static Site Caching прибирає навантаження з PHP-FPM і наближає динамічний Laravel до швидкості чистої статики</p>
+</div>
+<div class="cols">
+  <div class="col c1">
+    <div>
+      <div class="head"><h2>1. Без кешу (Disabled)</h2><span class="ttfb">40–90 мс</span></div>
+      <div class="steps" style="margin-top:12px">
+        <div class="st"><strong>Nginx / Caddy</strong> передає запит у PHP-FPM</div>
+        <div class="st"><strong>Laravel 13 Boot</strong> (конфіги, роутер, middleware)</div>
+        <div class="st"><strong>Stache + Antlers</strong> рендерять HTML щоразу</div>
+        <div class="st">Повертає <strong>HTTP 200 HTML</strong></div>
+      </div>
+    </div>
+    <div class="foot"><strong>Де доречно:</strong> локальна розробка (<span class="mono">APP_ENV=local</span>) або сторінки особистого кабінету.</div>
+  </div>
+
+  <div class="col c2">
+    <div>
+      <div class="head"><h2>2. Half-Measure</h2><span class="ttfb">15–30 мс</span></div>
+      <div class="steps" style="margin-top:12px">
+        <div class="st"><strong>Nginx / Caddy</strong> передає запит у PHP-FPM</div>
+        <div class="st"><strong>Laravel Middleware</strong> знаходить готовий HTML у кеші</div>
+        <div class="st skip">Stache + Antlers рендеринг (пропущено!)</div>
+        <div class="st">Підставляє <span class="mono">{{ nocache }}</span> і віддає HTML</div>
+      </div>
+    </div>
+    <div class="foot"><strong>Плюс:</strong> не потребує правок Nginx (працює «з коробки» на будь-якому хостингу), 100% підтримка <span class="mono">nocache</span>.</div>
+  </div>
+
+  <div class="col c3">
+    <div>
+      <div class="head"><h2>3. Full-Measure</h2><span class="ttfb">1–5 мс</span></div>
+      <div class="steps" style="margin-top:12px">
+        <div class="st"><strong>Nginx try_files</strong> миттєво знаходить <span class="mono">public/static/courses_.html</span></div>
+        <div class="st skip">PHP-FPM + Laravel Boot (взагалі не запускається!)</div>
+        <div class="st skip">Stache + Antlers рендеринг (пропущено!)</div>
+        <div class="st">Витримує <strong>10 000+ req/s</strong> на 1 vCPU!</div>
+      </div>
+    </div>
+    <div class="foot"><strong>Нюанс:</strong> потребує 1 рядка <span class="mono">try_files</span> у Nginx; острівці <span class="mono">nocache</span> підтягуються легким AJAX-запитом.</div>
+  </div>
+</div>
+<div class="foot-note">При збереженні запису в Control Panel Statamic автоматично очищує відповідні кешовані HTML-файли за правилами invalidation</div>

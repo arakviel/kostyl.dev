@@ -1,0 +1,55 @@
+<!-- size: 1280x580 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .c { border-radius: 14px; border: 2px solid; padding: 14px 15px; display: flex; flex-direction: column; gap: 8px; }
+    .c1 { border-color: var(--blue-bd); background: var(--blue-bg); }
+    .c2 { border-color: var(--green-bd); background: var(--green-bg); }
+    .c3 { border-color: var(--violet-bd); background: var(--violet-bg); }
+    .c h2 { margin: 0; font-size: 14.5px; color: var(--ink); }
+    .item { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; font-size: 11.7px; line-height: 1.4; }
+    .item b { display: block; color: var(--ink); font-size: 11.8px; margin-bottom: 2px; }
+    .bar { margin-top: 14px; background: #0F172A; color: #E2E8F0; border-radius: 11px; padding: 11px 16px; font-size: 12.1px; display: flex; justify-content: space-between; }
+    .bar b { color: #86EFAC; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Доступність WCAG 2.2 AA у контентній CMS: хто за що відповідає</h1>
+    <p>Частина вимог гарантується схемою Payload, частина — React-компонентами, частина — редакцією</p>
+  </div>
+
+  <div class="grid">
+    <div class="c c1">
+      <h2>Схема CMS (автоконтроль)</h2>
+      <div class="item"><b>Обов'язковий alt</b><code>alt: { type: 'text', required: true }</code> у <code>Media.ts</code> не дає завантажити картинку без опису.</div>
+      <div class="item"><b>Ієрархія заголовків</b>У Lexical вимикайте <code>h1</code> — єдиний <code>&lt;h1&gt;</code> сторінки рендерить шаблон з <code>course.title</code>!</div>
+      <div class="item"><b>Довжина й чіткість посилань</b>Підказка в полі застерігає від посилань «тисніть тут».</div>
+    </div>
+
+    <div class="c c2">
+      <h2>Фронтенд-шаблон (код)</h2>
+      <div class="item"><b>Landmarks і Skip-link</b><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code> та швидкий перехід до основного контенту.</div>
+      <div class="item"><b>Клавіатура та фокус</b>Видимий <code>:focus-visible</code>, нативні <code>&lt;button&gt;</code> і <code>&lt;details&gt;</code>, мінімальна ціль кліку ≥ 24×24 px (WCAG 2.2).</div>
+      <div class="item"><b>Контраст і анімації</b>≥ 4.5:1 для тексту, ≥ 3:1 для великих заголовків і UI, підтримка <code>prefers-reduced-motion</code>.</div>
+    </div>
+
+    <div class="c c3">
+      <h2>Редакція та CI-аудит</h2>
+      <div class="item"><b>Змістовний alt-текст</b>Описує суть зображення («Схема Route Groups Payload 3»), а не ім'я файлу <code>IMG_1024.png</code>.</div>
+      <div class="item"><b>Мова сторінки</b>Атрибут <code>&lt;html lang="uk"&gt;</code> допомагає скрінрідерам читати правильну фонетику.</div>
+      <div class="item"><b>Автоперевірки в CI</b>Playwright + <code>@axe-core/playwright</code> та Lighthouse Accessibility ≥ 95 на кожному PR.</div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <span><b>Ціль WCAG 2.2 AA:</b> сторінка має бути повністю читабельною з клавіатури, на 200% масштабі та через VoiceOver / NVDA.</span>
+    <span><b>Lighthouse a11y ≥ 95</b></span>
+  </div>
+</body>
+</html>

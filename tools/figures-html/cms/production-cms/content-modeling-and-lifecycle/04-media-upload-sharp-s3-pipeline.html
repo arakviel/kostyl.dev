@@ -1,0 +1,59 @@
+<!-- size: 1280x550 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .pipe { display: grid; grid-template-columns: 1fr 26px 1fr 26px 1fr 26px 1fr; align-items: stretch; gap: 6px; margin-bottom: 16px; }
+    .node { border-radius: 14px; border: 2px solid; padding: 14px 13px; display: flex; flex-direction: column; gap: 7px; }
+    .n1 { border-color: var(--red-bd); background: var(--red-bg); }
+    .n2 { border-color: var(--blue); background: var(--blue-bg); }
+    .n3 { border-color: var(--amber); background: var(--amber-bg); }
+    .n4 { border-color: var(--green); background: var(--green-bg); }
+    .node h2 { margin: 0; font-size: 14px; color: var(--ink); }
+    .node p { margin: 0; font-size: 11.7px; line-height: 1.4; color: var(--text); }
+    .code { margin-top: auto; background: #0F172A; color: #E2E8F0; border-radius: 7px; padding: 7px 9px; font-family: var(--mono); font-size: 10.6px; line-height: 1.45; }
+    .arr { display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; color: var(--muted); }
+    .bar { background: var(--surface); border: 1.5px solid var(--line); border-radius: 11px; padding: 11px 16px; font-size: 12px; color: var(--text); display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Конвеєр обробки медіафайлів: валідація → sharp → S3/R2 → CDN</h1>
+    <p>Замість роздачі 8-мегабайтних PNG прямо з диска контейнера кожне зображення автоматично ріжеться й типізується</p>
+  </div>
+
+  <div class="pipe">
+    <div class="node n1">
+      <h2>1. Upload &amp; Allow-list</h2>
+      <p>Відхиляє <code>.svg</code> (ризик XSS!), <code>.html</code> чи виконувані файли; вимагає поле <code>alt</code> для доступності й SEO.</p>
+      <div class="code">mimeTypes: [<br/>  'image/png',<br/>  'image/jpeg',<br/>  'image/webp'<br/>]</div>
+    </div>
+    <div class="arr">→</div>
+    <div class="node n2">
+      <h2>2. Обробка sharp</h2>
+      <p>Автоматичний crop/resize із центру, зняття зайвих EXIF-метаданих та генерація розмірів під картки.</p>
+      <div class="code">thumbnail: 400×260<br/>card: 800×450<br/>(cover-cms-*.png)</div>
+    </div>
+    <div class="arr">→</div>
+    <div class="node n3">
+      <h2>3. Об'єктне сховище</h2>
+      <p>У dev — MinIO (<code>payload-media</code>); у prod — Cloudflare R2 / AWS S3 через <code>@payloadcms/storage-s3</code>.</p>
+      <div class="code">media (PostgreSQL)<br/>filename, mime_type,<br/>width, height, alt</div>
+    </div>
+    <div class="arr">→</div>
+    <div class="node n4">
+      <h2>4. CDN + Кешування</h2>
+      <p>Edge-доставка з довгим кешем (1 рік) і коректним <code>srcset</code> / <code>loading="lazy"</code>.</p>
+      <div class="code">Cache-Control: public,<br/>max-age=31536000,<br/>immutable</div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <span><b>Увага до SVG:</b> якщо дозволити завантаження <code>image/svg+xml</code> довільним користувачам, у файл можна вшити тег <code>&lt;script&gt;</code> (Stored XSS). SVG тримайте в Git або санітизуйте!</span>
+    <span><b>a11y:</b> alt <code>required: true</code></span>
+  </div>
+</body>
+</html>

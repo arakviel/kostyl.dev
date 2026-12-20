@@ -1,0 +1,52 @@
+<!-- size: 1280x570 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .grid { display: grid; grid-template-columns: 330px 36px 1fr; align-items: center; gap: 8px; margin-bottom: 15px; }
+    .json { background: #0F172A; color: #E2E8F0; border-radius: 13px; padding: 14px 16px; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+    .json b { color: #93C5FD; }
+    .arr { text-align: center; font-size: 24px; font-weight: 900; color: var(--muted); }
+    .right { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { border-radius: 12px; border: 2px solid; padding: 12px 14px; background: #fff; font-size: 11.8px; line-height: 1.4; }
+    .card.c1 { border-color: var(--blue-bd); background: var(--blue-bg); }
+    .card.c2 { border-color: var(--green-bd); background: var(--green-bg); }
+    .card.c3 { border-color: var(--amber-bd); background: var(--amber-bg); }
+    .card.c4 { border-color: var(--violet-bd); background: var(--violet-bg); }
+    .card b { display: block; font-family: var(--mono); font-size: 11.6px; color: var(--ink); margin-bottom: 4px; }
+    .sec { background: var(--red-bg); border: 1.5px solid var(--red-bd); border-radius: 11px; padding: 10px 15px; font-size: 12px; color: #991B1B; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Типізований рендеринг Lexical AST і поліморфного масиву layout[]</h1>
+    <p>Кожен вузол JSON відображається в реальний React-компонент без небезпечного dangerouslySetInnerHTML</p>
+  </div>
+
+  <div class="grid">
+    <div class="json">
+      <b>course (payload-types.ts)</b><br/>
+      {<br/>
+      &nbsp;&nbsp;content: LexicalRoot,<br/>
+      &nbsp;&nbsp;layout: [<br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;{ blockType: 'curriculumModules' },<br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;{ blockType: 'callout', tone: 'info' },<br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;{ blockType: 'faqSection', items: [] }<br/>
+      &nbsp;&nbsp;]<br/>
+      }
+    </div>
+    <div class="arr">→</div>
+    <div class="right">
+      <div class="card c1"><b>renderLexical()</b>Обходить AST (<code>heading</code>, <code>paragraph</code>, <code>list</code>, <code>text</code>), автоматично екрануючи рядки в React JSX.</div>
+      <div class="card c2"><b>&lt;CalloutBlock /&gt;</b>Вбудований прямо в текст або як секція <code>layout</code>; строго перевірені <code>tone</code>, <code>heading</code>, <code>body</code>.</div>
+      <div class="card c3"><b>&lt;CurriculumModules /&gt;</b>Таблиця/картки модулів із годинами та очікуваними результатами навчання.</div>
+      <div class="card c4"><b>&lt;FaqSection /&gt;</b>Семантичні <code>&lt;details&gt;/&lt;summary&gt;</code> (працюють із клавіатури без зайвого JS) + JSON-LD.</div>
+    </div>
+  </div>
+
+  <div class="sec"><b>Захист від XSS:</b> на відміну від сирого HTML у <code>post_content</code>, де редактор або плагін може вбудувати <code>&lt;script&gt;</code> чи <code>onerror=</code>, рендеринг AST у JSX автоматично екранує текст і дозволяє виключно явно оголошені компоненти!</div>
+</body>
+</html>

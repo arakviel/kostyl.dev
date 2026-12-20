@@ -1,0 +1,83 @@
+<!-- size: 1280x780 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .side { border-radius: 16px; border: 2px solid; padding: 16px 18px; display: flex; flex-direction: column; gap: 11px; }
+    .side.bad  { border-color: var(--red);   background: var(--red-bg); }
+    .side.good { border-color: var(--green); background: var(--green-bg); }
+    .hdr2 { display: flex; justify-content: space-between; align-items: center; }
+    .hdr2 h2 { margin: 0; font-size: 17.5px; font-weight: 800; color: var(--ink); }
+    .sql { background: #0F172A; color: #E2E8F0; border-radius: 10px; padding: 11px 13px; font-family: var(--mono); font-size: 11.6px; line-height: 1.5; }
+    .sql .k { color: #93C5FD; font-weight: 700; }
+    .sql .w { color: #FCA5A5; font-weight: 700; }
+    .sql .g { color: #86EFAC; font-weight: 700; }
+    .tbl { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12.2px; }
+    .tbl b { display: block; color: var(--ink); margin-bottom: 5px; font-family: var(--mono); font-size: 12.2px; }
+    .tbl table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11.3px; }
+    .tbl th { text-align: left; color: var(--subtle); border-bottom: 1px solid var(--line); padding: 4px 6px; }
+    .tbl td { padding: 4px 6px; border-bottom: 1px solid #F1F5F9; color: var(--text); }
+    .note-b { background: #fff; border: 1.5px solid; border-radius: 10px; padding: 10px 12px; font-size: 12.4px; line-height: 1.42; margin-top: auto; }
+    .side.bad .note-b  { border-color: var(--red-bd); color: #991B1B; }
+    .side.good .note-b { border-color: var(--green-bd); color: #166534; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Антипатерн EAV (wp_postmeta у WordPress) проти нормалізованої схеми PostgreSQL 16 (Payload 3)</h1>
+    <p>Чому фільтрація за 3 полями в WordPress вимагає каскадних SELF-JOIN по текстовій колонці longtext</p>
+  </div>
+
+  <div class="cmp">
+    <div class="side bad">
+      <div class="hdr2"><h2>WordPress: EAV (Entity-Attribute-Value)</h2><span class="pill red">3× JOIN + CAST</span></div>
+      <div class="tbl">
+        <b>wp_postmeta (усі кастомні поля всіх типів у 1 таблиці)</b>
+        <table>
+          <tr><th>post_id</th><th>meta_key (varchar)</th><th>meta_value (longtext!)</th></tr>
+          <tr><td>42</td><td>_course_credits</td><td>"4" (рядок!)</td></tr>
+          <tr><td>42</td><td>_course_hours</td><td>"36" (рядок!)</td></tr>
+          <tr><td>42</td><td>_course_level</td><td>"intermediate"</td></tr>
+        </table>
+      </div>
+      <div class="sql">
+<span class="k">SELECT</span> p.ID, p.post_title <span class="k">FROM</span> wp_posts p
+<span class="w">JOIN</span> wp_postmeta m1 <span class="k">ON</span> m1.post_id = p.ID <span class="k">AND</span> m1.meta_key = '_course_level'
+<span class="w">JOIN</span> wp_postmeta m2 <span class="k">ON</span> m2.post_id = p.ID <span class="k">AND</span> m2.meta_key = '_course_credits'
+<span class="w">JOIN</span> wp_postmeta m3 <span class="k">ON</span> m3.post_id = p.ID <span class="k">AND</span> m3.meta_key = '_course_hours'
+<span class="k">WHERE</span> p.post_type = 'course' <span class="k">AND</span> m1.meta_value = 'intermediate'
+  <span class="k">AND</span> <span class="w">CAST(m2.meta_value AS UNSIGNED)</span> &gt;= 4
+<span class="k">ORDER BY</span> <span class="w">CAST(m3.meta_value AS UNSIGNED)</span> <span class="k">DESC</span>;
+      </div>
+      <div class="note-b"><b>Наслідки на 100 000 записів:</b> немає строгих типів, немає <code>FOREIGN KEY</code>, індекс по <code>meta_value</code> не працює через <code>CAST()</code>, а кожен новий фільтр додає ще один <code>JOIN</code> на мільйони рядків.</div>
+    </div>
+
+    <div class="side good">
+      <div class="hdr2"><h2>Payload 3 + Drizzle ORM: 3NF PostgreSQL 16</h2><span class="pill green">1 таблиця + B-Tree</span></div>
+      <div class="tbl">
+        <b>public.courses (типізовані колонки, ENUM, FK, індекси)</b>
+        <table>
+          <tr><th>id</th><th>level (enum)</th><th>credits (numeric)</th><th>estimated_hours</th><th>category_id (FK)</th></tr>
+          <tr><td>1</td><td>intermediate</td><td>4</td><td>36</td><td>1 → categories</td></tr>
+          <tr><td>2</td><td>intermediate</td><td>4</td><td>42</td><td>2 → categories</td></tr>
+          <tr><td>3</td><td>advanced</td><td>3</td><td>30</td><td>2 → categories</td></tr>
+        </table>
+      </div>
+      <div class="sql">
+<span class="k">SELECT</span> id, title, credits, estimated_hours
+<span class="k">FROM</span> <span class="g">public.courses</span>
+<span class="k">WHERE</span> _status = <span class="g">'published'</span>
+  <span class="k">AND</span> level = <span class="g">'intermediate'</span>
+  <span class="k">AND</span> credits &gt;= <span class="g">4</span>
+<span class="k">ORDER BY</span> estimated_hours <span class="k">DESC</span>
+<span class="k">LIMIT</span> 20;
+      </div>
+      <div class="note-b"><b>Переваги на 100 000 записів:</b> жодного зайвого <code>JOIN</code>, нативні типи (<code>numeric</code>, <code>enum</code>, <code>timestamp</code>), цілісність даних через <code>FOREIGN KEY</code> і миттєвий <code>Index Scan</code> за частки мілісекунди.</div>
+    </div>
+  </div>
+</body>
+</html>

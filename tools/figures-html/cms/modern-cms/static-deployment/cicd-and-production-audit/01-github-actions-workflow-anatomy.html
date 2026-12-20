@@ -1,0 +1,77 @@
+<!-- size: 1280x650 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1.38fr 1fr; gap: 24px; align-items: stretch; }
+  .code-panel {
+    background: #0F172A; border: 1.5px solid #334155; border-radius: 14px;
+    padding: 14px 16px; color: #E2E8F0; font-family: var(--mono);
+    font-size: 11.8px; line-height: 1.50;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .code-hdr { font-size: 11.5px; color: #94A3B8; margin-bottom: 6px; font-weight: 700; }
+  .blk { border-left: 4px solid transparent; padding: 3px 0 3px 10px; margin: 2px 0; white-space: pre; border-radius: 0 6px 6px 0; }
+  .blk.b { border-color: #3B82F6; background: rgba(59,130,246,0.12); color: #BFDBFE; }
+  .blk.v { border-color: #A855F7; background: rgba(168,85,247,0.12); color: #E9D5FF; }
+  .blk.a { border-color: #F59E0B; background: rgba(245,158,11,0.12); color: #FDE68A; }
+  .blk.g { border-color: #22C55E; background: rgba(34,197,94,0.12);  color: #BBF7D0; }
+  .cards { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .callout { border-radius: 11px; padding: 11px 14px; border: 1.5px solid var(--line); border-left-width: 5px; }
+  .callout h3 { margin: 0 0 3px; font-size: 13.8px; font-weight: 800; }
+  .callout p { margin: 0; font-size: 12.2px; color: var(--text); line-height: 1.42; }
+  .callout.b { background: var(--blue-bg);   border-color: var(--blue-bd);   border-left-color: var(--blue); }   .callout.b h3 { color: var(--blue); }
+  .callout.v { background: var(--violet-bg); border-color: var(--violet-bd); border-left-color: var(--violet); } .callout.v h3 { color: var(--violet); }
+  .callout.a { background: var(--amber-bg);  border-color: var(--amber-bd);  border-left-color: var(--amber); }  .callout.a h3 { color: var(--amber); }
+  .callout.g { background: var(--green-bg);  border-color: var(--green-bd);  border-left-color: var(--green); }  .callout.g h3 { color: var(--green); }
+</style>
+<div class="hdr">
+  <h1>Анатомія CI/CD workflow <span class="mono" style="font-size:20px">.github/workflows/deploy.yml</span></h1>
+  <p>Автоматична перевірка структури SEO, битих посилань та безпечний OIDC-деплой на GitHub Pages без збережених токенів</p>
+</div>
+<div class="grid">
+  <div class="code-panel">
+    <div class="code-hdr">.github/workflows/deploy.yml</div>
+    <div class="blk b">on:
+  push: { branches: [main] }
+  workflow_dispatch:</div>
+    <div class="blk v">permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: "pages", cancel-in-progress: true }</div>
+    <div class="blk a">jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test -f dist/index.html && test -f dist/sitemap.xml
+      - uses: lycheeverse/lychee-action@v2
+        with: { args: "--offline --root-dir dist 'dist/**/*.html'" }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }</div>
+    <div class="blk g">  deploy:
+    needs: verify
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/deploy-pages@v4</div>
+  </div>
+
+  <div class="cards">
+    <div class="callout b">
+      <h3>1. Тригери запуску (on)</h3>
+      <p>Конвеєр запускається автоматично при кожному <span class="mono">git push</span> у <span class="mono">main</span> або вручну кнопкою <em>Run workflow</em> у GitHub UI.</p>
+    </div>
+    <div class="callout v">
+      <h3>2. Мінімальні права OIDC + Concurrency</h3>
+      <p><span class="mono">id-token: write</span> дозволяє деплоїти через тимчасовий OIDC-токен без статичних PAT-секретів, а <span class="mono">concurrency</span> скасовує застарілу збірку.</p>
+    </div>
+    <div class="callout a">
+      <h3>3. Стадія якості (verify + lychee)</h3>
+      <p>Перед публікацією перевіряє наявність <span class="mono">index.html</span>/<span class="mono">sitemap.xml</span> і сканує всі локальні посилання утилітою <strong>lychee</strong>. Бите посилання зупиняє реліз!</p>
+    </div>
+    <div class="callout g">
+      <h3>4. Атомарний реліз (deploy)</h3>
+      <p>Залежить від <span class="mono">needs: verify</span> — публікація відбувається лише після 100% зелених перевірок і створює відтворюваний артефакт для відкату.</p>
+    </div>
+  </div>
+</div>

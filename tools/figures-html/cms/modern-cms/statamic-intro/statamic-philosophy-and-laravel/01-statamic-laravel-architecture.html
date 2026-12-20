@@ -1,0 +1,88 @@
+<!-- size: 1280x610 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .flow { display: grid; grid-template-columns: 1fr 66px 1.38fr 66px 1.05fr; align-items: stretch; gap: 0; }
+  .stack { display: flex; flex-direction: column; gap: 10px; }
+  .subgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: #F1F5F9; color: var(--text); border: 1px solid var(--line); }
+  .mode-box { border-radius: 10px; padding: 11px 13px; border: 1.5px solid; background: #fff; }
+  .mode-box.m1 { border-color: var(--green-bd); border-left: 5px solid var(--green); }
+  .mode-box.m2 { border-color: var(--violet-bd); border-left: 5px solid var(--violet); }
+  .mode-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+  .m1 .mode-lbl { color: var(--green); }
+  .m2 .mode-lbl { color: var(--violet); }
+</style>
+<div class="hdr">
+  <h1>Архітектура Statamic 6 (<span class="mono" style="font-size:20px">6.45</span>) поверх Laravel 13 та PHP 8.4</h1>
+  <p>Повноцінний пакет Composer усередині Laravel: плоскі файли + Stache-індекс за замовчуванням і безшовний перехід на БД</p>
+</div>
+
+<div class="flow">
+  <div class="zone blue dashed stack">
+    <div class="zone-title">Control Panel (/cp)</div>
+    <div class="card blue">
+      <div class="card-t">Новий UI Statamic 6</div>
+      <p class="card-s">Переписано на <strong>Vue 3 + Pinia + Inertia.js + Tailwind CSS v4</strong> із вбудованою палітрою команд (<span class="mono">⌘K</span>) та українською локалізацією.</p>
+    </div>
+    <div class="card blue">
+      <div class="card-t">Нативна безпека</div>
+      <p class="card-s"><strong>Passkeys (WebAuthn)</strong>, 2FA (TOTP), ролі та політики доступу Laravel Gates.</p>
+    </div>
+    <div class="card soft-blue">
+      <div class="card-t">CLI: php please</div>
+      <p class="card-s">Розширення Artisan CLI для генерації користувачів, колекцій, кешу й діагностики.</p>
+    </div>
+  </div>
+
+  <div class="arrow-col">
+    <div class="arrow-label" style="color:var(--blue)">Inertia<br>JSON</div>
+    <svg width="38" height="22" viewBox="0 0 38 22"><path d="M4 11 H34 M11 5 L4 11 L11 17 M27 5 L34 11 L27 17" stroke="#2563EB" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="zone amber dashed stack">
+    <div class="zone-title">Ядро Laravel 13 + Statamic Engine</div>
+    <div class="card amber">
+      <div class="card-t">Laravel 13 Router, Middleware, Queues</div>
+      <p class="card-s">Увесь стек Laravel доступний нативно: контролери, Service Container, валідація, події та черги без «обгорток».</p>
+    </div>
+    <div class="card amber">
+      <div class="card-t">Stache (In-Memory Flat-File Index)</div>
+      <p class="card-s">Миттєвий кешований індекс усіх YAML/Markdown-файлів у пам'яті: читання й фільтрація без SQL-запитів.</p>
+    </div>
+    <div class="subgrid">
+      <div class="card soft-amber">
+        <div class="card-t">Flat-File (за замовчуванням)</div>
+        <p class="card-s">Папка <span class="mono">content/</span> у Git: YAML + Markdown, версіонування і PR-рев'ю.</p>
+      </div>
+      <div class="card soft-amber">
+        <div class="card-t">Eloquent Driver (опційно)</div>
+        <p class="card-s">Перемикання будь-якого сховища на <strong>PostgreSQL / MySQL</strong> (Тема 10).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-col">
+    <div class="arrow-label" style="color:var(--green)">SSR /<br>API</div>
+    <svg width="38" height="22" viewBox="0 0 38 22"><path d="M4 11 H34 M27 5 L34 11 L27 17" stroke="#16A34A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="zone green dashed stack">
+    <div class="zone-title">Шар доставки фронтенду</div>
+    <div class="mode-box m1">
+      <div class="mode-lbl">Режим А · Monolith / Hybrid SSR</div>
+      <div class="card-t">Antlers або Laravel Blade</div>
+      <p class="card-s">Вбудований шаблонізатор <span class="mono">.antlers.html</span> (або <span class="mono">.blade.php</span>) + Static Site Caching (half/full) та Glide-ресайз зображень.</p>
+      <div class="badge-row"><span class="tag">Antlers</span><span class="tag">Blade</span><span class="tag">Tailwind v4</span><span class="tag">Glide</span></div>
+    </div>
+    <div class="mode-box m2">
+      <div class="mode-lbl">Режим Б · Headless API</div>
+      <div class="card-t">REST Content API &amp; GraphQL</div>
+      <p class="card-s">Типізовані ендпоінти <span class="mono">/api/collections/*</span> та <span class="mono">/graphql</span> для SPA на Vue 3.5, Nuxt, Astro чи мобільних клієнтів.</p>
+      <div class="badge-row"><span class="tag">REST API</span><span class="tag">GraphQL</span><span class="tag">Vue 3.5 + Vite</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="foot-note">На відміну від Ghost (вузькоспеціалізоване видання), Statamic 6 — універсальна CMS із довільними Blueprints, зв'язками й повною силою Laravel</div>

@@ -1,0 +1,56 @@
+<!-- size: 1280x600 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 16px; }
+    .box { border-radius: 15px; border: 2.5px solid; padding: 15px 17px; }
+    .box.srv { border-color: var(--red); background: var(--red-bg); }
+    .box.pub { border-color: var(--amber); background: var(--amber-bg); }
+    .box h2 { margin: 0 0 6px; font-size: 15.5px; color: var(--ink); }
+    .sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .var { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; margin-bottom: 7px; font-family: var(--mono); font-size: 11.6px; display: flex; justify-content: space-between; gap: 10px; }
+    .var span { color: var(--muted); font-family: var(--sans); font-size: 11.3px; }
+    .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tier { border-radius: 12px; border: 2px solid var(--line); background: var(--surface); padding: 12px 14px; font-size: 12px; line-height: 1.42; }
+    .tier b { display: block; color: var(--ink); font-size: 13px; margin-bottom: 4px; }
+    .tier code { font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Межа секретів у Next.js 16 + Payload 3: Server-Only проти NEXT_PUBLIC_*</h1>
+    <p>Будь-яка змінна з префіксом NEXT_PUBLIC_ фізично вшивається у JS-бандл і видна будь-кому у DevTools</p>
+  </div>
+
+  <div class="split">
+    <div class="box srv">
+      <h2>Лише сервер (ніколи не потрапляють у браузер)</h2>
+      <div class="sub">Валідуються при старті через Zod (<code>src/env.ts</code>) — fail-fast</div>
+      <div class="var"><b>PAYLOAD_SECRET</b><span>підпис JWT / cookie (32+ байти)</span></div>
+      <div class="var"><b>DATABASE_URI</b><span>пароль і хост PostgreSQL 16</span></div>
+      <div class="var"><b>S3_SECRET_ACCESS_KEY</b><span>повний доступ до bucket медіа</span></div>
+      <div class="var"><b>SMTP_PASS / RESEND_API_KEY</b><span>відправка системних листів</span></div>
+      <div class="var"><b>CRON_SECRET</b><span>авторизація /api/payload-jobs/run</span></div>
+    </div>
+
+    <div class="box pub">
+      <h2>Публічний префікс NEXT_PUBLIC_* (вшито в клієнт!)</h2>
+      <div class="sub">Дозволено тримати виключно несекретні константи для браузера</div>
+      <div class="var"><b>NEXT_PUBLIC_SERVER_URL</b><span>https://portal.example.ua</span></div>
+      <div class="var"><b>NEXT_PUBLIC_SITE_NAME</b><span>Портал курсів ІТ-коледжу</span></div>
+      <div class="var"><b>NEXT_PUBLIC_DEFAULT_LOCALE</b><span>uk</span></div>
+      <div class="var" style="border-color: var(--red); background: #fff;"><b>NEXT_PUBLIC_PAYLOAD_SECRET</b><span style="color:#DC2626;font-weight:700;">КАТЕГОРИЧНО ЗАБОРОНЕНО</span></div>
+    </div>
+  </div>
+
+  <div class="tiers">
+    <div class="tier"><b>1. Local (розробник)</b><code>.env.example</code> — у Git (без секретів).<br/><code>.env.local</code> — у <code>.gitignore</code>.</div>
+    <div class="tier"><b>2. Staging / CI</b>Зберігаються у GitHub Secrets / Vault; перевірка витоків через <code>gitleaks</code>.</div>
+    <div class="tier"><b>3. Production</b>Платформні encrypted env vars або Docker Secrets; окремі паролі й <code>PAYLOAD_SECRET</code>.</div>
+  </div>
+</body>
+</html>

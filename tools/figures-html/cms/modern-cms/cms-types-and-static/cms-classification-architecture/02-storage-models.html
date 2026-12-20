@@ -1,0 +1,63 @@
+<!-- size: 1280x480 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 12px; overflow: hidden; border: 1.8px solid var(--line); }
+  th {
+    background: #0F172A; color: #fff; font-size: 13.5px; font-weight: 700;
+    padding: 12px 14px; text-align: left;
+  }
+  td {
+    padding: 13px 14px; font-size: 13px; line-height: 1.42;
+    border-top: 1px solid var(--line); vertical-align: top; background: #fff;
+  }
+  tr:nth-child(even) td { background: var(--surface); }
+  .tag { font-weight: 800; font-size: 13.5px; display: block; margin-bottom: 3px; }
+  .pro { color: #15803D; font-weight: 600; }
+  .con { color: #B91C1C; font-weight: 600; }
+</style>
+<div class="hdr">
+  <h1>Моделі зберігання контенту в сучасних CMS</h1>
+  <p>Вибір сховища безпосередньо визначає стратегію бекапів, масштабування, версіонування та одночасної роботи</p>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th style="width:20%">Модель сховища</th>
+      <th style="width:18%">Формат даних</th>
+      <th style="width:24%">Сильні сторони</th>
+      <th style="width:22%">Обмеження</th>
+      <th style="width:16%">Представники</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="tag" style="color:var(--blue)">Реляційна SQL-БД</span><span class="pill blue">Server DB</span></td>
+      <td class="mono" style="font-size:12px">PostgreSQL, MySQL<br>(таблиці + індекси)</td>
+      <td><span class="pro">ACID-транзакції</span>, складні JOIN, тисячі конкурентних записів, мільйони рядків</td>
+      <td><span class="con">Потребує адміністрування</span>, міграцій схеми та резервного копіювання БД</td>
+      <td>Directus 12, Strapi 5, Payload 3, Ghost 6, Wagtail 8</td>
+    </tr>
+    <tr>
+      <td><span class="tag" style="color:var(--green)">Вбудована SQLite</span><span class="pill green">Single-file SQL</span></td>
+      <td class="mono" style="font-size:12px">db.sqlite<br>(1 локальний файл)</td>
+      <td><span class="pro">Нульова конфігурація</span>, SQL-запити й JOIN, миттєве перенесення файлу</td>
+      <td><span class="con">Слабка конкурентність запису</span>; не підходить для хмарної синхронізації на 2+ ПК</td>
+      <td>Publii 0.48, Strapi/Payload (dev)</td>
+    </tr>
+    <tr>
+      <td><span class="tag" style="color:var(--amber)">Flat-File + Git</span><span class="pill amber">Text Files</span></td>
+      <td class="mono" style="font-size:12px">YAML, Markdown,<br>Markdoc / MDX</td>
+      <td><span class="pro">Повна історія у Git</span>, Pull Requests, diff контенту, відсутність БД</td>
+      <td><span class="con">Деградація на &gt;10 000 записів</span> без індексу або переходу на Eloquent/SQL</td>
+      <td>Statamic 6, Keystatic + Astro 7</td>
+    </tr>
+    <tr>
+      <td><span class="tag" style="color:var(--violet)">Хмарний Content Lake</span><span class="pill violet">SaaS Store</span></td>
+      <td class="mono" style="font-size:12px">JSON-документи +<br>Portable Text</td>
+      <td><span class="pro">Спільне редагування в реальному часі</span>, глобальний API-кеш, нуль DevOps</td>
+      <td><span class="con">Vendor lock-in</span>, тарифні ліміти API-запитів і залежність від SaaS</td>
+      <td>Sanity Studio 7, Contentful</td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,24 @@
+<section class="hero">
+  <div class="wrap">
+    <span class="pill">Повнотекстовий пошук · Comb Local Index</span>
+    <h1>Пошук по курсах та статтях</h1>
+    <form action="/search" method="get" style="display:flex;gap:10px;max-width:560px;margin-top:16px;">
+      <input type="search" name="q" value="{{ get:q | sanitize }}" placeholder="Наприклад: Laravel, Docker, Stache..." style="flex:1;padding:11px 15px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;">
+      <button type="submit" class="btn" style="border:none;cursor:pointer;padding:11px 22px;">Знайти</button>
+    </form>
+  </div>
+</section>
+
+<section class="wrap" style="padding:28px 24px 56px;">
+  {{ search:results index="courses_index" }}
+    {{ if no_results }}
+      <p style="color:#64748b;">За запитом <strong>{{ get:q | sanitize }}</strong> нічого не знайдено.</p>
+    {{ else }}
+      <article style="border:1px solid #e2e8f0;border-radius:14px;padding:18px 22px;margin-bottom:14px;background:#fff;">
+        <div style="font-size:12px;font-weight:700;color:#2563eb;text-transform:uppercase;margin-bottom:4px;">{{ collection:title }}</div>
+        <h3 style="margin:0 0 6px;font-size:19px;"><a href="{{ url }}">{{ title }}</a></h3>
+        <p style="margin:0;color:#475569;font-size:14.5px;">{{ summary }}</p>
+      </article>
+    {{ /if }}
+  {{ /search:results }}
+</section>

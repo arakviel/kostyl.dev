@@ -1,0 +1,20 @@
+tree:
+  -
+    id: nav-home
+    entry: home
+  -
+    id: nav-courses
+    entry: 11111111-1111-4111-8111-000000000002
+    children:
+      -
+        id: nav-cms
+        entry: 11111111-1111-4111-8111-000000000003
+      -
+        id: nav-laravel
+        entry: 11111111-1111-4111-8111-000000000004
+  -
+    id: nav-about
+    entry: 11111111-1111-4111-8111-000000000006
+  -
+    id: nav-contacts
+    entry: 11111111-1111-4111-8111-000000000007

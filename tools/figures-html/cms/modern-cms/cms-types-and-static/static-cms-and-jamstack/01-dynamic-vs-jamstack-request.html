@@ -1,0 +1,81 @@
+<!-- size: 1280x500 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .tracks { display: flex; flex-direction: column; gap: 18px; }
+  .track {
+    border-radius: 14px;
+    padding: 15px 18px;
+    border: 2px solid var(--line);
+  }
+  .track.dyn { background: var(--red-bg); border-color: var(--red-bd); }
+  .track.jam { background: var(--green-bg); border-color: var(--green-bd); }
+  .t-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .t-hdr h2 { margin: 0; font-size: 16px; font-weight: 800; }
+  .chain { display: flex; align-items: center; gap: 10px; }
+  .node {
+    flex: 1;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .node strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 2px; }
+  .node span { font-size: 11.8px; color: var(--muted); }
+  .node.danger { border-color: var(--red-bd); }
+  .node.ok { border-color: var(--green-bd); }
+  .a { font-size: 20px; font-weight: 800; flex: none; }
+  .metric {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+</style>
+<div class="hdr">
+  <h1>Динамічний рендеринг проти Jamstack: ланцюжок запиту та точки відмови</h1>
+  <p>Що відбувається в момент, коли браузер читача відкриває сторінку статті</p>
+</div>
+<div class="tracks">
+  <div class="track dyn">
+    <div class="t-hdr">
+      <h2 style="color:var(--red)">Динамічна серверна CMS (на кожен некешований запит)</h2>
+      <span class="metric" style="background:var(--red);color:#fff">TTFB: 180–650 мс · 4+ точки відмови</span>
+    </div>
+    <div class="chain">
+      <div class="node"><strong>Браузер</strong><span>GET /post</span></div>
+      <div class="a" style="color:var(--red)">→</div>
+      <div class="node danger"><strong>Web-сервер</strong><span>Nginx / Apache</span></div>
+      <div class="a" style="color:var(--red)">→</div>
+      <div class="node danger"><strong>Runtime + Плагіни</strong><span>PHP-FPM / Node</span></div>
+      <div class="a" style="color:var(--red)">→</div>
+      <div class="node danger"><strong>SQL-БД (15–40 запитів)</strong><span>MySQL / PostgreSQL</span></div>
+      <div class="a" style="color:var(--red)">→</div>
+      <div class="node danger"><strong>Рендеринг HTML</strong><span>Збірка шаблону</span></div>
+      <div class="a" style="color:var(--red)">→</div>
+      <div class="node"><strong>Відповідь 200</strong><span>Повільно під піком</span></div>
+    </div>
+  </div>
+
+  <div class="track jam">
+    <div class="t-hdr">
+      <h2 style="color:var(--green)">Статичний сайт / Jamstack (HTML зібрано заздалегідь під час Build)</h2>
+      <span class="metric" style="background:var(--green);color:#fff">TTFB: 15–45 мс · 0 серверної БД у runtime</span>
+    </div>
+    <div class="chain">
+      <div class="node"><strong>Браузер</strong><span>GET /post</span></div>
+      <div class="a" style="color:var(--green)">→</div>
+      <div class="node ok" style="flex:1.6"><strong>Найближчий Edge-вузол CDN</strong><span>Cloudflare / Netlify / CloudFront (віддає готовий index.html із пам’яті)</span></div>
+      <div class="a" style="color:var(--green)">→</div>
+      <div class="node ok"><strong>Відповідь 200</strong><span>Миттєво, витримує 100k req/s</span></div>
+    </div>
+  </div>
+</div>
+<div class="foot-note">Інтерактивні функції (форми, пошук, коментарі, оплата) у Jamstack викликаються окремо з клієнта через ізольовані API / Serverless-функції</div>

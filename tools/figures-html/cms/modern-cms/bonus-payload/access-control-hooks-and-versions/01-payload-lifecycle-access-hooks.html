@@ -1,0 +1,120 @@
+<!-- size: 1280x780 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../../_cms.css" />
+  <style>
+    body { padding: 24px 30px; }
+    .entry-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
+    .entry { border-radius: 12px; border: 2px solid; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .entry.ext { border-color: var(--blue); background: var(--blue-bg); }
+    .entry.loc { border-color: var(--red); background: var(--red-bg); }
+    .entry b { font-size: 14px; color: var(--ink); display: block; margin-bottom: 2px; }
+    .entry span { font-size: 12px; color: var(--muted); }
+    .entry .pill { white-space: nowrap; flex-shrink: 0; }
+    .pipe { display: flex; flex-direction: column; gap: 10px; }
+    .stage { border-radius: 12px; border: 1.8px solid; padding: 11px 16px; display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: center; background: #fff; }
+    .stage.s-auth { border-color: var(--blue-bd); background: var(--blue-bg); }
+    .stage.s-val  { border-color: var(--violet-bd); background: var(--violet-bg); }
+    .stage.s-chg  { border-color: var(--amber-bd); background: var(--amber-bg); }
+    .stage.s-db   { border-color: var(--green); background: var(--green-bg); }
+    .stage.s-post { border-color: var(--cyan-bd); background: var(--cyan-bg); }
+    .st-left { display: flex; align-items: center; gap: 10px; }
+    .st-num { width: 28px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #fff; flex-shrink: 0; }
+    .st-name { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .st-sub { font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+    .st-boxes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .st-box { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; font-size: 12.2px; color: var(--text); line-height: 1.38; }
+    .st-box b { color: var(--ink); }
+    .st-box code { font-family: var(--mono); font-size: 11.3px; background: #F1F5F9; padding: 1px 4px; border-radius: 3px; }
+    .warn-bar { margin-top: 12px; background: var(--amber-bg); border: 1.8px solid var(--amber); border-radius: 10px; padding: 10px 16px; font-size: 12.8px; color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .warn-bar code { font-family: var(--mono); font-size: 12px; background: rgba(255,255,255,0.85); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--amber-bd); }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Конвеєр обробки операції в Payload CMS 3: Access Control, Hooks і Versions</h1>
+    <p>Точний порядок виконання перевірок доступу, хуків і транзакції PostgreSQL (Drizzle ORM) під час оновлення курсу</p>
+  </div>
+
+  <div class="entry-row">
+    <div class="entry ext">
+      <div>
+        <b>Зовнішні запити: REST / GraphQL / MCP / Admin UI</b>
+        <span>Авторизація через HTTP-only cookie, JWT або Bearer API Key</span>
+      </div>
+      <span class="pill blue mono">overrideAccess: false</span>
+    </div>
+    <div class="entry loc">
+      <div>
+        <b>Серверний код Next.js: Local API (payload.update / find)</b>
+        <span>За замовчуванням минає перевірки доступу (довірений бекенд)</span>
+      </div>
+      <span class="pill red mono">overrideAccess: true</span>
+    </div>
+  </div>
+
+  <div class="pipe">
+    <div class="stage s-auth">
+      <div class="st-left">
+        <div class="st-num" style="background: var(--blue);">1</div>
+        <div><div class="st-name">Access Control</div><div class="st-sub">Collection + Field</div></div>
+      </div>
+      <div class="st-boxes">
+        <div class="st-box"><b>Рівень колекції:</b> <code>access.update</code> повертає <code>boolean</code> або SQL-фільтр <code>{ instructor: { equals: user.id } }</code></div>
+        <div class="st-box"><b>Рівень полів:</b> <code>field.access.update</code> блокує зміну захищених полів (наприклад, <code>role</code> лише для <code>admin</code>)</div>
+      </div>
+    </div>
+
+    <div class="stage s-val">
+      <div class="st-left">
+        <div class="st-num" style="background: var(--violet);">2</div>
+        <div><div class="st-name">Підготовка та валідація</div><div class="st-sub">beforeValidate</div></div>
+      </div>
+      <div class="st-boxes">
+        <div class="st-box"><b>Хук beforeValidate:</b> нормалізує вхідні дані до перевірки — генерує латинський <code>slug</code> із української назви</div>
+        <div class="st-box"><b>Валідація схеми:</b> перевірка <code>required</code>, <code>min/max</code>, <code>unique</code>; для чернеток (<code>draft: true</code>) <code>required</code> пом’якшується</div>
+      </div>
+    </div>
+
+    <div class="stage s-chg">
+      <div class="st-left">
+        <div class="st-num" style="background: var(--amber);">3</div>
+        <div><div class="st-name">Бізнес-мутація</div><div class="st-sub">beforeChange</div></div>
+      </div>
+      <div class="st-boxes">
+        <div class="st-box"><b>Хук beforeChange:</b> має доступ до <code>data</code> та <code>originalDoc</code>; підсумовує години модулів у <code>estimatedHours</code></div>
+        <div class="st-box"><b>Ізоляція побічних ефектів:</b> тут змінюють лише поля документа; зовнішні вебхуки й листи виносять у <code>afterChange</code></div>
+      </div>
+    </div>
+
+    <div class="stage s-db">
+      <div class="st-left">
+        <div class="st-num" style="background: var(--green);">4</div>
+        <div><div class="st-name">Транзакція PostgreSQL</div><div class="st-sub">Drizzle ORM + _v</div></div>
+      </div>
+      <div class="st-boxes">
+        <div class="st-box"><b>Запис у таблиці:</b> <code>courses</code> + дочірні <code>courses_blocks_*</code> у межах спільної SQL-транзакції (<code>req.transactionID</code>)</div>
+        <div class="st-box"><b>Знімок версії:</b> атомарний запис повної копії у <code>_courses_v</code> та <code>_courses_v_blocks_*</code> (зберігає історію для Diff і відкату)</div>
+      </div>
+    </div>
+
+    <div class="stage s-post">
+      <div class="st-left">
+        <div class="st-num" style="background: var(--cyan);">5</div>
+        <div><div class="st-name">Постобробка та видача</div><div class="st-sub">afterChange → afterRead</div></div>
+      </div>
+      <div class="st-boxes">
+        <div class="st-box"><b>afterChange:</b> інвалідація кешу Next.js (<code>revalidatePath</code>), аудит-лог або постановка фонової задачі в <code>payload_jobs</code></div>
+        <div class="st-box"><b>afterRead + Field Access:</b> приховує <code>internalNotes</code> від анонімних клієнтів перед поверненням відповіді</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn-bar">
+    <span><b>Правило безпеки Local API:</b> якщо викликаєте <code>payload.find()</code> від імені користувача, завжди передавайте</span>
+    <code>{ user, overrideAccess: false }</code>
+  </div>
+</body>
+</html>

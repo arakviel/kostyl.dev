@@ -1,0 +1,32 @@
+---
+title: Astro 7 Content Layer API та валідація Zod
+summary: Як завантажувач glob() у src/content.config.ts індексує файли Keystatic під час збірки, перевіряє frontmatter схемою Zod і генерує типізовані колекції для getCollection().
+category: performance
+level: intermediate
+author: iryna-melnyk
+publishedAt: 2026-12-16
+readingMinutes: 7
+draft: false
+tags:
+  - astro7
+  - content-layer
+  - zod
+  - typescript
+---
+
+## Єдиний шар завантаження даних
+
+Починаючи з Astro 5 і в актуальному **Astro 7**, файл `src/content.config.ts` описує колекції через **Content Layer API**. Завантажувач `glob()` сканує файли `*.mdoc` та `*.yaml`, створені Keystatic, і проганяє їхній frontmatter через схему **Zod** ще на етапі збірки.
+
+{% Callout tone="warning" title="Захист від зламаних публікацій на етапі CI" %}
+Якщо хтось вручну відредагує YAML у Git і помилиться в назві категорії або форматі дати, `astro build` зупиниться з точним номером файлу та поля — некоректна сторінка ніколи не потрапить на продакшен.
+{% /Callout %}
+
+## Статична генерація маршрутів
+
+Функція `getStaticPaths()` викликає `getCollection('guides', ({ data }) => !data.draft)` і рендерить кожен Markdoc-документ у чистий HTML за допомогою `render(guide)`.
+
+{% CommandBox
+   label="Статична продакшен-збірка сайту без рантайму Keystatic"
+   command="STATIC_BUILD=true pnpm build"
+   note="У папці dist/ створюються готові HTML-сторінки для миттєвого деплою на Cloudflare Pages або Netlify" /%}

@@ -1,0 +1,53 @@
+title: 'Заявка на навчання'
+sections:
+  main:
+    display: 'Дані студента'
+    fields:
+      -
+        handle: full_name
+        field:
+          type: text
+          display: 'Прізвище та ім''я'
+          listable: true
+          validate:
+            - required
+            - 'max:100'
+          width: 50
+      -
+        handle: email
+        field:
+          type: text
+          input_type: email
+          display: 'Електронна пошта'
+          listable: true
+          validate:
+            - required
+            - email
+          width: 50
+      -
+        handle: course_interest
+        field:
+          type: select
+          display: 'Обраний курс'
+          listable: true
+          options:
+            modern-cms: 'Сучасні системи управління контентом'
+            laravel-13-backend: 'Backend-розробка на Laravel 13 та PHP 8.4'
+            devops-docker-cicd: 'Docker, Caddy та CI/CD для вебпроєктів'
+          validate:
+            - required
+          width: 50
+      -
+        handle: student_group
+        field:
+          type: text
+          display: 'Навчальна група'
+          listable: true
+          width: 50
+      -
+        handle: message
+        field:
+          type: textarea
+          display: 'Коментар або питання'
+          validate:
+            - 'max:500'

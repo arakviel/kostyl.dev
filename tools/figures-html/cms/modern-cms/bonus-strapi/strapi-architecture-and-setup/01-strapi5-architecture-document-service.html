@@ -1,0 +1,150 @@
+<!-- size: 1280x820 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../../_cms.css" />
+  <style>
+    .canvas { width: 1280px; padding: 26px 34px 24px; }
+    .title { text-align: center; font-size: 25px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; margin-bottom: 6px; }
+    .subtitle { text-align: center; font-size: 14.5px; color: var(--muted); margin-bottom: 18px; }
+    .tiers { display: flex; flex-direction: column; gap: 12px; }
+    .tier { border-radius: 14px; border: 2px solid; padding: 13px 18px; }
+    .t-entry { border-color: var(--blue); background: var(--blue-bg); }
+    .t-koa   { border-color: var(--violet); background: var(--violet-bg); }
+    .t-doc   { border-color: var(--amber); background: var(--amber-bg); }
+    .t-db    { border-color: var(--green); background: var(--green-bg); }
+    .th { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+    .tt { font-size: 15.5px; font-weight: 800; color: var(--ink); }
+    .tp { font-size: 11.5px; font-weight: 700; color: #fff; padding: 3px 10px; border-radius: 999px; }
+    .t-entry .tp { background: var(--blue); }
+    .t-koa .tp   { background: var(--violet); }
+    .t-doc .tp   { background: var(--amber); }
+    .t-db .tp    { background: var(--green); }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .grid2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+    .mini { background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+    .mini strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 2px; }
+    .mini > code { font-family: var(--mono); font-size: 11px; color: var(--violet); display: block; margin-bottom: 3px; }
+    .mini span { font-size: 12px; color: var(--muted); line-height: 1.35; display: block; }
+    .mini span code { font-family: var(--mono); font-size: 11px; color: var(--violet); display: inline; }
+    .arrow-row { text-align: center; font-size: 12.5px; font-weight: 800; color: var(--muted); margin: -5px 0; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="title">Архітектура Strapi 5.67: Koa Core та Document Service API</div>
+    <div class="subtitle">Як єдиний <code>documentId</code> об'єднує чернетки, опубліковані версії та локалізації i18n під капотом Node.js + TypeScript</div>
+
+    <div class="tiers">
+      <div class="tier t-entry">
+        <div class="th">
+          <div class="tt">1. Клієнтський шар і точки входу (Admin Panel + Headless API)</div>
+          <div class="tp">React 18 + Vite / HTTP</div>
+        </div>
+        <div class="grid4">
+          <div class="mini">
+            <strong>Strapi Admin Panel</strong>
+            <code>/admin (React + uk UI)</code>
+            <span>Content Manager, Content-Type Builder, Media Library, API Tokens</span>
+          </div>
+          <div class="mini">
+            <strong>REST API v5 (Flat JSON)</strong>
+            <code>/api/articles?populate=...</code>
+            <span>Плаский JSON без <code>attributes</code>, фільтри, пагінація, <code>qs</code></span>
+          </div>
+          <div class="mini">
+            <strong>GraphQL API (плагін)</strong>
+            <code>@strapi/plugin-graphql</code>
+            <span>Автогенерація схеми та Relay-зв'язків поверх Document Service</span>
+          </div>
+          <div class="mini">
+            <strong>Захист доступу</strong>
+            <code>API Tokens + JWT</code>
+            <span>Read-Only / Custom токени або плагін <code>users-permissions</code></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arrow-row">▼ HTTP-запит проходить конвеєр Koa 2 (CORS, Security, Rate Limit, Auth) ▼</div>
+
+      <div class="tier t-koa">
+        <div class="th">
+          <div class="tt">2. Koa HTTP-конвеєр та бізнес-логіка (<code>src/api/&lt;model&gt;/</code>)</div>
+          <div class="tp">Node.js 22–26 + TypeScript 5</div>
+        </div>
+        <div class="grid4">
+          <div class="mini">
+            <strong>Routes &amp; Policies</strong>
+            <code>routes/*.ts · policies/*.ts</code>
+            <span>Декларативна маршрутизація й булеві перевірки доступу до контролера</span>
+          </div>
+          <div class="mini">
+            <strong>Controllers</strong>
+            <code>createCoreController()</code>
+            <span>Валідація query/body, виклик сервісів, <code>sanitizeOutput()</code></span>
+          </div>
+          <div class="mini">
+            <strong>Services</strong>
+            <code>createCoreService()</code>
+            <span>Перевикористовувана доменна логіка без прив'язки до HTTP <code>ctx</code></span>
+          </div>
+          <div class="mini">
+            <strong>Plugins &amp; Webhooks</strong>
+            <code>i18n · upload · cloud</code>
+            <span>Модульна екосистема Marketplace і вебхуки на події публікації</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arrow-row">▼ Усі CRUD-операції проходять через уніфікований Document Service ▼</div>
+
+      <div class="tier t-doc">
+        <div class="th">
+          <div class="tt">3. Document Service API — головне нововведення Strapi 5</div>
+          <div class="tp">strapi.documents(uid)</div>
+        </div>
+        <div class="grid3">
+          <div class="mini">
+            <strong>Єдиний <code>documentId</code></strong>
+            <code>i6jrnnczqy3cwwsjbk4msjtx</code>
+            <span>Стабільний ідентифікатор об'єднує <code>draft</code>, <code>published</code> та локалі <code>uk / en</code></span>
+          </div>
+          <div class="mini">
+            <strong>Document Service Middlewares</strong>
+            <code>strapi.documents.use()</code>
+            <span>Перехоплення <code>create / update / publish</code> (заміна застарілим <code>lifecycles</code>)</span>
+          </div>
+          <div class="mini">
+            <strong>Draft &amp; Publish + Releases</strong>
+            <code>status: 'draft' | 'published'</code>
+            <span>Окремі рядки для чернетки й публікації, історія змін і Content Releases</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arrow-row">▼ Knex.js Query Builder + Автоматична синхронізація схеми з <code>schema.json</code> ▼</div>
+
+      <div class="tier t-db">
+        <div class="th">
+          <div class="tt">4. Шар зберігання даних і медіафайлів</div>
+          <div class="tp">SQLite (dev) · PostgreSQL 16 (prod)</div>
+        </div>
+        <div class="grid2">
+          <div class="mini">
+            <strong>Реляційна БД (Knex / @strapi/database)</strong>
+            <code>articles · products · categories · components_*</code>
+            <span>Кожен Content Type і Component генерує окремі таблиці та таблиці зв'язків (<code>*_lnk</code>, <code>*_cmps</code>)</span>
+          </div>
+          <div class="mini">
+            <strong>Медіа-провайдер (Upload Plugin)</strong>
+            <code>public/uploads/ або AWS S3 / Cloudflare R2</code>
+            <span>Автоматична генерація адаптивних форматів (<code>thumbnail</code>, <code>small</code>, <code>medium</code>, <code>large</code>) через Sharp</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

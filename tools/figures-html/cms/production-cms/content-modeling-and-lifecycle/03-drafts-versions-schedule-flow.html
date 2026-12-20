@@ -1,0 +1,59 @@
+<!-- size: 1280x550 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .flow { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr; align-items: stretch; gap: 6px; margin-bottom: 16px; }
+    .st { border-radius: 14px; border: 2px solid; padding: 14px 13px; display: flex; flex-direction: column; gap: 7px; }
+    .s1 { border-color: var(--line); background: var(--surface); }
+    .s2 { border-color: var(--amber); background: var(--amber-bg); }
+    .s3 { border-color: var(--violet); background: var(--violet-bg); }
+    .s4 { border-color: var(--green); background: var(--green-bg); }
+    .st h2 { margin: 0; font-size: 14px; color: var(--ink); }
+    .tbl { font-family: var(--mono); font-size: 10.8px; background: #0F172A; color: #E2E8F0; padding: 6px 8px; border-radius: 7px; }
+    .st p { margin: 0; font-size: 11.7px; line-height: 1.4; color: var(--text); }
+    .arr { display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; color: var(--muted); }
+    .bar { background: var(--blue-bg); border: 1.5px solid var(--blue-bd); border-radius: 11px; padding: 11px 16px; font-size: 12.2px; color: #1E3A8A; display: flex; justify-content: space-between; gap: 16px; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Чернетки, Autosave (800 мс), Версії (_v) та Відкладена публікація</h1>
+    <p>Опублікований курс на вітрині залишається недоторканим, поки автор готує наступну редакцію</p>
+  </div>
+
+  <div class="flow">
+    <div class="st s1">
+      <h2>1. Autosave (800 мс)</h2>
+      <div class="tbl">INSERT/UPDATE _courses_v<br/>autosave = true</div>
+      <p>Кожна пауза в наборі тексту оновлює лише чорновий знімок у <code>_courses_v</code>. Таблиця <code>courses</code> не змінюється.</p>
+    </div>
+    <div class="arr">→</div>
+    <div class="st s2">
+      <h2>2. Збереження чернетки</h2>
+      <div class="tbl">_status = 'draft'<br/>maxPerDoc: 20</div>
+      <p>Дозволяється неповний документ (пом'якшена валідація). Застарілі проміжні копії автоматично підчищаються.</p>
+    </div>
+    <div class="arr">→</div>
+    <div class="st s3">
+      <h2>3. Schedule Publish</h2>
+      <div class="tbl">payload_jobs<br/>waitUntil: 2026-12-25T09:00</div>
+      <p>Редактор обирає дату й час публікації (або зняття). Задача чекає у черзі <code>payload_jobs</code>.</p>
+    </div>
+    <div class="arr">→</div>
+    <div class="st s4">
+      <h2>4. Публікація + ISR</h2>
+      <div class="tbl">UPDATE courses<br/>_status = 'published'</div>
+      <p>Воркер або кнопка «Опублікувати» оновлює основну таблицю <code>courses</code> і скидає кеш сторінки.</p>
+    </div>
+  </div>
+
+  <div class="bar">
+    <span><b>Критичне правило читання:</b> у публічному <code>payload.find()</code> ніколи не передавайте <code>draft: true</code> для неавторизованих відвідувачів — інакше витечуть неперевірені чернетки!</span>
+    <span><b>Audit-ready</b> • rollback 1 клік</span>
+  </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{{!< default}}
+
+{{#page}}
+<article class="dp-container dp-article {{post_class}}">
+  {{#match @page.show_title_and_feature_image}}
+  <header class="dp-article-header">
+    <h1>{{title}}</h1>
+    {{#if custom_excerpt}}
+      <p class="dp-article-lead">{{custom_excerpt}}</p>
+    {{/if}}
+  </header>
+  {{/match}}
+  <section class="dp-content gh-content">
+    {{content}}
+  </section>
+</article>
+{{/page}}

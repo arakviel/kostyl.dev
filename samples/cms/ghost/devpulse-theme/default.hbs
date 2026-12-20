@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{meta_title}}</title>
+  <link rel="stylesheet" href="{{asset "css/screen.css"}}">
+  {{ghost_head}}
+</head>
+<body class="{{body_class}}">
+  <header class="dp-header">
+    <div class="dp-container dp-header-inner">
+      <a class="dp-brand" href="{{@site.url}}">
+        <span class="dp-brand-dot" aria-hidden="true"></span>
+        <span>{{@site.title}}</span>
+      </a>
+      <nav class="dp-nav" aria-label="Головна навігація">
+        {{navigation}}
+      </nav>
+      <div class="dp-actions">
+        {{#if @member}}
+          <a class="dp-btn dp-btn-ghost" href="#/portal/account">Кабінет</a>
+        {{else}}
+          <a class="dp-btn dp-btn-ghost" href="#/portal/signin">Увійти</a>
+          <a class="dp-btn dp-btn-primary" href="#/portal/signup">Підписатися</a>
+        {{/if}}
+      </div>
+    </div>
+  </header>
+
+  <main class="dp-main">
+    {{{body}}}
+  </main>
+
+  <footer class="dp-footer">
+    <div class="dp-container dp-footer-inner">
+      <p>&copy; {{date format="YYYY"}} {{@site.title}} — Побудовано на Ghost 6 (власна тема <span class="dp-mono">devpulse-theme</span>)</p>
+      <div class="dp-footer-nav">{{navigation type="secondary"}}</div>
+    </div>
+  </footer>
+
+  {{ghost_foot}}
+</body>
+</html>

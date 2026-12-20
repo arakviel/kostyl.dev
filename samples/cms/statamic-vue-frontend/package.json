@@ -1,0 +1,19 @@
+{
+  "name": "statamic-vue-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5179",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "vue": "3.5.46",
+    "vue-router": "5.6.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.1.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.0"
+  }
+}

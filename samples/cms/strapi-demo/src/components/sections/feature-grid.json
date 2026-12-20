@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_feature_grids",
+  "info": {
+    "displayName": "Сітка можливостей",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "sectionTitle": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.feature-item"
+    }
+  }
+}

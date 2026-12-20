@@ -1,0 +1,95 @@
+<!-- size: 1280x620 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .flow { display: grid; grid-template-columns: 1fr 56px 1.38fr 56px 1.15fr; align-items: stretch; gap: 0; }
+  .stack { display: flex; flex-direction: column; gap: 10px; }
+  .subgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: #F1F5F9; color: var(--text); border: 1px solid var(--line); }
+  .arr-svg { width: 42px; height: 22px; }
+  .mode-box { border-radius: 10px; padding: 11px 13px; border: 1.5px solid; background: #fff; }
+  .mode-box.m1 { border-color: var(--green-bd); border-left: 5px solid var(--green); }
+  .mode-box.m2 { border-color: var(--violet-bd); border-left: 5px solid var(--violet); }
+  .mode-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+  .m1 .mode-lbl { color: var(--green); }
+  .m2 .mode-lbl { color: var(--violet); }
+</style>
+<div class="hdr">
+  <h1>Гібридна архітектура Ghost 6 (Node.js): Coupled SSR та Headless API</h1>
+  <p>Єдине ядро Express/Knex обслуговує адмін-панель, підписки та розсилки й водночас віддає контент через Handlebars або REST API</p>
+</div>
+
+<div class="flow">
+  <div class="zone blue dashed stack">
+    <div class="zone-title">Редакція (Ghost Admin)</div>
+    <div class="card blue">
+      <div class="card-t">Admin Client (/ghost/)</div>
+      <p class="card-s">SPA на базі <strong>Ember + React</strong> (Ghost 6 Shade UI) для керування статтями, тегами, ролями та підписниками.</p>
+    </div>
+    <div class="card blue">
+      <div class="card-t">Koenig Editor (Lexical)</div>
+      <p class="card-s">Блоковий редактор карток (<span class="mono">/code</span>, <span class="mono">/callout</span>, <span class="mono">/bookmark</span>, <span class="mono">/toggle</span>), що зберігає чистий JSON + HTML.</p>
+    </div>
+    <div class="card soft-blue">
+      <div class="card-t">Admin API (JWT / Key)</div>
+      <p class="card-s">Автоматизація публікацій, імпорт/експорт, CI-інтеграції та деплой тем.</p>
+    </div>
+  </div>
+
+  <div class="arrow-col">
+    <div class="arrow-label" style="color:var(--blue)">JSON<br>Auth</div>
+    <svg class="arr-svg" viewBox="0 0 42 22"><path d="M4 11 H36 M11 5 L4 11 L11 17 M29 5 L36 11 L29 17" stroke="#2563EB" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="zone amber dashed stack">
+    <div class="zone-title">Ядро Ghost 6 (Node.js + Express)</div>
+    <div class="card amber">
+      <div class="card-t">Core Services &amp; ORM (Bookshelf / Knex)</div>
+      <p class="card-s">Маршрутизація (<span class="mono">routes.yaml</span>), перевірка RBAC, вебхуки, обробка зображень та генерація SEO / RSS / Sitemap.</p>
+    </div>
+    <div class="subgrid">
+      <div class="card amber">
+        <div class="card-t">MySQL 8 / SQLite</div>
+        <p class="card-s"><strong>MySQL 8</strong> у продакшені (Docker), SQLite лише для швидкого dev-режиму.</p>
+      </div>
+      <div class="card amber">
+        <div class="card-t">Mail &amp; Stripe</div>
+        <p class="card-s">SMTP / Mailpit (dev), Mailgun (розсилки), <strong>Stripe</strong> (платні Tiers).</p>
+      </div>
+    </div>
+    <div class="subgrid">
+      <div class="card soft-amber">
+        <div class="card-t">Native Analytics</div>
+        <p class="card-s">Cookie-free телеметрія Ghost 6 на базі <strong>Tinybird</strong> (перегляди + конверсії).</p>
+      </div>
+      <div class="card soft-amber">
+        <div class="card-t">Social Web (AP)</div>
+        <p class="card-s">Вбудований <strong>ActivityPub</strong> (Fediverse: Mastodon, Bluesky, Threads).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-col">
+    <div class="arrow-label" style="color:var(--green)">SSR /<br>REST</div>
+    <svg class="arr-svg" viewBox="0 0 42 22"><path d="M4 11 H36 M29 5 L36 11 L29 17" stroke="#16A34A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="zone green dashed stack">
+    <div class="zone-title">Два режими фронтенду</div>
+    <div class="mode-box m1">
+      <div class="mode-lbl">Режим А · Coupled (SSR)</div>
+      <div class="card-t">Handlebars Theme Engine</div>
+      <p class="card-s">Швидкий серверний рендеринг шаблонів <span class="mono">.hbs</span> + Portal UI для підписок і коментарів без окремого фронтенду.</p>
+      <div class="badge-row"><span class="tag">Source / Casper</span><span class="tag">Custom .hbs</span><span class="tag">Portal JS</span></div>
+    </div>
+    <div class="mode-box m2">
+      <div class="mode-lbl">Режим Б · Headless / Static</div>
+      <div class="card-t">Content API + Webhooks</div>
+      <p class="card-s">Read-only REST JSON (<span class="mono">/ghost/api/content/</span>) + вебхуки на перезбірку зовнішнього фронтенду.</p>
+      <div class="badge-row"><span class="tag">Astro 7</span><span class="tag">Next.js 16</span><span class="tag">Nuxt 4</span><span class="tag">Eleventy</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="foot-note">Обидва режими можуть працювати одночасно: публічний вебпортал рендериться темою Handlebars, а мобільний застосунок або лендинг читає статті через Content API</div>

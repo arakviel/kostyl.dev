@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://127.0.0.1:3000/kod-i-notatki/sitemap.xsl"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url>
+<loc>http://127.0.0.1:3000/kod-i-notatki/</loc>
+</url>
+<url>
+<loc>http://127.0.0.1:3000/kod-i-notatki/chomu-lokalnyi-sqlite-ne-lyubyt-dva-vikna/</loc>
+<lastmod>2026-12-18T10:38:46+02:00</lastmod>
+</url>
+<url>
+<loc>http://127.0.0.1:3000/kod-i-notatki/kontakty/</loc>
+<lastmod>2026-12-18T11:03:52+02:00</lastmod>
+</url>
+<url>
+<loc>http://127.0.0.1:3000/kod-i-notatki/optimaizaciya-zobrazhen-u-publii-048-webp-proti-avif/</loc>
+<lastmod>2026-12-18T10:38:46+02:00</lastmod>
+</url>
+<url>
+<loc>http://127.0.0.1:3000/kod-i-notatki/pro-proiekt/</loc>
+<lastmod>2026-12-18T11:03:52+02:00</lastmod>
+</url>
+<url>
+<loc>http://127.0.0.1:3000/kod-i-notatki/stek-tehnologiy/</loc>
+<lastmod>2026-12-18T11:03:52+02:00</lastmod>
+</url>
+<url>
+<loc>http://127.0.0.1:3000/kod-i-notatki/yak-pracyuie-arhitektura-statichnih-cms-u-2026-roci/</loc>
+<lastmod>2026-12-17T10:38:46+02:00</lastmod>
+</url>
+</urlset>

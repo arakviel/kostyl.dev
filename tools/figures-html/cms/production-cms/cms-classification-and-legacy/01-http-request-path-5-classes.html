@@ -1,0 +1,135 @@
+<!-- size: 1280x760 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .rows { display: flex; flex-direction: column; gap: 13px; }
+    .row {
+      display: grid;
+      grid-template-columns: 205px 1fr 160px;
+      align-items: center;
+      gap: 14px;
+      border-radius: 13px;
+      border: 2px solid var(--line);
+      padding: 12px 15px;
+      background: #fff;
+    }
+    .row.r1 { border-color: var(--red-bd); background: var(--red-bg); }
+    .row.r2 { border-color: var(--amber-bd); background: var(--amber-bg); }
+    .row.r3 { border-color: var(--cyan-bd); background: var(--cyan-bg); }
+    .row.r4 { border-color: var(--violet-bd); background: var(--violet-bg); }
+    .row.r5 { border-color: var(--blue-bd); background: var(--blue-bg); }
+    .cls-name { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .cls-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-family: var(--mono); }
+    .chain { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+    .node {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .node.hot { border-color: var(--red); color: var(--red); background: #fff; }
+    .node.fast { border-color: var(--green); color: #15803D; background: var(--green-bg); }
+    .node.code { background: #0F172A; color: #E2E8F0; border-color: #0F172A; font-family: var(--mono); font-size: 11px; }
+    .arr { color: var(--muted); font-weight: 900; font-size: 14px; flex-shrink: 0; }
+    .meta {
+      text-align: right;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .meta b { display: block; font-size: 12.5px; color: var(--ink); }
+    .pill-ok { display: inline-block; padding: 2px 7px; border-radius: 99px; background: var(--green-bg); border: 1px solid var(--green-bd); color: #15803D; font-weight: 700; font-size: 10.5px; margin-top: 2px; }
+    .pill-mid { display: inline-block; padding: 2px 7px; border-radius: 99px; background: var(--amber-bg); border: 1px solid var(--amber-bd); color: #B45309; font-weight: 700; font-size: 10.5px; margin-top: 2px; }
+    .pill-bad { display: inline-block; padding: 2px 7px; border-radius: 99px; background: var(--red-bg); border: 1px solid var(--red-bd); color: var(--red); font-weight: 700; font-size: 10.5px; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Шлях HTTP-запиту GET /courses/web-dev у п'яти класах CMS</h1>
+    <p>Скільки мережевих переходів (hops), процесів і запитів до сховища проходить користувач, перш ніж отримати HTML</p>
+  </div>
+
+  <div class="rows">
+    <div class="row r1">
+      <div>
+        <div class="cls-name">1. Монолітна (Legacy)</div>
+        <div class="cls-sub">WordPress 7.2 / Joomla 5</div>
+      </div>
+      <div class="chain">
+        <div class="node">Браузер</div><span class="arr">→</span>
+        <div class="node">Apache/PHP</div><span class="arr">→</span>
+        <div class="node hot">20–50 SQL (EAV)</div><span class="arr">→</span>
+        <div class="node hot">Плагіни + Тема</div><span class="arr">→</span>
+        <div class="node">HTML</div>
+      </div>
+      <div class="meta"><b>Висока залежність</b><span class="pill-bad">БД на кожен запит</span></div>
+    </div>
+
+    <div class="row r2">
+      <div>
+        <div class="cls-name">2. Flat-File / Desktop</div>
+        <div class="cls-sub">Publii 0.48 / Statamic 6</div>
+      </div>
+      <div class="chain">
+        <div class="node">Браузер</div><span class="arr">→</span>
+        <div class="node fast">CDN / Nginx</div><span class="arr">→</span>
+        <div class="node code">output/index.html</div><span class="arr">→</span>
+        <div class="node">HTML</div>
+      </div>
+      <div class="meta"><b>0 SQL-запитів</b><span class="pill-ok">Мінімальний TTFB</span></div>
+    </div>
+
+    <div class="row r3">
+      <div>
+        <div class="cls-name">3. Git-first Static</div>
+        <div class="cls-sub">Keystatic 0.6 + Astro 7.5</div>
+      </div>
+      <div class="chain">
+        <div class="node">Браузер</div><span class="arr">→</span>
+        <div class="node fast">Edge CDN</div><span class="arr">→</span>
+        <div class="node code">dist/ (0 KB JS)</div><span class="arr">→</span>
+        <div class="node">HTML</div>
+      </div>
+      <div class="meta"><b>Build-time з Git</b><span class="pill-ok">0 серверів БД</span></div>
+    </div>
+
+    <div class="row r4">
+      <div>
+        <div class="cls-name">4. Окремий Headless</div>
+        <div class="cls-sub">Strapi 5 / Directus 12</div>
+      </div>
+      <div class="chain">
+        <div class="node">Браузер</div><span class="arr">→</span>
+        <div class="node">Frontend Node</div><span class="arr">→</span>
+        <div class="node hot">HTTP JSON API</div><span class="arr">→</span>
+        <div class="node">CMS Server</div><span class="arr">→</span>
+        <div class="node">SQL</div>
+      </div>
+      <div class="meta"><b>2 процеси + мережа</b><span class="pill-mid">+1 HTTP hop + CORS</span></div>
+    </div>
+
+    <div class="row r5">
+      <div>
+        <div class="cls-name">5. Code-first (Embedded)</div>
+        <div class="cls-sub">Payload 3.97 + Next.js 16</div>
+      </div>
+      <div class="chain">
+        <div class="node">Браузер</div><span class="arr">→</span>
+        <div class="node fast">Edge / ISR Cache</div><span class="arr">→</span>
+        <div class="node code">Local API (RSC)</div><span class="arr">→</span>
+        <div class="node">PostgreSQL 16 (3NF)</div>
+      </div>
+      <div class="meta"><b>1 процес Node.js</b><span class="pill-ok">0 внутрішнього HTTP</span></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!-- size: 1280x500 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .pipe { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr; align-items: stretch; gap: 0; margin-top: 8px; }
+  .stage { border-radius: 14px; padding: 15px 15px; border: 2px solid; display: flex; flex-direction: column; justify-content: space-between; }
+  .s1 { background: var(--blue-bg);   border-color: var(--blue); }
+  .s2 { background: var(--amber-bg);  border-color: var(--amber); }
+  .s3 { background: var(--violet-bg); border-color: var(--violet); }
+  .s4 { background: var(--green-bg);  border-color: var(--green); }
+  .num { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-weight: 800; font-size: 13px; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .s1 .num { background: var(--blue); }
+  .s2 .num { background: var(--amber); }
+  .s3 .num { background: var(--violet); }
+  .s4 .num { background: var(--green); }
+  .stage h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .stage p { margin: 0 0 10px; font-size: 12.6px; color: var(--muted); line-height: 1.42; }
+  .ex { background: #0F172A; color: #E2E8F0; border-radius: 8px; padding: 9px 11px; font-family: var(--mono); font-size: 11.4px; line-height: 1.48; }
+  .ex b { color: #38BDF8; }
+  .arr { display: flex; align-items: center; justify-content: center; }
+</style>
+<div class="hdr">
+  <h1>Порядок маршрутизації HTTP-запиту у Ghost 6 (<span class="mono" style="font-size:20px">routes.yaml</span>)</h1>
+  <p>Запит проходить три рівні правил зверху вниз — перше співпадіння визначає дані з MySQL та вибір Handlebars-шаблону</p>
+</div>
+<div class="pipe">
+  <div class="stage s1">
+    <div>
+      <div class="num">1</div>
+      <h3>Перевірка routes</h3>
+      <p>Точний збіг статичного URL. Найвищий пріоритет — використовується для спецсторінок, лендінгів та кастомних RSS-фідів.</p>
+    </div>
+    <div class="ex">GET <b>/about/</b><br>→ data: page.about<br>→ <b>page.hbs</b></div>
+  </div>
+  <div class="arr"><svg width="26" height="22" viewBox="0 0 26 22"><path d="M2 11 H22 M15 5 L22 11 L15 17" stroke="#64748B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <div class="stage s2">
+    <div>
+      <div class="num">2</div>
+      <h3>Перевірка collections</h3>
+      <p>Пошук колекції за префіксом URL і NQL-фільтром. <strong>Порядок важливий:</strong> специфічні (<span class="mono">/devops/</span>) стоять вище загального <span class="mono">/</span>.</p>
+    </div>
+    <div class="ex">GET <b>/devops/docker.../</b><br>→ filter: tag:devops<br>→ <b>post.hbs / index.hbs</b></div>
+  </div>
+  <div class="arr"><svg width="26" height="22" viewBox="0 0 26 22"><path d="M2 11 H22 M15 5 L22 11 L15 17" stroke="#64748B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <div class="stage s3">
+    <div>
+      <div class="num">3</div>
+      <h3>Перевірка taxonomies</h3>
+      <p>Якщо маршрут не знайдено у колекціях, Ghost перевіряє архіви публічних тегів і профілі авторів.</p>
+    </div>
+    <div class="ex">GET <b>/tag/nodejs/</b><br>GET <b>/author/oleksandr/</b><br>→ <b>tag.hbs / author.hbs</b></div>
+  </div>
+  <div class="arr"><svg width="26" height="22" viewBox="0 0 26 22"><path d="M2 11 H22 M15 5 L22 11 L15 17" stroke="#64748B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <div class="stage s4">
+    <div>
+      <div class="num">4</div>
+      <h3>Redirects або 404</h3>
+      <p>При відсутності збігу перевіряється <span class="mono">redirects.yaml</span> (<span class="mono">301/302</span>). Якщо правила немає — рендериться <span class="mono">error-404.hbs</span>.</p>
+    </div>
+    <div class="ex">/old-ghost-guide/<br>→ <b>301 Location: ...</b><br>інакше → <b>HTTP 404</b></div>
+  </div>
+</div>
+<div class="foot-note">Правило «перша колекція перемагає»: якщо пост підходить під дві колекції, він належить лише першій у списку routes.yaml</div>

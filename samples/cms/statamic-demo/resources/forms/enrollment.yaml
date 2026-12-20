@@ -1,0 +1,8 @@
+title: 'Заявка на навчання'
+honeypot: website
+store: true
+email:
+  -
+    id: mail-admissions
+    to: admissions@it-academy.example.ua
+    subject: 'Нова заявка на курс — ІТ-Академія'

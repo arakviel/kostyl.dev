@@ -1,0 +1,30 @@
+---
+title: Редакційний процес через GitHub Pull Requests у Keystatic
+summary: Налаштування режиму storage.kind = github, робота редакторів із гілками прямо в браузері, автоматичні Preview Deploys на Cloudflare Pages і рев'ю змін перед злиттям у main.
+category: git-workflow
+level: advanced
+author: oleksandr-koval
+publishedAt: 2026-12-18
+readingMinutes: 9
+draft: false
+tags:
+  - github
+  - pull-requests
+  - cloudflare-pages
+  - ci-cd
+---
+
+## Як нетехнічні редактори працюють із Git без CLI
+
+Коли `keystatic.config.ts` перемикається в режим `storage: { kind: 'github', repo: 'org/repo' }`, інтерфейс Keystatic підключається до GitHub App через OAuth. У верхній панелі з’являється перемикач гілок і кнопка створення Pull Request.
+
+{% Callout tone="tip" title="Гібридний конфіг dev vs production" %}
+У `keystatic.config.ts` варто перевіряти `import.meta.env.DEV`: локально на машині розробника працює миттєвий `kind: 'local'`, а на сервері редакції — `kind: 'github'`.
+{% /Callout %}
+
+## Повний цикл публікації через PR
+
+1. Редактор створює нову гілку `docs/update-astro-guide` у меню Keystatic.
+2. Зберігає правки у Markdoc — Keystatic робить чистий Git-коміт у цю гілку через GitHub API.
+3. Платформа хостингу (Cloudflare Pages або Netlify) автоматично піднімає унікальний Preview URL для перевірки верстки.
+4. Технічний редактор схвалює Pull Request і зливає його в `main` — CDN атомарно оновлює продакшен-сайт.

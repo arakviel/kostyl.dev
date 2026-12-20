@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: statamic-demo-postgres
+    environment:
+      POSTGRES_DB: statamic_academy
+      POSTGRES_USER: statamic
+      POSTGRES_PASSWORD: statamic_secret_2026
+    ports:
+      - "127.0.0.1:5439:5432"
+    volumes:
+      - statamic_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U statamic -d statamic_academy"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  adminer:
+    image: adminer:4.8.1
+    container_name: statamic-demo-adminer
+    ports:
+      - "127.0.0.1:8092:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+      ADMINER_DESIGN: pepa-linha
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  statamic_pgdata:

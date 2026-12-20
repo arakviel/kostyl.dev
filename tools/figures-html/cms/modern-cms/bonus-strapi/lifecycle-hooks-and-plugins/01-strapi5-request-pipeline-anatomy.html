@@ -1,0 +1,130 @@
+<!-- size: 1280x760 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../../_cms.css" />
+  <style>
+    .canvas { width: 1280px; padding: 26px 34px 24px; }
+    .title { text-align: center; font-size: 24px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; margin-bottom: 6px; }
+    .subtitle { text-align: center; font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    .pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
+    .step { border-radius: 12px; border: 2px solid; padding: 10px 12px; position: relative; }
+    .s1 { border-color: var(--blue); background: var(--blue-bg); }
+    .s2 { border-color: var(--cyan); background: #ecfeff; }
+    .s3 { border-color: var(--violet); background: var(--violet-bg); }
+    .s4 { border-color: var(--amber); background: var(--amber-bg); }
+    .s5 { border-color: var(--green); background: var(--green-bg); }
+    .step .sn { display: inline-block; font-size: 11px; font-weight: 800; color: #fff; padding: 2px 9px; border-radius: 999px; margin-bottom: 5px; }
+    .s1 .sn { background: var(--blue); }
+    .s2 .sn { background: var(--cyan); }
+    .s3 .sn { background: var(--violet); }
+    .s4 .sn { background: var(--amber); }
+    .s5 .sn { background: var(--green); }
+    .step strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 2px; }
+    .step > span:not(.sn) { font-size: 11.8px; color: var(--muted); line-height: 1.35; display: block; }
+    .cols { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; }
+    .panel { background: #fff; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .ph { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--line); }
+    .ph-v { background: var(--violet-bg); }
+    .ph-a { background: var(--amber-bg); }
+    .ph strong { font-size: 14px; color: var(--ink); }
+    .ph code { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    pre { margin: 0; padding: 14px 16px; background: #0f172a; color: #e2e8f0; font-family: var(--mono); font-size: 12px; line-height: 1.55; overflow: hidden; }
+    .k { color: #c084fc; }
+    .s { color: #86efac; }
+    .c { color: #94a3b8; }
+    .f { color: #38bdf8; }
+    .hl-v { background: rgba(124, 58, 237, 0.25); display: block; margin: 0 -16px; padding: 0 16px; border-left: 3px solid #a78bfa; }
+    .hl-a { background: rgba(217, 119, 6, 0.25); display: block; margin: 0 -16px; padding: 0 16px; border-left: 3px solid #fbbf24; }
+    .notes { padding: 11px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 12.2px; color: var(--muted); }
+    .notes b { color: var(--ink); }
+    .notes code { font-family: var(--mono); font-size: 11.2px; color: var(--violet); }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="title">Анатомія кастомізації Strapi 5: Custom Controller та Document Service Middleware</div>
+    <div class="subtitle">Порядок виконання коду при HTTP-запиті до <code>/api/articles/slug/:slug</code> та перехопленні запису через <code>strapi.documents.use()</code></div>
+
+    <div class="pipe">
+      <div class="step s1">
+        <span class="sn">1. Route</span>
+        <strong>01-custom-article.ts</strong>
+        <span>Зіставляє <code>GET /articles/slug/:slug</code> із дією <code>article.findBySlug</code></span>
+      </div>
+      <div class="step s2">
+        <span class="sn">2. Policy / MW</span>
+        <strong>Route Policies</strong>
+        <span>Перевірка JWT, API-токена, rate limit або кастомної політики доступу</span>
+      </div>
+      <div class="step s3">
+        <span class="sn">3. Controller</span>
+        <strong>article.ts</strong>
+        <span>Викликає <code>strapi.documents()</code>, виконує <code>sanitizeOutput</code> і <code>transformResponse</code></span>
+      </div>
+      <div class="step s4">
+        <span class="sn">4. Doc MW</span>
+        <strong>strapi.documents.use()</strong>
+        <span>Перехоплює <code>create / update</code> і дораховує <code>readingTimeMinutes</code></span>
+      </div>
+      <div class="step s5">
+        <span class="sn">5. DB / SQL</span>
+        <strong>Knex + SQLite / PG</strong>
+        <span>Виконує параметризовані SQL-запити й повертає плаский JSON</span>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="panel">
+        <div class="ph ph-v">
+          <strong>Кастомний контролер (Deep Populate Dynamic Zones)</strong>
+          <code>src/api/article/controllers/article.ts</code>
+        </div>
+        <pre><span class="k">import</span> { factories } <span class="k">from</span> <span class="s">'@strapi/strapi'</span>;
+
+<span class="k">export default</span> factories.<span class="f">createCoreController</span>(
+  <span class="s">'api::article.article'</span>,
+  ({ strapi }) =&gt; ({
+    <span class="k">async</span> <span class="f">findBySlug</span>(ctx) {
+      <span class="k">const</span> { slug } = ctx.params;
+<span class="hl-v">      <span class="k">const</span> doc = <span class="k">await</span> strapi.<span class="f">documents</span>(<span class="s">'api::article.article'</span>)</span><span class="hl-v">        .<span class="f">findFirst</span>({ filters: { slug }, status: <span class="s">'published'</span>,</span><span class="hl-v">          populate: { pageBlocks: { on: {</span><span class="hl-v">            <span class="s">'sections.feature-grid'</span>: { populate: { items: <span class="k">true</span> } }</span><span class="hl-v">          } } } });</span>      <span class="k">if</span> (!doc) <span class="k">return</span> ctx.<span class="f">notFound</span>(<span class="s">'Не знайдено'</span>);
+      <span class="k">const</span> safe = <span class="k">await this</span>.<span class="f">sanitizeOutput</span>(doc, ctx);
+      <span class="k">return this</span>.<span class="f">transformResponse</span>(safe);
+    },
+  })
+);</pre>
+        <div class="notes">
+          <div><b>Навіщо це потрібно:</b> ховає складний URL-синтаксис <code>populate[pageBlocks][on]...</code> від фронтенду за чистим ендпоінтом <code>/api/articles/slug/:slug</code>.</div>
+          <div><b>Безпека:</b> <code>sanitizeOutput()</code> прибирає приватні поля відповідно до прав ролі.</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ph ph-a">
+          <strong>Document Service Middleware (заміна lifecycles)</strong>
+          <code>src/index.ts · register()</code>
+        </div>
+        <pre><span class="k">import</span> { defineApp } <span class="k">from</span> <span class="s">'@strapi/strapi'</span>;
+
+<span class="k">export default</span> <span class="f">defineApp</span>({
+  <span class="f">register</span>({ strapi }) {
+<span class="hl-a">    strapi.documents.<span class="f">use</span>(<span class="k">async</span> (context, next) =&gt; {</span><span class="hl-a">      <span class="k">if</span> (context.uid === <span class="s">'api::article.article'</span> &amp;&amp;</span><span class="hl-a">          [<span class="s">'create'</span>, <span class="s">'update'</span>].<span class="f">includes</span>(context.action)) {</span>        <span class="k">const</span> data = context.params?.data;
+        <span class="k">if</span> (Array.<span class="f">isArray</span>(data?.content)) {
+          <span class="k">const</span> words = <span class="f">extractWords</span>(data.content);
+          data.readingTimeMinutes = Math.<span class="f">max</span>(1, Math.<span class="f">ceil</span>(words / 180));
+        }
+      }
+      <span class="k">return</span> <span class="f">next</span>();
+    });
+  },
+});</pre>
+        <div class="notes">
+          <div><b>Чому не <code>lifecycles.js</code>:</b> у Strapi 5 операція <code>publish()</code> створює копію рядка, що викликало дублювання старих DB-хуків.</div>
+          <div><b>Перевага <code>documents.use()</code>:</b> спрацьовує рівно один раз на документ із доступом до <code>context.locale</code> та <code>context.action</code>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

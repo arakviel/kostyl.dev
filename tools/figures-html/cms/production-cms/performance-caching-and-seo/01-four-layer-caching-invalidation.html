@@ -1,0 +1,60 @@
+<!-- size: 1280x580 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 16px; }
+    .layer { border-radius: 14px; border: 2px solid; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .l1 { border-color: var(--green); background: var(--green-bg); }
+    .l2 { border-color: var(--blue); background: var(--blue-bg); }
+    .l3 { border-color: var(--violet); background: var(--violet-bg); }
+    .l4 { border-color: var(--amber); background: var(--amber-bg); }
+    .tag { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .layer h2 { margin: 0; font-size: 14.5px; color: var(--ink); }
+    .box { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; font-size: 11.7px; line-height: 1.4; }
+    .ttl { margin-top: auto; background: #0F172A; color: #E2E8F0; border-radius: 8px; padding: 7px 10px; font-family: var(--mono); font-size: 10.8px; line-height: 1.45; }
+    .inv { background: var(--blue-bg); border: 1.5px solid var(--blue-bd); border-radius: 11px; padding: 11px 16px; font-size: 12.1px; color: #1E3A8A; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Чотири рівні кешування у Payload CMS 3 + Next.js 16</h1>
+    <p>Кожен рівень знімає навантаження з попереднього; точкова інвалідація зберігає актуальність контенту</p>
+  </div>
+
+  <div class="stack">
+    <div class="layer l1">
+      <div class="tag">Рівень 1 • Edge</div>
+      <h2>CDN (HTTP Cache)</h2>
+      <div class="box">Кешує HTML, картинки й шрифти на найближчому вузлі до читача.</div>
+      <div class="ttl">Асети: max-age=1y<br/>immutable<br/>HTML: s-maxage=60,<br/>stale-while-revalidate</div>
+    </div>
+
+    <div class="layer l2">
+      <div class="tag">Рівень 2 • Next.js</div>
+      <h2>ISR / Data Cache</h2>
+      <div class="box">Готовий RSC payload і HTML оновлюються лише при зміні запису.</div>
+      <div class="ttl">unstable_cache()<br/>tags: ['courses']<br/>revalidateTag('courses')<br/>revalidatePath(...)</div>
+    </div>
+
+    <div class="layer l3">
+      <div class="tag">Рівень 3 • Shared</div>
+      <h2>Redis / Valkey</h2>
+      <div class="box">Спільний кеш між кількома репліками Node.js (дороговартісні агрегації, ліміти).</div>
+      <div class="ttl">TTL 60–600 с<br/>Sliding Window<br/>Rate Limiting<br/>Multi-instance sync</div>
+    </div>
+
+    <div class="layer l4">
+      <div class="tag">Рівень 4 • СУБД</div>
+      <h2>PostgreSQL Buffer</h2>
+      <div class="box"><code>shared_buffers</code> і OS page cache тримають гарячі індекси B-Tree у RAM.</div>
+      <div class="ttl">Index Scan &lt; 1 ms<br/>Складені індекси<br/>GIN для JSONB</div>
+    </div>
+  </div>
+
+  <div class="inv"><b>Точкова інвалідація в хуку <code>afterChange</code>:</b> коли редактор оновлює курс <code>cms-payload3</code>, викликається <code>revalidatePath('/courses/cms-payload3')</code> та <code>revalidateTag('courses')</code> — без перебудови всього порталу!</div>
+</body>
+</html>

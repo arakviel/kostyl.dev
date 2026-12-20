@@ -1,0 +1,89 @@
+<!-- size: 1280x530 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--line); }
+  thead th { background: #0F172A; color: #FFFFFF; font-size: 13px; font-weight: 700; text-align: center; padding: 12px 10px; }
+  thead th:first-child { text-align: left; padding-left: 16px; width: 32%; }
+  tbody td { padding: 10px 10px; font-size: 12.8px; border-top: 1px solid #E2E8F0; text-align: center; vertical-align: middle; }
+  tbody td:first-child { text-align: left; padding-left: 16px; font-weight: 600; color: var(--ink); }
+  tbody tr:nth-child(even) td { background: #F8FAFC; }
+  .ok { display: inline-block; padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 11.5px; background: var(--green-bg); color: var(--green); border: 1px solid var(--green-bd); }
+  .lim { display: inline-block; padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 11.5px; background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-bd); }
+  .no { display: inline-block; padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 11.5px; background: #F1F5F9; color: #64748B; border: 1px solid #CBD5E1; }
+</style>
+<div class="hdr">
+  <h1>Матриця прав доступу (RBAC) у Ghost Staff</h1>
+  <p>Принцип мінімальних привілеїв для редакції: від запрошеного автора чернеток до власника порталу</p>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>Можливість / Дія у Ghost Admin</th>
+      <th>Contributor</th>
+      <th>Author</th>
+      <th>Editor</th>
+      <th>Administrator</th>
+      <th>Site Owner</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Створювати та редагувати власні чернетки</td>
+      <td><span class="ok">Так</span></td>
+      <td><span class="ok">Так</span></td>
+      <td><span class="ok">Так</span></td>
+      <td><span class="ok">Так</span></td>
+      <td><span class="ok">Так</span></td>
+    </tr>
+    <tr>
+      <td>Публікувати власні статті (без модерації)</td>
+      <td><span class="no">Ні</span></td>
+      <td><span class="ok">Так</span></td>
+      <td><span class="ok">Так</span></td>
+      <td><span class="ok">Так</span></td>
+      <td><span class="ok">Так</span></td>
+    </tr>
+    <tr>
+      <td>Редагувати й публікувати чужі пости, теги та сторінки</td>
+      <td><span class="no">Ні</span></td>
+      <td><span class="no">Ні</span></td>
+      <td><span class="ok">Так</span></td>
+      <td><span class="ok">Так</span></td>
+      <td><span class="ok">Так</span></td>
+    </tr>
+    <tr>
+      <td>Запрошувати авторів / редакторів (Staff)</td>
+      <td><span class="no">Ні</span></td>
+      <td><span class="no">Ні</span></td>
+      <td><span class="lim">Лише авторів</span></td>
+      <td><span class="ok">Так</span></td>
+      <td><span class="ok">Так</span></td>
+    </tr>
+    <tr>
+      <td>Керувати Members, Tiers, розсилками та аналітикою</td>
+      <td><span class="no">Ні</span></td>
+      <td><span class="no">Ні</span></td>
+      <td><span class="lim">Перегляд</span></td>
+      <td><span class="ok">Так</span></td>
+      <td><span class="ok">Так</span></td>
+    </tr>
+    <tr>
+      <td>Змінювати Settings, теми, routes.yaml та інтеграції (API)</td>
+      <td><span class="no">Ні</span></td>
+      <td><span class="no">Ні</span></td>
+      <td><span class="no">Ні</span></td>
+      <td><span class="ok">Так</span></td>
+      <td><span class="ok">Так</span></td>
+    </tr>
+    <tr>
+      <td>Передача прав власності, Stripe billing, видалення сайту</td>
+      <td><span class="no">Ні</span></td>
+      <td><span class="no">Ні</span></td>
+      <td><span class="no">Ні</span></td>
+      <td><span class="no">Ні</span></td>
+      <td><span class="ok">Лише Owner</span></td>
+    </tr>
+  </tbody>
+</table>
+<div class="foot-note">Для гостьових дописувачів або студентів-стажерів призначайте роль Contributor: вони пишуть чернетку в Koenig, але натиснути Publish може лише Editor або вище</div>

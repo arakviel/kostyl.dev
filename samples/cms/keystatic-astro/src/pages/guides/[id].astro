@@ -1,0 +1,77 @@
+---
+import { getCollection, render } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides', ({ data }) => !data.draft)
+  const authors = await getCollection('authors')
+  const authorMap = new Map(authors.map((a) => [a.id, a.data]))
+
+  return guides.map((guide) => {
+    const slug = guide.id.replace(/\/index$/, '')
+    return {
+      params: { id: slug },
+      props: {
+        guide,
+        author: authorMap.get(guide.data.author),
+      },
+    }
+  })
+}
+
+const { guide, author } = Astro.props
+const { Content } = await render(guide)
+---
+
+<BaseLayout title={`${guide.data.title} — DevDocs UA`} description={guide.data.summary}>
+  <article class="container" style="max-width: 820px;">
+    <a href="/" style="display: inline-block; margin-bottom: 16px; font-size: 14px; color: var(--blue); font-weight: 600;">
+      ← Усі технічні гайди
+    </a>
+
+    <header style="background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 22px;">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+        <span class="badge blue">{guide.data.category}</span>
+        <span class="badge green">0 KB Client JS</span>
+        <span class="badge slate">{guide.data.readingMinutes} хв читання</span>
+      </div>
+      <h1 style="margin: 0 0 10px; font-size: 28px; line-height: 1.25;">{guide.data.title}</h1>
+      <p style="margin: 0 0 14px; color: var(--muted); font-size: 15.5px;">{guide.data.summary}</p>
+      <div style="font-size: 13px; color: #64748b; border-top: 1px solid var(--line); padding-top: 12px; display: flex; justify-content: space-between;">
+        <span>Автор: <strong>{author?.name ?? guide.data.author}</strong> ({author?.role ?? ''})</span>
+        <span>Опубліковано: {guide.data.publishedAt.toISOString().slice(0, 10)}</span>
+      </div>
+    </header>
+
+    <section class="prose-card">
+      <Content />
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 26px 30px;
+  }
+  .prose-card :global(h2) {
+    margin: 24px 0 10px;
+    font-size: 21px;
+  }
+  .prose-card :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose-card :global(p) {
+    margin: 0 0 14px;
+    color: #1e293b;
+  }
+  .prose-card :global(code) {
+    font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+</style>

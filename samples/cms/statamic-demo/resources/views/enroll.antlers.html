@@ -1,0 +1,49 @@
+<section class="hero">
+  <div class="wrap">
+    <span class="pill">Statamic Forms · CSRF + Honeypot + nocache</span>
+    <h1>Заявка на навчання в ІТ-Академії</h1>
+    <p class="lead">Заповніть форму нижче — дані зберігаються у плоских YAML-файлах storage/forms/enrollment/ без бази даних.</p>
+  </div>
+</section>
+
+<section class="wrap" style="max-width:740px; padding:32px 24px 56px;">
+  {{ nocache }}
+    {{ form:enrollment }}
+      {{ if success }}
+        <div style="background:#f0fdf4;border:1px solid #86efac;color:#166534;padding:16px 20px;border-radius:12px;margin-bottom:20px;">
+          Дякуємо! Вашу заявку успішно збережено.
+        </div>
+      {{ else }}
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+          <div>
+            <label style="display:block;font-weight:600;font-size:14px;margin-bottom:6px;">Прізвище та ім'я *</label>
+            <input name="full_name" type="text" placeholder="Олена Бондаренко" required style="width:100%;padding:10px 13px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;">
+          </div>
+          <div>
+            <label style="display:block;font-weight:600;font-size:14px;margin-bottom:6px;">Електронна пошта *</label>
+            <input name="email" type="email" placeholder="olena@student.uzhnu.edu.ua" required style="width:100%;padding:10px 13px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;">
+          </div>
+          <div>
+            <label style="display:block;font-weight:600;font-size:14px;margin-bottom:6px;">Обраний курс *</label>
+            <select name="course_interest" style="width:100%;padding:10px 13px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;background:#fff;">
+              <option value="modern-cms">Сучасні системи управління контентом</option>
+              <option value="laravel-13-backend">Backend-розробка на Laravel 13 та PHP 8.4</option>
+              <option value="devops-docker-cicd">Docker, Caddy та CI/CD для вебпроєктів</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-weight:600;font-size:14px;margin-bottom:6px;">Навчальна група</label>
+            <input name="student_group" type="text" placeholder="РПЗ-31" style="width:100%;padding:10px 13px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;">
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <label style="display:block;font-weight:600;font-size:14px;margin-bottom:6px;">Коментар або питання</label>
+          <textarea name="message" rows="3" placeholder="Напишіть, який стек вас цікавить найбільше..." style="width:100%;padding:10px 13px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;"></textarea>
+        </div>
+        <!-- Приховане honeypot-поле проти спам-ботів -->
+        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+        <button type="submit" class="btn" style="margin-top:18px;border:none;cursor:pointer;padding:11px 24px;">Надіслати заявку</button>
+      {{ /if }}
+    {{ /form:enrollment }}
+  {{ /nocache }}
+</section>

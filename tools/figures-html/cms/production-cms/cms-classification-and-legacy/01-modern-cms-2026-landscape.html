@@ -1,0 +1,67 @@
+<!-- size: 1280x640 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .card-p { border-radius: 15px; border: 2px solid; padding: 15px 15px; display: flex; flex-direction: column; gap: 9px; }
+    .p1 { border-color: var(--blue);   background: var(--blue-bg); }
+    .p2 { border-color: var(--violet); background: var(--violet-bg); }
+    .p3 { border-color: var(--amber);  background: var(--amber-bg); }
+    .p4 { border-color: var(--green);  background: var(--green-bg); }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .top h2 { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--ink); }
+    .role { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .b { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; font-size: 12px; color: var(--text); line-height: 1.4; }
+    .b b { display: block; font-size: 10.8px; text-transform: uppercase; color: var(--subtle); margin-bottom: 2px; }
+    .fit { margin-top: auto; border-radius: 9px; padding: 9px 10px; font-size: 12px; font-weight: 700; background: #0F172A; color: #F8FAFC; line-height: 1.38; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Ландшафт сучасних TypeScript / Node.js CMS (2026)</h1>
+    <p>Чотири зрілі open-source підходи та чому Payload CMS 3 обрано базовим промисловим стеком курсу F2</p>
+  </div>
+
+  <div class="grid">
+    <div class="card-p p1">
+      <div class="top"><h2>Payload CMS 3</h2><span class="pill blue">База F2</span></div>
+      <div class="role">Code-first у Next.js 16 (MIT)</div>
+      <div class="b"><b>Джерело істини</b>TypeScript-код колекцій + Drizzle ORM міграції</div>
+      <div class="b"><b>API та інтеграції</b>Local API (0 HTTP), REST, GraphQL, MCP, Live Preview</div>
+      <div class="b"><b>Суперсила</b>Повний цикл від БД до React UI в одному типізованому проєкті</div>
+      <div class="fit">Корпоративні портали, каталоги, SaaS, медіа, освітні платформи</div>
+    </div>
+
+    <div class="card-p p2">
+      <div class="top"><h2>Directus 12</h2><span class="pill violet">Data-first</span></div>
+      <div class="role">SQL-інтроспекція (MSCL / GPL)</div>
+      <div class="b"><b>Джерело істини</b>Будь-яка існуюча чиста SQL-база (PostgreSQL, MySQL)</div>
+      <div class="b"><b>API та інтеграції</b>REST, GraphQL, WebSockets, Flows, Insights, MCP</div>
+      <div class="b"><b>Суперсила</b>Миттєва адмінка й API поверх уже наявної бази без vendor lock-in</div>
+      <div class="fit">Внутрішні CRM/ERP, аналітичні дашборди, існуючі SQL-БД</div>
+    </div>
+
+    <div class="card-p p3">
+      <div class="top"><h2>Strapi 5</h2><span class="pill amber">Schema-first</span></div>
+      <div class="role">Окремий сервер Koa (MIT)</div>
+      <div class="b"><b>Джерело істини</b>Content-Type Builder UI + JSON-схеми в Git</div>
+      <div class="b"><b>API та інтеграції</b>Document Service API, REST, GraphQL, Dynamic Zones, i18n</div>
+      <div class="b"><b>Суперсила</b>Зручний візуальний конструктор моделей і Content Releases</div>
+      <div class="fit">Окремий контент-бекенд для мобільних і вебклієнтів</div>
+    </div>
+
+    <div class="card-p p4">
+      <div class="top"><h2>Keystatic + Astro 7</h2><span class="pill green">Git-first</span></div>
+      <div class="role">Zero-DB поверх Git (MIT)</div>
+      <div class="b"><b>Джерело істини</b>Файли .mdoc / .yaml / .json прямо в Git-репозиторії</div>
+      <div class="b"><b>API та інтеграції</b>Content Layer API (Zod), 0 KB JS HTML, GitHub PR workflow</div>
+      <div class="b"><b>Суперсила</b>Максимальна швидкість на CDN, 0 серверів БД і безкоштовний хостинг</div>
+      <div class="fit">Техдокументація, інженерні блоги, бази знань і лендинги</div>
+    </div>
+  </div>
+</body>
+</html>

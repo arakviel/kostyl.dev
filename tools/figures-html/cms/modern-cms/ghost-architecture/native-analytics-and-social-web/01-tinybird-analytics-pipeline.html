@@ -1,0 +1,66 @@
+<!-- size: 1280x540 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .pipe { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1.15fr 34px 1fr; align-items: stretch; gap: 0; margin-top: 8px; }
+  .stage { border-radius: 14px; padding: 15px 14px; border: 2px solid; display: flex; flex-direction: column; justify-content: space-between; }
+  .s1 { background: var(--blue-bg);   border-color: var(--blue); }
+  .s2 { background: var(--amber-bg);  border-color: var(--amber); }
+  .s3 { background: var(--violet-bg); border-color: var(--violet); }
+  .s4 { background: var(--green-bg);  border-color: var(--green); }
+  .num { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-weight: 800; font-size: 13px; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .s1 .num { background: var(--blue); }
+  .s2 .num { background: var(--amber); }
+  .s3 .num { background: var(--violet); }
+  .s4 .num { background: var(--green); }
+  .stage h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 800; color: var(--ink); }
+  .stage p { margin: 0 0 10px; font-size: 12.2px; color: var(--muted); line-height: 1.42; }
+  .ex { background: #0F172A; color: #E2E8F0; border-radius: 8px; padding: 9px 10px; font-family: var(--mono); font-size: 11px; line-height: 1.48; }
+  .ex b { color: #38BDF8; }
+  .arr { display: flex; align-items: center; justify-content: center; }
+</style>
+<div class="hdr">
+  <h1>Конвеєр Native Analytics у Ghost 6: без cookies та Google Analytics</h1>
+  <p>Як легкий клієнтський скрипт, проксі traffic-analytics і Tinybird (ClickHouse) формують єдину воронку конверсій</p>
+</div>
+<div class="pipe">
+  <div class="stage s1">
+    <div>
+      <div class="num">1</div>
+      <h3>Браузер читача</h3>
+      <p>Ghost інжектує легкий скрипт (<span class="mono">ghost-stats</span>), що фіксує URL, referrer, UTM і статус підписника <strong>без cookies</strong> і без PII.</p>
+    </div>
+    <div class="ex">POST <b>/.ghost/analytics</b><br>/api/v1/page_hit<br>No Cookies · No GDPR banner</div>
+  </div>
+  <div class="arr"><svg width="26" height="22" viewBox="0 0 26 22"><path d="M2 11 H22 M15 5 L22 11 L15 17" stroke="#64748B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <div class="stage s2">
+    <div>
+      <div class="num">2</div>
+      <h3>Traffic Analytics Proxy</h3>
+      <p>Окремий контейнер (<span class="mono">profile: analytics</span>) фільтрує ботів, додає геолокацію країни та формує добовий анонімний хеш сесії.</p>
+    </div>
+    <div class="ex"><b>ghost/traffic-analytics</b><br>Bot filter + GeoIP<br>Salt rotates every 24h</div>
+  </div>
+  <div class="arr"><svg width="26" height="22" viewBox="0 0 26 22"><path d="M2 11 H22 M15 5 L22 11 L15 17" stroke="#64748B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <div class="stage s3">
+    <div>
+      <div class="num">3</div>
+      <h3>Tinybird (ClickHouse)</h3>
+      <p>Колонкова OLAP-база миттєво агрегує мільйони подій через SQL Pipes і об'єднує веб-візити з конверсіями <span class="mono">Members</span> із MySQL.</p>
+    </div>
+    <div class="ex"><b>tinybird__workspaceId</b><br>Events → Materialized Views<br>SQL API &lt; 30 ms</div>
+  </div>
+  <div class="arr"><svg width="26" height="22" viewBox="0 0 26 22"><path d="M2 11 H22 M15 5 L22 11 L15 17" stroke="#64748B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <div class="stage s4">
+    <div>
+      <div class="num">4</div>
+      <h3>Ghost 6 Analytics UI</h3>
+      <p>Редактор бачить у єдиному дашборді: перегляди, джерела (UTM), open/click rate розсилок та скільки підписників привела стаття.</p>
+    </div>
+    <div class="ex"><b>/ghost/#/analytics</b><br>Web + Newsletters<br>+ Growth Attribution</div>
+  </div>
+</div>
+<div class="foot-note">Оскільки IP-адреси не зберігаються, а сесійний хеш обертається щодоби, аналітика Ghost 6 відповідає GDPR та ePrivacy без банерів згоди</div>

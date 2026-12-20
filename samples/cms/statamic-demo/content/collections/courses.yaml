@@ -1,0 +1,19 @@
+title: 'Курси'
+sites:
+  - default
+  - en
+template: courses/show
+layout: layout
+taxonomies:
+  - categories
+revisions: true
+route: '/courses/{slug}'
+sort_dir: asc
+date_behavior:
+  past: public
+  future: private
+preview_targets:
+  -
+    label: 'Сторінка курсу'
+    url: '{permalink}'
+    refresh: true

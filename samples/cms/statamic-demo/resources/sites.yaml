@@ -1,0 +1,11 @@
+default:
+  name: 'Українська'
+  url: /
+  locale: uk_UA
+  lang: uk
+
+en:
+  name: 'English'
+  url: /en
+  locale: en_US
+  lang: en

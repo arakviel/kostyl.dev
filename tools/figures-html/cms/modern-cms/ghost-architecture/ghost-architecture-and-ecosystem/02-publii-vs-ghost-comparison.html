@@ -1,0 +1,59 @@
+<!-- size: 1280x560 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--line); }
+  thead th { background: #0F172A; color: #FFFFFF; font-size: 13.5px; font-weight: 700; text-align: left; padding: 13px 16px; }
+  tbody td { padding: 11px 16px; font-size: 13px; border-top: 1px solid #E2E8F0; vertical-align: top; line-height: 1.42; }
+  tbody tr:nth-child(even) td { background: #F8FAFC; }
+  .crit { font-weight: 700; color: var(--ink); width: 20%; }
+  .col-p { width: 40%; }
+  .col-g { width: 40%; }
+  .hl-b { color: var(--blue); font-weight: 700; }
+  .hl-v { color: var(--violet); font-weight: 700; }
+</style>
+<div class="hdr">
+  <h1>Еволюція в курсі: Publii 0.48 (Desktop Static) проти Ghost 6.85 (Node.js Hybrid)</h1>
+  <p>Що змінюється при переході від офлайн-генератора статики до повноцінної серверної видавничої платформи</p>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>Критерій</th>
+      <th>Publii 0.48 (Desktop-driven Static CMS)</th>
+      <th>Ghost 6.85 (Website-driven / Headless CMS)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="crit">Де працює адмінка</td>
+      <td class="col-p"><span class="hl-b">Локально на ПК</span> (Electron, офлайн). На сервері адмінки та БД взагалі немає.</td>
+      <td class="col-g"><span class="hl-v">У браузері за URL /ghost/</span>. Редакція працює одночасно з будь-якого пристрою.</td>
+    </tr>
+    <tr>
+      <td class="crit">База даних і runtime</td>
+      <td class="col-p">Локальний <span class="mono">db.sqlite</span> на диску автора; публічний сайт — чистий HTML/CSS/AVIF.</td>
+      <td class="col-g">Серверний <strong>Node.js + MySQL 8</strong> (у Docker або на VPS); активний процес 24/7.</td>
+    </tr>
+    <tr>
+      <td class="crit">Командна робота й ролі</td>
+      <td class="col-p">1 активний автор (конфлікти SQLite при одночасному редагуванні в хмарі).</td>
+      <td class="col-g">Повноцінна матриця <strong>5 ролей (RBAC)</strong>: Owner, Admin, Editor, Author, Contributor.</td>
+    </tr>
+    <tr>
+      <td class="crit">Читачі, розсилки, оплати</td>
+      <td class="col-p">Лише через сторонні сервіси (Disqus, Buttondown, Stripe Checkout вручну).</td>
+      <td class="col-g"><strong>Вбудовано в ядро:</strong> Members, Tiers + Stripe, Email Newsletters, коментарі, ActivityPub.</td>
+    </tr>
+    <tr>
+      <td class="crit">API та Headless-режим</td>
+      <td class="col-p">Лише статичні RSS / JSON Feed; немає REST/Webhook API для зовнішніх додатків.</td>
+      <td class="col-g"><strong>Content API + Admin API + Webhooks</strong> — готовий бекенд для Astro, Next.js чи Nuxt.</td>
+    </tr>
+    <tr>
+      <td class="crit">Хостинг і вартість</td>
+      <td class="col-p">0 $ на GitHub Pages / Cloudflare Pages / Netlify; нульове адміністрування.</td>
+      <td class="col-g">VPS від 5 €/міс (Docker) або керований Ghost(Pro); потрібні бекапи MySQL і SMTP.</td>
+    </tr>
+  </tbody>
+</table>

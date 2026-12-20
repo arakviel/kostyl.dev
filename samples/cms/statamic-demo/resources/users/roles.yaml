@@ -1,0 +1,33 @@
+content_editor:
+  title: 'Контент-редактор'
+  permissions:
+    - 'access cp'
+    - 'view pages entries'
+    - 'edit pages entries'
+    - 'view courses entries'
+    - 'edit courses entries'
+    - 'create courses entries'
+    - 'publish courses entries'
+    - 'view articles entries'
+    - 'edit articles entries'
+    - 'create articles entries'
+    - 'publish articles entries'
+    - 'delete articles entries'
+    - 'view categories terms'
+    - 'edit categories terms'
+    - 'create categories terms'
+    - 'view assets assets'
+    - 'upload assets assets'
+    - 'edit assets assets'
+    - 'view enrollment form submissions'
+    - 'access default site'
+    - 'access en site'
+
+course_reviewer:
+  title: 'Рецензент курсів'
+  permissions:
+    - 'access cp'
+    - 'view courses entries'
+    - 'edit courses entries'
+    - 'view articles entries'
+    - 'access default site'

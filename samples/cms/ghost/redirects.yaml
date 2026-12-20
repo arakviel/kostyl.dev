@@ -1,0 +1,8 @@
+# Правила 301/302 переадресації для Ghost 6 (Settings -> Labs -> Redirects)
+
+301:
+  /old-ghost-guide/: /arhitektura-gibrydnyh-cms-ghost-6/
+  /blog/: /
+
+302:
+  /latest-devops/: /devops/

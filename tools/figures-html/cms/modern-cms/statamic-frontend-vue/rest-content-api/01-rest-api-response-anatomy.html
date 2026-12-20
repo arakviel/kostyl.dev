@@ -1,0 +1,91 @@
+<!-- size: 1280x740 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../../_cms.css" />
+  <style>
+    .canvas { width: 1280px; padding: 28px 34px 26px; }
+    .title { text-align: center; font-size: 25px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; margin-bottom: 6px; }
+    .subtitle { text-align: center; font-size: 14.5px; color: var(--muted); margin-bottom: 18px; }
+    .url-bar { background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 10px 16px; font-family: var(--mono); font-size: 13px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+    .meth { background: #16a34a; color: #fff; font-weight: 800; padding: 2px 9px; border-radius: 6px; font-size: 12px; }
+    .qp { color: #fcd34d; }
+    .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: stretch; }
+    .json-box { background: #0f172a; border-radius: 14px; padding: 16px 18px; font-family: var(--mono); font-size: 12.2px; line-height: 1.62; color: #e2e8f0; border: 2px solid #334155; }
+    .sec { padding: 8px 12px; border-radius: 8px; margin-bottom: 8px; border-left: 4px solid; }
+    .sec:last-child { margin-bottom: 0; }
+    .s-data { background: rgba(59,130,246,0.14); border-color: #3b82f6; }
+    .s-links { background: rgba(34,197,94,0.13); border-color: #22c55e; }
+    .s-meta { background: rgba(245,158,11,0.14); border-color: #f59e0b; }
+    pre { margin: 0; white-space: pre; font-family: inherit; }
+    .k { color: #7dd3fc; } .s { color: #86efac; } .n { color: #fcd34d; }
+
+    .notes { display: flex; flex-direction: column; gap: 12px; justify-content: space-between; }
+    .note { border-radius: 12px; border: 2px solid; padding: 13px 16px; }
+    .n1 { border-color: var(--blue); background: var(--blue-bg); }
+    .n2 { border-color: var(--green); background: var(--green-bg); }
+    .n3 { border-color: var(--amber); background: var(--amber-bg); }
+    .n4 { border-color: var(--violet); background: var(--violet-bg); }
+    .nh { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+    .nb { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .nb code { font-family: var(--mono); font-size: 11.5px; background: rgba(15,23,42,0.08); padding: 1px 5px; border-radius: 4px; color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="title">Анатомія відповіді Statamic 6 REST Content API</div>
+    <div class="subtitle">Стандартна JSON-обгортка Laravel API Resource: дані записів, навігація пагінації та метадані кешу</div>
+
+    <div class="url-bar">
+      <span class="meth">GET</span>
+      <span>/api/collections/courses/entries?<span class="qp">filter[level:is]=intermediate</span>&amp;<span class="qp">sort=-credits</span>&amp;<span class="qp">fields=id,title,slug,credits</span>&amp;<span class="qp">limit=12</span></span>
+    </div>
+
+    <div class="grid">
+      <div class="json-box">
+        <div class="sec s-data"><pre>{
+  <span class="k">"data"</span>: [
+    {
+      <span class="k">"id"</span>: <span class="s">"c0000001-0001-4001-8001-000000000001"</span>,
+      <span class="k">"title"</span>: <span class="s">"Сучасні системи управління контентом"</span>,
+      <span class="k">"slug"</span>: <span class="s">"modern-cms"</span>,
+      <span class="k">"credits"</span>: <span class="n">4</span>
+    }
+  ],</pre></div>
+        <div class="sec s-links"><pre>  <span class="k">"links"</span>: {
+    <span class="k">"first"</span>: <span class="s">".../entries?page=1"</span>,
+    <span class="k">"last"</span>:  <span class="s">".../entries?page=1"</span>,
+    <span class="k">"prev"</span>:  null,
+    <span class="k">"next"</span>:  null
+  },</pre></div>
+        <div class="sec s-meta"><pre>  <span class="k">"meta"</span>: {
+    <span class="k">"current_page"</span>: <span class="n">1</span>,
+    <span class="k">"per_page"</span>: <span class="n">12</span>,
+    <span class="k">"total"</span>: <span class="n">2</span>
+  }
+}</pre></div>
+      </div>
+
+      <div class="notes">
+        <div class="note n1">
+          <div class="nh">1. Масив data (відфільтровані поля)</div>
+          <div class="nb">Параметр <code>fields=id,title,slug,credits</code> прибирає зайві поля Bard і системні посилання, зменшуючи трафік у 3–5 разів.</div>
+        </div>
+        <div class="note n2">
+          <div class="nh">2. Об'єкт links (HATEOAS-пагінація)</div>
+          <div class="nb">Готові URL для кнопок «Наступна» / «Попередня» сторінка у Vue SPA без ручного складання query-рядка.</div>
+        </div>
+        <div class="note n3">
+          <div class="nh">3. Об'єкт meta (лічильники сторінок)</div>
+          <div class="nb"><code>total</code>, <code>per_page</code> та <code>last_page</code> дозволяють одразу побудувати компонент пагінації на фронтенді.</div>
+        </div>
+        <div class="note n4">
+          <div class="nh">4. Вбудований кеш і безпека</div>
+          <div class="nb">Кешується автоматично на <code>cache.expiry</code> хв (інвалідація при збереженні запису). <code>users</code> і <code>forms</code> за замовчуванням закриті (<code>false</code>).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

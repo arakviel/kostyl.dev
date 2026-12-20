@@ -1,0 +1,57 @@
+{{!< default}}
+
+<section class="dp-hero">
+  <div class="dp-container">
+    {{#if @custom.hero_badge_text}}
+      <span class="dp-pill">{{@custom.hero_badge_text}}</span>
+    {{/if}}
+    <h1>{{@site.title}}</h1>
+    <p class="dp-lead">{{@site.description}}</p>
+  </div>
+</section>
+
+{{#get "posts" filter="tag:hash-featured-hero" limit="1" include="tags,authors" as |hero_posts|}}
+  {{#if hero_posts}}
+    <section class="dp-container dp-featured-wrap">
+      {{#foreach hero_posts}}
+        <article class="dp-featured-card">
+          <div class="dp-meta">
+            <span class="dp-badge-accent">Вибір редакції</span>
+            {{#primary_tag}}
+              <a class="dp-tag" href="{{url}}">{{name}}</a>
+            {{/primary_tag}}
+            <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="DD MMM YYYY"}}</time>
+            {{#if @custom.show_reading_time}}<span>· {{reading_time}}</span>{{/if}}
+          </div>
+          <h2><a href="{{url}}">{{title}}</a></h2>
+          <p class="dp-excerpt">{{excerpt words="34"}}</p>
+          <div class="dp-card-foot">
+            <span class="dp-author">{{#primary_author}}{{name}}{{/primary_author}}</span>
+            <a class="dp-read-more" href="{{url}}">Читати статтю →</a>
+          </div>
+        </article>
+      {{/foreach}}
+    </section>
+  {{/if}}
+{{/get}}
+
+<section class="dp-container dp-feed">
+  <div class="dp-section-head">
+    <h2>Останні публікації</h2>
+    <div class="dp-tag-pills">
+      {{#get "tags" limit="5" include="count.posts"}}
+        {{#foreach tags}}
+          <a class="dp-tag-chip" href="{{url}}">{{name}} <span>{{count.posts}}</span></a>
+        {{/foreach}}
+      {{/get}}
+    </div>
+  </div>
+
+  <div class="dp-grid {{#match @custom.posts_grid_columns "2 колонки"}}dp-grid-2{{/match}}">
+    {{#foreach posts}}
+      {{> "post-card"}}
+    {{/foreach}}
+  </div>
+
+  {{pagination}}
+</section>

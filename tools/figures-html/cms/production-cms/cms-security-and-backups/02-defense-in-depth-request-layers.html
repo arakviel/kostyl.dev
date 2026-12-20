@@ -1,0 +1,62 @@
+<!-- size: 1280x550 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .layers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; margin-bottom: 16px; }
+    .l { border-radius: 13px; border: 2px solid; padding: 13px 12px; display: flex; flex-direction: column; gap: 7px; }
+    .l1 { border-color: var(--cyan); background: var(--cyan-bg); }
+    .l2 { border-color: var(--blue); background: var(--blue-bg); }
+    .l3 { border-color: var(--violet); background: var(--violet-bg); }
+    .l4 { border-color: var(--amber); background: var(--amber-bg); }
+    .l5 { border-color: var(--green); background: var(--green-bg); }
+    .step { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .l h2 { margin: 0; font-size: 13.8px; color: var(--ink); line-height: 1.25; }
+    .box { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 9px; font-size: 11.4px; line-height: 1.38; margin-top: auto; }
+    .bar { background: #0F172A; color: #E2E8F0; border-radius: 11px; padding: 12px 16px; font-size: 12px; display: flex; justify-content: space-between; }
+    .bar b { color: #93C5FD; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Ешелонована оборона (Defense in Depth): 5 рубежів фільтрації запиту</h1>
+    <p>Якщо один рівень пропустить аномальний запит, наступний зупинить атаку до бази даних</p>
+  </div>
+
+  <div class="layers">
+    <div class="l l1">
+      <div class="step">Рубіж 1 • Edge</div>
+      <h2>WAF і Rate Limit</h2>
+      <div class="box">Cloudflare / Nginx <code>limit_req</code>: 5 спроб/хв на <code>/api/users/login</code>, ліміт тіла 50 MB, бан ботів.</div>
+    </div>
+    <div class="l l2">
+      <div class="step">Рубіж 2 • HTTP</div>
+      <h2>CORS, CSRF і Cookie</h2>
+      <div class="box">Строгі <code>cors</code>/<code>csrf</code> allow-lists доменів; <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>.</div>
+    </div>
+    <div class="l l3">
+      <div class="step">Рубіж 3 • Auth</div>
+      <h2>Сесія та Lockout</h2>
+      <div class="box"><code>maxLoginAttempts: 5</code>, <code>lockTime: 10 хв</code>, токен API-ключа з мінімальними правами.</div>
+    </div>
+    <div class="l l4">
+      <div class="step">Рубіж 4 • Schema</div>
+      <h2>Access + Zod</h2>
+      <div class="box">Перевірка прав на колекції й поля (<code>role.access.update</code>) + <code>zod</code>-схема вводу в кастомних роутах.</div>
+    </div>
+    <div class="l l5">
+      <div class="step">Рубіж 5 • Storage</div>
+      <h2>ORM і Constraint</h2>
+      <div class="box">Параметризовані запити Drizzle, <code>UNIQUE</code>, <code>FOREIGN KEY</code> та <code>ENUM</code> у PostgreSQL 16.</div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <span><b>Принцип найменшої довіри:</b> валідація на фронтенді (React-форма) покращує UX, але <b>не є захистом</b> — усе перевіряється на сервері!</span>
+    <span><b>5/5</b> • Zero Trust</span>
+  </div>
+</body>
+</html>

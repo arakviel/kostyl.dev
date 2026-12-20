@@ -1,0 +1,21 @@
+<header>
+  <div class="wrap hdr-in">
+    <a class="brand" href="{{ site:url }}"><span class="dot"></span>{{ site_settings:portal_name ?? 'ІТ-Академія' }}</a>
+    <nav>
+      <ul>
+        <li><a href="/">Головна</a></li>
+        <li><a href="/courses">Каталог курсів</a></li>
+        <li><a href="/about">Про ІТ-Академію</a></li>
+        <li><a href="/contacts">Контакти</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div style="display:flex; border:1px solid #e2e8f0; border-radius:999px; overflow:hidden; font-size:12px; font-weight:700;">
+        {{ locales }}
+          <a href="{{ url }}" style="padding:5px 11px; {{ if is_current }}background:#0f172a;color:#fff;{{ else }}color:#475569;{{ /if }}">{{ locale:short_locale | upper }}</a>
+        {{ /locales }}
+      </div>
+      <a class="btn" href="/cp">Control Panel</a>
+    </div>
+  </div>
+</header>

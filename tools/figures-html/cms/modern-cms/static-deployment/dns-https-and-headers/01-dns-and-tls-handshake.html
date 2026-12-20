@@ -1,0 +1,67 @@
+<!-- size: 1280x500 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card-s-box {
+    border-radius: 14px; border: 2px solid var(--line); background: #fff;
+    padding: 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .num { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center; font-weight: 800; font-size: 13.5px; color: #fff; }
+  .card-s-box h2 { margin: 2px 0 0; font-size: 15.5px; font-weight: 800; color: var(--ink); }
+  .card-s-box p { margin: 0; font-size: 12.6px; color: var(--muted); line-height: 1.45; }
+  .snippet {
+    margin-top: auto; background: #0F172A; color: #E2E8F0; border-radius: 8px;
+    padding: 9px 10px; font-family: var(--mono); font-size: 11.2px; line-height: 1.45; white-space: pre;
+  }
+  .b1 { border-color: var(--amber); }  .b1 .num { background: var(--amber); }
+  .b2 { border-color: var(--blue); }   .b2 .num { background: var(--blue); }
+  .b3 { border-color: var(--violet); } .b3 .num { background: var(--violet); }
+  .b4 { border-color: var(--green); }  .b4 .num { background: var(--green); }
+</style>
+<div class="hdr">
+  <h1>Від доменного імені до захищеної відповіді: DNS-резолвінг і TLS 1.3</h1>
+  <p>Чотири кроки, які виконуються за частки секунди перед завантаженням першого байта HTML</p>
+</div>
+<div class="steps">
+  <div class="card-s-box b1">
+    <span class="num">1</span>
+    <h2>DNS-запит (A / AAAA / CNAME)</h2>
+    <p>Браузер звертається до рекурсивного резолвера (1.1.1.1 / 8.8.8.8), щоб перетворити домен на IP-адресу CDN або сервера.</p>
+    <div class="snippet">kod-i-notatki.ua.  A
+→ 185.199.108.153
+www.kod-i-notatki  CNAME
+→ oleksandr.github.io.</div>
+  </div>
+
+  <div class="card-s-box b2">
+    <span class="num">2</span>
+    <h2>TCP / QUIC з’єднання</h2>
+    <p>Клієнт відкриває транспортний канал до найближчого Anycast-вузла на порт <strong>443</strong> (HTTP/2 через TCP або HTTP/3 через QUIC/UDP).</p>
+    <div class="snippet">SYN → SYN-ACK → ACK
+(або 1-RTT QUIC)
+Port 80 → 301 Redirect
+Location: https://...</div>
+  </div>
+
+  <div class="card-s-box b3">
+    <span class="num">3</span>
+    <h2>TLS 1.3 Handshake</h2>
+    <p>Сервер пред’являє сертифікат <strong>Let’s Encrypt</strong> (виданий автоматично через протокол ACME); сторони узгоджують сесійний ключ шифрування.</p>
+    <div class="snippet">Issuer: Let's Encrypt
+SAN: kod-i-notatki.ua
+Protocol: TLSv1.3
+Valid: 90 days (auto)</div>
+  </div>
+
+  <div class="card-s-box b4">
+    <span class="num">4</span>
+    <h2>HTTPS + Заголовки захисту</h2>
+    <p>Шифрована відповідь повертає HTML разом із HSTS, CSP та правилами кешування браузера.</p>
+    <div class="snippet">HTTP/2 200 OK
+Strict-Transport-Sec...
+Cache-Control: max-age=0
+X-Content-Type-Options</div>
+  </div>
+</div>
+<div class="foot-note">Для підтвердження володіння доменом (Google Search Console, GitHub Pages, ACME DNS-01) додатково використовують TXT-записи</div>

@@ -1,0 +1,83 @@
+<!-- size: 1280x640 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; border: 2px solid var(--line); font-size: 13px; }
+    th { background: #0F172A; color: #fff; padding: 12px 14px; text-align: left; font-weight: 700; font-size: 13px; }
+    th.hl { background: var(--blue); }
+    td { padding: 11px 14px; border-top: 1px solid var(--line); vertical-align: top; line-height: 1.42; background: #fff; }
+    tr:nth-child(even) td { background: var(--surface); }
+    td.crit { font-weight: 800; color: var(--ink); width: 18%; background: #F1F5F9 !important; }
+    td.hl { background: var(--blue-bg) !important; border-left: 2px solid var(--blue-bd); border-right: 2px solid var(--blue-bd); }
+    .good { color: #15803D; font-weight: 700; }
+    .mid  { color: #B45309; font-weight: 700; }
+    .bad  { color: #B91C1C; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Build vs Buy: порівняння чотирьох підходів до створення контентного вебпроєкту</h1>
+    <p>Інженерна матриця для обґрунтування архітектурного рішення (ADR) перед стартом розробки</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Критерій оцінки</th>
+        <th>SaaS-конструктор (Webflow / Wix)</th>
+        <th>Спадковий моноліт (WordPress)</th>
+        <th class="hl">Code-first CMS (Payload 3 + Next.js)</th>
+        <th>Власний фреймворк із нуля (без CMS)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="crit">Час до запуску MVP</td>
+        <td><span class="good">1–3 дні</span> (візуальний білдер)</td>
+        <td><span class="good">3–7 днів</span> (готові теми й плагіни)</td>
+        <td class="hl"><span class="good">1–2 тижні</span> (схема TS + готовий Admin UI)</td>
+        <td><span class="bad">1–3 місяці</span> (ручна адмінка, auth, медіа)</td>
+      </tr>
+      <tr>
+        <td class="crit">Контроль схеми БД і Git</td>
+        <td><span class="bad">Відсутній</span> (закрита хмара)</td>
+        <td><span class="bad">Низький</span> (EAV, правки в БД без міграцій)</td>
+        <td class="hl"><span class="good">100%</span> (TypeScript + Drizzle SQL міграції)</td>
+        <td><span class="good">100%</span> (повний контроль коду й БД)</td>
+      </tr>
+      <tr>
+        <td class="crit">Поверхня атак і безпека</td>
+        <td><span class="good">Керована SaaS</span> (але vendor lock-in)</td>
+        <td><span class="bad">Висока</span> (тисячі сторонніх PHP-плагінів)</td>
+        <td class="hl"><span class="good">Низька</span> (типізований RBAC, ORM, 0 сторонніх тем)</td>
+        <td><span class="mid">Залежить від команди</span> (ризик багів у auth)</td>
+      </tr>
+      <tr>
+        <td class="crit">Масштабування й кастомна логіка</td>
+        <td><span class="bad">Жорсткі ліміти</span> платформи й тарифів</td>
+        <td><span class="mid">Складно</span> (деградація на великих даних)</td>
+        <td class="hl"><span class="good">Високе</span> (PostgreSQL, Redis, Jobs, API/MCP)</td>
+        <td><span class="good">Максимальне</span> (нестандартна доменна логіка)</td>
+      </tr>
+      <tr>
+        <td class="crit">Вартість володіння (TCO, 3 роки)</td>
+        <td><span class="mid">Зростає з трафіком</span> і кількістю редакторів</td>
+        <td><span class="mid">Платні плагіни</span> + постійна підтримка безпеки</td>
+        <td class="hl"><span class="good">Передбачувана</span> (MIT-ліцензія + VPS / Managed DB)</td>
+        <td><span class="bad">Найвища</span> (постійна розробка адмін-інструментів)</td>
+      </tr>
+      <tr>
+        <td class="crit">Коли обирати</td>
+        <td>Одноразовий промо-лендінг без програмістів</td>
+        <td>Лише підтримка вже існуючих legacy-сайтів</td>
+        <td class="hl"><b>Портали, медіа, каталоги, корпоративні й освітні системи</b></td>
+        <td>Фінтех, банкінг, ERP, соцмережі, SaaS-продукти</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

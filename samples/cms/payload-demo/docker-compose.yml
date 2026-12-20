@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: payload-demo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: payload_courses
+      POSTGRES_USER: payload
+      POSTGRES_PASSWORD: payload_dev_pass
+    ports:
+      - "127.0.0.1:5439:5432"
+    volumes:
+      - payload_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U payload -d payload_courses"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  payload_pgdata:

@@ -1,0 +1,93 @@
+title: 'Сторінка'
+tabs:
+  main:
+    display: 'Конструктор (Replicator)'
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: 'Заголовок сторінки'
+              validate:
+                - required
+          -
+            handle: page_builder
+            field:
+              type: replicator
+              display: 'Секції сторінки'
+              collapse: false
+              sets:
+                sections:
+                  display: 'Секції лендингу'
+                  sets:
+                    hero:
+                      display: 'Hero-банер'
+                      fields:
+                        -
+                          handle: badge
+                          field:
+                            type: text
+                            display: 'Надзаголовок'
+                            width: 33
+                        -
+                          handle: heading
+                          field:
+                            type: text
+                            display: 'Головний заголовок'
+                            width: 66
+                        -
+                          handle: subheading
+                          field:
+                            type: textarea
+                            display: 'Підзаголовок'
+                    features:
+                      display: 'Переваги (Grid)'
+                      fields:
+                        -
+                          handle: section_title
+                          field:
+                            type: text
+                            display: 'Заголовок секції'
+                        -
+                          handle: items
+                          field:
+                            type: grid
+                            display: 'Картки переваг'
+                            fields:
+                              -
+                                handle: label
+                                field:
+                                  type: text
+                                  display: 'Назва'
+                              -
+                                handle: desc
+                                field:
+                                  type: text
+                                  display: 'Опис'
+                    faq:
+                      display: 'Питання та відповіді (FAQ)'
+                      fields:
+                        -
+                          handle: question
+                          field:
+                            type: text
+                            display: 'Питання'
+                        -
+                          handle: answer
+                          field:
+                            type: textarea
+                            display: 'Відповідь'
+          -
+            handle: content
+            field:
+              type: markdown
+              display: 'Додатковий текст (Markdown)'
+  seo:
+    display: 'SEO'
+    sections:
+      -
+        fields:
+          -
+            import: seo

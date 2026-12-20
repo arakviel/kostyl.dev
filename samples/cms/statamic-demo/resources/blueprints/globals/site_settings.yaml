@@ -1,0 +1,48 @@
+sections:
+  main:
+    display: Основне
+    fields:
+      -
+        handle: portal_name
+        field:
+          type: text
+          display: 'Назва порталу'
+          validate: required
+          width: 50
+      -
+        handle: tagline
+        field:
+          type: text
+          display: 'Слоган'
+          width: 50
+      -
+        handle: contact_email
+        field:
+          type: text
+          input_type: email
+          display: 'Email приймальної'
+          width: 50
+      -
+        handle: phone
+        field:
+          type: text
+          display: 'Телефон'
+          width: 50
+      -
+        handle: address
+        field:
+          type: text
+          display: 'Адреса корпусу'
+          width: 50
+      -
+        handle: github_url
+        field:
+          type: text
+          input_type: url
+          display: 'GitHub-організація'
+          width: 50
+      -
+        handle: footer_note
+        field:
+          type: textarea
+          display: 'Підпис у футері'

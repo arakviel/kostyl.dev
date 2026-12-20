@@ -1,0 +1,75 @@
+<!-- size: 1280x720 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../../_cms.css" />
+  <style>
+    .canvas { width: 1280px; padding: 28px 34px 26px; }
+    .title { text-align: center; font-size: 25px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; margin-bottom: 6px; }
+    .subtitle { text-align: center; font-size: 14.5px; color: var(--muted); margin-bottom: 20px; }
+    .tiers { display: flex; flex-direction: column; gap: 14px; }
+    .tier { border-radius: 14px; border: 2px solid; padding: 14px 18px; }
+    .t-clients { border-color: var(--blue); background: var(--blue-bg); }
+    .t-core    { border-color: var(--violet); background: var(--violet-bg); }
+    .t-db      { border-color: var(--green); background: var(--green-bg); }
+    .th { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .tt { font-size: 16px; font-weight: 800; color: var(--ink); }
+    .tp { font-size: 11.5px; font-weight: 700; color: #fff; padding: 3px 10px; border-radius: 999px; }
+    .t-clients .tp { background: var(--blue); }
+    .t-core .tp    { background: var(--violet); }
+    .t-db .tp      { background: var(--green); }
+    .cards5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .cards4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .cards3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; }
+    .mini { background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .mini strong { display: block; font-size: 13.2px; color: var(--ink); margin-bottom: 2px; }
+    .mini > code { font-family: var(--mono); font-size: 11px; color: var(--violet); display: block; margin-bottom: 3px; }
+    .mini span code { font-family: var(--mono); font-size: 11px; color: var(--violet); display: inline; }
+    .mini span { font-size: 12px; color: var(--muted); line-height: 1.38; display: block; }
+    .arrow-row { text-align: center; font-size: 13px; font-weight: 800; color: var(--muted); margin: -6px 0; letter-spacing: 0.3px; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="title">Архітектура Directus 12.7: Data-First обгортка поверх чистої SQL-бази</div>
+    <div class="subtitle">Жодного vendor lock-in: Directus інтроспектує стандартні таблиці PostgreSQL і миттєво відкриває 5 інтерфейсів</div>
+
+    <div class="tiers">
+      <div class="tier t-clients">
+        <div class="th"><span class="tt">1. Автоматичні точки доступу (Zero Boilerplate)</span><span class="tp">HTTP · WS · MCP · UI</span></div>
+        <div class="cards5">
+          <div class="mini"><strong>Data Studio (Vue 3)</strong><code>/admin (uk-UA)</code><span>Готова адмінпанель, Insights, Drafts &amp; Preview.</span></div>
+          <div class="mini"><strong>REST API</strong><code>GET /items/events</code><span>JSON-фільтри, сортування, агрегації, поля.</span></div>
+          <div class="mini"><strong>GraphQL API</strong><code>POST /graphql</code><span>Автосхема по таблицях і FK-зв'язках.</span></div>
+          <div class="mini"><strong>WebSockets</strong><code>ws://.../websocket</code><span>Real-time підписки на create / update / delete.</span></div>
+          <div class="mini"><strong>MCP Server (v12)</strong><code>/mcp (OAuth 2.1)</code><span>Безпечний доступ AI-агентів за Policies.</span></div>
+        </div>
+      </div>
+
+      <div class="arrow-row">↕  Access Policies (RBAC + Row-Level Rules) · Flows Engine · Sharp Image Transforms  ↕</div>
+
+      <div class="tier t-core">
+        <div class="th"><span class="tt">2. Ядро Directus 12.7 (Node.js / TypeScript)</span><span class="tp">Dynamic Introspection</span></div>
+        <div class="cards4">
+          <div class="mini"><strong>SQL Introspector</strong><span>Читає системний каталог БД і синхронізує схему в реальному часі.</span></div>
+          <div class="mini"><strong>Access Control</strong><span>Політики + умови <code>$CURRENT_USER</code> на рівні рядків і колонок.</span></div>
+          <div class="mini"><strong>Flows Automation</strong><span>Візуальний граф тригерів, умов, Webhooks та AI-операцій.</span></div>
+          <div class="mini"><strong>Asset Engine</strong><span>Конвертація WebP/AVIF, кроп і ресайз на льоту <code>?width=800</code>.</span></div>
+        </div>
+      </div>
+
+      <div class="arrow-row">↕  Чистий SQL (Knex) без прихованих EAV-таблиць чи пропрієтарних форматів  ↕</div>
+
+      <div class="tier t-db">
+        <div class="th"><span class="tt">3. Інфраструктура зберігання (Docker Compose)</span><span class="tp">Zero Vendor Lock-in</span></div>
+        <div class="cards3">
+          <div class="mini"><strong>PostgreSQL 16 (Ваші чисті таблиці)</strong><code>events · speakers · topics · events_topics</code><span>Звичайні SQL-таблиці й Foreign Keys; системні <code>directus_*</code> живуть окремо і не псують ваші дані.</span></div>
+          <div class="mini"><strong>Redis 7 (Кеш і Pub/Sub)</strong><code>CACHE_STORE=redis</code><span>Кеш запитів API з <code>CACHE_AUTO_PURGE=true</code> та синхронізація WebSockets.</span></div>
+          <div class="mini"><strong>Файлове сховище</strong><code>/directus/uploads · S3/R2</code><span>Локальний диск або S3-сумісний бакет із кешованими пресетами.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

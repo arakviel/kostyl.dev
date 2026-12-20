@@ -1,0 +1,22 @@
+# Динамічна маршрутизація для порталу DevPulse (Ghost 6)
+# Завантажується через Settings -> Labs -> Routes
+
+routes:
+  /about/:
+    data: page.about
+    template: page
+
+collections:
+  /devops/:
+    permalink: /devops/{slug}/
+    template: index
+    filter: tag:devops
+
+  /:
+    permalink: /{slug}/
+    template: index
+    filter: tag:-devops
+
+taxonomies:
+  tag: /tag/{slug}/
+  author: /author/{slug}/

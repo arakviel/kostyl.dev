@@ -1,0 +1,57 @@
+<!-- size: 1280x580 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 16px; }
+    .c { border-radius: 15px; border: 2px solid; padding: 15px; display: flex; flex-direction: column; gap: 8px; }
+    .c1 { border-color: var(--blue); background: var(--blue-bg); }
+    .c2 { border-color: var(--amber); background: var(--amber-bg); }
+    .c3 { border-color: var(--green); background: var(--green-bg); }
+    .num { font-family: var(--mono); font-size: 28px; font-weight: 900; line-height: 1; }
+    .c1 .num { color: var(--blue); }
+    .c2 .num { color: #B45309; }
+    .c3 .num { color: #15803D; }
+    .c h2 { margin: 0; font-size: 14.5px; color: var(--ink); }
+    .c p { margin: 0; font-size: 11.8px; color: var(--text); line-height: 1.42; }
+    .rpo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .rb { background: #0F172A; color: #E2E8F0; border-radius: 11px; padding: 12px 15px; font-size: 12px; line-height: 1.45; }
+    .rb b { color: #93C5FD; font-family: var(--mono); font-size: 12px; }
+    .warn { background: var(--red-bg); border: 1.5px solid var(--red-bd); border-radius: 11px; padding: 10px 15px; font-size: 12px; color: #991B1B; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Стратегія резервного копіювання 3-2-1 та цілі RPO / RTO</h1>
+    <p>Копія бази даних на тому самому диску, що й робочий сервер, зникає разом із сервером</p>
+  </div>
+
+  <div class="top">
+    <div class="c c1">
+      <div class="num">3 копії</div>
+      <h2>Дані + 2 резерви</h2>
+      <p>1) Робочий PostgreSQL 16 + S3/R2.<br/>2) Щоденний стиснений <code>pg_dump -Fc</code>.<br/>3) Тижневий зашифрований архів (<code>age</code> / <code>gpg</code>).</p>
+    </div>
+    <div class="c c2">
+      <div class="num">2 типи носіїв</div>
+      <h2>Незалежні сховища</h2>
+      <p>1) SSD-диск основного VPS (для швидкого відкату за хвилини).<br/>2) Окреме об'єктне сховище (Cloudflare R2 / Backblaze B2) з увімкненим Object Lock.</p>
+    </div>
+    <div class="c c3">
+      <div class="num">1 офсайт</div>
+      <h2>Інший регіон і акаунт</h2>
+      <p>Резервна копія зберігається в іншому дата-центрі та під окремим API-ключем <code>write-only</code>, щоб вірус-шифрувальник не зміг видалити бекапи.</p>
+    </div>
+  </div>
+
+  <div class="rpo">
+    <div class="rb"><b>RPO (Recovery Point Objective)</b> — скільки останніх хвилин/годин даних допустимо втратити при збої (напр., щоденний дамп → RPO ≤ 24 год; WAL-архівація → RPO ≤ 5 хв).</div>
+    <div class="rb"><b>RTO (Recovery Time Objective)</b> — за який максимальний час сайт має повернутися в роботу (напр., розгортання з дампу в чистий контейнер → RTO ≤ 30 хв).</div>
+  </div>
+
+  <div class="warn"><b>Золоте правило надійності:</b> бекап, який жодного разу не відновлювали у чистому тестовому контейнері (<b>restore drill</b>), вважається відсутнім!</div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: directus-demo-postgres
+    environment:
+      POSTGRES_DB: directus_events
+      POSTGRES_USER: directus
+      POSTGRES_PASSWORD: directus_secret_2026
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - directus_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U directus -d directus_events"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: directus-demo-redis
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  directus:
+    image: directus/directus:12.7.0
+    container_name: directus-demo-app
+    ports:
+      - "127.0.0.1:8055:8055"
+    environment:
+      SECRET: "directus-12-college-demo-secret-key-2026-uzhnu"
+      DB_CLIENT: "pg"
+      DB_HOST: "postgres"
+      DB_PORT: "5432"
+      DB_DATABASE: "directus_events"
+      DB_USER: "directus"
+      DB_PASSWORD: "directus_secret_2026"
+      CACHE_ENABLED: "true"
+      CACHE_AUTO_PURGE: "true"
+      CACHE_STORE: "redis"
+      REDIS: "redis://redis:6379"
+      ADMIN_EMAIL: "admin@techevents.ua"
+      ADMIN_PASSWORD: "Directus2026!"
+      PUBLIC_URL: "http://127.0.0.1:8055"
+      WEBSOCKETS_ENABLED: "true"
+      MCP_ENABLED: "true"
+      CORS_ENABLED: "true"
+      CORS_ORIGIN: "true"
+      DEFAULT_LANGUAGE: "uk-UA"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - directus_uploads:/directus/uploads
+
+volumes:
+  directus_pgdata:
+  directus_uploads:

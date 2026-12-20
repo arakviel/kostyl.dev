@@ -1,0 +1,89 @@
+<section class="hero">
+  <div class="wrap">
+    <span class="pill">Statamic 6 SSR (Antlers + Glide WebP) · Vue 3.5 Interactive Island</span>
+    <h1>Каталог курсів ІТ-Академії</h1>
+    <p class="lead">{{ site_settings:tagline ?? 'Практична інженерія ПЗ: сучасні CMS, Laravel 13, DevOps' }}</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <!-- Точка монтування Vue 3.5 «острівця» фільтрації (SSR fallback усередині) -->
+  <div id="vue-course-filter" style="margin-top:24px;"></div>
+
+  <div class="grid" id="ssr-courses-grid">
+    {{ collection:courses sort="title:asc" }}
+      <article class="card" data-level="{{ level:value }}" data-free="{{ is_free ? '1' : '0' }}" data-title="{{ title | lower }}">
+        {{ if cover_image }}
+          <img src="{{ glide:cover_image width='800' height='450' fit='crop_focal' format='webp' }}" alt="{{ title }}">
+        {{ /if }}
+        <div class="card-body">
+          <div class="tags">
+            {{ categories }}
+              <span class="tag">{{ title }}</span>
+            {{ /categories }}
+          </div>
+          <h3><a href="{{ url }}">{{ title }}</a></h3>
+          <p>{{ summary | truncate:130:... }}</p>
+          <div class="card-foot">
+            <span>{{ credits | uk_plural:'кредит,кредити,кредитів' }} ECTS</span>
+            {{ if is_free }}
+              <span class="badge-free">Безкоштовно</span>
+            {{ else }}
+              <span class="badge-paid">{{ price_uah }} грн</span>
+            {{ /if }}
+          </div>
+        </div>
+      </article>
+    {{ /collection:courses }}
+  </div>
+</section>
+
+<script type="module">
+  import { createApp, ref, computed, watchEffect } from '/vendor/vue.esm-browser.prod.js';
+
+  const cards = Array.from(document.querySelectorAll('#ssr-courses-grid .card'));
+  const totalCount = cards.length;
+
+  createApp({
+    setup() {
+      const level = ref('all');
+      const onlyFree = ref(false);
+      const query = ref('');
+
+      const visibleCount = computed(() => {
+        const q = query.value.trim().toLowerCase();
+        return cards.filter((el) => {
+          if (level.value !== 'all' && el.dataset.level !== level.value) return false;
+          if (onlyFree.value && el.dataset.free !== '1') return false;
+          if (q && !el.dataset.title.includes(q)) return false;
+          return true;
+        }).length;
+      });
+
+      watchEffect(() => {
+        const q = query.value.trim().toLowerCase();
+        cards.forEach((el) => {
+          const matchLevel = level.value === 'all' || el.dataset.level === level.value;
+          const matchFree = !onlyFree.value || el.dataset.free === '1';
+          const matchQ = !q || el.dataset.title.includes(q);
+          el.style.display = (matchLevel && matchFree && matchQ) ? '' : 'none';
+        });
+      });
+
+      return { level, onlyFree, query, visibleCount, totalCount };
+    },
+    template: `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;">
+        <span style="font-size:12px;font-weight:800;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:4px 10px;border-radius:999px;">Vue 3.5 Island</span>
+        <button @click="level='all'" :style="level==='all' ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : 'background:#fff;color:#334155;border-color:#cbd5e1;'" style="padding:6px 13px;border-radius:999px;border:1px solid;font-size:13px;font-weight:600;cursor:pointer;">Усі рівні</button>
+        <button @click="level='intermediate'" :style="level==='intermediate' ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : 'background:#fff;color:#334155;border-color:#cbd5e1;'" style="padding:6px 13px;border-radius:999px;border:1px solid;font-size:13px;font-weight:600;cursor:pointer;">Середній (3 курс)</button>
+        <button @click="level='advanced'" :style="level==='advanced' ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : 'background:#fff;color:#334155;border-color:#cbd5e1;'" style="padding:6px 13px;border-radius:999px;border:1px solid;font-size:13px;font-weight:600;cursor:pointer;">Просунутий (4 курс)</button>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#334155;cursor:pointer;margin-left:4px;">
+          <input type="checkbox" v-model="onlyFree" /> Лише безкоштовні
+        </label>
+        <input v-model="query" type="search" placeholder="Швидкий пошук..." style="margin-left:auto;padding:7px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:13px;width:210px;" />
+        <span style="font-size:12.5px;font-weight:700;color:#475569;">Показано: @{{ visibleCount }} із @{{ totalCount }}</span>
+      </div>
+    `
+  }).mount('#vue-course-filter');
+</script>

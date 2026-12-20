@@ -1,0 +1,21 @@
+{
+    "name": "it-academy/course-insights",
+    "description": "Аналітичний віджет освітнього порталу ІТ-Академія для Statamic 6 Control Panel.",
+    "type": "statamic-addon",
+    "autoload": {
+        "psr-4": {
+            "ItAcademy\\CourseInsights\\": "src"
+        }
+    },
+    "extra": {
+        "statamic": {
+            "name": "IT-Academy Course Insights",
+            "description": "Зведена аналітика курсів, статей, заявок студентів і ECTS прямо на панелі керування Statamic 6."
+        },
+        "laravel": {
+            "providers": [
+                "ItAcademy\\CourseInsights\\ServiceProvider"
+            ]
+        }
+    }
+}

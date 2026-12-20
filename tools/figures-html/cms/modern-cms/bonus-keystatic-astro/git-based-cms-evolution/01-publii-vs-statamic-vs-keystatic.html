@@ -1,0 +1,74 @@
+<!-- size: 1280x740 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .col { border-radius: 16px; border: 2px solid; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .col.publii   { border-color: var(--amber);  background: var(--amber-bg); }
+    .col.statamic { border-color: var(--violet); background: var(--violet-bg); }
+    .col.keystatic{ border-color: var(--blue);   background: var(--blue-bg); }
+    .col-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .col-top h2 { margin: 0; font-size: 17.5px; font-weight: 800; color: var(--ink); }
+    .sub { font-size: 12.5px; color: var(--muted); margin: 0 0 2px; }
+    .row { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+    .row-k { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); margin-bottom: 3px; }
+    .row-v { font-size: 12.8px; color: var(--text); line-height: 1.4; }
+    .row-v code { font-family: var(--mono); font-size: 11.6px; background: #F1F5F9; padding: 1px 5px; border-radius: 4px; }
+    .verdict { margin-top: auto; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; background: #fff; border: 1.5px solid; }
+    .col.publii .verdict    { border-color: var(--amber);  color: #92400E; }
+    .col.statamic .verdict  { border-color: var(--violet); color: #5B21B6; }
+    .col.keystatic .verdict { border-color: var(--blue);   color: #1E40AF; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Три покоління файлових CMS без обов’язкового сервера БД</h1>
+    <p>Порівняння Publii (Desktop SQLite), Statamic (PHP Flat-File) та Keystatic + Astro 7 (TypeScript Git-first)</p>
+  </div>
+
+  <div class="cols">
+    <div class="col publii">
+      <div class="col-top">
+        <h2>Publii 0.48</h2>
+        <span class="pill amber">Desktop Static</span>
+      </div>
+      <p class="sub">Локальний Electron-застосунок</p>
+      <div class="row"><div class="row-k">Де зберігається контент</div><div class="row-v">Локальний файл <code>db.sqlite</code> на ПК автора + папка <code>input/</code></div></div>
+      <div class="row"><div class="row-k">Редагування та команда</div><div class="row-v">Офлайн на одному ПК; одночасна робота кількох редакторів ламає SQLite</div></div>
+      <div class="row"><div class="row-k">Генерація сайту</div><div class="row-v">Вбудований Handlebars-білд → статичний <code>output/</code> на CDN / SFTP</div></div>
+      <div class="row"><div class="row-k">Кастомна схема й код</div><div class="row-v">Обмежено полями теми; немає довільних колекцій або Zod-схем</div></div>
+      <div class="verdict">Ідеально для особистого блогу, портфоліо чи візитівки одного автора без програмування</div>
+    </div>
+
+    <div class="col statamic">
+      <div class="col-top">
+        <h2>Statamic 6</h2>
+        <span class="pill violet">PHP Flat-File</span>
+      </div>
+      <p class="sub">Повноцінний Laravel 13 + PHP 8.4 сервер</p>
+      <div class="row"><div class="row-k">Де зберігається контент</div><div class="row-v">Файли <code>.md</code> / <code>.yaml</code> на диску сервера + кеш-індекс Stache (або PostgreSQL)</div></div>
+      <div class="row"><div class="row-k">Редагування та команда</div><div class="row-v">Онлайн Control Panel <code>/cp</code>, ролі RBAC, мультисайт, Pro Git auto-commit</div></div>
+      <div class="row"><div class="row-k">Генерація сайту</div><div class="row-v">Динамічний SSR (Antlers / Blade) або Static Caching + REST/GraphQL API</div></div>
+      <div class="row"><div class="row-k">Кастомна схема й код</div><div class="row-v">YAML Blueprints, Bard/Replicator, PHP-аддони та Laravel Queues</div></div>
+      <div class="verdict">Ідеально для корпоративних сайтів із серверними формами, пошуком і складною PHP-логікою</div>
+    </div>
+
+    <div class="col keystatic">
+      <div class="col-top">
+        <h2>Keystatic + Astro 7</h2>
+        <span class="pill blue">TS Git-first</span>
+      </div>
+      <p class="sub">Git-репозиторій як єдине джерело істини</p>
+      <div class="row"><div class="row-k">Де зберігається контент</div><div class="row-v">Чисті файли <code>.mdoc</code> / <code>.mdx</code> / <code>.yaml</code> / <code>.json</code> прямо в Git</div></div>
+      <div class="row"><div class="row-k">Редагування та команда</div><div class="row-v">Локальний <code>/keystatic</code> або GitHub App у браузері: гілки та Pull Requests</div></div>
+      <div class="row"><div class="row-k">Генерація сайту</div><div class="row-v">Astro 7 + Vite 8 → <code>0 KB JS</code> HTML + вибіркові React/Vue Islands на CDN</div></div>
+      <div class="row"><div class="row-k">Кастомна схема й код</div><div class="row-v">TypeScript-схема <code>keystatic.config.ts</code> + Content Layer API + Zod</div></div>
+      <div class="verdict">Ідеально для техдокументації, блогів розробників, освітніх порталів і маркетингових сайтів на CDN</div>
+    </div>
+  </div>
+</body>
+</html>

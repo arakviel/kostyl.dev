@@ -1,0 +1,54 @@
+<!-- size: 1280x540 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+  .col { display: flex; flex-direction: column; gap: 11px; }
+  .step-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .mini { background: #fff; border: 1.5px solid var(--line); border-radius: 9px; padding: 9px 10px; text-align: center; }
+  .mini strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 2px; }
+  .mini span { font-size: 11.5px; color: var(--muted); }
+  .handle { background: #0F172A; color: #E2E8F0; font-family: var(--mono); font-size: 12.5px; padding: 9px 13px; border-radius: 9px; text-align: center; }
+  .handle b { color: #38BDF8; }
+</style>
+<div class="hdr">
+  <h1>Флагманські можливості Ghost 6: Native Analytics та The Social Web</h1>
+  <p>Видавнича платформа поєднує веб-телеметрію без cookies із відкритою федеративною мережею ActivityPub</p>
+</div>
+<div class="two">
+  <div class="zone blue dashed col">
+    <div class="zone-title">1. Native Analytics (Tinybird, Cookie-Free)</div>
+    <div class="card blue">
+      <div class="card-t">Єдина воронка замість розрізнених трекерів</div>
+      <p class="card-s">Ghost 6 об'єднує веб-візити, відкриття email-розсилок і конверсії підписок в одній панелі — без Google Analytics і без банерів згоди на cookies.</p>
+    </div>
+    <div class="step-row">
+      <div class="mini" style="border-color:var(--blue-bd)"><strong>Web Traffic</strong><span>Перегляди, UTM, джерела, країни</span></div>
+      <div class="mini" style="border-color:var(--blue-bd)"><strong>Newsletters</strong><span>Open rate, CTR кожного лінку</span></div>
+      <div class="mini" style="border-color:var(--blue-bd)"><strong>Conversions</strong><span>Яка стаття привела підписника</span></div>
+    </div>
+    <div class="card soft-blue">
+      <div class="card-t">Інженерна основа</div>
+      <p class="card-s">Легкий скрипт <span class="mono">ghost-stats</span> надсилає знеособлені події у колонкову аналітичну БД <strong>Tinybird (ClickHouse)</strong> у реальному часі.</p>
+    </div>
+  </div>
+
+  <div class="zone violet dashed col">
+    <div class="zone-title">2. The Social Web (ActivityPub / Fediverse)</div>
+    <div class="card violet">
+      <div class="card-t">Ваш сайт = повноцінний соціальний акаунт</div>
+      <p class="card-s">Кожна публікація Ghost 6 отримує федеративний ідентифікатор і транслює нові статті, нотатки та відповіді читачів відкритим протоколом <strong>W3C ActivityPub</strong>.</p>
+    </div>
+    <div class="handle"><b>@index</b>@devpulse.example.ua</div>
+    <div class="step-row">
+      <div class="mini" style="border-color:var(--violet-bd)"><strong>Mastodon</strong><span>Нативна підписка й коментарі</span></div>
+      <div class="mini" style="border-color:var(--violet-bd)"><strong>Threads / Flipboard</strong><span>Федеративна стрічка новин</span></div>
+      <div class="mini" style="border-color:var(--violet-bd)"><strong>Bluesky</strong><span>Сумісність через міст Bridgy</span></div>
+    </div>
+    <div class="card soft-violet">
+      <div class="card-t">Незалежність від алгоритмів</div>
+      <p class="card-s">Ви володієте графом підписників на власному домені — жодна соцмережа не може «зарізати» охоплення чи заблокувати вашу аудиторію.</p>
+    </div>
+  </div>
+</div>
+<div class="foot-note">Обидва модулі вмикаються нативно у Ghost 6 (на власному Docker-стенді працюють через self-hosted Tinybird / ActivityPub-сервіси або Ghost(Pro))</div>

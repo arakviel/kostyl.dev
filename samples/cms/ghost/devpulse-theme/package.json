@@ -1,0 +1,55 @@
+{
+  "name": "devpulse-theme",
+  "description": "Легка навчальна Handlebars-тема для порталу DevPulse на Ghost 6",
+  "version": "1.0.0",
+  "engines": {
+    "ghost": ">=6.0.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "DevPulse Lab",
+    "email": "admin@devpulse.local"
+  },
+  "keywords": [
+    "ghost",
+    "ghost-theme",
+    "handlebars"
+  ],
+  "config": {
+    "posts_per_page": 9,
+    "card_assets": true,
+    "image_sizes": {
+      "s": { "width": 400 },
+      "m": { "width": 800 },
+      "l": { "width": 1200 },
+      "xl": { "width": 1800 }
+    },
+    "custom": {
+      "hero_badge_text": {
+        "type": "text",
+        "default": "Інженерний журнал · Ghost 6",
+        "group": "homepage",
+        "description": "Коротка мітка над головним заголовком порталу"
+      },
+      "posts_grid_columns": {
+        "type": "select",
+        "options": ["2 колонки", "3 колонки"],
+        "default": "3 колонки",
+        "group": "homepage",
+        "description": "Кількість колонок у сітці карток статей"
+      },
+      "show_reading_time": {
+        "type": "boolean",
+        "default": true,
+        "group": "post",
+        "description": "Показувати орієнтовний час читання статті"
+      },
+      "show_related_posts": {
+        "type": "boolean",
+        "default": true,
+        "group": "post",
+        "description": "Відображати блок схожих статей через хелпер #get"
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<!-- size: 1280x630 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../../_cms.css" />
+  <style>
+    .canvas { width: 1280px; padding: 28px 34px 26px; }
+    .title { text-align: center; font-size: 25px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; margin-bottom: 6px; }
+    .subtitle { text-align: center; font-size: 14.5px; color: var(--muted); margin-bottom: 20px; }
+    .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .col { border-radius: 14px; border: 2px solid; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+    .c1 { border-color: var(--blue); }
+    .c2 { border-color: var(--violet); }
+    .c3 { border-color: var(--green); }
+    .ch { padding: 14px 18px; color: #fff; }
+    .c1 .ch { background: var(--blue); }
+    .c2 .ch { background: var(--violet); }
+    .c3 .ch { background: var(--green); }
+    .ct { font-size: 17px; font-weight: 800; }
+    .cs { font-size: 12px; opacity: 0.92; margin-top: 2px; }
+    .cb { padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .row { background: var(--panel); border: 1.5px solid var(--line); border-radius: 9px; padding: 9px 11px; font-size: 12.5px; color: var(--ink); line-height: 1.42; }
+    .row strong { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 2px; }
+    .fit { margin-top: auto; padding: 10px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 600; line-height: 1.4; }
+    .c1 .fit { background: var(--blue-bg); color: #1d4ed8; }
+    .c2 .fit { background: var(--violet-bg); color: #6d28d9; }
+    .c3 .fit { background: var(--green-bg); color: #15803d; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="title">Три архітектури фронтенду зі Statamic 6 + Vue 3.5</div>
+    <div class="subtitle">Як обрати баланс між швидкістю розробки, SEO, Static Caching та незалежністю команд</div>
+
+    <div class="cols">
+      <div class="col c1">
+        <div class="ch">
+          <div class="ct">1. Antlers SSR + Vue-острівці</div>
+          <div class="cs">Один репозиторій · Мінімум JS</div>
+        </div>
+        <div class="cb">
+          <div class="row"><strong>Як працює</strong>Сервер рендерить HTML через Antlers/Blade, а Vue 3.5 монтується лише на фільтри, калькулятори чи форми.</div>
+          <div class="row"><strong>Плюси</strong>100% підтримка Full-Measure Static Caching (1–5 мс), ідеальний SEO, найпростіший деплой, без CORS та API-шару.</div>
+          <div class="row"><strong>Обмеження</strong>Переходи між сторінками виконують класичне перезавантаження браузера (якщо не підключити View Transitions).</div>
+          <div class="fit">Найкращий вибір: корпоративні сайти, блоги, освітні портали, лендинги (80% проєктів).</div>
+        </div>
+      </div>
+
+      <div class="col c2">
+        <div class="ch">
+          <div class="ct">2. Inertia.js + Vue 3 (Monolith SPA)</div>
+          <div class="cs">Один репозиторій · Без REST/GraphQL</div>
+        </div>
+        <div class="cb">
+          <div class="row"><strong>Як працює</strong>Laravel/Statamic маршрути повертають JSON props прямо у Vue-сторінки (<code>Inertia::render()</code>); навігація без перезавантажень.</div>
+          <div class="row"><strong>Плюси</strong>Повний SPA-досвід на Vue 3.5 без написання REST/GraphQL API, спільні сесії Laravel Auth, опційний Inertia SSR.</div>
+          <div class="row"><strong>Обмеження</strong>Не працює Full-Measure Static Caching (потрібен PHP/SSR-сервер); тісна прив'язка фронтенду до Laravel.</div>
+          <div class="fit">Найкращий вибір: портали з особистими кабінетами, LMS, SaaS-панелі та CRM на Laravel + Statamic.</div>
+        </div>
+      </div>
+
+      <div class="col c3">
+        <div class="ch">
+          <div class="ct">3. Headless SPA / Nuxt 4 (Decoupled)</div>
+          <div class="cs">Окремі сервіси · REST / GraphQL</div>
+        </div>
+        <div class="cb">
+          <div class="row"><strong>Як працює</strong>Statamic 6 працює лише як адмінка + API; окремий клієнт на Vue 3 / Nuxt 4 / мобільний додаток забирає JSON по HTTP.</div>
+          <div class="row"><strong>Плюси</strong>Один контент-бекенд для Web, iOS, Android; незалежний деплой фронтенду на Edge/Cloudflare; чіткий поділ команд.</div>
+          <div class="row"><strong>Обмеження</strong>Потрібні CORS, Live Preview через токени, дублювання роутингу та ручне перенесення рендерингу Bard/Replicator.</div>
+          <div class="fit">Найкращий вибір: омніканальні платформи (сайт + мобільний застосунок), окремі frontend-команди на Nuxt/Vue.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

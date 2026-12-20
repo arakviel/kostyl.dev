@@ -1,0 +1,78 @@
+<!-- size: 1280x670 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: stretch; }
+  .code-panel {
+    background: #0F172A; border: 1.5px solid #334155; border-radius: 14px;
+    padding: 14px 16px; color: #E2E8F0; font-family: var(--mono);
+    font-size: 11.7px; line-height: 1.50; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .code-hdr { font-size: 11.8px; color: #94A3B8; font-weight: 700; margin-bottom: 5px; }
+  .blk { border-left: 4px solid transparent; padding: 4px 0 4px 10px; margin: 2px 0; white-space: pre; border-radius: 0 6px 6px 0; }
+  .blk.b { border-color: #3B82F6; background: rgba(59,130,246,0.13); color: #BFDBFE; }
+  .blk.g { border-color: #22C55E; background: rgba(34,197,94,0.13);  color: #BBF7D0; }
+  .blk.a { border-color: #F59E0B; background: rgba(245,158,11,0.13); color: #FDE68A; }
+  .blk.v { border-color: #A855F7; background: rgba(168,85,247,0.13); color: #E9D5FF; }
+  .cards { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .callout { border-radius: 11px; padding: 11px 14px; border: 1.5px solid var(--line); border-left-width: 5px; }
+  .callout h3 { margin: 0 0 3px; font-size: 13.8px; font-weight: 800; }
+  .callout p { margin: 0; font-size: 12.2px; color: var(--text); line-height: 1.42; }
+  .callout.b { background: var(--blue-bg);   border-color: var(--blue-bd);   border-left-color: var(--blue); }   .callout.b h3 { color: var(--blue); }
+  .callout.g { background: var(--green-bg);  border-color: var(--green-bd);  border-left-color: var(--green); }  .callout.g h3 { color: var(--green); }
+  .callout.a { background: var(--amber-bg);  border-color: var(--amber-bd);  border-left-color: var(--amber); }  .callout.a h3 { color: var(--amber); }
+  .callout.v { background: var(--violet-bg); border-color: var(--violet-bd); border-left-color: var(--violet); } .callout.v h3 { color: var(--violet); }
+</style>
+<div class="hdr">
+  <h1>Відповідність YAML-схеми <span class="mono" style="font-size:20px">course.yaml</span> формі у Control Panel</h1>
+  <p>Кожна вкладка, правило валідації Laravel, умовна видимість і імпорт Fieldset описані декларативно в Git</p>
+</div>
+<div class="grid">
+  <div class="code-panel">
+    <div class="code-hdr">resources/blueprints/collections/courses/course.yaml</div>
+    <div class="blk b">tabs:
+  main:
+    display: 'Основне'
+    sections:
+      - display: 'Паспорт курсу'
+        fields:
+          - handle: title
+            field: { type: text, validate: [required, 'max:120'], width: 66 }</div>
+    <div class="blk g">          - handle: is_free
+            field: { type: toggle, default: true, width: 33 }
+          - handle: price_uah
+            field:
+              type: integer
+              if: { is_free: 'equals false' }</div>
+    <div class="blk a">  curriculum:
+    display: 'Програма (Bard)'
+    sections:
+      - fields:
+          - handle: content
+            field: { type: bard, sets: { blocks: { sets: [callout, code_block] } } }</div>
+    <div class="blk v">  seo:
+    display: 'SEO'
+    sections:
+      - fields:
+          - import: seo   # підключає resources/fieldsets/seo.yaml</div>
+  </div>
+
+  <div class="cards">
+    <div class="callout b">
+      <h3>1. Вкладки, ширина та валідація Laravel</h3>
+      <p><span class="mono">width: 66</span> і <span class="mono">width: 33</span> ставлять поля в один рядок, а <span class="mono">validate: [required, max:120]</span> використовує стандартний валідатор Laravel.</p>
+    </div>
+    <div class="callout g">
+      <h3>2. Умовна видимість полів (if / unless)</h3>
+      <p>Поле <span class="mono">price_uah</span> з'являється у формі лише тоді, коли редактор вимикає тумблер <span class="mono">is_free</span> — форма залишається чистою й зрозумілою.</p>
+    </div>
+    <div class="callout a">
+      <h3>3. Вбудовані структуровані Sets у Bard</h3>
+      <p>У вкладці <span class="mono">Програма</span> текстовий редактор Bard отримує типізовані блоки <span class="mono">callout</span> та <span class="mono">code_block</span> із власною схемою полів.</p>
+    </div>
+    <div class="callout v">
+      <h3>4. Перевикористовуваний Fieldset (import: seo)</h3>
+      <p>Один рядок <span class="mono">import: seo</span> додає 4 поля метаданих одразу у Pages, Courses і Articles. Зміна в <span class="mono">seo.yaml</span> оновлює весь сайт!</p>
+    </div>
+  </div>
+</div>

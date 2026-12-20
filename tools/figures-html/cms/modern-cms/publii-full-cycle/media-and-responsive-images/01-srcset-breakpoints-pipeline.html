@@ -1,0 +1,65 @@
+<!-- size: 1280x500 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .pipe { display: grid; grid-template-columns: 235px 54px 235px 54px 1fr; align-items: center; }
+  .variants { display: flex; flex-direction: column; gap: 8px; }
+  .vrow {
+    display: grid; grid-template-columns: 82px 1fr 122px;
+    align-items: center; gap: 10px;
+    background: #fff; border: 1.5px solid var(--green-bd); border-radius: 9px; padding: 8px 12px;
+  }
+  .vrow .w { font-family: var(--mono); font-weight: 800; font-size: 13px; color: var(--green); }
+  .vrow .f { font-family: var(--mono); font-size: 12px; color: var(--ink); }
+  .vrow .sz { text-align: right; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .code-bar {
+    margin-top: 16px;
+    background: #0F172A; color: #E2E8F0;
+    border-radius: 11px; padding: 12px 16px;
+    font-family: var(--mono); font-size: 12.2px; line-height: 1.55;
+    white-space: pre;
+  }
+  .hl-a { color: #93C5FD; } .hl-g { color: #86EFAC; } .hl-y { color: #FCD34D; }
+</style>
+<div class="hdr">
+  <h1>Конвеєр генерації Responsive Images (<span class="mono" style="font-size:20px">srcset</span> + AVIF / WebP) у Publii 0.48</h1>
+  <p>Із одного завантаженого оригіналу рушій Sharp автоматично створює набір оптимізованих варіантів під кожен breakpoint</p>
+</div>
+<div class="pipe">
+  <div class="zone amber" style="text-align:center">
+    <div class="zone-title">Оригінал у input/</div>
+    <div class="card amber">
+      <div class="card-t mono" style="font-size:13px">hero-cover.png</div>
+      <p class="card-s">2400 × 1350 px<br><strong>3.4 МБ</strong> (оригінал не змінюється)</p>
+    </div>
+  </div>
+
+  <div class="arrow-col" style="min-width:54px">
+    <svg width="46" height="22" viewBox="0 0 46 22"><line x1="2" y1="11" x2="34" y2="11" stroke="#D97706" stroke-width="2.8"/><polygon points="32,5 44,11 32,17" fill="#D97706"/></svg>
+  </div>
+
+  <div class="zone blue" style="text-align:center">
+    <div class="zone-title">Sharp (Publii 0.48)</div>
+    <div class="card blue">
+      <div class="card-t">Перекодування</div>
+      <p class="card-s">Нарізка за <span class="mono">config.json</span> теми, якість <strong>75–80%</strong>, конвертація в <strong>AVIF / WebP</strong></p>
+    </div>
+  </div>
+
+  <div class="arrow-col" style="min-width:54px">
+    <svg width="46" height="22" viewBox="0 0 46 22"><line x1="2" y1="11" x2="34" y2="11" stroke="#16A34A" stroke-width="2.8"/><polygon points="32,5 44,11 32,17" fill="#16A34A"/></svg>
+  </div>
+
+  <div class="zone green">
+    <div class="zone-title">Згенеровані варіанти в output/media/posts/1/responsive/</div>
+    <div class="variants">
+      <div class="vrow"><span class="w">480w</span><span class="f">hero-cover-xs.avif</span><span class="sz">~18 КБ (смартфон)</span></div>
+      <div class="vrow"><span class="w">768w</span><span class="f">hero-cover-sm.avif</span><span class="sz">~34 КБ (планшет)</span></div>
+      <div class="vrow"><span class="w">1024w</span><span class="f">hero-cover-md.avif</span><span class="sz">~56 КБ (ноутбук)</span></div>
+      <div class="vrow"><span class="w">1600w</span><span class="f">hero-cover-xl.avif</span><span class="sz">~98 КБ (Retina 4K)</span></div>
+    </div>
+  </div>
+</div>
+<div class="code-bar">&lt;img src="media/posts/1/hero-cover.avif" <span class="hl-a">loading="lazy"</span> <span class="hl-g">width="1600" height="900"</span>
+     <span class="hl-y">srcset="...-xs.avif 480w, ...-sm.avif 768w, ...-md.avif 1024w, ...-xl.avif 1600w"</span>
+     sizes="(max-width: 768px) 100vw, 48rem" alt="Архітектура статичної CMS"&gt;</div>

@@ -1,0 +1,63 @@
+<!-- size: 1280x640 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .c { border-radius: 14px; border: 2px solid var(--red-bd); background: var(--red-bg); padding: 15px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .c-top { display: flex; align-items: center; gap: 10px; }
+    .num { width: 28px; height: 28px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .c h2 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .c p { margin: 0; font-size: 12.6px; color: var(--text); line-height: 1.44; }
+    .fix { margin-top: auto; background: var(--green-bg); border: 1.5px solid var(--green-bd); border-radius: 9px; padding: 8px 10px; font-size: 12px; color: #166534; line-height: 1.38; }
+    .fix b { display: block; font-size: 11px; text-transform: uppercase; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Шість причин технічного боргу спадкових монолітів (WordPress, Drupal, Joomla)</h1>
+    <p>Інженерні обмеження архітектури 2000-х та як їх вирішує сучасний стек Payload CMS 3 + Next.js 16</p>
+  </div>
+
+  <div class="cards">
+    <div class="c">
+      <div class="c-top"><div class="num">1</div><h2>Глобальний стан і спадщина PHP 4/5</h2></div>
+      <p>У WordPress досі використовуються глобальні змінні <code>$post</code>, <code>$wpdb</code>, <code>$wp_query</code> та магічні функції без DI-контейнера, що робить код крихким до побічних ефектів.</p>
+      <div class="fix"><b>У Payload 3:</b> строгий TypeScript, чисті модулі ES, явний контекст <code>req</code> і нульовий глобальний стан.</div>
+    </div>
+
+    <div class="c">
+      <div class="c-top"><div class="num">2</div><h2>Антипатерн EAV у wp_postmeta</h2></div>
+      <p>Усі кастомні поля всіх типів записів скидаються як текст у <code>wp_postmeta</code>, без цілісності типів, зовнішніх ключів і швидких складених індексів.</p>
+      <div class="fix"><b>У Payload 3:</b> нормалізовані таблиці PostgreSQL 16 (Drizzle ORM), нативні <code>ENUM</code>, <code>FK</code> та B-Tree індекси.</div>
+    </div>
+
+    <div class="c">
+      <div class="c-top"><div class="num">3</div><h2>Поверхня атак плагінів (CVE)</h2></div>
+      <p>Понад 90% зломів сайтів на WordPress відбуваються через вразливості в сторонніх плагінах (SQLi, XSS, довільне завантаження файлів) та закинуті теми.</p>
+      <div class="fix"><b>У Payload 3:</b> мінімальне ядро + офіційні типізовані плагіни, контроль доступу в коді та аудит <code>pnpm audit</code>.</div>
+    </div>
+
+    <div class="c">
+      <div class="c-top"><div class="num">4</div><h2>Схема й налаштування живуть у БД</h2></div>
+      <p>Конфігурація плагінів, меню, віджетів і ACF-полів змінюється кліками в адмінці продакшену, тому середовища dev/staging/prod постійно розсинхронізуються.</p>
+      <div class="fix"><b>У Payload 3:</b> Code-first схема в Git + версіоновані SQL-міграції <code>payload migrate</code>.</div>
+    </div>
+
+    <div class="c">
+      <div class="c-top"><div class="num">5</div><h2>Складність CI/CD та автотестів</h2></div>
+      <p>Неможливо надійно запускати інтеграційні й E2E-тести без копіювання дампу бази даних; оновлення одного плагіна здатне покласти весь сайт («білий екран»).</p>
+      <div class="fix"><b>У Payload 3:</b> детермінований Docker + Playwright/Vitest + перевірка <code>tsc --noEmit</code> на кожному PR.</div>
+    </div>
+
+    <div class="c">
+      <div class="c-top"><div class="num">6</div><h2>Деградація фронтенду й Core Web Vitals</h2></div>
+      <p>Кожен плагін підключає власні CSS/JS файли та конструктори (Elementor), роздуваючи DOM до тисяч вузлів і провалюючи LCP/INP без костильних кеш-плагінів.</p>
+      <div class="fix"><b>У Payload 3:</b> повний контроль розмітки в Next.js 16 RSC + Tailwind CSS + ISR/Edge CDN.</div>
+    </div>
+  </div>
+</body>
+</html>

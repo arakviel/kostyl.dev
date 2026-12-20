@@ -1,0 +1,87 @@
+<!-- size: 1280x500 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .pipe {
+    display: grid;
+    grid-template-columns: 1.55fr 72px 0.92fr 72px 1.25fr;
+    align-items: stretch;
+  }
+  .stack { display: flex; flex-direction: column; gap: 10px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mid-center { display: flex; flex-direction: column; justify-content: center; }
+</style>
+<div class="hdr">
+  <h1>Архітектура Desktop-driven static CMS (Publii 0.48)</h1>
+  <p>Адмін-панель і SQLite працюють лише на комп’ютері автора; у продакшн потрапляють тільки статичні файли</p>
+</div>
+<div class="pipe">
+  <div class="zone blue dashed stack">
+    <div class="zone-title">Локальний ПК автора (Офлайн)</div>
+    <div class="card blue">
+      <div class="card-t">Publii 0.48 (Electron + Vue)</div>
+      <p class="card-s">Block / WYSIWYG / Markdown редактори, керування тегами, меню й налаштуваннями</p>
+    </div>
+    <div class="two">
+      <div class="card soft-amber">
+        <div class="card-t mono" style="font-size:13.5px">input/db.sqlite</div>
+        <p class="card-s">posts, tags, authors, чернетки та метадані</p>
+      </div>
+      <div class="card soft-violet">
+        <div class="card-t mono" style="font-size:13.5px">input/themes/</div>
+        <p class="card-s">Handlebars (.hbs) + overrides</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-t mono" style="font-size:13.5px">input/media/ + input/config/</div>
+      <p class="card-s">Оптимізація Sharp → WebP / AVIF, <span class="mono">site.config.json</span>, <span class="mono">custom-css.css</span></p>
+    </div>
+  </div>
+
+  <div class="arrow-col">
+    <div class="arrow-label" style="color:var(--amber)">Render</div>
+    <svg width="58" height="24" viewBox="0 0 58 24">
+      <line x1="2" y1="12" x2="46" y2="12" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+      <polygon points="44,5 56,12 44,19" fill="#D97706"/>
+    </svg>
+  </div>
+
+  <div class="mid-center">
+    <div class="zone amber dashed stack">
+      <div class="zone-title">Build Engine</div>
+      <div class="card amber">
+        <div class="card-t mono" style="font-size:13.5px">output/</div>
+        <p class="card-s">index.html, CSS/JS, sitemap.xml, feed.xml, WebP/AVIF</p>
+      </div>
+      <div class="card">
+        <div class="card-t">Local Preview</div>
+        <p class="card-s mono" style="font-size:12px">http://127.0.0.1</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-col">
+    <div class="arrow-label" style="color:var(--green)">Diff<br>Sync</div>
+    <svg width="58" height="24" viewBox="0 0 58 24">
+      <line x1="2" y1="12" x2="46" y2="12" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>
+      <polygon points="44,5 56,12 44,19" fill="#16A34A"/>
+    </svg>
+  </div>
+
+  <div class="zone green dashed stack">
+    <div class="zone-title">Продакшн: Хостинг / CDN</div>
+    <div class="card green">
+      <div class="card-t">Статичні файли (Read-only)</div>
+      <p class="card-s">Cloudflare Pages, Netlify, GitHub Pages, S3 або SFTP + Nginx / Caddy</p>
+    </div>
+    <div class="card soft-green">
+      <div class="card-t">Нульова поверхня атак CMS</div>
+      <p class="card-s">На сервері немає адмін-панелі, PHP/Node runtime та SQL-БД</p>
+    </div>
+    <div class="card">
+      <div class="card-t">Кінцевий браузер читача</div>
+      <p class="card-s">Миттєвий TTFB із найближчого edge-вузла CDN</p>
+    </div>
+  </div>
+</div>
+<div class="foot-note">Оновлення передають лише змінені файли за хешем (files.publii.json) через Git, S3, SFTP або API хостингу</div>

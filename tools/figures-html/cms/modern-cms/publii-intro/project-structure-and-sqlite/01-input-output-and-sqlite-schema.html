@@ -1,0 +1,169 @@
+<!-- size: 1280x610 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .layout { display: grid; grid-template-columns: 430px 1fr; gap: 22px; align-items: stretch; }
+  .dir-box { display: flex; flex-direction: column; gap: 12px; }
+  .dir-list { margin: 6px 0 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.65; }
+  .dir-list li { display: grid; grid-template-columns: 108px 1fr; gap: 8px; }
+  .dir-list .k { font-family: var(--mono); font-weight: 700; color: var(--ink); }
+  .dir-list .v { color: var(--muted); }
+  .er-wrap { position: relative; }
+  .er-grid {
+    display: grid;
+    grid-template-columns: 230px 225px 195px;
+    grid-template-rows: auto auto auto;
+    gap: 14px 28px;
+    margin-top: 4px;
+  }
+  .tbl {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.6px solid var(--line);
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  }
+  .tbl .th {
+    padding: 6px 10px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tbl .tb {
+    padding: 7px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .pk { color: var(--blue); font-weight: 800; }
+  .fk { color: var(--violet); font-weight: 800; }
+  .tbl.blue   { border-color: var(--blue); }   .tbl.blue .th   { background: var(--blue); }
+  .tbl.slate  { border-color: #475569; }       .tbl.slate .th  { background: #334155; }
+  .tbl.violet { border-color: var(--violet); } .tbl.violet .th { background: var(--violet); }
+  .tbl.amber  { border-color: var(--amber); }  .tbl.amber .th  { background: var(--amber); }
+  .tbl.green  { border-color: var(--green); }  .tbl.green .th  { background: var(--green); }
+  .note-card {
+    background: var(--surface);
+    border: 1.5px dashed #94A3B8;
+    border-radius: 10px;
+    padding: 12px 13px;
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: var(--muted);
+  }
+  .note-card strong { display: block; color: var(--ink); margin-bottom: 4px; font-size: 13px; }
+</style>
+<div class="hdr">
+  <h1>Внутрішня структура сайту Publii 0.48 та схема локальної БД SQLite</h1>
+  <p class="mono" style="font-size:13.5px">~/Documents/Publii/sites/kod-i-notatki/</p>
+</div>
+<div class="layout">
+  <div class="zone dir-box">
+    <div class="zone-title" style="color:var(--ink)">Структура каталогів сайту</div>
+    <div class="card soft-blue">
+      <div class="card-t" style="color:var(--blue)">input/ <span style="font-weight:500;font-size:12px">— джерело правди (бекапиться)</span></div>
+      <ul class="dir-list">
+        <li><span class="k">db.sqlite</span><span class="v">пости, сторінки, теги, автори</span></li>
+        <li><span class="k">config/</span><span class="v">site.config.json, custom-css.css</span></li>
+        <li><span class="k">media/</span><span class="v">оригінали + responsive WebP/AVIF</span></li>
+        <li><span class="k">themes/</span><span class="v">копія теми + папка overrides</span></li>
+        <li><span class="k">root-files/</span><span class="v">CNAME, robots, верифікації</span></li>
+      </ul>
+    </div>
+    <div class="card soft-green">
+      <div class="card-t" style="color:var(--green)">output/ <span style="font-weight:500;font-size:12px">— продакшн-збірка</span></div>
+      <p class="card-s mono" style="font-size:11.8px;color:var(--ink)">index.html, &lt;slug&gt;/index.html, tags/,<br>sitemap.xml, feed.xml, assets/css/style.css</p>
+    </div>
+    <div class="card soft-amber">
+      <div class="card-t" style="color:var(--amber)">preview/ <span style="font-weight:500;font-size:12px">— локальний preview</span></div>
+      <p class="card-s">Обслуговується вбудованим сервером <span class="mono">http://127.0.0.1</span> під час перегляду</p>
+    </div>
+  </div>
+
+  <div class="zone blue er-wrap" style="background:#FFFFFF">
+    <div class="zone-title">Схема таблиць <span class="mono" style="text-transform:none">input/db.sqlite</span> (6 таблиць)</div>
+    <div class="er-grid">
+      <!-- Col 1, Row 1-2: posts -->
+      <div class="tbl blue" style="grid-column:1; grid-row:1 / span 2;">
+        <div class="th"><span>posts</span><span style="font-size:10px;opacity:.9">core</span></div>
+        <div class="tb">
+          <span class="pk">PK</span> id (INTEGER)<br>
+          &nbsp;&nbsp;&nbsp;title, slug<br>
+          &nbsp;&nbsp;&nbsp;text (JSON / HTML)<br>
+          <span class="fk">FK</span> authors → authors.id<br>
+          <span class="fk">FK</span> featured_image_id<br>
+          &nbsp;&nbsp;&nbsp;status (published,<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;draft, featured,<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;is-page)<br>
+          &nbsp;&nbsp;&nbsp;created_at, modified_at<br>
+          &nbsp;&nbsp;&nbsp;template
+        </div>
+      </div>
+
+      <!-- Col 1, Row 3: authors -->
+      <div class="tbl slate" style="grid-column:1; grid-row:3;">
+        <div class="th"><span>authors</span><span style="font-size:10px;opacity:.9">1:N</span></div>
+        <div class="tb">
+          <span class="pk">PK</span> id (INTEGER)<br>
+          &nbsp;&nbsp;&nbsp;name, username<br>
+          &nbsp;&nbsp;&nbsp;config (JSON)<br>
+          &nbsp;&nbsp;&nbsp;additional_data
+        </div>
+      </div>
+
+      <!-- Col 2, Row 1: posts_additional_data -->
+      <div class="tbl violet" style="grid-column:2; grid-row:1;">
+        <div class="th"><span>posts_additional_data</span></div>
+        <div class="tb">
+          <span class="pk">PK</span> id<br>
+          <span class="fk">FK</span> post_id → posts.id<br>
+          &nbsp;&nbsp;&nbsp;key (_core, view)<br>
+          &nbsp;&nbsp;&nbsp;value (JSON)
+        </div>
+      </div>
+
+      <!-- Col 2, Row 2: posts_images -->
+      <div class="tbl amber" style="grid-column:2; grid-row:2;">
+        <div class="th"><span>posts_images</span></div>
+        <div class="tb">
+          <span class="pk">PK</span> id<br>
+          <span class="fk">FK</span> post_id → posts.id<br>
+          &nbsp;&nbsp;&nbsp;url, title, caption<br>
+          &nbsp;&nbsp;&nbsp;additional_data
+        </div>
+      </div>
+
+      <!-- Col 2, Row 3: posts_tags -->
+      <div class="tbl green" style="grid-column:2; grid-row:3;">
+        <div class="th"><span>posts_tags</span><span style="font-size:10px;opacity:.9">M:N</span></div>
+        <div class="tb">
+          <span class="pk">PK</span>,<span class="fk">FK</span> tag_id → tags.id<br>
+          <span class="pk">PK</span>,<span class="fk">FK</span> post_id → posts.id
+        </div>
+      </div>
+
+      <!-- Col 3, Row 1-2: note -->
+      <div class="note-card" style="grid-column:3; grid-row:1 / span 2;">
+        <strong>Як зберігаються Pages</strong>
+        Статичні сторінки живуть у тій самій таблиці <span class="mono">posts</span> із прапорцем <span class="mono">is-page</span> у колонці <span class="mono">status</span>.<br><br>
+        Тип редактора (<span class="mono">blockeditor</span> / <span class="mono">markdown</span>) закріплено в <span class="mono">posts_additional_data</span> під ключем <span class="mono">_core</span>.
+      </div>
+
+      <!-- Col 3, Row 3: tags -->
+      <div class="tbl green" style="grid-column:3; grid-row:3;">
+        <div class="th"><span>tags</span></div>
+        <div class="tb">
+          <span class="pk">PK</span> id (INTEGER)<br>
+          &nbsp;&nbsp;&nbsp;name, slug<br>
+          &nbsp;&nbsp;&nbsp;description<br>
+          &nbsp;&nbsp;&nbsp;additional_data
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

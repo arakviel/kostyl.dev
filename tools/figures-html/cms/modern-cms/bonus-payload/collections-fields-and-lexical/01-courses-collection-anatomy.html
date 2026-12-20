@@ -1,0 +1,109 @@
+<!-- size: 1280x860 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; align-items: stretch; }
+    .code-panel { background: #0F172A; color: #E2E8F0; border-radius: 14px; padding: 16px 18px; font-family: var(--mono); font-size: 12.2px; line-height: 1.56; border: 2px solid #1E293B; }
+    .code-hdr { color: #94A3B8; font-size: 12px; font-weight: 700; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; }
+    pre { margin: 0; white-space: pre; font-family: inherit; }
+    .hl { display: inline-block; padding: 0 5px; border-radius: 4px; font-weight: 700; }
+    .hl-blue   { background: rgba(37, 99, 235, 0.28); color: #93C5FD; border: 1px solid rgba(147, 197, 253, 0.45); }
+    .hl-green  { background: rgba(22, 163, 74, 0.28); color: #86EFAC; border: 1px solid rgba(134, 239, 172, 0.45); }
+    .hl-amber  { background: rgba(217, 119, 6, 0.28); color: #FCD34D; border: 1px solid rgba(252, 211, 77, 0.45); }
+    .hl-violet { background: rgba(124, 58, 237, 0.30); color: #DDD6FE; border: 1px solid rgba(196, 181, 253, 0.45); }
+    .hl-red    { background: rgba(220, 38, 38, 0.28); color: #FCA5A5; border: 1px solid rgba(252, 165, 165, 0.45); }
+    .cm { color: #64748B; }
+    .side { display: flex; flex-direction: column; gap: 11px; }
+    .out-card { border-radius: 12px; border: 2px solid; padding: 11px 14px; background: #fff; }
+    .out-card.blue   { border-color: var(--blue);   background: var(--blue-bg); }
+    .out-card.green  { border-color: var(--green);  background: var(--green-bg); }
+    .out-card.amber  { border-color: var(--amber);  background: var(--amber-bg); }
+    .out-card.violet { border-color: var(--violet); background: var(--violet-bg); }
+    .out-card.red    { border-color: var(--red);    background: var(--red-bg); }
+    .out-t { font-size: 13px; font-weight: 800; color: var(--ink); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .out-s { font-size: 12.2px; color: var(--text); line-height: 1.42; margin: 0; }
+    .code-inline { font-family: var(--mono); font-size: 11.5px; background: rgba(15, 23, 42, 0.08); padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Анатомія CollectionConfig: один TypeScript-файл породжує 5 шарів системи</h1>
+    <p>Реальна конфігурація src/collections/Courses.ts зі стенду samples/cms/payload-demo (Payload 3.97.0)</p>
+  </div>
+
+  <div class="grid">
+    <div class="code-panel">
+      <div class="code-hdr">
+        <span>src/collections/Courses.ts</span>
+        <span>TypeScript • Code-first Schema</span>
+      </div>
+<pre>export const Courses: CollectionConfig = {
+  <span class="hl hl-blue">slug: 'courses'</span>,
+  admin: {
+    useAsTitle: 'title',
+    defaultColumns: ['title', 'category', 'credits', '_status'],
+    livePreview: { url: ({ data }) =&gt; `/courses/${data.slug}?draft=true` },
+  },
+  <span class="hl hl-red">access:</span> {
+    read: ({ req: { user } }) =&gt;
+      user ? true : { _status: { equals: 'published' } },
+    delete: ({ req: { user } }) =&gt; user?.role === 'admin',
+  },
+  <span class="hl hl-amber">versions:</span> {
+    drafts: { autosave: { interval: 800 }, schedulePublish: true },
+    maxPerDoc: 20,
+  },
+  <span class="hl hl-violet">hooks:</span> {
+    beforeValidate: [autoSlugFromUkrainianTitle],
+    beforeChange: [calculateTotalModuleHours],
+  },
+  <span class="hl hl-green">fields:</span> [
+    { name: 'title', type: 'text', required: true },
+    { name: 'category', type: 'relationship', relationTo: 'categories' },
+    { name: 'content', type: 'richText',
+      editor: lexicalEditor({
+        features: ({ defaultFeatures }) =&gt; [
+          ...defaultFeatures,
+          BlocksFeature({ blocks: [CalloutBlock, CodeSnippetBlock] }),
+        ],
+      }),
+    },
+    { name: 'layout', type: 'blocks',
+      blocks: [CurriculumModulesBlock, CalloutBlock, FaqBlock] },
+  ],
+}</pre>
+    </div>
+
+    <div class="side">
+      <div class="out-card blue">
+        <div class="out-t"><span class="pill blue">1</span> Маршрути, API та Admin UI</div>
+        <p class="out-s">Слаг <span class="code-inline">courses</span> автоматично створює список <span class="code-inline">/admin/collections/courses</span>, REST <span class="code-inline">/api/courses</span>, GraphQL-тип <span class="code-inline">Courses</span>, Local API <span class="code-inline">payload.find({ collection: 'courses' })</span> та MCP-інструмент <span class="code-inline">findCourses</span>.</p>
+      </div>
+
+      <div class="out-card red">
+        <div class="out-t"><span class="pill red">2</span> Декларативний Access Control (SQL-фільтр)</div>
+        <p class="out-s">Функція <span class="code-inline">access.read</span> повертає об’єкт <span class="code-inline">{ _status: { equals: 'published' } }</span>, який Drizzle додає прямо в SQL <span class="code-inline">WHERE</span>. Чернетки навіть не читаються з бази для анонімних запитів.</p>
+      </div>
+
+      <div class="out-card amber">
+        <div class="out-t"><span class="pill amber">3</span> Чернетки, автозбереження й дзеркальні таблиці версій</div>
+        <p class="out-s">Опція <span class="code-inline">versions.drafts</span> створює таблицю <span class="code-inline">_courses_v</span> і дзеркальні таблиці блоків <span class="code-inline">_courses_v_blocks_*</span>, вмикає автозбереження кожні 800 мс, Diff-перегляд і відкладену публікацію через <span class="code-inline">payload_jobs</span>.</p>
+      </div>
+
+      <div class="out-card violet">
+        <div class="out-t"><span class="pill violet">4</span> Бізнес-логіка в хуках життєвого циклу</div>
+        <p class="out-s"><span class="code-inline">beforeValidate</span> транслітерує українську назву у <span class="code-inline">slug</span> до валідації, а <span class="code-inline">beforeChange</span> підсумовує години всіх модулів і записує в <span class="code-inline">estimated_hours</span> (36, 42, 30, 10).</p>
+      </div>
+
+      <div class="out-card green">
+        <div class="out-t"><span class="pill green">5</span> PostgreSQL 16 (Drizzle) + payload-types.ts</div>
+        <p class="out-s">Поля <span class="code-inline">fields</span> генерують строго типізовану таблицю <span class="code-inline">courses</span> (з <span class="code-inline">FOREIGN KEY</span>, <span class="code-inline">enum</span>, <span class="code-inline">jsonb</span> для Lexical), окремі таблиці <span class="code-inline">courses_blocks_*</span> та TypeScript-інтерфейс <span class="code-inline">Course</span>.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

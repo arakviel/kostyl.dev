@@ -1,0 +1,59 @@
+<!-- size: 1280x560 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--line); }
+  thead th { background: #0F172A; color: #FFFFFF; font-size: 13.5px; font-weight: 700; text-align: left; padding: 13px 16px; }
+  tbody td { padding: 11px 16px; font-size: 13px; border-top: 1px solid #E2E8F0; vertical-align: top; line-height: 1.42; }
+  tbody tr:nth-child(even) td { background: #F8FAFC; }
+  .crit { font-weight: 700; color: var(--ink); width: 20%; }
+  .c1 { width: 40%; }
+  .c2 { width: 40%; }
+  .hl-b { color: var(--blue); font-weight: 700; }
+  .hl-r { color: var(--red); font-weight: 700; }
+</style>
+<div class="hdr">
+  <h1>Вибір шаблонізатора у Statamic 6: Antlers проти Laravel Blade</h1>
+  <p>Обидва рушії підтримуються нативно і навіть можуть співіснувати в одному проєкті Statamic</p>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>Критерій</th>
+      <th>Antlers (<span class="mono">.antlers.html</span>)</th>
+      <th>Laravel Blade (<span class="mono">.blade.php</span>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="crit">Головна філософія</td>
+      <td class="c1"><span class="hl-b">Контент-орієнтований:</span> створений спеціально для Statamic, мінімум PHP-синтаксису.</td>
+      <td class="c2"><span class="hl-r">Застосунок-орієнтований:</span> рідний шаблонізатор Laravel із повною міццю PHP 8.4.</td>
+    </tr>
+    <tr>
+      <td class="crit">Вибірка колекцій і меню</td>
+      <td class="c1">Декларативні парні теги <span class="mono">{{ collection:courses }}</span>, <span class="mono">{{ nav:main_nav }}</span>.</td>
+      <td class="c2">Через <span class="mono">&lt;s:collection:courses&gt;</span> або PHP Facade <span class="mono">Entry::query()</span> у контролері.</td>
+    </tr>
+    <tr>
+      <td class="crit">Модифікатори й Glide</td>
+      <td class="c1">Зручні конвеєри <span class="mono">{{ summary | truncate:130 }}</span> і <span class="mono">{{ glide:cover_image }}</span>.</td>
+      <td class="c2">Хелпери Laravel <span class="mono">Str::limit()</span>, директиви <span class="mono">@statamic</span> або <span class="mono">&lt;s:glide&gt;</span>.</td>
+    </tr>
+    <tr>
+      <td class="crit">Компоненти й інтерактивність</td>
+      <td class="c1">Partials (<span class="mono">{{ partial:card }}</span>), Alpine.js / HTMX; без нативних Blade-компонентів.</td>
+      <td class="c2"><strong>Blade Components</strong> (<span class="mono">&lt;x-course-card /&gt;</span>), повна інтеграція з <strong>Laravel Livewire</strong>.</td>
+    </tr>
+    <tr>
+      <td class="crit">Типізація й IDE</td>
+      <td class="c1">Офіційне розширення VS Code (Antlers Language Server), безпечна пісочниця.</td>
+      <td class="c2">Ідеальна підтримка PhpStorm / VS Code, статичний аналіз і прямий доступ до моделей.</td>
+    </tr>
+    <tr>
+      <td class="crit">Коли обирати</td>
+      <td class="c1">Контентні сайти, лендінги, каталоги, проєкти на базі Starter Kit <strong>Statamic Peak</strong>.</td>
+      <td class="c2">Існуючий великий Laravel-проєкт, особисті кабінети з Livewire, складна бізнес-логіка.</td>
+    </tr>
+  </tbody>
+</table>

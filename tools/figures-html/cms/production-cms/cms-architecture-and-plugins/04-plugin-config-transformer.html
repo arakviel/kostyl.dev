@@ -1,0 +1,69 @@
+<!-- size: 1280x560 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .pipe { display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr 40px 1fr; align-items: center; gap: 6px; margin-bottom: 18px; }
+    .node { border-radius: 14px; border: 2px solid; padding: 14px 13px; background: #fff; min-height: 185px; display: flex; flex-direction: column; gap: 7px; }
+    .n0 { border-color: var(--line); background: var(--surface); }
+    .n1 { border-color: var(--blue); background: var(--blue-bg); }
+    .n2 { border-color: var(--violet); background: var(--violet-bg); }
+    .n3 { border-color: var(--green); background: var(--green-bg); }
+    .node h2 { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .sig { font-family: var(--mono); font-size: 10.6px; background: #0F172A; color: #E2E8F0; padding: 5px 8px; border-radius: 7px; }
+    .node p { margin: 0; font-size: 11.7px; color: var(--text); line-height: 1.4; }
+    .arr { text-align: center; font-size: 22px; font-weight: 900; color: var(--muted); }
+    .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .cmp-box { border-radius: 12px; border: 2px solid; padding: 13px 16px; font-size: 12.2px; line-height: 1.45; }
+    .cmp-box.bad { border-color: var(--red-bd); background: var(--red-bg); }
+    .cmp-box.good { border-color: var(--green-bd); background: var(--green-bg); }
+    .cmp-box b { display: block; font-size: 13px; margin-bottom: 4px; color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Плагін Payload CMS 3 як чиста функція (Config) =&gt; Config</h1>
+    <p>Конвеєр композиції конфігурації без глобальних хуків, «магічних» побічних ефектів і конфліктів порядку завантаження</p>
+  </div>
+
+  <div class="pipe">
+    <div class="node n0">
+      <h2>Базовий Config</h2>
+      <div class="sig">collections: [Courses, ...]</div>
+      <p>Типізовані колекції, глобали, адаптер PostgreSQL 16 і локалізація <code>uk/en</code>.</p>
+    </div>
+    <div class="arr">→</div>
+    <div class="node n1">
+      <h2>seoPlugin()</h2>
+      <div class="sig">config =&gt; Config</div>
+      <p>Додає вкладку <code>meta</code> (<code>meta_title</code>, <code>meta_description</code>, <code>meta_image_id</code>) до вибраних колекцій.</p>
+    </div>
+    <div class="arr">→</div>
+    <div class="node n2">
+      <h2>mcpPlugin()</h2>
+      <div class="sig">config =&gt; Config</div>
+      <p>Реєструє <code>/api/mcp</code>, колекцію <code>payload_mcp_api_keys</code> і 3 типізовані інструменти.</p>
+    </div>
+    <div class="arr">→</div>
+    <div class="node n3">
+      <h2>auditTrailPlugin()</h2>
+      <div class="sig">final Config</div>
+      <p>Власний плагін: додає <code>audit-logs</code> і хук <code>afterChange</code>, перевіряється <code>tsc --noEmit</code>.</p>
+    </div>
+  </div>
+
+  <div class="cmp">
+    <div class="cmp-box bad">
+      <b>WordPress-плагіни (неявний глобальний стан)</b>
+      Плагін із панелі керування виконує довільний PHP, перезаписує глобальні змінні й сам змінює <code>wp_options</code>/<code>wp_postmeta</code>. Немає гарантії типів і порядку виконання.
+    </div>
+    <div class="cmp-box good">
+      <b>Payload 3 плагіни (декларативна композиція у Git)</b>
+      Усі плагіни — звичайні npm-пакети або модулі у <code>src/plugins/</code>. Вони проходять <code>pnpm audit</code>, code review у PR, компіляцію TypeScript та автогенерують єдину схему Drizzle.
+    </div>
+  </div>
+</body>
+</html>

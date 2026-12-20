@@ -1,0 +1,132 @@
+<!-- size: 1280x690 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .flow { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .step {
+      border-radius: 15px;
+      border: 2px solid var(--line);
+      background: #fff;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step.q1 { border-color: var(--cyan-bd); background: var(--cyan-bg); }
+    .step.q2 { border-color: var(--violet-bd); background: var(--violet-bg); }
+    .step.q3 { border-color: var(--amber-bd); background: var(--amber-bg); }
+    .step.q4 { border-color: var(--blue-bd); background: var(--blue-bg); }
+    .qtag { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .qtag .num { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 800; }
+    .q1 .num { background: var(--cyan); }
+    .q2 .num { background: var(--violet); }
+    .q3 .num { background: var(--amber); }
+    .q4 .num { background: var(--blue); }
+    .step h2 { margin: 0; font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+    .branch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 2px; }
+    .yes, .no { background: #fff; border-radius: 10px; padding: 10px 12px; border: 1.5px solid var(--line); font-size: 12.2px; line-height: 1.42; }
+    .yes { border-color: var(--green-bd); }
+    .yes b.lbl { display: block; color: #15803D; font-size: 11px; text-transform: uppercase; margin-bottom: 3px; }
+    .no b.lbl { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; margin-bottom: 3px; }
+    .pick { display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 7px; font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: #fff; }
+    .pick.cyan { background: var(--cyan); }
+    .pick.violet { background: var(--violet); }
+    .pick.amber { background: var(--amber); }
+    .pick.blue { background: var(--blue); }
+    .summary-bar {
+      margin-top: 16px;
+      border-radius: 12px;
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 13px 18px;
+      font-size: 12.8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .summary-bar b { color: #93C5FD; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Дерево вибору сучасної TypeScript CMS (4 питання)</h1>
+    <p>Проста послідовність перевірок перед створенням ADR-0001 у промисловому проєкті</p>
+  </div>
+
+  <div class="flow">
+    <div class="step q1">
+      <div class="qtag"><span class="num">1</span> Критерій БД та динаміки</div>
+      <h2>Потрібні часті записи користувачів, складна авторизація або БД?</h2>
+      <div class="branch">
+        <div class="yes">
+          <b class="lbl">Ні — лише документація / блог</b>
+          Контент оновлює невелика команда через веб-редактор або PR.
+          <div><span class="pick cyan">Keystatic + Astro 7</span></div>
+        </div>
+        <div class="no">
+          <b class="lbl">Так — потрібна SQL-БД</b>
+          Переходьте до питання 2 (чи існує вже база даних?).
+        </div>
+      </div>
+    </div>
+
+    <div class="step q2">
+      <div class="qtag"><span class="num">2</span> Успадкована SQL-схема</div>
+      <h2>Чи вже існує готова реляційна БД (CRM, ERP, аналітика)?</h2>
+      <div class="branch">
+        <div class="yes">
+          <b class="lbl">Так — потрібна адмінка поверх БД</b>
+          Автоінтроспекція без переписування таблиць + Flows + MCP.
+          <div><span class="pick violet">Directus 12</span></div>
+        </div>
+        <div class="no">
+          <b class="lbl">Ні — чистий проєкт (greenfield)</b>
+          Переходьте до питання 3 (єдиний вебпроєкт чи окремий API?).
+        </div>
+      </div>
+    </div>
+
+    <div class="step q3">
+      <div class="qtag"><span class="num">3</span> Структура фронтендів</div>
+      <h2>Чи буде лише окремий API для кількох не-Next.js клієнтів і GUI-моделювання?</h2>
+      <div class="branch">
+        <div class="yes">
+          <b class="lbl">Так — контент-центр для багатьох</b>
+          Зручний Content-Type Builder, Dynamic Zones, Content Releases.
+          <div><span class="pick amber">Strapi 5</span></div>
+        </div>
+        <div class="no">
+          <b class="lbl">Ні — потрібен вебсайт + API</b>
+          Переходьте до питання 4 (стандартний промисловий вибір F2).
+        </div>
+      </div>
+    </div>
+
+    <div class="step q4">
+      <div class="qtag"><span class="num">4</span> Повний стек у TypeScript</div>
+      <h2>Потрібні єдиний репозиторій, Local API, Live Preview, 3NF PostgreSQL і MIT?</h2>
+      <div class="branch">
+        <div class="yes">
+          <b class="lbl">Так — базовий стек курсу F2</b>
+          1 процес, Drizzle-міграції, RBAC, Lexical, REST/GraphQL/MCP.
+          <div><span class="pick blue">Payload 3 + Next.js 16</span></div>
+        </div>
+        <div class="no">
+          <b class="lbl">Ні — специфічна доменна логіка</b>
+          Розгляньте чистий фреймворк без CMS (Next.js / .NET / Go).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-bar">
+    <span><b>Правило за замовчуванням для курсу F2:</b> стартуйте з Payload CMS 3.97 + Next.js 16.5 + PostgreSQL 16 і відхиляйтесь лише за чіткою причиною в ADR.</span>
+    <span><b>4/4</b> • open-source</span>
+  </div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!-- size: 1280x580 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1.08fr 1.15fr; gap: 22px; align-items: stretch; }
+  .code-panel {
+    background: #0F172A; border: 1.5px solid #334155; border-radius: 14px;
+    padding: 15px 18px; color: #E2E8F0; font-family: var(--mono);
+    font-size: 12.4px; line-height: 1.56; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .code-hdr { font-size: 12px; color: #94A3B8; font-weight: 700; margin-bottom: 6px; }
+  .blk { border-left: 4px solid transparent; padding: 5px 0 5px 11px; margin: 3px 0; white-space: pre; border-radius: 0 6px 6px 0; }
+  .blk.b { border-color: #3B82F6; background: rgba(59,130,246,0.13); color: #BFDBFE; }
+  .blk.a { border-color: #F59E0B; background: rgba(245,158,11,0.13); color: #FDE68A; }
+  .blk.g { border-color: #22C55E; background: rgba(34,197,94,0.13);  color: #BBF7D0; }
+  .blk.v { border-color: #A855F7; background: rgba(168,85,247,0.13); color: #E9D5FF; }
+  .cards { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .callout { border-radius: 11px; padding: 11px 14px; border: 1.5px solid var(--line); border-left-width: 5px; }
+  .callout h3 { margin: 0 0 3px; font-size: 13.8px; font-weight: 800; }
+  .callout p { margin: 0; font-size: 12.4px; color: var(--text); line-height: 1.42; }
+  .callout.b { background: var(--blue-bg);   border-color: var(--blue-bd);   border-left-color: var(--blue); }   .callout.b h3 { color: var(--blue); }
+  .callout.a { background: var(--amber-bg);  border-color: var(--amber-bd);  border-left-color: var(--amber); }  .callout.a h3 { color: var(--amber); }
+  .callout.g { background: var(--green-bg);  border-color: var(--green-bd);  border-left-color: var(--green); }  .callout.g h3 { color: var(--green); }
+  .callout.v { background: var(--violet-bg); border-color: var(--violet-bd); border-left-color: var(--violet); } .callout.v h3 { color: var(--violet); }
+</style>
+<div class="hdr">
+  <h1>Анатомія файлу динамічної маршрутизації <span class="mono" style="font-size:20px">routes.yaml</span></h1>
+  <p>Розділення порталу DevPulse на незалежні потоки контенту без дублювання URL та правок ядра Ghost</p>
+</div>
+<div class="grid">
+  <div class="code-panel">
+    <div class="code-hdr">samples/cms/ghost/routes.yaml</div>
+    <div class="blk b">routes:
+  /about/:
+    data: page.about
+    template: page</div>
+    <div class="blk a">collections:
+  /devops/:
+    permalink: /devops/{slug}/
+    template: index
+    filter: tag:devops</div>
+    <div class="blk g">  /:
+    permalink: /{slug}/
+    template: index
+    filter: tag:-devops</div>
+    <div class="blk v">taxonomies:
+  tag: /tag/{slug}/
+  author: /author/{slug}/</div>
+  </div>
+  <div class="cards">
+    <div class="callout b">
+      <h3>1. Секція routes (статичні маршрути)</h3>
+      <p>Прив'язує фіксовану адресу <span class="mono">/about/</span> до шаблону <span class="mono">page.hbs</span> і підтягує дані конкретної сторінки (<span class="mono">data: page.about</span>) — ідеально для кастомних лендінгів.</p>
+    </div>
+    <div class="callout a">
+      <h3>2. Колекція /devops/ (ізольований потік)</h3>
+      <p>Усі статті з NQL-фільтром <span class="mono">tag:devops</span> отримують власну адресу <span class="mono">/devops/{slug}/</span> і власну стрічку з пагінацією на <span class="mono">/devops/</span>.</p>
+    </div>
+    <div class="callout g">
+      <h3>3. Коренева колекція / із виключенням</h3>
+      <p>Оператор <span class="mono">tag:-devops</span> гарантує взаємовиключність: кожна стаття належить <strong>рівно одній</strong> колекції й має єдиний канонічний URL.</p>
+    </div>
+    <div class="callout v">
+      <h3>4. Секція taxonomies (архіви тегів і авторів)</h3>
+      <p>Визначає глобальні шаблони адрес для публічних рубрик (<span class="mono">/tag/{slug}/</span>) та профілів авторів (<span class="mono">/author/{slug}/</span>). При зміні слід додати редирект у <span class="mono">redirects.yaml</span>.</p>
+    </div>
+  </div>
+</div>

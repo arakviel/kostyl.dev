@@ -1,0 +1,7 @@
+{
+  "siteName": "DevDocs UA — Інженерна документація",
+  "tagline": "Git-first портал технічних гайдів на Keystatic 0.6 та Astro 7.5 без жодної бази даних",
+  "announcement": "Усі матеріали зберігаються у форматі Markdoc та YAML у Git-репозиторії й збираються в статичний HTML із нульовим клієнтським JS на сторінках статей.",
+  "repoUrl": "https://github.com/arakviel/kostyl.dev",
+  "footerNote": "DevDocs UA • Зібрано на Astro 7.5 + Keystatic 0.6 + Vite 8"
+}

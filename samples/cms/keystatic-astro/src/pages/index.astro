@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import siteSettings from '../content/settings/site.json'
+import { GuideSearchIsland, type GuideCardItem } from '../components/GuideSearchIsland'
+
+const CATEGORY_META: Record<string, { label: string; color: string }> = {
+  architecture: { label: 'Архітектура Git-first', color: 'blue' },
+  performance: { label: 'Astro та продуктивність', color: 'green' },
+  deployment: { label: 'Деплой і CI/CD', color: 'amber' },
+  'git-workflow': { label: 'Редакційний Git-workflow', color: 'violet' },
+}
+
+const LEVEL_LABELS: Record<string, string> = {
+  beginner: 'Початковий',
+  intermediate: 'Базовий інженерний',
+  advanced: 'Поглиблений',
+}
+
+const [rawGuides, rawAuthors] = await Promise.all([
+  getCollection('guides', ({ data }) => !data.draft),
+  getCollection('authors'),
+])
+
+const authorMap = new Map(rawAuthors.map((a) => [a.id, a.data.name]))
+
+const guides: GuideCardItem[] = rawGuides
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
+  .map((g) => {
+    const slug = g.id.replace(/\/index$/, '')
+    const cat = CATEGORY_META[g.data.category] ?? { label: g.data.category, color: 'blue' }
+    return {
+      slug,
+      title: g.data.title,
+      summary: g.data.summary,
+      category: g.data.category,
+      categoryLabel: cat.label,
+      categoryColor: cat.color,
+      levelLabel: LEVEL_LABELS[g.data.level] ?? g.data.level,
+      authorName: authorMap.get(g.data.author) ?? g.data.author,
+      readingMinutes: g.data.readingMinutes,
+      publishedDate: g.data.publishedAt.toISOString().slice(0, 10),
+      tags: g.data.tags,
+    }
+  })
+---
+
+<BaseLayout title={siteSettings.siteName} description={siteSettings.tagline}>
+  <main class="container">
+    <section style="margin-bottom: 24px;">
+      <h1 style="margin: 0 0 8px; font-size: 32px; letter-spacing: -0.025em;">
+        {siteSettings.siteName}
+      </h1>
+      <p style="margin: 0; color: var(--muted); font-size: 16px;">
+        {siteSettings.tagline}
+      </p>
+    </section>
+
+    <GuideSearchIsland guides={guides} client:idle />
+  </main>
+</BaseLayout>

@@ -1,0 +1,83 @@
+{{!< default}}
+
+{{#post}}
+<article class="dp-container dp-article {{post_class}}">
+  <header class="dp-article-header">
+    <div class="dp-meta">
+      {{#primary_tag}}
+        <a class="dp-tag" href="{{url}}">{{name}}</a>
+      {{/primary_tag}}
+      <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="DD MMMM YYYY"}}</time>
+      {{#if @custom.show_reading_time}}
+        <span>· {{reading_time}}</span>
+      {{/if}}
+      {{#unless access}}
+        <span class="dp-lock">Лише для підписників</span>
+      {{/unless}}
+    </div>
+
+    <h1>{{title}}</h1>
+
+    {{#if custom_excerpt}}
+      <p class="dp-article-lead">{{custom_excerpt}}</p>
+    {{/if}}
+
+    <div class="dp-author-bar">
+      <div class="dp-avatar" aria-hidden="true">ОК</div>
+      <div>
+        <strong>{{#primary_author}}<a href="{{url}}">{{name}}</a>{{/primary_author}}</strong>
+        <div class="dp-sub">Автор порталу {{@site.title}}</div>
+      </div>
+    </div>
+
+    {{#if feature_image}}
+      <figure class="dp-feature-img">
+        <img
+          srcset="{{img_url feature_image size="s"}} 400w,
+                  {{img_url feature_image size="m"}} 800w,
+                  {{img_url feature_image size="l"}} 1200w"
+          sizes="(max-width: 820px) 100vw, 820px"
+          src="{{img_url feature_image size="l"}}"
+          alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+        >
+        {{#if feature_image_caption}}
+          <figcaption>{{feature_image_caption}}</figcaption>
+        {{/if}}
+      </figure>
+    {{/if}}
+  </header>
+
+  <section class="dp-content gh-content">
+    {{content}}
+  </section>
+
+  {{#if tags}}
+    <div class="dp-post-tags">
+      {{#foreach tags}}
+        <a class="dp-tag-chip" href="{{url}}">#{{name}}</a>
+      {{/foreach}}
+    </div>
+  {{/if}}
+
+  {{#if comments}}
+    <section class="dp-comments">
+      {{comments}}
+    </section>
+  {{/if}}
+</article>
+
+{{#if @custom.show_related_posts}}
+  {{#get "posts" filter="id:-{{id}}" limit="3" include="tags,authors" as |related|}}
+    {{#if related}}
+      <section class="dp-container dp-related">
+        <h2>Читайте також</h2>
+        <div class="dp-grid">
+          {{#foreach related}}
+            {{> "post-card"}}
+          {{/foreach}}
+        </div>
+      </section>
+    {{/if}}
+  {{/get}}
+{{/if}}
+{{/post}}

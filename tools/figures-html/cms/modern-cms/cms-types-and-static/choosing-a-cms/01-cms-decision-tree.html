@@ -1,0 +1,89 @@
+<!-- size: 1280x640 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .tree { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .q {
+    background: #0F172A; color: #fff;
+    padding: 11px 22px; border-radius: 10px;
+    font-size: 14.5px; font-weight: 700; text-align: center;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.12);
+  }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; width: 100%; }
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; }
+  .branch {
+    border-radius: 12px; padding: 13px 15px; border: 1.8px solid var(--line);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ans { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+  .res {
+    border-radius: 9px; padding: 10px 12px; background: #fff; border: 1.5px solid var(--line);
+    font-size: 12.8px; line-height: 1.4;
+  }
+  .res-title { display: block; font-size: 14px; font-weight: 800; margin-bottom: 4px; color: var(--ink); }
+  .subq {
+    background: #334155; color: #fff; padding: 8px 12px; border-radius: 8px;
+    font-size: 13px; font-weight: 700; text-align: center;
+  }
+  .mini2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+</style>
+<div class="hdr">
+  <h1>Інженерне дерево рішень: як обрати архітектуру CMS</h1>
+  <p>Починайте вибір не з популярності бренду, а з обмежень команди, каналів доставки та моделі даних</p>
+</div>
+<div class="tree">
+  <div class="q">Чи оновлюватимуть контент нетехнічні редактори частіше ніж раз на місяць?</div>
+
+  <div class="row2">
+    <div class="branch" style="background:var(--surface); border-color:#94A3B8;">
+      <div class="ans" style="color:#475569">Ні (лише розробники / рідкі правки)</div>
+      <div class="res">
+        <span class="res-title">CMS не потрібна</span>
+        Достатньо статичного HTML/CSS або Astro / Nuxt Content у Git без додаткового шару адмінки.
+      </div>
+    </div>
+
+    <div class="branch" style="background:var(--blue-bg); border-color:var(--blue);">
+      <div class="ans" style="color:var(--blue)">Так — переходимо до наступного питання ↓</div>
+      <div class="subq">Потрібна багатоканальна доставка (Web + Mobile + IoT) або кастомний SPA/Next.js?</div>
+      <div class="mini2">
+        <div class="res" style="border-color:var(--violet-bd)">
+          <span class="res-title" style="color:var(--violet)">Так → Headless / API-First</span>
+          Payload 3 + Next.js 16 · Directus 12 · Strapi 5 · Sanity 7
+        </div>
+        <div class="res" style="border-color:var(--green-bd)">
+          <span class="res-title" style="color:var(--green)">Ні (один вебсайт) → Дивись нижче ↓</span>
+          Обираємо за розміром редакції та динамікою
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q" style="background:#1E293B; font-size:13.8px;">Якщо це один вебсайт: скільки авторів працюють одночасно і чи потрібні підписки / БД?</div>
+
+  <div class="row3">
+    <div class="branch" style="background:var(--green-bg); border-color:var(--green);">
+      <div class="ans" style="color:var(--green)">1 автор · Статика без БД</div>
+      <div class="res" style="border-color:var(--green-bd)">
+        <span class="res-title">Desktop / Git Static CMS</span>
+        <strong>Publii 0.48</strong> (без CLI) або <strong>Keystatic + Astro 7</strong> (PR у Git). Максимальна безпека, хостинг 0 $.
+      </div>
+    </div>
+
+    <div class="branch" style="background:var(--amber-bg); border-color:var(--amber);">
+      <div class="ans" style="color:var(--amber)">Медіа · Розсилки · Пейвол</div>
+      <div class="res" style="border-color:var(--amber-bd)">
+        <span class="res-title">Спеціалізована Publishing CMS</span>
+        <strong>Ghost 6</strong>: підписки, Stripe, email-розсилки, ActivityPub та нативна аналітика з коробки.
+      </div>
+    </div>
+
+    <div class="branch" style="background:var(--violet-bg); border-color:var(--violet);">
+      <div class="ans" style="color:var(--violet)">Складні сторінки · Команда</div>
+      <div class="res" style="border-color:var(--violet-bd)">
+        <span class="res-title">Гібридна / Enterprise CMS</span>
+        <strong>Statamic 6</strong> (Flat-file → SQL + Vue) або <strong>Wagtail 8</strong> (Django, дерево сторінок, Workflows).
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,99 @@
+<!-- size: 1280x730 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../../_cms.css" />
+  <style>
+    .canvas { width: 1280px; padding: 30px 34px 28px; }
+    .title { text-align: center; font-size: 25px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; margin-bottom: 6px; }
+    .subtitle { text-align: center; font-size: 14.5px; color: var(--muted); margin-bottom: 22px; }
+    .split { display: grid; grid-template-columns: 1fr 78px 1fr; gap: 14px; align-items: stretch; }
+    .zone { border-radius: 14px; padding: 18px 20px; border: 2px solid; display: flex; flex-direction: column; gap: 10px; }
+    .zone.git { background: var(--blue-bg); border-color: var(--blue); }
+    .zone.pg  { background: var(--green-bg); border-color: var(--green); }
+    .zone-head { display: flex; justify-content: space-between; align-items: center; }
+    .zone-title { font-size: 18px; font-weight: 800; color: var(--ink); }
+    .zone-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; color: #fff; }
+    .zone.git .zone-pill { background: var(--blue); }
+    .zone.pg  .zone-pill { background: var(--green); }
+    .item { background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 13px; }
+    .item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .item-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .item-path { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .item-desc { font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .bridge { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; }
+    .bridge-box { background: var(--violet-bg); border: 2px solid var(--violet); border-radius: 12px; padding: 12px 8px; text-align: center; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; font-weight: 800; color: var(--violet); letter-spacing: 0.4px; }
+    .arrows { font-size: 24px; font-weight: 800; color: var(--violet); }
+    .bottom-note { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .mini { background: var(--panel); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 12.5px; color: var(--ink); line-height: 1.4; }
+    .mini strong { color: var(--ink); display: block; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="title">Гібридна архітектура зберігання Statamic 6: Git + PostgreSQL 16</div>
+    <div class="subtitle">Схеми й конфігурація залишаються в Git під code review, а великі й конкурентні дані переїжджають у реляційну БД</div>
+
+    <div class="split">
+      <div class="zone git">
+        <div class="zone-head">
+          <div class="zone-title">Плоскі файли (Git / PR)</div>
+          <span class="zone-pill">driver: 'file'</span>
+        </div>
+        <div class="item">
+          <div class="item-top"><span class="item-name">Blueprints та Fieldsets</span><span class="item-path">resources/blueprints/</span></div>
+          <div class="item-desc">Схеми полів версіонуються разом із шаблонами Antlers/Blade у Pull Requests.</div>
+        </div>
+        <div class="item">
+          <div class="item-top"><span class="item-name">Колекції, Таксономії, Форми</span><span class="item-path">content/collections/*.yaml</span></div>
+          <div class="item-desc">Структура маршрутів, сортування й правила ревізій незмінні між dev і prod.</div>
+        </div>
+        <div class="item">
+          <div class="item-top"><span class="item-name">Глобали та Навігація</span><span class="item-path">content/globals/ · navigation/</span></div>
+          <div class="item-desc">Малі рідкозмінювані налаштування сайту читаються зі Stache за частки мілісекунди.</div>
+        </div>
+        <div class="item">
+          <div class="item-top"><span class="item-name">Шаблони та PHP-код</span><span class="item-path">resources/views/ · app/</span></div>
+          <div class="item-desc">Нульовий розсинхрон між кодом контролера та полями Blueprint при деплої.</div>
+        </div>
+      </div>
+
+      <div class="bridge">
+        <div class="arrows">⇄</div>
+        <div class="bridge-box">Statamic Repository Layer</div>
+        <div class="arrows">⇄</div>
+      </div>
+
+      <div class="zone pg">
+        <div class="zone-head">
+          <div class="zone-title">PostgreSQL 16 (Eloquent Driver)</div>
+          <span class="zone-pill">driver: 'eloquent'</span>
+        </div>
+        <div class="item">
+          <div class="item-top"><span class="item-name">Записи колекцій (Entries)</span><span class="item-path">table: entries (JSONB)</span></div>
+          <div class="item-desc">Тисячі курсів, статей або товарів із O(log N) індексами й постійною RAM (40 МБ).</div>
+        </div>
+        <div class="item">
+          <div class="item-top"><span class="item-name">Подання форм (Submissions)</span><span class="item-path">table: form_submissions</span></div>
+          <div class="item-desc">Безпечний паралельний запис заявок студентів без блокування файлів і шуму в Git.</div>
+        </div>
+        <div class="item">
+          <div class="item-top"><span class="item-name">Терміни, Ревізії, Метадані асетів</span><span class="item-path">taxonomy_terms · revisions · assets_meta</span></div>
+          <div class="item-desc">Спільний стан для кількох веб-нод за балансувальником навантаження (Horizontal Scaling).</div>
+        </div>
+        <div class="item">
+          <div class="item-top"><span class="item-name">Користувачі (Users — опційно)</span><span class="item-path">table: users (Laravel Auth)</span></div>
+          <div class="item-desc">Сотні тисяч студентів або клієнтів із нативними зв'язками Eloquent (<code>hasMany</code>).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-note">
+      <div class="mini"><strong>1. Єдиний API у шаблонах</strong>Теги Antlers і <code>Entry::query()</code> працюють однаково для обох драйверів — шаблони не переписуються.</div>
+      <div class="mini"><strong>2. Поступова міграція</strong>Переводьте сховища по одному в <code>config/statamic/eloquent-driver.php</code> через <code>php please eloquent:import-*</code>.</div>
+      <div class="mini"><strong>3. Горизонтальне масштабування</strong>Кілька контейнерів PHP-FPM працюють з однією PostgreSQL + Redis без спільного NFS-диска.</div>
+    </div>
+  </div>
+</body>
+</html>

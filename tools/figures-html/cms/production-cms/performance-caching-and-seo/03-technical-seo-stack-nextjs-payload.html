@@ -1,0 +1,52 @@
+<!-- size: 1280x550 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .c { border-radius: 14px; border: 2px solid; padding: 14px 13px; display: flex; flex-direction: column; gap: 8px; }
+    .c1 { border-color: var(--blue); background: var(--blue-bg); }
+    .c2 { border-color: var(--green); background: var(--green-bg); }
+    .c3 { border-color: var(--amber); background: var(--amber-bg); }
+    .c4 { border-color: var(--violet); background: var(--violet-bg); }
+    .c h2 { margin: 0; font-size: 14px; color: var(--ink); }
+    .code { background: #0F172A; color: #E2E8F0; border-radius: 8px; padding: 8px 9px; font-family: var(--mono); font-size: 10.6px; line-height: 1.45; }
+    .box { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 11.6px; line-height: 1.4; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Технічний SEO-стек у Next.js 16 App Router + @payloadcms/plugin-seo</h1>
+    <p>Усі пошукові сигнали генеруються автоматично зі строго типізованої бази PostgreSQL 16</p>
+  </div>
+
+  <div class="grid">
+    <div class="c c1">
+      <h2>generateMetadata()</h2>
+      <div class="code">title: meta.title<br/>description: meta.desc<br/>alternates.canonical<br/>openGraph.images (1200×630)</div>
+      <div class="box">Унікальні мета-теги, canonical і соцмережеві картки для кожного курсу.</div>
+    </div>
+
+    <div class="c c2">
+      <h2>src/app/sitemap.ts</h2>
+      <div class="code">where: { _status:<br/>  { equals: 'published' }<br/>}<br/>lastModified: updatedAt</div>
+      <div class="box">Чернетки й архів ніколи не потрапляють у XML-карту для Googlebot.</div>
+    </div>
+
+    <div class="c c3">
+      <h2>src/app/robots.ts</h2>
+      <div class="code">Disallow: /admin<br/>Disallow: /api<br/>Sitemap: https://.../sitemap.xml</div>
+      <div class="box">Закриває службові маршрути адмінки та API від зайвого краулінгу.</div>
+    </div>
+
+    <div class="c c4">
+      <h2>JSON-LD Schema.org</h2>
+      <div class="code">@type: Course<br/>@type: BreadcrumbList<br/>@type: FAQPage<br/>.replace(/&lt;/g, '\\u003c')</div>
+      <div class="box">Розширені сніпети в пошуку; заміна <code>&lt;</code> блокує XSS-ін'єкцію в <code>&lt;script&gt;</code>!</div>
+    </div>
+  </div>
+</body>
+</html>

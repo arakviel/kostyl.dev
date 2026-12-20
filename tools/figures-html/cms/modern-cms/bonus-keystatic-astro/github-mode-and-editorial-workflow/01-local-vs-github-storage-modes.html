@@ -1,0 +1,76 @@
+<!-- size: 1280x620 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .mode { border-radius: 15px; border: 2px solid; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .mode.local  { border-color: var(--green);  background: var(--green-bg); }
+    .mode.github { border-color: var(--blue);   background: var(--blue-bg); }
+    .mode.cloud  { border-color: var(--violet); background: var(--violet-bg); }
+    .m-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .m-top h2 { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); }
+    .code-snip { background: #0F172A; color: #E2E8F0; border-radius: 9px; padding: 10px 12px; font-family: var(--mono); font-size: 11.6px; line-height: 1.48; }
+    .pts { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: var(--text); line-height: 1.46; flex: 1; }
+    .pts ul { margin: 0; padding-left: 17px; }
+    .pts li { margin-bottom: 5px; }
+    .pts li:last-child { margin-bottom: 0; }
+    .foot { margin-top: 14px; background: var(--amber-bg); border: 1.8px solid var(--amber); border-radius: 10px; padding: 10px 16px; font-size: 13px; color: var(--ink); text-align: center; }
+    .foot code { font-family: var(--mono); font-size: 12px; background: rgba(255,255,255,0.85); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--amber-bd); }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Три режими зберігання (Storage) у Keystatic 0.6</h1>
+    <p>Одна схема колекцій і Markdoc-компонентів працює локально на диску, через GitHub App або через Keystatic Cloud</p>
+  </div>
+
+  <div class="modes">
+    <div class="mode local">
+      <div class="m-top"><h2>Local Mode</h2><span class="pill green">Розробка</span></div>
+      <div class="code-snip">storage: {<br/>&nbsp;&nbsp;kind: 'local',<br/>}</div>
+      <div class="pts">
+        <ul>
+          <li>Читає й пише файли напряму у вашу локальну папку проєкту.</li>
+          <li>Нульова авторизація, працює повністю офлайн.</li>
+          <li>Миттєвий HMR в <code>astro dev</code> після натискання Save.</li>
+          <li>Коміт і push виконує розробник у Git CLI або IDE.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mode github">
+      <div class="m-top"><h2>GitHub Mode</h2><span class="pill blue">Редакція + PR</span></div>
+      <div class="code-snip">storage: {<br/>&nbsp;&nbsp;kind: 'github',<br/>&nbsp;&nbsp;repo: 'org/devdocs-ua',<br/>}</div>
+      <div class="pts">
+        <ul>
+          <li>Підключення через власний GitHub App + OAuth.</li>
+          <li>Редактор створює гілки й Pull Requests прямо в браузері.</li>
+          <li>Права доступу наслідують ролі GitHub-репозиторію (Write/Admin).</li>
+          <li>Потребує серверного адаптера для маршрутів <code>/api/keystatic/*</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mode cloud">
+      <div class="m-top"><h2>Keystatic Cloud</h2><span class="pill violet">Керований GitHub</span></div>
+      <div class="code-snip">storage: {<br/>&nbsp;&nbsp;kind: 'cloud',<br/>},<br/>cloud: { project: 'org/docs' }</div>
+      <div class="pts">
+        <ul>
+          <li>Знімає необхідність вручну реєструвати GitHub App і OAuth-секрети.</li>
+          <li>Контент усе одно зберігається у вашому GitHub-репозиторії.</li>
+          <li>Додає підтримку швидкої синхронізації та командних ролей.</li>
+          <li>За потреби легко мігрувати назад на чистий <code>kind: 'github'</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>Рекомендований продакшен-патерн:</b> перемикати режим динамічно через <code>import.meta.env.DEV ? { kind: 'local' } : { kind: 'github', repo: '...' }</code>
+  </div>
+</body>
+</html>

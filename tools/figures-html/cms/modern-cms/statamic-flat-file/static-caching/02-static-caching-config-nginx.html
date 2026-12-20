@@ -1,0 +1,71 @@
+<!-- size: 1280x610 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1.15fr 1.05fr; gap: 20px; align-items: stretch; }
+  .panel {
+    background: #0F172A; border: 1.5px solid #334155; border-radius: 14px;
+    padding: 14px 16px; color: #E2E8F0; font-family: var(--mono);
+    font-size: 11.4px; line-height: 1.48; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .phdr { font-size: 11.8px; font-weight: 700; color: #94A3B8; padding-bottom: 5px; border-bottom: 1px solid #1E293B; margin-bottom: 6px; }
+  .blk { border-left: 4px solid transparent; padding: 4px 0 4px 10px; margin: 3px 0; white-space: pre; border-radius: 0 6px 6px 0; }
+  .blk.b { border-color: #3B82F6; background: rgba(59,130,246,0.13); color: #BFDBFE; }
+  .blk.g { border-color: #22C55E; background: rgba(34,197,94,0.13);  color: #BBF7D0; }
+  .blk.a { border-color: #F59E0B; background: rgba(245,158,11,0.13); color: #FDE68A; }
+  .blk.v { border-color: #A855F7; background: rgba(168,85,247,0.13); color: #E9D5FF; }
+  .legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+  .lcard { border-radius: 10px; padding: 10px 12px; border: 1.5px solid; font-size: 12px; line-height: 1.38; }
+  .lcard strong { display: block; font-size: 12.6px; margin-bottom: 2px; }
+  .lcard.b { background: var(--blue-bg); border-color: var(--blue-bd); } .lcard.b strong { color: var(--blue); }
+  .lcard.g { background: var(--green-bg); border-color: var(--green-bd); } .lcard.g strong { color: var(--green); }
+  .lcard.a { background: var(--amber-bg); border-color: var(--amber-bd); } .lcard.a strong { color: var(--amber); }
+  .lcard.v { background: var(--violet-bg); border-color: var(--violet-bd); } .lcard.v strong { color: var(--violet); }
+</style>
+<div class="hdr">
+  <h1>Конфігурація Full-Measure Static Caching: PHP + Nginx + <span class="mono" style="font-size:20px">{{ nocache }}</span></h1>
+  <p>Як поєднати миттєву віддачу статичних файлів із динамічними CSRF-токенами форм і точковою інвалідацією</p>
+</div>
+<div class="grid">
+  <div class="panel">
+    <div class="phdr">config/statamic/static_caching.php</div>
+    <div class="blk b">'strategy' => env('STATAMIC_STATIC_CACHING_STRATEGY', 'full'),
+'strategies' => [
+  'full' => [
+    'driver' => 'file',
+    'path'   => public_path('static'),
+    'lock_hold_length' => 0,
+  ],
+],</div>
+    <div class="blk a">'exclude' => ['/cp*', '/search*', '/enroll*'],
+'invalidation' => [
+  'rules' => [
+    'collections' => [
+      'courses' => ['urls' => ['/', '/courses']],
+    ],
+  ],
+],</div>
+  </div>
+
+  <div class="panel">
+    <div class="phdr">Nginx vhost + Antlers {{ nocache }}</div>
+    <div class="blk g">location / {
+  try_files /static${uri}_${query_string}.html
+            $uri $uri/ /index.php?$query_string;
+}</div>
+    <div class="phdr" style="margin-top:8px">resources/views/enroll.antlers.html</div>
+    <div class="blk v">{{ nocache }}
+  {{ form:enrollment }}
+    &lt;!-- Свіжий CSRF-токен для кожного візиту --&gt;
+    &lt;input name="full_name" required&gt;
+    &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+  {{ /form:enrollment }}
+{{ /nocache }}</div>
+  </div>
+</div>
+<div class="legend">
+  <div class="lcard b"><strong>Стратегія full</strong>Керується через <span class="mono">.env</span>: у dev — <span class="mono">null</span>, у prod — <span class="mono">full</span> у <span class="mono">public/static/</span>.</div>
+  <div class="lcard g"><strong>Правило Nginx</strong>Спочатку шукає готовий <span class="mono">.html</span>; якщо кеш порожній — передає в <span class="mono">/index.php</span>.</div>
+  <div class="lcard a"><strong>Точкова інвалідація</strong>Зміна будь-якого курсу автоматично скидає лише <span class="mono">/</span>, <span class="mono">/courses</span> і сам курс.</div>
+  <div class="lcard v"><strong>Острівці nocache</strong>Дозволяють тримати форму з CSRF-токеном або блок авторизації на кешованій сторінці.</div>
+</div>

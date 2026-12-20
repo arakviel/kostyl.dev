@@ -1,0 +1,139 @@
+/* Спільні компоненти HTML+CSS схем для курсу CMS (2x Retina через tools/figures-html/render.py) */
+:root {
+  --ink: #0F172A;
+  --text: #1E293B;
+  --muted: #475569;
+  --subtle: #64748B;
+  --line: #CBD5E1;
+  --surface: #F8FAFC;
+  --blue: #2563EB;      --blue-bg: #EFF6FF;      --blue-bd: #93C5FD;
+  --green: #16A34A;     --green-bg: #F0FDF4;     --green-bd: #86EFAC;
+  --amber: #D97706;     --amber-bg: #FFFBEB;     --amber-bd: #FCD34D;
+  --red: #DC2626;       --red-bg: #FEF2F2;       --red-bd: #FCA5A5;
+  --violet: #7C3AED;    --violet-bg: #F5F3FF;    --violet-bd: #C4B5FD;
+  --cyan: #0891B2;      --cyan-bg: #ECFEFF;      --cyan-bd: #67E8F9;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "DejaVu Sans", sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", "Menlo", "DejaVu Sans Mono", monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #FFFFFF;
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  padding: 26px 32px;
+}
+.hdr {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.hdr h1 {
+  margin: 0 0 6px;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.hdr p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.zone {
+  border-radius: 14px;
+  padding: 16px 18px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+}
+.zone.blue   { background: var(--blue-bg);   border-color: var(--blue); }
+.zone.green  { background: var(--green-bg);  border-color: var(--green); }
+.zone.amber  { background: var(--amber-bg);  border-color: var(--amber); }
+.zone.violet { background: var(--violet-bg); border-color: var(--violet); }
+.zone.red    { background: var(--red-bg);    border-color: var(--red); }
+.zone.dashed { border-style: dashed; }
+.zone-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+.zone.blue .zone-title   { color: var(--blue); }
+.zone.green .zone-title  { color: var(--green); }
+.zone.amber .zone-title  { color: var(--amber); }
+.zone.violet .zone-title { color: var(--violet); }
+.zone.red .zone-title    { color: var(--red); }
+
+.card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.card.blue   { border-color: var(--blue-bd);   background: #FFFFFF; }
+.card.green  { border-color: var(--green-bd);  background: #FFFFFF; }
+.card.amber  { border-color: var(--amber-bd);  background: #FFFFFF; }
+.card.violet { border-color: var(--violet-bd); background: #FFFFFF; }
+.card.red    { border-color: var(--red-bd);    background: #FFFFFF; }
+.card.soft-blue   { background: var(--blue-bg);   border-color: var(--blue-bd); }
+.card.soft-green  { background: var(--green-bg);  border-color: var(--green-bd); }
+.card.soft-amber  { background: var(--amber-bg);  border-color: var(--amber-bd); }
+.card.soft-violet { background: var(--violet-bg); border-color: var(--violet-bd); }
+.card.soft-red    { background: var(--red-bg);    border-color: var(--red-bd); }
+
+.card-t {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+.card-s {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.42;
+  margin: 0;
+}
+.mono {
+  font-family: var(--mono);
+}
+.pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.pill.blue   { background: var(--blue);   color: #fff; }
+.pill.green  { background: var(--green);  color: #fff; }
+.pill.amber  { background: var(--amber);  color: #fff; }
+.pill.violet { background: var(--violet); color: #fff; }
+.pill.red    { background: var(--red);    color: #fff; }
+.pill.slate  { background: #334155;       color: #fff; }
+
+.arrow-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 68px;
+}
+.arrow-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+}
+.foot-note {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+}

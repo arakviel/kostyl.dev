@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ meta_title ?? title }} — {{ site_settings:portal_name }}</title>
+  <style>
+    :root { --ink:#0f172a; --text:#1e293b; --muted:#475569; --line:#e2e8f0; --blue:#2563eb; --bg:#f8fafc; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; color:var(--text); background:#fff; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+    header { border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:10; }
+    .hdr-in { display:flex; align-items:center; justify-content:space-between; height:68px; gap:20px; }
+    .brand { font-weight:800; font-size:18px; color:var(--ink); display:flex; align-items:center; gap:9px; }
+    .dot { width:10px; height:10px; border-radius:50%; background:var(--blue); }
+    nav ul { list-style:none; display:flex; gap:22px; margin:0; padding:0; font-size:14.5px; font-weight:500; color:var(--muted); }
+    nav a:hover { color:var(--blue); }
+    .btn { background:var(--blue); color:#fff; padding:8px 16px; border-radius:999px; font-size:13.5px; font-weight:600; }
+    .hero { background:linear-gradient(180deg,var(--bg),#fff); border-bottom:1px solid var(--line); padding:44px 0 36px; }
+    .pill { display:inline-block; background:#eff6ff; color:var(--blue); border:1px solid #bfdbfe; font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:12px; }
+    h1 { margin:0 0 10px; font-size:36px; line-height:1.15; letter-spacing:-0.025em; color:var(--ink); }
+    .lead { margin:0; max-width:680px; font-size:17px; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin:28px 0 48px; }
+    .card { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#fff; display:flex; flex-direction:column; box-shadow:0 2px 6px rgba(15,23,42,.04); }
+    .card img { width:100%; height:180px; object-fit:cover; display:block; }
+    .card-body { padding:18px 20px; display:flex; flex-direction:column; flex:1; }
+    .tags { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+    .tag { font-size:11.5px; font-weight:700; color:var(--blue); background:#eff6ff; padding:2px 9px; border-radius:999px; }
+    .card h3 { margin:0 0 8px; font-size:18px; line-height:1.3; color:var(--ink); }
+    .card p { margin:0 0 14px; font-size:14px; color:var(--muted); flex:1; }
+    .card-foot { display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid #f1f5f9; font-size:13px; color:var(--muted); font-weight:600; }
+    .badge-free { color:#16a34a; }
+    .badge-paid { color:#d97706; }
+    footer { border-top:1px solid var(--line); background:var(--bg); padding:24px 0; font-size:13.5px; color:var(--muted); }
+    .ftr-in { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  </style>
+</head>
+<body>
+  {{ partial:header }}
+  <main>{{ template_content }}</main>
+  {{ partial:footer }}
+</body>
+</html>

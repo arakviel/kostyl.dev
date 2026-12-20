@@ -1,0 +1,89 @@
+<!-- size: 1280x650 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../../_cms.css" />
+  <style>
+    .canvas { width: 1280px; padding: 30px 34px 28px; }
+    .title { text-align: center; font-size: 25px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; margin-bottom: 6px; }
+    .subtitle { text-align: center; font-size: 14.5px; color: var(--muted); margin-bottom: 22px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel { border-radius: 14px; padding: 18px 20px; border: 2px solid; display: flex; flex-direction: column; gap: 10px; }
+    .panel.bad  { background: var(--red-bg); border-color: var(--red); }
+    .panel.good { background: var(--green-bg); border-color: var(--green); }
+    .p-head { display: flex; justify-content: space-between; align-items: center; }
+    .p-title { font-size: 17px; font-weight: 800; color: var(--ink); }
+    .pill { font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; color: #fff; }
+    .bad .pill { background: var(--red); }
+    .good .pill { background: var(--green); }
+    .sql-list { background: #0f172a; border-radius: 10px; padding: 12px 14px; font-family: var(--mono); font-size: 11.8px; line-height: 1.65; color: #e2e8f0; }
+    .sql-line { padding: 3px 6px; border-radius: 5px; margin-bottom: 3px; }
+    .sql-line.main { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
+    .sql-line.n1   { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .sql-line.opt  { background: rgba(34, 197, 94, 0.20); color: #86efac; }
+    .metric-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+    .metric { background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .m-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .m-val { font-size: 18px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .bad .m-val { color: var(--red); }
+    .good .m-val { color: var(--green); }
+    .note-box { background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 13px; font-size: 12.5px; color: var(--ink); line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="title">Проблема N+1 та індексація JSONB у Statamic Eloquent + PostgreSQL 16</div>
+    <div class="subtitle">Реальна поведінка на каталозі /courses (режим Eloquent) та як зменшити кількість запитів із 1 + 2N до O(1)</div>
+
+    <div class="cols">
+      <div class="panel bad">
+        <div class="p-head">
+          <div class="p-title">До оптимізації: проблема N+1 і Seq Scan</div>
+          <span class="pill">1 + 2N запитів</span>
+        </div>
+        <div class="sql-list">
+          <div class="sql-line main">1. SELECT * FROM entries WHERE collection = 'courses'</div>
+          <div class="sql-line n1">2. SELECT * FROM assets_meta WHERE path = 'laravel-cover.png'</div>
+          <div class="sql-line n1">3. SELECT * FROM taxonomy_terms WHERE slug IN ('backend')</div>
+          <div class="sql-line n1">4. SELECT * FROM assets_meta WHERE path = 'devops-cover.png'</div>
+          <div class="sql-line n1">5. SELECT * FROM taxonomy_terms WHERE slug IN ('devops')</div>
+          <div class="sql-line n1">6. SELECT * FROM assets_meta WHERE path = 'cms-cover.png'</div>
+          <div class="sql-line n1">7. SELECT * FROM taxonomy_terms WHERE slug IN ('cms','backend')</div>
+          <div class="sql-line n1">... для 50 курсів на сторінці -> 101 SQL-запит!</div>
+        </div>
+        <div class="metric-row">
+          <div class="metric"><div class="m-label">SQL-запитів на 3 курси (/courses)</div><div class="m-val">8 запитів (25.7 мс)</div></div>
+          <div class="metric"><div class="m-label">JSONB фільтр на 10 000 рядках</div><div class="m-val">Seq Scan (1.36 мс)</div></div>
+        </div>
+        <div class="note-box">
+          <strong>Чому це стається:</strong> у циклі Antlers поля <code>cover_image</code> і <code>categories</code> розв'язуються (Augmentation) по одному для кожного курсу, роблячи окремий <code>SELECT</code> на кожній ітерації.
+        </div>
+      </div>
+
+      <div class="panel good">
+        <div class="p-head">
+          <div class="p-title">Після оптимізації: гібрид + індекси + cache</div>
+          <span class="pill">1–3 запити (O(1))</span>
+        </div>
+        <div class="sql-list">
+          <div class="sql-line opt">1. CREATE INDEX idx_entries_data_gin ON entries</div>
+          <div class="sql-line opt">   USING GIN (data jsonb_path_ops);</div>
+          <div class="sql-line opt">2. CREATE INDEX idx_entries_col_level ON entries</div>
+          <div class="sql-line opt">   (collection, (data-&gt;&gt;'level'), ((data-&gt;&gt;'ects')::int));</div>
+          <div class="sql-line main">3. SELECT * FROM entries WHERE ... LIMIT 12 (Index Scan!)</div>
+          <div class="sql-line opt">4. Terms/Assets у Stache або Blink/Cache::remember() -> 0 N+1</div>
+          <div class="sql-line opt">5. Пагінація paginate="12" + Static Caching -> 0 SQL у prod</div>
+        </div>
+        <div class="metric-row">
+          <div class="metric"><div class="m-label">B-tree + Expression Index (10k рядків)</div><div class="m-val">0.055 мс (21x швидше)</div></div>
+          <div class="metric"><div class="m-label">GIN JSONB @&gt; (10k рядків)</div><div class="m-val">0.457 мс (3.0x швидше)</div></div>
+        </div>
+        <div class="note-box">
+          <strong>Золотий патерн Statamic 6:</strong> тримайте <code>entries</code> і <code>form_submissions</code> у PostgreSQL із GIN/expression-індексами, а дрібні довідники (<code>terms</code>, <code>globals</code>) або кеш списків — у Stache/Redis, уникаючи зайвих N+1 запитів.
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

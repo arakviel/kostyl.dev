@@ -1,0 +1,66 @@
+<!-- size: 1280x500 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../_cms.css">
+<style>
+  .pipe { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1.15fr 34px 1fr; align-items: stretch; gap: 0; margin-top: 8px; }
+  .stage { border-radius: 14px; padding: 15px 14px; border: 2px solid; display: flex; flex-direction: column; justify-content: space-between; }
+  .s1 { background: var(--blue-bg);   border-color: var(--blue); }
+  .s2 { background: var(--amber-bg);  border-color: var(--amber); }
+  .s3 { background: var(--violet-bg); border-color: var(--violet); }
+  .s4 { background: var(--green-bg);  border-color: var(--green); }
+  .num { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-weight: 800; font-size: 13px; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .s1 .num { background: var(--blue); }
+  .s2 .num { background: var(--amber); }
+  .s3 .num { background: var(--violet); }
+  .s4 .num { background: var(--green); }
+  .stage h3 { margin: 0 0 6px; font-size: 14.8px; font-weight: 800; color: var(--ink); }
+  .stage p { margin: 0 0 10px; font-size: 12.2px; color: var(--muted); line-height: 1.42; }
+  .ex { background: #0F172A; color: #E2E8F0; border-radius: 8px; padding: 9px 10px; font-family: var(--mono); font-size: 11px; line-height: 1.48; }
+  .ex b { color: #38BDF8; }
+  .arr { display: flex; align-items: center; justify-content: center; }
+</style>
+<div class="hdr">
+  <h1>Конвеєр рендерингу сторінки у Statamic 6: від маршруту до HTML</h1>
+  <p>Як Stache, каскад Globals, шаблон View, Partials та Glide складаються в єдиний макет Layout</p>
+</div>
+<div class="pipe">
+  <div class="stage s1">
+    <div>
+      <div class="num">1</div>
+      <h3>Маршрут і запис</h3>
+      <p>Laravel/Statamic знаходить запис у колекції (наприклад, <span class="mono">/courses/modern-cms</span>) або явний маршрут <span class="mono">Route::statamic()</span>.</p>
+    </div>
+    <div class="ex">GET <b>/courses/modern-cms</b><br>→ template: courses/show<br>→ layout: layout</div>
+  </div>
+  <div class="arr"><svg width="26" height="22" viewBox="0 0 26 22"><path d="M2 11 H22 M15 5 L22 11 L15 17" stroke="#64748B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <div class="stage s2">
+    <div>
+      <div class="num">2</div>
+      <h3>Каскад даних (Cascade)</h3>
+      <p>Statamic формує контекст змінних: поля запису з <strong>Stache</strong> + усі <strong>Globals</strong> (<span class="mono">site_settings</span>) + <span class="mono">site</span> + <span class="mono">current_user</span>.</p>
+    </div>
+    <div class="ex"><b>Entry</b> (course.md)<br>+ <b>Globals</b> (site_settings)<br>+ <b>Terms</b> (categories)</div>
+  </div>
+  <div class="arr"><svg width="26" height="22" viewBox="0 0 26 22"><path d="M2 11 H22 M15 5 L22 11 L15 17" stroke="#64748B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <div class="stage s3">
+    <div>
+      <div class="num">3</div>
+      <h3>View + Sets + Glide</h3>
+      <p>Шаблон <span class="mono">courses/show.antlers.html</span> рендерить Bard/Replicator через <span class="mono">partial:sets/*</span>, а <strong>Glide</strong> генерує кешовані WebP.</p>
+    </div>
+    <div class="ex"><b>courses/show.antlers.html</b><br>+ partial:sets/callout<br>+ Glide /img/asset/...webp</div>
+  </div>
+  <div class="arr"><svg width="26" height="22" viewBox="0 0 26 22"><path d="M2 11 H22 M15 5 L22 11 L15 17" stroke="#64748B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <div class="stage s4">
+    <div>
+      <div class="num">4</div>
+      <h3>Layout → HTTP 200</h3>
+      <p>Результат View вставляється в <span class="mono">{{ template_content }}</span> усередині <span class="mono">layout.antlers.html</span> із <span class="mono">header</span>/<span class="mono">footer</span> і віддається клієнту.</p>
+    </div>
+    <div class="ex"><b>layout.antlers.html</b><br>partial:header + content<br>→ <b>HTTP 200 OK</b></div>
+  </div>
+</div>
+<div class="foot-note">Якщо увімкнено Static Site Caching (Тема 9), готовий HTML кешується на етапі 4 і при наступних запитах віддається Nginx за 1–3 мс взагалі без запуску PHP</div>

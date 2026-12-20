@@ -1,0 +1,93 @@
+<!-- size: 1280x630 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../../_cms.css" />
+  <style>
+    .canvas { width: 1280px; padding: 28px 34px 26px; }
+    .title { text-align: center; font-size: 25px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; margin-bottom: 6px; }
+    .subtitle { text-align: center; font-size: 14.5px; color: var(--muted); margin-bottom: 20px; }
+    .layout { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; align-items: stretch; }
+    .tree-box { background: #0f172a; border-radius: 14px; padding: 18px 20px; color: #e2e8f0; border: 2px solid #334155; }
+    .tree-h { font-size: 15px; font-weight: 800; color: #f8fafc; margin-bottom: 10px; }
+    pre.tree { margin: 0; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; color: #cbd5e1; white-space: pre; }
+    .dir { color: #7dd3fc; font-weight: 700; }
+    .file { color: #86efac; }
+    .cm { color: #94a3b8; }
+
+    .steps { display: flex; flex-direction: column; gap: 11px; justify-content: space-between; }
+    .step { border-radius: 12px; border: 2px solid; padding: 12px 15px; background: #fff; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+    .s1 { border-color: var(--blue); background: var(--blue-bg); }
+    .s2 { border-color: var(--green); background: var(--green-bg); }
+    .s3 { border-color: var(--amber); background: var(--amber-bg); }
+    .s4 { border-color: var(--violet); background: var(--violet-bg); }
+    .num { width: 32px; height: 32px; border-radius: 50%; color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+    .s1 .num { background: var(--blue); }
+    .s2 .num { background: var(--green); }
+    .s3 .num { background: var(--amber); }
+    .s4 .num { background: var(--violet); }
+    .st-title { font-size: 14.5px; font-weight: 800; color: var(--ink); }
+    .st-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.42; }
+    .st-desc code { font-family: var(--mono); font-size: 11.5px; background: rgba(15,23,42,0.08); padding: 1px 5px; border-radius: 4px; color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="title">Анатомія та життєвий цикл Statamic 6 Addon (it-academy/course-insights)</div>
+    <div class="subtitle">Як Composer path-репозиторій і AddonServiceProvider підключають віджети, маршрути, теги й Fieldtypes до ядра CMS</div>
+
+    <div class="layout">
+      <div class="tree-box">
+        <div class="tree-h">Структура пакета addons/it-academy/course-insights/</div>
+        <pre class="tree"><span class="dir">addons/it-academy/course-insights/</span>
+├── <span class="file">composer.json</span>          <span class="cm"># type: "statamic-addon"</span>
+├── <span class="dir">src/</span>
+│   ├── <span class="file">ServiceProvider.php</span> <span class="cm"># extends AddonServiceProvider</span>
+│   ├── <span class="dir">Widgets/</span>
+│   │   └── <span class="file">CourseInsights.php</span> <span class="cm"># Dashboard Widget</span>
+│   ├── <span class="dir">Tags/</span>              <span class="cm"># опційні теги Antlers</span>
+│   ├── <span class="dir">Fieldtypes/</span>        <span class="cm"># кастомні поля Blueprint</span>
+│   └── <span class="dir">Console/</span>           <span class="cm"># власні команди please</span>
+├── <span class="dir">resources/</span>
+│   ├── <span class="dir">views/widgets/</span>
+│   │   └── <span class="file">course-insights.blade.php</span>
+│   └── <span class="dir">js/</span>                <span class="cm"># Vue 3 компоненти CP</span>
+└── <span class="dir">routes/</span>
+    └── <span class="file">cp.php</span>             <span class="cm"># маршрути адмінпанелі</span></pre>
+      </div>
+
+      <div class="steps">
+        <div class="step s1">
+          <div class="num">1</div>
+          <div>
+            <div class="st-title">Composer Path Repository &amp; Auto-Discovery</div>
+            <div class="st-desc">У кореневому <code>composer.json</code> додається локальний репозиторій <code>"type": "path"</code>. Команда <code>composer update</code> створює симлінк у <code>vendor/</code>, а секція <code>extra.statamic</code> реєструє пакет у списку <strong>Доповнення</strong>.</div>
+          </div>
+        </div>
+        <div class="step s2">
+          <div class="num">2</div>
+          <div>
+            <div class="st-title">Завантаження AddonServiceProvider</div>
+            <div class="st-desc">Laravel Package Discovery піднімає <code>ItAcademy\CourseInsights\ServiceProvider</code>. Масиви <code>$widgets</code>, <code>$tags</code>, <code>$fieldtypes</code>, <code>$listeners</code> і <code>$commands</code> реєструються декларативно.</div>
+          </div>
+        </div>
+        <div class="step s3">
+          <div class="num">3</div>
+          <div>
+            <div class="st-title">Ізольований View Namespace та активи</div>
+            <div class="st-desc">Метод <code>bootAddon()</code> підключає шаблони під простором імен <code>course-insights::</code> та (за потреби) зкомпільовані Vite-бандли Vue-компонентів для Control Panel.</div>
+          </div>
+        </div>
+        <div class="step s4">
+          <div class="num">4</div>
+          <div>
+            <div class="st-title">Активація на Dashboard і публікація</div>
+            <div class="st-desc">Віджет підключається в <code>config/statamic/cp.php</code> (<code>'type' =&gt; 'course_insights'</code>). Готовий пакет можна винести в окремий Git-репо й опублікувати на Packagist або Statamic Marketplace.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
