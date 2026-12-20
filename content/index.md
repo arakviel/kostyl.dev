@@ -97,6 +97,10 @@ kostyl.dev
 Оркестрація та масштабування контейнерів, робота з Pods, Deployments, Services та self-healing.
 ::
 
+::card{title="Командний рядок, Git і GitHub" to="/tools/git/" icon="i-simple-icons-git"}
+Git Bash, PowerShell, bash і zsh, контроль версій у Git, робота з репозиторіями, Pull Request, Code Review та GitHub Pages.
+::
+
 ::card{title="Штучний інтелект & LLM" to="/ai-development/foundations/what-is-llm" icon="i-lucide-bot"}
 Основи генеративного ШІ, великі мовні моделі (LLM), RAG, Prompt Engineering та агентні системи.
 ::
@@ -115,6 +119,10 @@ kostyl.dev
 
 ::card{title="Python" to="/python/core/how-computers-run-programs" icon="i-devicon-python"}
 Python від основ (як комп'ютер виконує програму, типи, цикли, налагодження) до ООП, модулів і FastAPI.
+::
+
+::card{title="Системи управління контентом" to="/cms/modern-cms/cms-types-and-static/what-is-cms" icon="i-lucide-layout-dashboard"}
+Сучасні CMS: Publii 0.48, Ghost 6, Statamic 6 + Vue 3, Directus 12, Strapi 5, Payload 3, Keystatic + Astro 7, Wagtail 8 і Sanity 7.
 ::
 
 :::
