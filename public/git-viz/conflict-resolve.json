@@ -1,0 +1,66 @@
+{
+  "title": "Розв'язання конфлікту злиття в index.html",
+  "pace": 2000,
+  "scenes": [
+    {
+      "id": "conflict",
+      "name": "Конфлікт → add → commit",
+      "code": [
+        "git pull",
+        "# редагуємо index.html і прибираємо маркери",
+        "git add index.html",
+        "git commit -m \"Merge remote changes and keep second contacts label\""
+      ],
+      "steps": [
+        {
+          "line": 0,
+          "note": "Обидві сторони змінили рядок контакту в index.html. Git зупинився у стані MERGING і вставив маркери.",
+          "statusLine": "CONFLICT (content): Merge conflict in index.html",
+          "statusKind": "err",
+          "conflictTitle": "index.html (рядки 21–25)",
+          "conflict": [
+            { "text": "  <a href=\"about.html\">Про журнал</a>", "kind": "ctx" },
+            { "text": "<<<<<<< HEAD", "kind": "marker" },
+            { "text": "  <a href=\"contacts.html\">Написати нам</a>", "kind": "head" },
+            { "text": "=======", "kind": "marker" },
+            { "text": "  <a href=\"contacts.html\">Зв'язок</a>", "kind": "incoming" },
+            { "text": ">>>>>>> 81c7a24", "kind": "marker" }
+          ]
+        },
+        {
+          "line": 1,
+          "note": "Залишаємо узгоджений текст і видаляємо всі три службові рядки <<<<<<<, =======, >>>>>>>. Перевіряємо сайт у браузері.",
+          "statusLine": "Конфліктні маркери видалено, залишився чистий HTML",
+          "statusKind": "warn",
+          "conflictTitle": "index.html (після правки)",
+          "conflict": [
+            { "text": "  <a href=\"about.html\">Про журнал</a>", "kind": "ctx" },
+            { "text": "  <a href=\"contacts.html\">Зв'язок</a>", "kind": "resolved" }
+          ]
+        },
+        {
+          "line": 2,
+          "note": "git add повідомляє Git, що конфлікт у цьому файлі розв'язано.",
+          "statusLine": "All conflicts fixed but you are still merging.",
+          "statusKind": "info",
+          "conflictTitle": "index.html (у staging area)",
+          "conflict": [
+            { "text": "  <a href=\"about.html\">Про журнал</a>", "kind": "ctx" },
+            { "text": "  <a href=\"contacts.html\">Зв'язок</a>", "kind": "resolved" }
+          ]
+        },
+        {
+          "line": 3,
+          "note": "git commit завершує злиття й прибирає позначку MERGING із prompt. Тепер git push пройде без помилок.",
+          "statusLine": "[main 807aabe] Merge remote changes and keep second contacts label",
+          "statusKind": "ok",
+          "conflictTitle": "index.html (зафіксовано в коміті 807aabe)",
+          "conflict": [
+            { "text": "  <a href=\"about.html\">Про журнал</a>", "kind": "ctx" },
+            { "text": "  <a href=\"contacts.html\">Зв'язок</a>", "kind": "resolved" }
+          ]
+        }
+      ]
+    }
+  ]
+}

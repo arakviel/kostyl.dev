@@ -1,0 +1,96 @@
+{
+  "title": "Скасування змін: revert vs reset (--soft / --mixed / --hard)",
+  "pace": 1900,
+  "scenes": [
+    {
+      "id": "revert",
+      "name": "git revert (безпечно)",
+      "zones": ["working", "staging", "repo"],
+      "code": [
+        "# коміт f6a431e уже надіслано на GitHub",
+        "git revert --no-edit f6a431e"
+      ],
+      "steps": [
+        {
+          "line": 0,
+          "activeZone": "repo",
+          "note": "Помилковий коміт f6a431e змінив фон на темний і вже потрапив у спільний репозиторій.",
+          "statusLine": "HEAD -> f6a431e Change background color to dark",
+          "statusKind": "warn",
+          "zones": {
+            "working": [],
+            "staging": [],
+            "repo": [
+              { "name": "f6a431e dark bg (bad)", "status": "conflict" },
+              { "name": "807aabe merge contacts", "status": "clean" }
+            ]
+          }
+        },
+        {
+          "line": 1,
+          "activeZone": "repo",
+          "note": "git revert не видаляє f6a431e, а додає новий коміт 594e187 зі зворотними змінами. Історія збережена.",
+          "statusLine": "[main 594e187] Revert \"Change background color to dark\"",
+          "statusKind": "ok",
+          "zones": {
+            "working": [],
+            "staging": [],
+            "repo": [
+              { "name": "594e187 Revert dark bg", "status": "staged" },
+              { "name": "f6a431e dark bg (bad)", "status": "deleted" },
+              { "name": "807aabe merge contacts", "status": "clean" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reset",
+      "name": "git reset (deep-dive)",
+      "zones": ["working", "staging", "repo"],
+      "code": [
+        "git reset --soft HEAD~1",
+        "git reset --mixed HEAD~1",
+        "git reset --hard HEAD~1"
+      ],
+      "steps": [
+        {
+          "line": 0,
+          "activeZone": "repo",
+          "note": "--soft: рухає лише HEAD назад. Зміни з коміту лишаються готовими у staging area та на диску.",
+          "statusLine": "Staging збережено | Working tree збережено | HEAD пересунуто",
+          "statusKind": "ok",
+          "zones": {
+            "working": [{ "name": "css/style.css", "status": "clean" }],
+            "staging": [{ "name": "css/style.css", "status": "staged", "note": "M" }],
+            "repo": [{ "name": "807aabe (новий HEAD)", "status": "clean" }]
+          }
+        },
+        {
+          "line": 1,
+          "activeZone": "working",
+          "note": "--mixed (типово): рухає HEAD і очищає staging area, але НЕ чіпає файли у working tree.",
+          "statusLine": "Staging очищено | Working tree збережено | HEAD пересунуто",
+          "statusKind": "warn",
+          "zones": {
+            "working": [{ "name": "css/style.css", "status": "modified", "note": "M" }],
+            "staging": [],
+            "repo": [{ "name": "807aabe (новий HEAD)", "status": "clean" }]
+          }
+        },
+        {
+          "line": 2,
+          "activeZones": ["working", "staging", "repo"],
+          "note": "--hard: рухає HEAD, очищає staging І перезаписує файли в working tree. Незакомічені правки зникають безповоротно.",
+          "statusLine": "Staging очищено | Working tree перезаписано!",
+          "statusKind": "err",
+          "zones": {
+            "working": [{ "name": "css/style.css (скинуто)", "status": "deleted" }],
+            "staging": [],
+            "repo": [{ "name": "807aabe (новий HEAD)", "status": "clean" }]
+          }
+        }
+      ]
+    }
+  ]
+}

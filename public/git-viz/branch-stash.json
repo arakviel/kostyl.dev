@@ -1,0 +1,146 @@
+{
+  "title": "Гілки Git і тимчасове збереження git stash",
+  "pace": 1900,
+  "scenes": [
+    {
+      "id": "branch",
+      "name": "git switch -c / switch",
+      "code": [
+        "git switch -c fix-mobile-nav",
+        "git add css/style.css && git commit -m \"Improve mobile navigation spacing\"",
+        "git switch main",
+        "git switch fix-mobile-nav"
+      ],
+      "steps": [
+        {
+          "line": 0,
+          "note": "Створюється нова гілка fix-mobile-nav — це лише вказівник на той самий коміт ce83b2f, без копіювання папок.",
+          "statusLine": "Switched to a new branch 'fix-mobile-nav'",
+          "statusKind": "info",
+          "graph": {
+            "viewBox": "0 0 600 160",
+            "nodes": [
+              { "id": "acd", "short": "acd23", "x": 140, "y": 95, "caption": "initial" },
+              { "id": "ce8", "short": "ce83b", "x": 310, "y": 95, "caption": "about" }
+            ],
+            "edges": [["acd", "ce8", "active"]],
+            "refs": [
+              { "name": "main", "target": "ce8", "kind": "branch", "x": 310, "y": 60 },
+              { "name": "fix-mobile-nav", "target": "ce8", "kind": "branch", "x": 310, "y": 36 },
+              { "name": "HEAD", "target": "ce8", "kind": "head", "x": 310, "y": 12 }
+            ]
+          }
+        },
+        {
+          "line": 1,
+          "note": "Коміт e5dd368 рухає вперед лише fix-mobile-nav і HEAD. Основна гілка main залишається на стабільному ce83b2f.",
+          "statusLine": "[fix-mobile-nav e5dd368] Improve mobile navigation spacing",
+          "statusKind": "ok",
+          "graph": {
+            "viewBox": "0 0 600 160",
+            "nodes": [
+              { "id": "acd", "short": "acd23", "x": 140, "y": 100, "caption": "initial" },
+              { "id": "ce8", "short": "ce83b", "x": 300, "y": 100, "caption": "about" },
+              { "id": "e5d", "short": "e5dd3", "x": 450, "y": 60, "state": "new", "caption": "mobile nav" }
+            ],
+            "edges": [["acd", "ce8", "solid"], ["ce8", "e5d", "active"]],
+            "refs": [
+              { "name": "main", "target": "ce8", "kind": "branch", "x": 300, "y": 136 },
+              { "name": "fix-mobile-nav", "target": "e5d", "kind": "branch", "x": 450, "y": 28 },
+              { "name": "HEAD", "target": "e5d", "kind": "head", "x": 450, "y": 6 }
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "note": "git switch main переставляє HEAD на main і повертає файли в робочій папці до стану ce83b2f.",
+          "statusLine": "Switched to branch 'main'",
+          "statusKind": "warn",
+          "graph": {
+            "viewBox": "0 0 600 160",
+            "nodes": [
+              { "id": "acd", "short": "acd23", "x": 140, "y": 100, "caption": "initial" },
+              { "id": "ce8", "short": "ce83b", "x": 300, "y": 100, "caption": "about" },
+              { "id": "e5d", "short": "e5dd3", "x": 450, "y": 60, "caption": "mobile nav" }
+            ],
+            "edges": [["acd", "ce8", "solid"], ["ce8", "e5d", "dashed"]],
+            "refs": [
+              { "name": "HEAD -> main", "target": "ce8", "kind": "head", "x": 300, "y": 136 },
+              { "name": "fix-mobile-nav", "target": "e5d", "kind": "branch", "x": 450, "y": 26 }
+            ]
+          }
+        },
+        {
+          "line": 3,
+          "note": "Повернення на fix-mobile-nav знову підставляє ваші зміни мобільного меню у робочу папку.",
+          "statusLine": "Switched to branch 'fix-mobile-nav'",
+          "statusKind": "ok",
+          "graph": {
+            "viewBox": "0 0 600 160",
+            "nodes": [
+              { "id": "acd", "short": "acd23", "x": 140, "y": 100, "caption": "initial" },
+              { "id": "ce8", "short": "ce83b", "x": 300, "y": 100, "caption": "about" },
+              { "id": "e5d", "short": "e5dd3", "x": 450, "y": 60, "state": "new", "caption": "mobile nav" }
+            ],
+            "edges": [["acd", "ce8", "solid"], ["ce8", "e5d", "active"]],
+            "refs": [
+              { "name": "main", "target": "ce8", "kind": "branch", "x": 300, "y": 136 },
+              { "name": "fix-mobile-nav", "target": "e5d", "kind": "branch", "x": 450, "y": 28 },
+              { "name": "HEAD", "target": "e5d", "kind": "head", "x": 450, "y": 6 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stash",
+      "name": "git stash push / pop",
+      "zones": ["working", "stash", "repo"],
+      "code": [
+        "# незавершена правка contacts.html",
+        "git stash push -m \"wip: contacts heading\"",
+        "git stash pop"
+      ],
+      "steps": [
+        {
+          "line": 0,
+          "activeZone": "working",
+          "note": "У робочій папці є незавершена зміна contacts.html, яку ще рано комітити.",
+          "statusLine": "modified: contacts.html",
+          "statusKind": "warn",
+          "zones": {
+            "working": [{ "name": "contacts.html", "status": "modified", "note": "M" }],
+            "stash": [],
+            "repo": [{ "name": "e5dd368 mobile nav", "status": "clean" }]
+          }
+        },
+        {
+          "line": 1,
+          "activeZone": "stash",
+          "flow": "working->stash",
+          "note": "git stash push ховає зміни в стек stash@{0} і очищає робочу папку — можна безпечно перемикати гілки.",
+          "statusLine": "Saved working directory and index state On main: wip: contacts heading",
+          "statusKind": "ok",
+          "zones": {
+            "working": [],
+            "stash": [{ "name": "stash@{0}: wip: contacts", "status": "staged" }],
+            "repo": [{ "name": "e5dd368 mobile nav", "status": "clean" }]
+          }
+        },
+        {
+          "line": 2,
+          "activeZone": "working",
+          "flow": "stash->working",
+          "note": "git stash pop повертає збережену правку в робочу папку і видаляє запис зі стека stash.",
+          "statusLine": "Dropped refs/stash@{0} — modified: contacts.html",
+          "statusKind": "info",
+          "zones": {
+            "working": [{ "name": "contacts.html", "status": "modified", "note": "M" }],
+            "stash": [],
+            "repo": [{ "name": "e5dd368 mobile nav", "status": "clean" }]
+          }
+        }
+      ]
+    }
+  ]
+}

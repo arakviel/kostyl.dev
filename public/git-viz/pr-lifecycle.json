@@ -1,0 +1,112 @@
+{
+  "title": "Життєвий цикл Pull Request: від гілки до синхронізації main",
+  "pace": 1900,
+  "scenes": [
+    {
+      "id": "pr-cycle",
+      "name": "Цикл PR",
+      "code": [
+        "git switch -c fix-mobile-nav && git commit -m \"Improve mobile navigation spacing\"",
+        "git push -u origin fix-mobile-nav",
+        "# на GitHub: Open PR -> Review -> Request changes -> fix commit + git push",
+        "# на GitHub: Approve -> Merge pull request -> Delete branch",
+        "git switch main && git pull && git branch -d fix-mobile-nav"
+      ],
+      "steps": [
+        {
+          "line": 0,
+          "note": "Зміна ведеться в окремій гілці fix-mobile-nav, не торкаючись основної гілки main.",
+          "statusLine": "Локальна гілка fix-mobile-nav готова до надсилання",
+          "statusKind": "info",
+          "graph": {
+            "viewBox": "0 0 640 155",
+            "nodes": [
+              { "id": "c1", "short": "ce83b", "x": 110, "y": 95, "caption": "main" },
+              { "id": "c2", "short": "e5dd3", "x": 240, "y": 55, "state": "new", "caption": "mobile nav" }
+            ],
+            "edges": [["c1", "c2", "active"]],
+            "refs": [
+              { "name": "main", "target": "c1", "kind": "branch", "x": 110, "y": 132 },
+              { "name": "fix-mobile-nav", "target": "c2", "kind": "head", "x": 240, "y": 24 }
+            ]
+          }
+        },
+        {
+          "line": 1,
+          "note": "Гілку надіслано на GitHub. Тепер можна створити Pull Request (base: main, compare: fix-mobile-nav).",
+          "statusLine": "origin/fix-mobile-nav опубліковано на GitHub",
+          "statusKind": "info",
+          "graph": {
+            "viewBox": "0 0 640 155",
+            "nodes": [
+              { "id": "c1", "short": "ce83b", "x": 110, "y": 95, "caption": "main" },
+              { "id": "c2", "short": "e5dd3", "x": 240, "y": 55, "state": "remote", "caption": "mobile nav" }
+            ],
+            "edges": [["c1", "c2", "active"]],
+            "refs": [
+              { "name": "origin/main", "target": "c1", "kind": "remote", "x": 110, "y": 132 },
+              { "name": "PR open", "target": "c2", "kind": "remote", "x": 240, "y": 24 }
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "note": "Рев'юер попросив правку. Новий коміт у тій самій гілці автоматично з'являється у відкритому PR — новий PR створювати не треба.",
+          "statusLine": "PR оновлено новим комітом після зауваження",
+          "statusKind": "warn",
+          "graph": {
+            "viewBox": "0 0 640 155",
+            "nodes": [
+              { "id": "c1", "short": "ce83b", "x": 110, "y": 95, "caption": "main" },
+              { "id": "c2", "short": "e5dd3", "x": 240, "y": 55, "caption": "mobile nav" },
+              { "id": "c3", "short": "9b1e2", "x": 370, "y": 55, "state": "new", "caption": "review fix" }
+            ],
+            "edges": [["c1", "c2", "solid"], ["c2", "c3", "active"]],
+            "refs": [
+              { "name": "origin/main", "target": "c1", "kind": "remote", "x": 110, "y": 132 },
+              { "name": "PR updated", "target": "c3", "kind": "remote", "x": 370, "y": 24 }
+            ]
+          }
+        },
+        {
+          "line": 3,
+          "note": "Після схвалення GitHub створює коміт злиття (merge commit) у main. Статус PR — Merged, гілку на GitHub видалено.",
+          "statusLine": "Merged into main",
+          "statusKind": "ok",
+          "graph": {
+            "viewBox": "0 0 640 155",
+            "nodes": [
+              { "id": "c1", "short": "ce83b", "x": 110, "y": 95, "caption": "base" },
+              { "id": "c2", "short": "e5dd3", "x": 240, "y": 55, "caption": "mobile nav" },
+              { "id": "c3", "short": "9b1e2", "x": 370, "y": 55, "caption": "review fix" },
+              { "id": "m1", "short": "merge", "x": 500, "y": 95, "state": "merge", "caption": "PR #1" }
+            ],
+            "edges": [["c1", "c2", "solid"], ["c2", "c3", "solid"], ["c1", "m1", "solid"], ["c3", "m1", "active"]],
+            "refs": [
+              { "name": "origin/main", "target": "m1", "kind": "remote", "x": 500, "y": 132 }
+            ]
+          }
+        },
+        {
+          "line": 4,
+          "note": "Локально перемикаємося на main, забираємо оновлення через git pull і безпечно видаляємо локальну гілку через git branch -d.",
+          "statusLine": "Deleted branch fix-mobile-nav — local main актуальний",
+          "statusKind": "ok",
+          "graph": {
+            "viewBox": "0 0 640 155",
+            "nodes": [
+              { "id": "c1", "short": "ce83b", "x": 110, "y": 95, "caption": "base" },
+              { "id": "c2", "short": "e5dd3", "x": 240, "y": 55, "caption": "mobile nav" },
+              { "id": "c3", "short": "9b1e2", "x": 370, "y": 55, "caption": "review fix" },
+              { "id": "m1", "short": "merge", "x": 500, "y": 95, "state": "new", "caption": "PR #1" }
+            ],
+            "edges": [["c1", "c2", "solid"], ["c2", "c3", "solid"], ["c1", "m1", "active"], ["c3", "m1", "active"]],
+            "refs": [
+              { "name": "HEAD -> main", "target": "m1", "kind": "head", "x": 500, "y": 132 }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "title": "Порівняння merge і rebase для історій, що розійшлися",
+  "pace": 2000,
+  "scenes": [
+    {
+      "id": "merge",
+      "name": "pull.rebase false (merge)",
+      "code": [
+        "# розбіжність: локально 3d83d2b, на GitHub 81c7a24",
+        "git config --global pull.rebase false",
+        "git pull"
+      ],
+      "steps": [
+        {
+          "line": 0,
+          "note": "У вас і на GitHub з'явилися різні коміти від спільного предка e5dd368. Звичайний git push відхилено (! [rejected]).",
+          "statusLine": "! [rejected] main -> main (fetch first)",
+          "statusKind": "err",
+          "graph": {
+            "viewBox": "0 0 600 165",
+            "nodes": [
+              { "id": "base", "short": "e5dd3", "x": 140, "y": 95, "caption": "спільний" },
+              { "id": "loc", "short": "3d83d", "x": 310, "y": 125, "caption": "локальний" },
+              { "id": "rem", "short": "81c7a", "x": 310, "y": 55, "state": "remote", "caption": "GitHub" }
+            ],
+            "edges": [["base", "loc", "solid"], ["base", "rem", "dashed"]],
+            "refs": [
+              { "name": "HEAD -> main", "target": "loc", "kind": "head", "x": 310, "y": 152 },
+              { "name": "origin/main", "target": "rem", "kind": "remote", "x": 310, "y": 24 }
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "note": "Із pull.rebase false Git створює коміт злиття 807aabe з двома батьками: обидва початкові хеші не змінюються.",
+          "statusLine": "807aabe Merge remote changes (двоє батьків: 3d83d2b і 81c7a24)",
+          "statusKind": "ok",
+          "graph": {
+            "viewBox": "0 0 600 165",
+            "nodes": [
+              { "id": "base", "short": "e5dd3", "x": 140, "y": 95, "caption": "спільний" },
+              { "id": "loc", "short": "3d83d", "x": 300, "y": 125, "caption": "локальний" },
+              { "id": "rem", "short": "81c7a", "x": 300, "y": 55, "state": "remote", "caption": "GitHub" },
+              { "id": "m", "short": "807aa", "x": 465, "y": 95, "state": "merge", "caption": "merge commit" }
+            ],
+            "edges": [["base", "loc", "solid"], ["base", "rem", "solid"], ["loc", "m", "active"], ["rem", "m", "active"]],
+            "refs": [
+              { "name": "HEAD -> main", "target": "m", "kind": "head", "x": 465, "y": 48 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rebase",
+      "name": "git rebase (deep-dive)",
+      "code": [
+        "# лише для власної не опублікованої гілки!",
+        "git rebase main"
+      ],
+      "steps": [
+        {
+          "line": 0,
+          "note": "До rebase: локальний коміт feat має старого предка e5dd3, тим часом main пішов уперед до 81c7a.",
+          "statusLine": "Історія розгалужена",
+          "statusKind": "info",
+          "graph": {
+            "viewBox": "0 0 600 165",
+            "nodes": [
+              { "id": "base", "short": "e5dd3", "x": 140, "y": 95, "caption": "base" },
+              { "id": "main", "short": "81c7a", "x": 310, "y": 115, "caption": "main" },
+              { "id": "feat", "short": "a12f0", "x": 300, "y": 55, "state": "new", "caption": "feature" }
+            ],
+            "edges": [["base", "main", "solid"], ["base", "feat", "active"]],
+            "refs": [
+              { "name": "main", "target": "main", "kind": "branch", "x": 310, "y": 145 },
+              { "name": "feature", "target": "feat", "kind": "head", "x": 300, "y": 24 }
+            ]
+          }
+        },
+        {
+          "line": 1,
+          "note": "Після rebase: зміни коміту повторно накладено поверх main із НОВИМ хешем a12f0'. Історія лінійна — тому rebase не роблять на спільних гілках.",
+          "statusLine": "Коміт отримав новий хеш (старий a12f0 лишився поза гілкою)",
+          "statusKind": "warn",
+          "graph": {
+            "viewBox": "0 0 600 165",
+            "nodes": [
+              { "id": "base", "short": "e5dd3", "x": 130, "y": 100, "caption": "base" },
+              { "id": "main", "short": "81c7a", "x": 295, "y": 100, "caption": "main" },
+              { "id": "old", "short": "a12f0", "x": 295, "y": 42, "state": "dropped", "caption": "старий" },
+              { "id": "new", "short": "a12f0'", "x": 465, "y": 100, "state": "new", "caption": "перенесений" }
+            ],
+            "edges": [["base", "main", "solid"], ["base", "old", "dashed"], ["main", "new", "active"]],
+            "refs": [
+              { "name": "main", "target": "main", "kind": "branch", "x": 295, "y": 136 },
+              { "name": "feature", "target": "new", "kind": "head", "x": 465, "y": 64 }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

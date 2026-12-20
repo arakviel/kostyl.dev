@@ -1,0 +1,119 @@
+{
+  "title": "Потік даних через пайп | і перенаправлення >",
+  "pace": 1800,
+  "scenes": [
+    {
+      "id": "pipe",
+      "name": "grep | wc -l > report.txt",
+      "mode": "pipe",
+      "code": [
+        "grep -rn 'href=\"contacts.html\"' ./*.html | wc -l > report.txt"
+      ],
+      "steps": [
+        {
+          "line": 0,
+          "note": "Крок 1: grep шукає рядок href=\"contacts.html\" у всіх HTML-файлах dev-notes і видає 4 збіги у stdout.",
+          "stages": [
+            {
+              "id": "grep",
+              "label": "Джерело",
+              "cmd": "grep -rn 'href=\"contacts.html\"' ./*.html",
+              "active": true,
+              "flow": true,
+              "op": "|",
+              "lines": [
+                { "text": "./about.html:21: <a href=\"contacts.html\">...", "kind": "match" },
+                { "text": "./articles.html:21: <a href=\"contacts.html\">...", "kind": "match" },
+                { "text": "./contacts.html:21: <a href=\"contacts.html\" ...", "kind": "match" },
+                { "text": "./index.html:21: <a href=\"contacts.html\">...", "kind": "match" }
+              ]
+            },
+            {
+              "id": "wc",
+              "label": "Фільтр",
+              "cmd": "wc -l",
+              "dim": true,
+              "op": ">",
+              "lines": []
+            },
+            {
+              "id": "file",
+              "label": "Файл",
+              "kind": "file",
+              "cmd": "report.txt",
+              "dim": true,
+              "lines": []
+            }
+          ]
+        },
+        {
+          "line": 0,
+          "note": "Крок 2: оператор | передає ці 4 рядки прямо на вхід (stdin) команди wc -l без тимчасового файлу.",
+          "stages": [
+            {
+              "id": "grep",
+              "label": "Джерело",
+              "cmd": "grep -rn 'href=\"contacts.html\"' ./*.html",
+              "flow": true,
+              "op": "|",
+              "lines": [
+                { "text": "./about.html:21: ..." },
+                { "text": "./articles.html:21: ..." },
+                { "text": "./contacts.html:21: ..." },
+                { "text": "./index.html:21: ..." }
+              ]
+            },
+            {
+              "id": "wc",
+              "label": "Лічильник",
+              "cmd": "wc -l",
+              "active": true,
+              "flow": true,
+              "op": ">",
+              "lines": [{ "text": "4", "kind": "out" }]
+            },
+            {
+              "id": "file",
+              "label": "Файл",
+              "kind": "file",
+              "cmd": "report.txt",
+              "dim": true,
+              "lines": []
+            }
+          ]
+        },
+        {
+          "line": 0,
+          "note": "Крок 3: оператор > записує результат у report.txt (перезаписуючи старий вміст; >> дописує в кінець).",
+          "stages": [
+            {
+              "id": "grep",
+              "label": "Джерело",
+              "cmd": "grep -rn 'href=\"contacts.html\"' ./*.html",
+              "op": "|",
+              "lines": [
+                { "text": "4 рядки знайдено" }
+              ]
+            },
+            {
+              "id": "wc",
+              "label": "Лічильник",
+              "cmd": "wc -l",
+              "flow": true,
+              "op": ">",
+              "lines": [{ "text": "4" }]
+            },
+            {
+              "id": "file",
+              "label": "Файл",
+              "kind": "file",
+              "cmd": "report.txt",
+              "active": true,
+              "lines": [{ "text": "4", "kind": "out" }]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "Три зони Git: Working tree, Staging area, Local .git",
+  "pace": 1800,
+  "scenes": [
+    {
+      "id": "stage-commit",
+      "name": "add / restore --staged / commit",
+      "zones": ["working", "staging", "repo"],
+      "code": [
+        "# змінено index.html і css/style.css",
+        "git add index.html css/style.css",
+        "git restore --staged css/style.css",
+        "git commit -m \"Rename navigation label in index.html\"",
+        "git add css/style.css && git commit -m \"Darken primary accent color\""
+      ],
+      "steps": [
+        {
+          "line": 0,
+          "activeZone": "working",
+          "note": "Обидва файли змінені лише у робочій папці. Staging area порожня, у .git лежить базовий коміт 664aa27.",
+          "statusLine": "Changes not staged: index.html, css/style.css",
+          "statusKind": "warn",
+          "zones": {
+            "working": [
+              { "name": "index.html", "status": "modified", "note": "M" },
+              { "name": "css/style.css", "status": "modified", "note": "M" }
+            ],
+            "staging": [],
+            "repo": [
+              { "name": "664aa27 Add initial dev-notes", "status": "clean" }
+            ]
+          }
+        },
+        {
+          "line": 1,
+          "activeZone": "staging",
+          "flow": "working->staging",
+          "note": "git add переносить обидва знімки змін у staging area.",
+          "statusLine": "Changes to be committed: index.html, css/style.css",
+          "statusKind": "ok",
+          "zones": {
+            "working": [
+              { "name": "index.html", "status": "clean" },
+              { "name": "css/style.css", "status": "clean" }
+            ],
+            "staging": [
+              { "name": "index.html", "status": "staged", "note": "M" },
+              { "name": "css/style.css", "status": "staged", "note": "M" }
+            ],
+            "repo": [
+              { "name": "664aa27 Add initial dev-notes", "status": "clean" }
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "activeZone": "working",
+          "flow": "staging->working",
+          "note": "git restore --staged повертає css/style.css із staging назад, не втрачаючи жодного рядка правок на диску.",
+          "statusLine": "M  index.html |  M css/style.css",
+          "statusKind": "info",
+          "zones": {
+            "working": [
+              { "name": "index.html", "status": "clean" },
+              { "name": "css/style.css", "status": "modified", "note": "M" }
+            ],
+            "staging": [
+              { "name": "index.html", "status": "staged", "note": "M" }
+            ],
+            "repo": [
+              { "name": "664aa27 Add initial dev-notes", "status": "clean" }
+            ]
+          }
+        },
+        {
+          "line": 3,
+          "activeZone": "repo",
+          "flow": "staging->repo",
+          "note": "git commit фіксує лише те, що було в staging area (index.html), у коміт 4d2ab9e. Стилі лишаються незбереженими в working tree.",
+          "statusLine": "[main 4d2ab9e] Rename navigation label in index.html",
+          "statusKind": "ok",
+          "zones": {
+            "working": [
+              { "name": "css/style.css", "status": "modified", "note": "M" }
+            ],
+            "staging": [],
+            "repo": [
+              { "name": "4d2ab9e Rename navigation label", "status": "staged" },
+              { "name": "664aa27 Add initial dev-notes", "status": "clean" }
+            ]
+          }
+        },
+        {
+          "line": 4,
+          "activeZone": "repo",
+          "flow": "staging->repo",
+          "note": "Другий коміт 88e3939 зберігає css/style.css окремо: в історії два атомарні кроки замість одного змішаного.",
+          "statusLine": "nothing to commit, working tree clean",
+          "statusKind": "ok",
+          "zones": {
+            "working": [],
+            "staging": [],
+            "repo": [
+              { "name": "88e3939 Darken primary accent", "status": "staged" },
+              { "name": "4d2ab9e Rename navigation label", "status": "clean" },
+              { "name": "664aa27 Add initial dev-notes", "status": "clean" }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

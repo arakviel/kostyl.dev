@@ -1,0 +1,114 @@
+{
+  "title": "Навігація файловим деревом dev-notes",
+  "pace": 1700,
+  "scenes": [
+    {
+      "id": "nav",
+      "name": "pwd / ls / cd",
+      "mode": "fs",
+      "code": [
+        "pwd",
+        "ls",
+        "cd projects/dev-notes",
+        "cat index.html",
+        "cd ..",
+        "cat index.html"
+      ],
+      "steps": [
+        {
+          "line": 0,
+          "pwd": "/home/iryna",
+          "exitCode": 0,
+          "note": "Стартова позиція нового термінала — домашня папка користувача (~).",
+          "output": [{ "text": "/home/iryna", "kind": "ok" }],
+          "tree": [
+            { "path": "/home/iryna", "label": "iryna", "type": "dir", "depth": 0, "badge": "~" },
+            { "path": "/home/iryna/projects", "label": "projects", "type": "dir", "depth": 1 },
+            { "path": "/home/iryna/projects/dev-notes", "label": "dev-notes", "type": "dir", "depth": 2 },
+            { "path": "/home/iryna/projects/dev-notes/index.html", "label": "index.html", "type": "file", "depth": 3 },
+            { "path": "/home/iryna/projects/dev-notes/css", "label": "css", "type": "dir", "depth": 3 },
+            { "path": "/home/iryna/projects/dev-notes/css/style.css", "label": "style.css", "type": "file", "depth": 4 }
+          ]
+        },
+        {
+          "line": 1,
+          "pwd": "/home/iryna",
+          "exitCode": 0,
+          "note": "ls показує вміст поточної папки. Тут видно каталог projects.",
+          "output": [{ "text": "projects" }],
+          "tree": [
+            { "path": "/home/iryna", "label": "iryna", "type": "dir", "depth": 0, "badge": "~" },
+            { "path": "/home/iryna/projects", "label": "projects", "type": "dir", "depth": 1, "highlight": true },
+            { "path": "/home/iryna/projects/dev-notes", "label": "dev-notes", "type": "dir", "depth": 2 },
+            { "path": "/home/iryna/projects/dev-notes/index.html", "label": "index.html", "type": "file", "depth": 3 },
+            { "path": "/home/iryna/projects/dev-notes/css", "label": "css", "type": "dir", "depth": 3 },
+            { "path": "/home/iryna/projects/dev-notes/css/style.css", "label": "style.css", "type": "file", "depth": 4 }
+          ]
+        },
+        {
+          "line": 2,
+          "pwd": "/home/iryna/projects/dev-notes",
+          "exitCode": 0,
+          "note": "Відносний шлях projects/dev-notes переводить усередину проєкту без виводу.",
+          "output": [],
+          "tree": [
+            { "path": "/home/iryna", "label": "iryna", "type": "dir", "depth": 0, "badge": "~" },
+            { "path": "/home/iryna/projects", "label": "projects", "type": "dir", "depth": 1 },
+            { "path": "/home/iryna/projects/dev-notes", "label": "dev-notes", "type": "dir", "depth": 2 },
+            { "path": "/home/iryna/projects/dev-notes/index.html", "label": "index.html", "type": "file", "depth": 3 },
+            { "path": "/home/iryna/projects/dev-notes/css", "label": "css", "type": "dir", "depth": 3 },
+            { "path": "/home/iryna/projects/dev-notes/css/style.css", "label": "style.css", "type": "file", "depth": 4 }
+          ]
+        },
+        {
+          "line": 3,
+          "pwd": "/home/iryna/projects/dev-notes",
+          "exitCode": 0,
+          "note": "index.html лежить поруч, тому команда знаходить його за відносним іменем.",
+          "output": [
+            { "text": "<!DOCTYPE html>", "kind": "ok" },
+            { "text": "<html lang=\"uk\">", "kind": "dim" }
+          ],
+          "tree": [
+            { "path": "/home/iryna", "label": "iryna", "type": "dir", "depth": 0, "badge": "~" },
+            { "path": "/home/iryna/projects", "label": "projects", "type": "dir", "depth": 1 },
+            { "path": "/home/iryna/projects/dev-notes", "label": "dev-notes", "type": "dir", "depth": 2 },
+            { "path": "/home/iryna/projects/dev-notes/index.html", "label": "index.html", "type": "file", "depth": 3, "highlight": true },
+            { "path": "/home/iryna/projects/dev-notes/css", "label": "css", "type": "dir", "depth": 3 },
+            { "path": "/home/iryna/projects/dev-notes/css/style.css", "label": "style.css", "type": "file", "depth": 4 }
+          ]
+        },
+        {
+          "line": 4,
+          "pwd": "/home/iryna/projects",
+          "exitCode": 0,
+          "note": "cd .. піднімає на один рівень вище — у батьківську папку projects.",
+          "output": [],
+          "tree": [
+            { "path": "/home/iryna", "label": "iryna", "type": "dir", "depth": 0, "badge": "~" },
+            { "path": "/home/iryna/projects", "label": "projects", "type": "dir", "depth": 1 },
+            { "path": "/home/iryna/projects/dev-notes", "label": "dev-notes", "type": "dir", "depth": 2 },
+            { "path": "/home/iryna/projects/dev-notes/index.html", "label": "index.html", "type": "file", "depth": 3 },
+            { "path": "/home/iryna/projects/dev-notes/css", "label": "css", "type": "dir", "depth": 3 },
+            { "path": "/home/iryna/projects/dev-notes/css/style.css", "label": "style.css", "type": "file", "depth": 4 }
+          ]
+        },
+        {
+          "line": 5,
+          "pwd": "/home/iryna/projects",
+          "exitCode": 1,
+          "note": "Той самий відносний шлях тепер не працює: файл лежить у dev-notes/index.html. Код завершення = 1.",
+          "output": [{ "text": "cat: index.html: No such file or directory", "kind": "err" }],
+          "tree": [
+            { "path": "/home/iryna", "label": "iryna", "type": "dir", "depth": 0, "badge": "~" },
+            { "path": "/home/iryna/projects", "label": "projects", "type": "dir", "depth": 1 },
+            { "path": "/home/iryna/projects/dev-notes", "label": "dev-notes", "type": "dir", "depth": 2 },
+            { "path": "/home/iryna/projects/dev-notes/index.html", "label": "index.html", "type": "file", "depth": 3 },
+            { "path": "/home/iryna/projects/dev-notes/css", "label": "css", "type": "dir", "depth": 3 },
+            { "path": "/home/iryna/projects/dev-notes/css/style.css", "label": "style.css", "type": "file", "depth": 4 }
+          ]
+        }
+      ]
+    }
+  ]
+}

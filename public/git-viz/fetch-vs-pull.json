@@ -1,0 +1,90 @@
+{
+  "title": "Різниця між git fetch і git pull",
+  "pace": 1900,
+  "scenes": [
+    {
+      "id": "fetch-pull",
+      "name": "fetch → merge (pull)",
+      "code": [
+        "# на GitHub з'явився коміт ce83b2f",
+        "git fetch origin",
+        "git log --oneline HEAD..origin/main",
+        "git pull"
+      ],
+      "steps": [
+        {
+          "line": 0,
+          "note": "Локальний main і ваш tracking ref origin/main досі вказують на acd23a2, хоча на сервері вже є ce83b2f.",
+          "statusLine": "Локально: acd23a2 | На GitHub: ce83b2f",
+          "statusKind": "info",
+          "graph": {
+            "viewBox": "0 0 600 135",
+            "nodes": [
+              { "id": "acd23a2", "short": "acd23", "x": 150, "y": 78, "caption": "initial" },
+              { "id": "ce83b2f", "short": "ce83b", "x": 360, "y": 78, "state": "remote", "caption": "about (GitHub)" }
+            ],
+            "edges": [["acd23a2", "ce83b2f", "dashed"]],
+            "refs": [
+              { "name": "HEAD -> main", "target": "acd23a2", "kind": "head", "x": 150, "y": 42 },
+              { "name": "origin/main", "target": "acd23a2", "kind": "remote", "x": 150, "y": 18 }
+            ]
+          }
+        },
+        {
+          "line": 1,
+          "note": "git fetch завантажує дані про ce83b2f і рухає лише origin/main. Ваші робочі файли й гілка main не змінюються.",
+          "statusLine": "acd23a2..ce83b2f  main -> origin/main",
+          "statusKind": "warn",
+          "graph": {
+            "viewBox": "0 0 600 135",
+            "nodes": [
+              { "id": "acd23a2", "short": "acd23", "x": 150, "y": 78, "caption": "initial" },
+              { "id": "ce83b2f", "short": "ce83b", "x": 360, "y": 78, "state": "remote", "caption": "about" }
+            ],
+            "edges": [["acd23a2", "ce83b2f", "active"]],
+            "refs": [
+              { "name": "HEAD -> main", "target": "acd23a2", "kind": "head", "x": 150, "y": 40 },
+              { "name": "origin/main", "target": "ce83b2f", "kind": "remote", "x": 360, "y": 40 }
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "note": "Тепер можна безпечно перевірити, що саме прийшло, командою HEAD..origin/main.",
+          "statusLine": "ce83b2f Refine wording on about page",
+          "statusKind": "info",
+          "graph": {
+            "viewBox": "0 0 600 135",
+            "nodes": [
+              { "id": "acd23a2", "short": "acd23", "x": 150, "y": 78, "caption": "initial" },
+              { "id": "ce83b2f", "short": "ce83b", "x": 360, "y": 78, "state": "remote", "caption": "about" }
+            ],
+            "edges": [["acd23a2", "ce83b2f", "active"]],
+            "refs": [
+              { "name": "HEAD -> main", "target": "acd23a2", "kind": "head", "x": 150, "y": 40 },
+              { "name": "origin/main", "target": "ce83b2f", "kind": "remote", "x": 360, "y": 40 }
+            ]
+          }
+        },
+        {
+          "line": 3,
+          "note": "git pull виконує fetch + merge. Оскільки локальних комітів не було, main просто перемотується вперед (fast-forward).",
+          "statusLine": "Updating acd23a2..ce83b2f — Fast-forward",
+          "statusKind": "ok",
+          "graph": {
+            "viewBox": "0 0 600 135",
+            "nodes": [
+              { "id": "acd23a2", "short": "acd23", "x": 150, "y": 78, "caption": "initial" },
+              { "id": "ce83b2f", "short": "ce83b", "x": 360, "y": 78, "state": "new", "caption": "about" }
+            ],
+            "edges": [["acd23a2", "ce83b2f", "active"]],
+            "refs": [
+              { "name": "HEAD -> main", "target": "ce83b2f", "kind": "head", "x": 360, "y": 42 },
+              { "name": "origin/main", "target": "ce83b2f", "kind": "remote", "x": 360, "y": 18 }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
