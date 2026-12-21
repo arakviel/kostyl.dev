@@ -1,0 +1,59 @@
+<!-- size: 1280x520 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .row { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr; align-items: stretch; gap: 6px; margin-bottom: 14px; }
+    .st { border-radius: 13px; border: 2px solid; padding: 13px; display: flex; flex-direction: column; gap: 7px; }
+    .s1 { border-color: var(--blue); background: var(--blue-bg); }
+    .s2 { border-color: var(--violet); background: var(--violet-bg); }
+    .s3 { border-color: var(--green); background: var(--green-bg); }
+    .s4 { border-color: var(--amber); background: var(--amber-bg); }
+    .tag { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .st h2 { margin: 0; font-size: 14px; color: var(--ink); }
+    .box { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 11.7px; line-height: 1.4; }
+    .arr { display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: var(--muted); }
+    .sql { background: #0F172A; color: #E2E8F0; border-radius: 10px; padding: 11px 16px; font-family: var(--mono); font-size: 11.4px; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>ШІ-автоматизація редакції та семантичний пошук у CMS (<code>payload_jobs</code> + <code>pgvector</code>)</h1>
+    <p>Асинхронне генерування SEO, альт-текстів та векторних ембедингів без сповільнення інтерфейсу редактора</p>
+  </div>
+
+  <div class="row">
+    <div class="st s1">
+      <div class="tag">Тригер • Published</div>
+      <h2>Подія у Payload 3</h2>
+      <div class="box">Викладач зберігає курс чи оновлює конспект Lexical.</div>
+      <div class="box"><code>afterChange</code> ставить задачу <code>indexCourseEmbeddings</code> у <code>payload_jobs</code>.</div>
+    </div>
+    <div class="arr">→</div>
+    <div class="st s2">
+      <div class="tag">Воркер • LLM / API</div>
+      <h2>Екстракція та AI</h2>
+      <div class="box">Перетворення Lexical AST у чистий Markdown + розбиття на чанки (~500 токенів).</div>
+      <div class="box">Генерація вектора <code>embedding(1536)</code> + чернетка <code>meta.description</code> / <code>alt</code>.</div>
+    </div>
+    <div class="arr">→</div>
+    <div class="st s3">
+      <div class="tag">PostgreSQL • pgvector</div>
+      <h2>Збереження й HNSW</h2>
+      <div class="box">Запис у таблицю <code>course_chunks</code> із колонкою <code>vector(1536)</code>.</div>
+      <div class="box">Швидкий наближений пошук за косинусною відстанню (<code>&lt;=&gt;</code>) через індекс <b>HNSW</b>.</div>
+    </div>
+    <div class="arr">→</div>
+    <div class="st s4">
+      <div class="tag">Пошук &amp; MCP</div>
+      <h2>Гібридний API / RAG</h2>
+      <div class="box">Запит «як захистити чернетку» знаходить курс про <code>overrideAccess: false</code>, навіть якщо точного слова немає в заголовку!</div>
+    </div>
+  </div>
+
+  <div class="sql">SELECT course_id, chunk_text, 1 - (embedding &lt;=&gt; $1::vector) AS score FROM course_chunks WHERE _status = 'published' ORDER BY embedding &lt;=&gt; $1::vector LIMIT 5;</div>
+</body>
+</html>

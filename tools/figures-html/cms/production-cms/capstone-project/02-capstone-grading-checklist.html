@@ -1,0 +1,64 @@
+<!-- size: 1280x540 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+    .gate { border-radius: 13px; border: 2px solid; padding: 13px 15px; display: flex; flex-direction: column; gap: 6px; }
+    .g1 { border-color: var(--blue); background: var(--blue-bg); }
+    .g2 { border-color: var(--green); background: var(--green-bg); }
+    .g3 { border-color: var(--violet); background: var(--violet-bg); }
+    .g4 { border-color: var(--amber); background: var(--amber-bg); }
+    .g5 { border-color: var(--red); background: var(--red-bg); }
+    .g6 { border-color: var(--cyan); background: var(--cyan-bg); }
+    .tag { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .gate h2 { margin: 0; font-size: 14px; color: var(--ink); }
+    .gate p { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 11.7px; line-height: 1.4; }
+    .bar { background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 16px; font-size: 12.2px; text-align: center; color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Шість контрольних воріт (Acceptance Gates) захисту підсумкового проєкту</h1>
+    <p>Перед захистом курсового чи дипломного проєкту студент самостійно перевіряє систему за цим чеклистом</p>
+  </div>
+
+  <div class="grid3">
+    <div class="gate g1">
+      <div class="tag">Контур 1 • Архітектура БД</div>
+      <h2>Модель даних і міграції</h2>
+      <p>Щонайменше 3 зв'язані колекції + Global, блоки Lexical/<code>blocks</code>, міграції в <code>src/migrations/</code>, ідемпотентний <code>seed.ts</code>.</p>
+    </div>
+    <div class="gate g2">
+      <div class="tag">Контур 2 • Безпека й RBAC</div>
+      <h2>Доступи та Захист</h2>
+      <p>Ролі + row/field access, <code>overrideAccess: false</code> з <code>user</code>, валідація Zod, безпека <code>?draft=true</code>, відсутні секрети в Git.</p>
+    </div>
+    <div class="gate g3">
+      <div class="tag">Контур 3 • Фронтенд і UI</div>
+      <h2>Вітрина Next.js 16 + WCAG</h2>
+      <p>Адаптивна сітка (390px + 1440px), Live Preview, українська <code>not-found.tsx</code>, 0 критичних помилок <code>@axe-core/playwright</code>.</p>
+    </div>
+    <div class="gate g4">
+      <div class="tag">Контур 4 • Швидкодія і SEO</div>
+      <h2>Кеш, Індекси, Lighthouse</h2>
+      <p>Інвалідація <code>revalidateTag</code> в <code>afterChange</code>, <code>sitemap.ts</code> + <code>robots.ts</code> + JSON-LD, оцінки Lighthouse <b>≥ 90</b>.</p>
+    </div>
+    <div class="gate g5">
+      <div class="tag">Контур 5 • DevOps і Бекап</div>
+      <h2>Docker та Restore Drill</h2>
+      <p>Multi-stage <code>Dockerfile</code> (non-root), живий <code>/api/health</code>, <code>docker-compose.prod.yml</code> із Caddy і тестований <code>pg_restore</code>.</p>
+    </div>
+    <div class="gate g6">
+      <div class="tag">Контур 6 • Документація</div>
+      <h2>Репозиторій та Інструкція</h2>
+      <p>Чистий <code>README.md</code>, схема ER, <code>.env.example</code> та коротка інструкція контент-менеджера зі скріншотами адмінки.</p>
+    </div>
+  </div>
+
+  <div class="bar"><b>Критерій готовності до захисту:</b> будь-хто з комісії клонує репозиторій, копіює <code>.env.example</code>, запускає <code>docker compose up</code> + <code>pnpm seed</code> — і портал працює без ручного налаштування БД.</div>
+</body>
+</html>

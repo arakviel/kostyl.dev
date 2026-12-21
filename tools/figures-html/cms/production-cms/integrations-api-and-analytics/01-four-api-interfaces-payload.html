@@ -1,0 +1,64 @@
+<!-- size: 1280x560 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+    .panel { border-radius: 14px; border: 2px solid; padding: 15px; display: flex; flex-direction: column; gap: 8px; }
+    .p1 { border-color: var(--blue); background: var(--blue-bg); }
+    .p2 { border-color: var(--green); background: var(--green-bg); }
+    .p3 { border-color: var(--violet); background: var(--violet-bg); }
+    .p4 { border-color: var(--amber); background: var(--amber-bg); }
+    .tag { font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .panel h2 { margin: 0; font-size: 15px; color: var(--ink); }
+    .box { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; font-size: 12px; line-height: 1.42; }
+    .spec { margin-top: auto; background: #0F172A; color: #E2E8F0; border-radius: 9px; padding: 8px 10px; font-family: var(--mono); font-size: 11px; line-height: 1.45; }
+    .bar { background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 16px; font-size: 12.2px; color: var(--ink); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Чотири інтерфейси доступу в Payload CMS 3.97</h1>
+    <p>Єдиний типізований контракт із Next.js App Router: вибір транспорту залежить від межі довіри та клієнта</p>
+  </div>
+
+  <div class="grid4">
+    <div class="panel p1">
+      <div class="tag">In-Process • RSC</div>
+      <h2>Local API</h2>
+      <div class="box">Прямий виклик <code>payload.find()</code> у пам'яті Node.js поверх пулу Drizzle ORM без HTTP-серіалізації.</div>
+      <div class="box"><b>Безпека:</b> за замовчуванням <code>overrideAccess: true</code> — для користувацьких запитів треба <code>user + false</code>.</div>
+      <div class="spec">HTTP overhead: 0 мс<br/>Типи: Course[] нативно<br/>Де: RSC, Seed, Hooks</div>
+    </div>
+
+    <div class="panel p2">
+      <div class="tag">HTTP JSON • /api/*</div>
+      <h2>REST API</h2>
+      <div class="box">Стандартні CRUD-маршрути + фільтри <code>where[level][equals]</code>, <code>select</code> та власні <code>endpoints</code>.</div>
+      <div class="box"><b>Безпека:</b> завжди виконує <code>access</code>-правила (сесійний cookie або API-ключ).</div>
+      <div class="spec">GET /api/courses<br/>PATCH /api/courses/:id<br/>Кеш: CDN Edge + ETag</div>
+    </div>
+
+    <div class="panel p3">
+      <div class="tag">Typed Query • /api/graphql</div>
+      <h2>GraphQL API</h2>
+      <div class="box">Отримання точно вказаних полів із кількох зв'язків одним <code>POST</code> без зайвих мегабайтів.</div>
+      <div class="box"><b>Нюанс:</b> складніше кешувати на CDN через <code>POST</code> і треба обмежувати глибину запиту.</div>
+      <div class="spec">POST /api/graphql<br/>Playground: Інтерактивний<br/>Де: Mobile, SPA, BFF</div>
+    </div>
+
+    <div class="panel p4">
+      <div class="tag">AI Agents • /api/mcp</div>
+      <h2>MCP Server</h2>
+      <div class="box">Стандартизований Model Context Protocol для IDE, Claude і внутрішніх AI-асистентів редакції.</div>
+      <div class="box"><b>Безпека:</b> окрема таблиця ключів <code>payload_mcp_api_keys</code> з гранулярним RBAC.</div>
+      <div class="spec">@payloadcms/plugin-mcp<br/>Tools: find / create<br/>Auth: Bearer API Key</div>
+    </div>
+  </div>
+
+  <div class="bar"><b>Інженерне правило вибору:</b> у React Server Components завжди використовуйте <b>Local API</b>; для мобільних і зовнішніх сервісів — <b>REST</b> (із <code>select</code>) або <b>GraphQL</b>; для агентів — <b>MCP</b>.</div>
+</body>
+</html>

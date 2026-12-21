@@ -1,0 +1,65 @@
+<!-- size: 1280x540 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .flow { display: grid; grid-template-columns: 1fr 34px 1.15fr 34px 1.15fr 34px 1.15fr; align-items: stretch; gap: 6px; margin-bottom: 16px; }
+    .step { border-radius: 13px; border: 2px solid; padding: 13px; display: flex; flex-direction: column; gap: 7px; }
+    .s1 { border-color: var(--blue); background: var(--blue-bg); }
+    .s2 { border-color: var(--violet); background: var(--violet-bg); }
+    .s3 { border-color: var(--amber); background: var(--amber-bg); }
+    .s4 { border-color: var(--green); background: var(--green-bg); }
+    .step h2 { margin: 0; font-size: 14px; color: var(--ink); }
+    .badge { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .box { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 11.7px; line-height: 1.4; }
+    .arr { display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; color: var(--muted); }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .bad { border: 1.5px solid var(--red-bd); background: var(--red-bg); border-radius: 11px; padding: 11px 14px; font-size: 12px; line-height: 1.45; }
+    .good { border: 1.5px solid var(--green-bd); background: var(--green-bg); border-radius: 11px; padding: 11px 14px; font-size: 12px; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Надійний конвеєр Webhooks: Transactional Outbox у <code>payload_jobs</code> та HMAC-підпис</h1>
+    <p>Зовнішні сервіси падають і гальмують — Payload відокремлює запис у PostgreSQL від доставки HTTP-події</p>
+  </div>
+
+  <div class="flow">
+    <div class="step s1">
+      <div class="badge">Крок 1 • Транзакція</div>
+      <h2>Подія <code>afterChange</code></h2>
+      <div class="box">Опубліковано курс <code>_status === 'published'</code>.</div>
+      <div class="box">Ставимо задачу у <code>payload.jobs.queue()</code> з тим самим <code>req</code> → транзакція миттєво <code>COMMIT</code>.</div>
+    </div>
+    <div class="arr">→</div>
+    <div class="step s2">
+      <div class="badge">Крок 2 • Черга БД</div>
+      <h2>Таблиця <code>payload_jobs</code></h2>
+      <div class="box">Подія гарантовано збережена на диску (Outbox Pattern).</div>
+      <div class="box">Працює <code>retries: 3</code> з паузою та логуванням кожної спроби у <code>payload_jobs_log</code>.</div>
+    </div>
+    <div class="arr">→</div>
+    <div class="step s3">
+      <div class="badge">Крок 3 • Безпека</div>
+      <h2>HMAC-SHA256 + Таймаут</h2>
+      <div class="box">Воркер рахує підпис:<br/><code>X-Webhook-Signature: sha256=...</code></div>
+      <div class="box"><code>AbortSignal.timeout(5000)</code> не дає повільному серверу завісити воркер.</div>
+    </div>
+    <div class="arr">→</div>
+    <div class="step s4">
+      <div class="badge">Крок 4 • Отримувачі</div>
+      <h2>CRM / Пошук / Bot</h2>
+      <div class="box"><b>Meilisearch:</b> індексація курсу за &lt; 50 мс.</div>
+      <div class="box"><b>Telegram / CRM:</b> сповіщення; при 3-х збоях — Dead-Letter алерт адміну.</div>
+    </div>
+  </div>
+
+  <div class="compare">
+    <div class="bad"><b>Антипатерн (прямий <code>fetch()</code> у <code>beforeChange</code>):</b> якщо CRM відповідає 6 с або повертає <code>503</code>, транзакція блокує таблицю <code>courses</code>, а редактор отримує помилку збереження.</div>
+    <div class="good"><b>Промисловий стандарт:</b> збереження курсу триває 12 мс, клієнт-отримувач перевіряє HMAC через <code>crypto.timingSafeEqual()</code> і покладається на ідемопотентний <code>eventId</code>.</div>
+  </div>
+</body>
+</html>

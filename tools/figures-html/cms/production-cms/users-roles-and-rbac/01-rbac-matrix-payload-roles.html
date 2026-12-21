@@ -1,0 +1,83 @@
+<!-- size: 1280x560 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--line); background: #fff; font-size: 12.6px; margin-bottom: 14px; }
+    th { background: #0F172A; color: #fff; text-align: left; padding: 11px 14px; font-weight: 700; }
+    td { padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: middle; }
+    tr:nth-child(even) td { background: var(--surface); }
+    .ok { display: inline-block; background: var(--green-bg); color: #166534; border: 1px solid var(--green-bd); border-radius: 6px; padding: 2px 8px; font-weight: 700; font-size: 11.5px; }
+    .cond { display: inline-block; background: var(--amber-bg); color: #92400E; border: 1px solid var(--amber-bd); border-radius: 6px; padding: 2px 8px; font-weight: 700; font-size: 11.5px; }
+    .no { display: inline-block; background: var(--red-bg); color: #991B1B; border: 1px solid var(--red-bd); border-radius: 6px; padding: 2px 8px; font-weight: 700; font-size: 11.5px; }
+    .note { background: var(--blue-bg); border: 1.5px solid var(--blue-bd); border-radius: 10px; padding: 11px 16px; font-size: 12.2px; color: #1E3A8A; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Матриця RBAC (Role-Based Access Control) та Row/Field-Level захисту в Payload CMS 3</h1>
+    <p>Кожна клітинка компілюється функцією TypeScript у SQL-фільтр PostgreSQL (Where) або обмежує окреме поле</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Дія / Ресурс</th>
+        <th style="width: 19%;">Адміністратор (<code>admin</code>)</th>
+        <th style="width: 19%;">Редактор (<code>editor</code>)</th>
+        <th style="width: 19%;">Рев'юер (<code>reviewer</code>)</th>
+        <th style="width: 19%;">Викладач (<code>instructor</code>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Читання курсів (<code>Courses.read</code>)</b></td>
+        <td><span class="ok">Усі + чернетки</span></td>
+        <td><span class="ok">Усі + чернетки</span></td>
+        <td><span class="ok">Усі + чернетки</span></td>
+        <td><span class="cond">Published АБО свої (<code>instructor = id</code>)</span></td>
+      </tr>
+      <tr>
+        <td><b>Створення й редагування</b></td>
+        <td><span class="ok">Будь-який курс</span></td>
+        <td><span class="ok">Будь-який курс</span></td>
+        <td><span class="cond">Лише статус review + коментар</span></td>
+        <td><span class="cond">Тільки власні курси (<code>Where</code>)</span></td>
+      </tr>
+      <tr>
+        <td><b>Переведення в <code>published</code></b></td>
+        <td><span class="ok">Дозволено</span></td>
+        <td><span class="ok">Дозволено</span></td>
+        <td><span class="ok">Після схвалення</span></td>
+        <td><span class="no">Заборонено (<code>field access</code>)</span></td>
+      </tr>
+      <tr>
+        <td><b>Видалення курсу / категорії</b></td>
+        <td><span class="ok">Дозволено</span></td>
+        <td><span class="no">Заборонено</span></td>
+        <td><span class="no">Заборонено</span></td>
+        <td><span class="no">Заборонено</span></td>
+      </tr>
+      <tr>
+        <td><b>Поле <code>Users.role</code> та <code>unlock</code></b></td>
+        <td><span class="ok">Повний доступ</span></td>
+        <td><span class="no">Тільки свій профіль без <code>role</code></span></td>
+        <td><span class="no">Тільки свій профіль без <code>role</code></span></td>
+        <td><span class="no">Заблоковано на рівні поля</span></td>
+      </tr>
+      <tr>
+        <td><b>Журнал аудиту (<code>audit-logs</code>)</b></td>
+        <td><span class="cond">Тільки читання (<code>append-only</code>)</span></td>
+        <td><span class="no">Немає доступу</span></td>
+        <td><span class="no">Немає доступу</span></td>
+        <td><span class="no">Немає доступу</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Ключовий захист від IDOR:</b> при <code>return { instructor: { equals: user.id } }</code> Payload не фільтрує масив у JS, а підставляє <code>WHERE instructor_id = $1</code> прямо в запит PostgreSQL 16.</div>
+</body>
+</html>

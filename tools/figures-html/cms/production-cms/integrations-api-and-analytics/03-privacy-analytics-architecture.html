@@ -1,0 +1,49 @@
+<!-- size: 1280x520 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 14px; }
+    .panel { border-radius: 14px; border: 2px solid; padding: 16px; display: flex; flex-direction: column; gap: 9px; }
+    .left { border-color: var(--green); background: var(--green-bg); }
+    .right { border-color: var(--amber); background: var(--amber-bg); }
+    .tag { font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .panel h2 { margin: 0; font-size: 15.5px; color: var(--ink); }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; font-size: 12.2px; line-height: 1.45; }
+    .foot { background: #0F172A; color: #E2E8F0; border-radius: 10px; padding: 11px 16px; font-size: 12px; display: flex; justify-content: space-between; }
+    .foot b { color: #86EFAC; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Архітектура веб-аналітики для CMS: Cookie-free (Plausible / Umami) проти GA4</h1>
+    <p>Баланс між маркетинговими метриками, продуктивністю (LCP / INP) і вимогами приватності GDPR</p>
+  </div>
+
+  <div class="cols">
+    <div class="panel left">
+      <div class="tag">Приватна • Cookie-free • Self-hosted</div>
+      <h2>Umami / Plausible (рекомендовано для коледжу)</h2>
+      <div class="card"><b>Принцип трекінгу:</b> без persistent cookies; денний salted-хеш <code>hash(IP + User-Agent + DailySalt)</code> рахує унікальні візити без збереження профілю людини.</div>
+      <div class="card"><b>Юридика та UX:</b> не потрібен нав'язливий cookie-банер (якщо немає трекінгових куків), 100% суверенітет даних у власному PostgreSQL / ClickHouse.</div>
+      <div class="card"><b>Вплив на Web Vitals:</b> скрипт усього <b>1–2 КБ</b> (<code>defer</code>), проксірується через Next.js rewrites — не блокує AdBlock і не гальмує INP.</div>
+    </div>
+
+    <div class="panel right">
+      <div class="tag">Маркетингова • E-commerce • Consent Mode v2</div>
+      <h2>Google Analytics 4 + Server-Side Tagging</h2>
+      <div class="card"><b>Принцип трекінгу:</b> <code>gtag.js</code> ставить first-party cookie <code>_ga</code>, будує крос-девайс воронки конверсій та передає події в Google Ads.</div>
+      <div class="card"><b>Юридика та PII:</b> обов'язковий банер згоди (<b>Consent Mode v2</b>), категорично заборонено передавати в URL чи події email, ПІБ студента або телефон (PII).</div>
+      <div class="card"><b>Вплив на Web Vitals:</b> великий клієнтський JS (&gt; 40–90 КБ), завантажується через <code>next/script strategy="afterInteractive"</code> або окремий Web Worker Partytown.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>Правило Next.js + Payload:</b> підключайте аналітику через <code>NEXT_PUBLIC_ANALYTICS_ID</code> та <code>&lt;Script /&gt;</code>, ніколи не передавайте внутрішній токен CMS або дані користувача у події!</span>
+    <span><b>&lt; 2 KB</b> (Umami) vs <b>~65 KB</b> (GA4)</span>
+  </div>
+</body>
+</html>

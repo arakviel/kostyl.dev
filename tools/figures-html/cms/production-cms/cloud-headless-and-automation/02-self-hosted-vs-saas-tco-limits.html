@@ -1,0 +1,49 @@
+<!-- size: 1280x540 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../../_cms.css" />
+  <style>
+    body { padding: 24px 28px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 14px; }
+    .box-col { border-radius: 14px; border: 2px solid; padding: 15px; display: flex; flex-direction: column; gap: 9px; }
+    .self { border-color: var(--blue); background: var(--blue-bg); }
+    .saas { border-color: var(--amber); background: var(--amber-bg); }
+    .tag { font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .box-col h2 { margin: 0; font-size: 15.5px; color: var(--ink); }
+    .item { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; font-size: 12px; line-height: 1.42; }
+    .foot { background: #0F172A; color: #E2E8F0; border-radius: 10px; padding: 11px 16px; font-size: 12px; display: flex; justify-content: space-between; }
+    .foot b { color: #FCD34D; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Self-Hosted (Payload 3 / Directus 12) проти SaaS Content Lake (Sanity / Contentful)</h1>
+    <p>Аналіз сукупної вартості володіння (TCO), лімітів API та ризиків прив'язки до провайдера (Vendor Lock-in)</p>
+  </div>
+
+  <div class="grid2">
+    <div class="box-col self">
+      <div class="tag">Повний контроль • Flat Cost • GDPR EU/UA</div>
+      <h2>Self-Hosted (VPS / PaaS + PostgreSQL + R2)</h2>
+      <div class="item"><b>Вартість росту:</b> фіксовані €10–35/міс (VPS + R2). Додавання 50 викладачів, 20 000 курсів чи 3 млн API-запитів <b>не коштує нічого додатково</b>.</div>
+      <div class="item"><b>Логіка та БД:</b> повний SQL-доступ, транзакційні хуки Node.js, кастомні endpoints, розширення <code>pgvector</code>, резервне копіювання 3-2-1 у ваших руках.</div>
+      <div class="item"><b>Ризики й обов'язки:</b> команда сама відповідає за оновлення образів Docker, моніторинг <code>/api/health</code>, SSL та тестування міграцій.</div>
+    </div>
+
+    <div class="box-col saas">
+      <div class="tag">Нульовий Ops на старті • Тарифні пороги • Vendor Lock-in</div>
+      <h2>SaaS Headless CMS (Contentful / Sanity Cloud)</h2>
+      <div class="item"><b>Приховані пороги цін:</b> безкоштовний план дає 5–10 користувачів і 100k API-запитів; перехід команди за ліміт («Enterprise SSO / 1M запитів») піднімає рахунок до <b>$300–$1 500+/міс</b>.</div>
+      <div class="item"><b>Обмеження бекенду:</b> неможливо виконувати серверний код чи SQL-джоіни всередині SaaS — потрібні зовнішні serverless webhooks, окремий хостинг Node.js і черги.</div>
+      <div class="item"><b>Переносимість даних:</b> міграція тисяч специфічних JSON-блоків з Contentful або GROQ-запитів Sanity потребує переписування бекенду.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>Висновок для освітніх та продуктових команд:</b> Self-Hosted Code-first виграє за TCO вже з <b>6–12-го місяця</b> експлуатації і зберігає суверенітет бази.</span>
+    <span><b>0$ / за додаткового редактора</b> (Self-Hosted)</span>
+  </div>
+</body>
+</html>
