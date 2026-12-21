@@ -1,0 +1,34 @@
+<!-- size: 1240x270 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .line { display: flex; align-items: flex-start; margin: 10px 6px 4px; }
+    .n { flex: none; width: 150px; text-align: center; }
+    .c { width: 62px; height: 62px; margin: 0 auto; border-radius: 50%; border: 3px solid #475569; background: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 14.5px; }
+    .g { border-color: #16A34A; background: #DCFCE7; } .b { border-color: #DC2626; background: #FEE2E2; } .t { border-color: #D97706; background: #FEF3C7; border-width: 4px; }
+    .n small { display: block; margin-top: 6px; font-size: 13.5px; color: #475569; line-height: 1.3; }
+    .e { flex: none; width: 4px; }
+    .steps { margin-top: 14px; font-size: 16.5px; line-height: 1.6; color: #334155; }
+    .steps b { color: #0F172A; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">git bisect: сім комітів, два перевірені (бінарний пошук)</p>
+    <div class="line">
+      <div class="n"><div class="c">1</div><small>Add initial</small></div>
+      <div class="n"><div class="c">2</div><small>Rename label</small></div>
+      <div class="n"><div class="c g">3</div><small>Darken accent<br><b>v0.1 · good</b></small></div>
+      <div class="n"><div class="c g t">4</div><small>Print styles<br>перевірка: <b>good</b></small></div>
+      <div class="n"><div class="c b t">5</div><small>Simplify nav<br>перевірка: <b>bad</b></small></div>
+      <div class="n"><div class="c">6</div><small>Update about</small></div>
+      <div class="n"><div class="c b">7</div><small>Footer<br><b>HEAD · bad</b></small></div>
+    </div>
+    <div class="steps"><b>Крок 1:</b> Git бере коміт посередині між 3 і 7 (це 5): перевірка <b>bad</b>, отже помилка в 4 або 5.
+    <b>Крок 2:</b> перевіряє 4: <b>good</b>. Значить <b>перший поганий коміт: 5</b>. Замість п'яти комітів знадобилося два тести.</div>
+  </div>
+</body>
+</html>

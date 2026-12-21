@@ -1,0 +1,23 @@
+<!-- size: 1240x560 -->
+<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css"><link rel="stylesheet" href="../../_ui.css"></head><body>
+<div class="card"><p class="card-title">Варіант 2. Fine-grained токен: від створення до push</p>
+<div class="steps">
+ <div class="step"><div class="hd"><span class="num">1</span>Меню GitHub</div><div class="bd">
+  <span class="path">Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</span>
+  <p style="margin-top:12px">Налаштування акаунта (з меню профілю праворуч угорі), а не налаштування репозиторію.</p></div></div>
+ <div class="step"><div class="hd"><span class="num">2</span>Форма токена</div><div class="bd">
+  <div class="gh">
+   <label>Token name</label><div class="in">dev-notes laptop</div>
+   <label>Expiration</label><div class="in hl">30 days</div>
+   <label>Repository access</label><div class="in hl">Only select repositories: dev-notes</div>
+   <label>Permissions: Contents</label><div class="in hl">Read and write</div>
+   <span class="btn">Generate token</span></div>
+  <p>Три виділені поля: короткий строк, один репозиторій, лише потрібне право.</p></div></div>
+ <div class="step"><div class="hd"><span class="num">3</span>Використання в терміналі</div><div class="bd">
+  <div class="gh" style="margin-bottom:8px"><div class="gt">Токен показують лише один раз</div><div class="in ta">github_pat_...(скопіюйте й збережіть у менеджері паролів)</div></div>
+  <div class="term"><span class="c">$</span> git push
+Username: iryna
+Password: <span class="y">&lt;вставити токен&gt;</span></div>
+  <p>Токен вводять замість пароля. Токен із URL чи коміту дістають боти за хвилини.</p></div></div>
+</div>
+<p class="note">Схема інтерфейсу GitHub: назви полів узято зі сторінки створення fine-grained токена, розташування може змінюватися.</p></div></body></html>

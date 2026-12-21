@@ -1,0 +1,46 @@
+<!-- size: 1240x460 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .p { border: 2px solid #CBD5E1; border-radius: 12px; overflow: hidden; background: #fff; }
+    .p h5 { margin: 0; padding: 8px 14px; background: #F1F5F9; font-size: 15px; color: #475569; border-bottom: 1px solid #CBD5E1; }
+    pre.src { margin: 0; padding: 12px 16px; font-family: var(--mono); font-size: 16px; line-height: 1.55; background: #0F172A; color: #E2E8F0; white-space: pre; height: 305px; }
+    .src .k { color: #FBBF24; } .src .c { color: #7DD3FC; }
+    .out { padding: 10px 18px; height: 305px; font-size: 17px; color: #1E293B; line-height: 1.5; }
+    .out h1 { font-size: 28px; margin: 0 0 4px; padding-bottom: 4px; border-bottom: 1px solid #D0D7DE; }
+    .out h2 { font-size: 21px; margin: 10px 0 4px; padding-bottom: 3px; border-bottom: 1px solid #D0D7DE; }
+    .out code { background: #EEF1F5; padding: 1px 6px; border-radius: 5px; font-family: var(--mono); font-size: 15px; }
+    .out ul { margin: 4px 0 0; padding-left: 22px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Markdown у файлі README.md і те, що бачить GitHub</p>
+    <div class="cols">
+      <div class="p"><h5>README.md</h5><pre class="src"><span class="k">#</span> dev-notes
+
+Static engineering blog built with
+HTML and CSS.
+
+<span class="k">##</span> How to run
+Open <span class="c">`index.html`</span> in a browser.
+
+<span class="k">##</span> Pages
+<span class="k">-</span> <span class="c">`index.html`</span> - home page
+<span class="k">-</span> <span class="c">`about.html`</span> - about the project</pre></div>
+      <div class="p"><h5>Відображення на GitHub</h5><div class="out">
+        <h1>dev-notes</h1>
+        Static engineering blog built with HTML and CSS.
+        <h2>How to run</h2>
+        Open <code>index.html</code> in a browser.
+        <h2>Pages</h2>
+        <ul><li><code>index.html</code> - home page</li><li><code>about.html</code> - about the project</li></ul>
+      </div></div>
+    </div>
+  </div>
+</body>
+</html>

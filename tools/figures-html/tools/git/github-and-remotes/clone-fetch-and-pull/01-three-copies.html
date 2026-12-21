@@ -1,0 +1,37 @@
+<!-- size: 1240x330 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .row { display: grid; grid-template-columns: 1fr 150px 1fr 150px 1fr; align-items: center; }
+    .box { border: 2px solid; border-radius: 14px; padding: 12px 16px; }
+    .pc { border-color: #2563EB; background: #EFF6FF; } .gh { border-color: #D97706; background: #FFFBEB; }
+    .home { border-color: #16A34A; background: #F0FDF4; }
+    .box b { font-size: 19px; display: block; }
+    .box small { font-size: 14px; color: #64748B; display: block; margin-bottom: 8px; }
+    .ref { font-family: var(--mono); font-size: 15.5px; padding: 3px 0; }
+    .ref i { font-style: normal; color: #B45309; font-weight: 700; }
+    .arr { text-align: center; font-family: var(--mono); font-size: 14.5px; color: #B45309; font-weight: 700; line-height: 1.7; }
+    .arr span { display: block; font-size: 20px; }
+    .note { margin-top: 14px; font-size: 16px; color: #334155; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Три копії одного репозиторію</p>
+    <div class="row">
+      <div class="box pc"><b>Офіс</b><small>dev-notes</small>
+        <div class="ref">main <i>f64a4e9</i></div><div class="ref">origin/main <i>f64a4e9</i></div></div>
+      <div class="arr"><span>&#8646;</span>push<br>fetch / pull</div>
+      <div class="box gh"><b>GitHub (origin)</b><small>спільна копія</small>
+        <div class="ref">main <i>f64a4e9</i></div></div>
+      <div class="arr"><span>&#8646;</span>push<br>fetch / pull</div>
+      <div class="box home"><b>Дім</b><small>dev-notes-copy</small>
+        <div class="ref">main <i>f64a4e9</i></div><div class="ref">origin/main <i>f64a4e9</i></div></div>
+    </div>
+    <div class="note"><b>origin/main</b> у кожній локальній копії лише <b>запам'ятовує</b>, що було на GitHub під час останнього зв'язку. Сам GitHub цей запис не оновлює: поки ви не виконали <code>git fetch</code>, ваша копія нічого не знає про нові коміти колеги чи вашого другого комп'ютера.</div>
+  </div>
+</body>
+</html>

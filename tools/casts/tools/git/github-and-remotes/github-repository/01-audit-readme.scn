@@ -1,0 +1,23 @@
+@sandbox dev-notes
+@size 92xauto
+
+@title Перевірка файлів перед публікацією та README.md
+@git-user
+% git config --global pack.threads 4
+@date 2026-03-02T10:05:00
+% git init -q
+% git add .
+% git commit -q -m "Add initial dev-notes"
+@date 2026-03-02T11:20:00
+% sed -i "s|<a href=\"articles.html\">Нотатки</a>|<a href=\"articles.html\">Статті</a>|" index.html
+% git commit -q -am "Rename navigation label"
+@date 2026-03-02T14:45:00
+% sed -i "s|--accent: #2563eb;|--accent: #1d4ed8;|" css/style.css
+% git commit -q -am "Darken primary accent"
+$ git ls-files
+$ git ls-files | wc -l
+$ git ls-files | grep -i "env\|secret\|key"
+$ printf "# dev-notes\n\nStatic engineering blog built with HTML and CSS.\n\n## How to run\nOpen index.html in a browser.\n" > README.md
+$ git add README.md
+$ git commit -m "Add project README"
+$ git ls-files | head -n 4

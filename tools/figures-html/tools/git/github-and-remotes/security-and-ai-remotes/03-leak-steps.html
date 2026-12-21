@@ -1,0 +1,31 @@
+<!-- size: 1240x280 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .row { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr; align-items: stretch; }
+    .s { border: 2px solid; border-radius: 14px; padding: 12px 14px; }
+    .s b { font-size: 18px; display: block; margin-bottom: 4px; }
+    .s span { font-size: 15px; line-height: 1.4; color: #334155; display: block; }
+    .n { display: inline-block; width: 26px; height: 26px; border-radius: 50%; color: #fff; text-align: center; line-height: 26px; font-weight: 700; margin-right: 6px; font-size: 15px; }
+    .r { border-color: #DC2626; background: #FEF2F2; } .r .n { background: #DC2626; }
+    .o { border-color: #D97706; background: #FFFBEB; } .o .n { background: #D97706; }
+    .b { border-color: #2563EB; background: #EFF6FF; } .b .n { background: #2563EB; }
+    .g { border-color: #64748B; background: #F1F5F9; } .g .n { background: #64748B; }
+    .ar { display: flex; align-items: center; justify-content: center; font-size: 24px; color: #64748B; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Секрет потрапив на GitHub: порядок дій</p>
+    <div class="row">
+      <div class="s r"><b><span class="n">1</span>Відкликати</b><span>Видати новий ключ, старий вимкнути в панелі сервісу.</span></div><div class="ar">&rarr;</div>
+      <div class="s o"><b><span class="n">2</span>Прибрати з коду</b><span>Перенести значення у змінні середовища, додати файл в .gitignore.</span></div><div class="ar">&rarr;</div>
+      <div class="s b"><b><span class="n">3</span>Перевірити журнали</b><span>Чи не було звернень з ключем, які не ваші.</span></div><div class="ar">&rarr;</div>
+      <div class="s g"><b><span class="n">4</span>Історія (за потреби)</b><span>Очистити з командою й резервною копією.</span></div>
+    </div>
+  </div>
+</body>
+</html>

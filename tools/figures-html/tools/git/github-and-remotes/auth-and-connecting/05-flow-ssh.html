@@ -1,0 +1,28 @@
+<!-- size: 1240x540 -->
+<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css"><link rel="stylesheet" href="../../_ui.css"></head><body>
+<div class="card"><p class="card-title">Варіант 3. SSH-ключ: три кроки від ключа до push</p>
+<div class="steps">
+ <div class="step"><div class="hd"><span class="num">1</span>Створити пару ключів</div><div class="bd">
+  <div class="term"><span class="c">$</span> ssh-keygen -t ed25519 -C "iryna@example.com"
+<span class="d">Enter file in which to save the key: <span class="y">Enter</span>
+Enter passphrase: <span class="y">***</span></span>
+<span class="c">$</span> cat ~/.ssh/id_ed25519.pub
+ssh-ed25519 AAAA... iryna@example.com</div>
+  <p>Скопіюйте весь рядок із файлу <b>.pub</b>. Приватний файл нікому не показуйте.</p></div></div>
+ <div class="step"><div class="hd"><span class="num">2</span>Додати публічний ключ на GitHub</div><div class="bd">
+  <span class="path">Settings → SSH and GPG keys → New SSH key</span>
+  <div class="gh" style="margin-top:8px">
+   <label>Title</label><div class="in">MacBook</div>
+   <label>Key type</label><div class="in">Authentication Key</div>
+   <label>Key</label><div class="in ta hl">ssh-ed25519 AAAA... iryna@example.com</div>
+   <span class="btn">Add SSH key</span></div></div></div>
+ <div class="step"><div class="hd"><span class="num">3</span>Перевірити й перемкнути origin</div><div class="bd">
+  <div class="term"><span class="c">$</span> ssh -T git@github.com
+<span class="g">Hi iryna! You've successfully authenticated,
+but GitHub does not provide shell access.</span>
+<span class="c">$</span> git remote set-url origin \
+  git@github.com:iryna/dev-notes.git
+<span class="c">$</span> git push</div>
+  <p>Код завершення <code>1</code> у <code>ssh -T</code> нормальний: оболонку GitHub не дає.</p></div></div>
+</div>
+<p class="note">Крок 1 відтворено у записі вище (вигаданий ключ). Сторінку GitHub показано схематично.</p></div></body></html>

@@ -1,0 +1,22 @@
+<!-- size: 1240x470 -->
+<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css"><link rel="stylesheet" href="../../_ui.css"></head><body>
+<div class="card"><p class="card-title">Варіант 4. GitHub CLI: gh auth login</p>
+<div class="steps">
+ <div class="step"><div class="hd"><span class="num">1</span>Відповісти на запитання</div><div class="bd">
+  <div class="term"><span class="c">$</span> gh auth login
+? Where do you use GitHub? <span class="y">GitHub.com</span>
+? Preferred protocol for Git operations?
+  <span class="y">HTTPS</span>
+? How would you like to authenticate?
+  <span class="y">Login with a web browser</span></div>
+  <p>Вибір стрілками й Enter. Протокол SSH також можливий: <code>gh</code> тоді сам завантажить ключ.</p></div></div>
+ <div class="step"><div class="hd"><span class="num">2</span>Одноразовий код у браузері</div><div class="bd">
+  <div class="term"><span class="y">! First copy your one-time code: XXXX-XXXX</span>
+Press Enter to open github.com in your browser</div>
+  <div class="gh" style="margin-top:8px"><div class="gt">Device Activation</div><div class="in hl">XXXX-XXXX</div><span class="btn">Continue</span> <span class="btn blue">Authorize GitHub CLI</span></div></div></div>
+ <div class="step"><div class="hd"><span class="num">3</span>Готово</div><div class="bd">
+  <div class="term"><span class="g">Authentication complete.</span>
+Logged in as <span class="y">iryna</span></div>
+  <p>Тепер <code>git push</code> по HTTPS працює без запитів, а <code>gh repo create</code> створює репозиторії з терміналу.</p></div></div>
+</div>
+<p class="note">Схема: текст запитань залежить від версії <code>gh</code>, у записах курсу ця команда не запускалася (потрібен справжній акаунт).</p></div></body></html>

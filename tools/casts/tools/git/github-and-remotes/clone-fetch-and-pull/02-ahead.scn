@@ -1,0 +1,25 @@
+@sandbox dev-notes
+@size 92xauto
+
+@title Локальний коміт, якого ще немає на remote
+@git-user
+% git config --global pack.threads 4
+@date 2026-03-02T10:05:00
+% git init -q
+% git add .
+% git commit -q -m "Add initial dev-notes"
+@date 2026-03-02T11:20:00
+% sed -i "s|<a href=\"articles.html\">Нотатки</a>|<a href=\"articles.html\">Статті</a>|" index.html
+% git commit -q -am "Rename navigation label"
+@date 2026-03-02T14:45:00
+% sed -i "s|--accent: #2563eb;|--accent: #1d4ed8;|" css/style.css
+% git commit -q -am "Darken primary accent"
+% git init -q --bare ~/github/dev-notes.git
+% git remote add origin ~/github/dev-notes.git
+% git push -q -u origin main
+@date 2026-03-03T09:30:00
+$ sed -i "s/Про журнал<\/a>/Про нас<\/a>/" about.html
+$ git commit -am "Rename about menu item"
+$ git status
+$ git push
+$ git status

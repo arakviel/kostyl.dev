@@ -1,0 +1,12 @@
+@sandbox empty
+@size 92xauto
+
+@title Створення SSH-ключа ed25519
+$& ssh-keygen -t ed25519 -C "iryna@example.com"
+@keys \r
+@keys demo-passphrase\r
+@keys demo-passphrase\r
+@pause 1
+$ ls ~/.ssh
+$ head -c 60 ~/.ssh/id_ed25519.pub
+$ echo

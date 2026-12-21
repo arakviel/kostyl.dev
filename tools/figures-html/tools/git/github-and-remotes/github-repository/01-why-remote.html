@@ -1,0 +1,27 @@
+<!-- size: 1240x300 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .r { border: 2px solid #D97706; background: #FFFBEB; border-radius: 14px; padding: 14px 18px; }
+    .r b { font-size: 20px; display: block; margin-bottom: 6px; }
+    .r span { font-size: 16px; line-height: 1.5; color: #334155; display: block; }
+    .n { display: inline-block; width: 30px; height: 30px; border-radius: 50%; background: #D97706; color: #fff; text-align: center; line-height: 30px; font-weight: 700; margin-right: 8px; }
+    .t { margin-top: 14px; font-size: 16px; color: #334155; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Що дає віддалений репозиторій</p>
+    <div class="cols">
+      <div class="r"><b><span class="n" style="display:inline-block">1</span>Копія поза комп'ютером</b><span>Диск зламався або папку видалили: історія лишилася на сервері.</span></div>
+      <div class="r"><b><span class="n" style="display:inline-block">2</span>Кілька пристроїв</b><span>Офіс, дім, ноутбук: <code>push</code> в одному місці, <code>pull</code> в іншому.</span></div>
+      <div class="r"><b><span class="n" style="display:inline-block">3</span>Спільна робота</b><span>Кілька людей надсилають зміни в одну історію й бачать роботу одне одного.</span></div>
+    </div>
+    <div class="t">Але копія оновлюється <b>лише командами</b> <code>git push</code> і <code>git pull</code>, а не сама.</div>
+  </div>
+</body>
+</html>

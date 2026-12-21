@@ -1,0 +1,28 @@
+@sandbox dev-notes
+@size 92xauto
+
+@title Аудит перед push: що саме піде на remote
+@git-user
+% git config --global pack.threads 4
+@date 2026-03-02T10:05:00
+% git init -q
+% git add .
+% git commit -q -m "Add initial dev-notes"
+% git init -q --bare ~/github/dev-notes.git
+% git remote add origin ~/github/dev-notes.git
+% git push -q -u origin main
+@date 2026-03-03T09:30:00
+% sed -i "s|Про журнал</a>|Про нас</a>|" about.html
+% git commit -q -am "Update about page wording"
+@date 2026-03-03T10:10:00
+% printf "export const API_TOKEN = \"demo-not-a-real-token-123\";\n" > config.js
+% git add config.js
+% git commit -q -m "Add analytics config"
+$ git log --oneline origin/main..HEAD
+$ git diff --stat origin/main..HEAD
+$ git diff origin/main..HEAD | grep -n -i "token\|secret\|password\|key"
+$ git reset --soft HEAD~1
+$ git restore --staged config.js
+$ echo "config.js" >> .gitignore
+$ git status -s
+$ git log --oneline origin/main..HEAD

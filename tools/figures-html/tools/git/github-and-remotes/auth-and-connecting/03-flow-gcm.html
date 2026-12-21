@@ -1,0 +1,22 @@
+<!-- size: 1240x470 -->
+<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css"><link rel="stylesheet" href="../../_ui.css"></head><body>
+<div class="card"><p class="card-title">Варіант 1. HTTPS + Git Credential Manager: що відбувається при першому push</p>
+<div class="steps">
+ <div class="step"><div class="hd"><span class="num">1</span>Термінал</div><div class="bd">
+  <div class="term"><span class="c">$</span> git push -u origin main
+<span class="d">(Git викликає менеджер облікових даних,
+відкривається браузер)</span></div>
+  <p>Ви просто робите перший <code>push</code> на HTTPS-адресу. Пароль у терміналі не вводите.</p></div></div>
+ <div class="step"><div class="hd"><span class="num">2</span>Браузер: вхід у GitHub</div><div class="bd">
+  <div class="gh"><div class="gt">Sign in to GitHub</div>
+   <label>Username or email address</label><div class="in">iryna</div>
+   <label>Password</label><div class="in">••••••••</div>
+   <span class="btn">Sign in</span> <span class="btn gray">Authorize</span></div>
+  <p>Входите звичайним способом (з двофакторною автентифікацією, якщо вона ввімкнена) і дозволяєте доступ менеджеру.</p></div></div>
+ <div class="step"><div class="hd"><span class="num">3</span>Готово: токен у сховищі</div><div class="bd">
+  <div class="term"><span class="g">Enumerating objects: 11, done.</span>
+<span class="d">...</span>
+branch 'main' set up to track 'origin/main'.</div>
+  <p>Менеджер зберіг токен у системному сховищі (Keychain на macOS, Credential Manager у Windows). Наступні <code>push</code> не питають нічого.</p></div></div>
+</div>
+<p class="note">Схема інтерфейсу: вигляд вікон залежить від системи й версії менеджера.</p></div></body></html>
