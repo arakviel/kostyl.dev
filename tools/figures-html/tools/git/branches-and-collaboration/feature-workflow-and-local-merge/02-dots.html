@@ -1,0 +1,27 @@
+<!-- size: 1240x520 -->
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css">
+<style>
+ svg { width:100%; display:block; } text { font-family: ui-monospace, Menlo, monospace; font-size:13px; fill:#0F172A; }
+ .lb { font-family:-apple-system,"Helvetica Neue",Arial,sans-serif; font-weight:700; font-size:14px; }
+ .tb { width:100%; border-collapse:collapse; margin-top:10px; font-size:15.5px; }
+ .tb th, .tb td { border:1px solid #CBD5E1; padding:6px 10px; text-align:left; } .tb th { background:#F1F5F9; }
+</style></head><body>
+<div class="card"><p class="card-title">main..fix-mobile-nav або main...fix-mobile-nav: що порівнюємо</p>
+<svg viewBox="0 0 1180 250">
+ <g stroke="#475569" stroke-width="3" fill="none"><line x1="90" y1="150" x2="190" y2="150"/><line x1="270" y1="150" x2="370" y2="150"/><path d="M450 150 L530 150"/><path d="M440 138 L520 62 L546 50"/><line x1="630" y1="50" x2="730" y2="50"/></g>
+ <g fill="#fff" stroke="#475569" stroke-width="3"><circle cx="50" cy="150" r="40"/><circle cx="230" cy="150" r="40"/><circle cx="410" cy="150" r="40" stroke="#D97706" stroke-width="4"/></g>
+ <circle cx="590" cy="150" r="40" fill="#fff" stroke="#2563EB" stroke-width="4"/>
+ <circle cx="590" cy="50" r="40" fill="#fff" stroke="#16A34A" stroke-width="4"/><circle cx="770" cy="50" r="40" fill="#fff" stroke="#16A34A" stroke-width="4"/>
+ <text x="50" y="154" text-anchor="middle">4b8339b</text><text x="230" y="154" text-anchor="middle">89a563d</text><text x="410" y="154" text-anchor="middle">f0c4d46</text>
+ <text x="590" y="154" text-anchor="middle">e4e829a</text><text x="590" y="54" text-anchor="middle">f4e669a</text><text x="770" y="54" text-anchor="middle">2879c02</text>
+ <rect x="660" y="136" width="64" height="28" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text class="lb" x="692" y="156" text-anchor="middle" style="fill:#166534">main</text><path d="M660 150 L632 150" stroke="#16A34A" stroke-width="2.5"/>
+ <rect x="840" y="36" width="140" height="28" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text class="lb" x="910" y="55" text-anchor="middle" style="fill:#166534">fix-mobile-nav</text><path d="M840 50 L812 50" stroke="#16A34A" stroke-width="2.5"/>
+ <text class="lb" x="410" y="222" text-anchor="middle" style="fill:#92400E">спільний предок (merge base)</text>
+</svg>
+<table class="tb"><tr><th>Вираз</th><th>Що показує</th><th>Для цього прикладу</th></tr>
+<tr><td><code>git log main..fix-mobile-nav</code></td><td>Коміти гілки, яких немає в main</td><td>f4e669a, 2879c02</td></tr>
+<tr><td><code>git log fix-mobile-nav..main</code></td><td>Коміти main, яких немає в гілці</td><td>e4e829a</td></tr>
+<tr><td><code>git diff main..fix-mobile-nav</code></td><td>Різниця між <b>кінчиками</b>: включає й зміни main (навпаки)</td><td>css, js <b>і about.html</b></td></tr>
+<tr><td><code>git diff main...fix-mobile-nav</code></td><td>Зміни гілки від <b>спільного предка</b>: лише її внесок</td><td>лише css і js</td></tr></table>
+</div></body></html>

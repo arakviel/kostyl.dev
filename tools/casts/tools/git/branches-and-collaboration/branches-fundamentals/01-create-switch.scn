@@ -1,0 +1,26 @@
+@sandbox dev-notes
+@size 92x20
+@panel
+@title Нова гілка, коміт у ній і повернення на main
+@git-user
+% git config --global pack.threads 4
+@date 2026-03-02T10:05:00
+% git init -q
+% git add .
+% git commit -q -m "Add initial dev-notes"
+@date 2026-03-02T11:20:00
+% sed -i "s|<a href=\"articles.html\">Нотатки</a>|<a href=\"articles.html\">Статті</a>|" index.html
+% git commit -q -am "Rename navigation label"
+@date 2026-03-02T14:45:00
+% sed -i "s|--accent: #2563eb;|--accent: #1d4ed8;|" css/style.css
+% git commit -q -am "Darken primary accent"
+@date 2026-03-03T09:30:00
+$ git branch
+$ git switch -c fix-mobile-nav
+$ git branch
+$ sed -i "s/top: 64px;/top: 60px;/" css/style.css
+$ git commit -am "Fix mobile menu offset"
+$ git log --oneline --graph --all --decorate
+$ git switch main
+$ grep -n "top: 6" css/style.css
+$ git log --oneline --graph --all --decorate

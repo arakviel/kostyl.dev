@@ -1,0 +1,30 @@
+@sandbox dev-notes
+@size 92x20
+@panel
+@title git stash: відкласти незавершену роботу
+@git-user
+% git config --global pack.threads 4
+@date 2026-03-02T10:05:00
+% git init -q
+% git add .
+% git commit -q -m "Add initial dev-notes"
+@date 2026-03-02T11:20:00
+% sed -i "s|<a href=\"articles.html\">Нотатки</a>|<a href=\"articles.html\">Статті</a>|" index.html
+% git commit -q -am "Rename navigation label"
+@date 2026-03-02T14:45:00
+% sed -i "s|--accent: #2563eb;|--accent: #1d4ed8;|" css/style.css
+% git commit -q -am "Darken primary accent"
+@date 2026-03-03T09:30:00
+$ sed -i "s|<h1>.*</h1>|<h1>Контакти редакції</h1>|" contacts.html
+$ echo "TODO" > notes-draft.txt
+$ git status -s
+$ git stash push -m "wip: contacts heading"
+$ git status -s
+$ git stash list
+$ git switch -c hotfix-typo
+$ sed -i "s/Про журнал/Про нас/" about.html
+$ git commit -am "Fix about menu label"
+$ git switch main
+$ git stash pop
+$ git status -s
+$ git stash list

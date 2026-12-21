@@ -1,0 +1,24 @@
+<!-- size: 1240x600 -->
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css">
+<style>
+ .t { display:grid; grid-template-columns: 1fr 1.2fr 1fr; gap:0; }
+ .h { text-align:center; font-weight:700; padding:8px; border-radius:10px; font-size:17px; }
+ .a { background:#DBEAFE; color:#1E3A8A; } .g { background:#FEF3C7; color:#92400E; } .r { background:#DCFCE7; color:#166534; }
+ .row { display:contents; } .row > div { padding:8px 10px; font-size:15.5px; line-height:1.35; color:#334155; border-bottom:1px dashed #E2E8F0; min-height:46px; display:block; }
+ .n { display:inline-block; flex:none; width:24px; height:24px; border-radius:50%; background:#475569; color:#fff; text-align:center; line-height:24px; font-size:13px; font-weight:700; margin-right:8px; }
+ .mid { font-weight:600; color:#0F172A; text-align:center; }
+ code { font-size:14px; }
+</style></head><body>
+<div class="card"><p class="card-title">PR і code review: хто що робить</p>
+<div class="t">
+ <div class="h a">Автор</div><div class="h g">GitHub (PR)</div><div class="h r">Рецензент</div>
+ <div class="row"><div><span class="n">1</span><span><code>git push -u</code> і відкрити PR</span></div><div class="mid">PR #1 створено, запущено перевірки</div><div></div></div>
+ <div class="row"><div></div><div class="mid">Сповіщення рецензенту</div><div><span class="n">2</span>Читає опис, переглядає <b>Files changed</b></div></div>
+ <div class="row"><div></div><div></div><div><span class="n">3</span>За потреби: <code>git fetch</code> і запуск локально</div></div>
+ <div class="row"><div></div><div class="mid">Коментарі до рядків, підсумок</div><div><span class="n">4</span><b>Request changes</b> з конкретними зауваженнями</div></div>
+ <div class="row"><div><span class="n">5</span>Новий коміт і <code>git push</code> у ту саму гілку</div><div class="mid">PR оновився, відповіді в обговоренні</div><div></div></div>
+ <div class="row"><div></div><div class="mid">Нові коміти, повторна перевірка</div><div><span class="n">6</span>Перевіряє правку, <b>Resolve conversation</b>, <b>Approve</b></div></div>
+ <div class="row"><div><span class="n">7</span><b>Merge pull request</b>, <b>Delete branch</b></div><div class="mid">Коміти потрапили в main</div><div></div></div>
+ <div class="row"><div><span class="n">8</span><code>git switch main</code>, <code>git pull</code>, <code>git branch -d</code></div><div></div><div></div></div>
+</div></div></body></html>

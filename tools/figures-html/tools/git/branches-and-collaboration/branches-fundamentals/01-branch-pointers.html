@@ -1,0 +1,40 @@
+<!-- size: 1240x450 -->
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css">
+<style>
+ .row { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+ .p { border:2px solid #CBD5E1; border-radius:14px; background:#fff; padding:8px 10px 12px; }
+ .p h5 { margin:4px 6px 0; font-size:16px; color:#0F172A; }
+ svg { width:100%; height:auto; display:block; }
+ text { font-family: ui-monospace, Menlo, monospace; font-size:13px; fill:#0F172A; }
+ .lb { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-weight:700; font-size:14.5px; }
+ .cap { font-size:16px; color:#334155; margin-top:10px; line-height:1.5; }
+</style></head><body>
+<div class="card"><p class="card-title">Гілки — це підписані вказівники на коміти</p>
+<div class="row">
+ <div class="p"><h5>1. git switch -c fix-mobile-nav</h5>
+ <svg viewBox="0 0 560 230">
+  <g stroke="#475569" stroke-width="3"><line x1="104" y1="140" x2="176" y2="140"/><line x1="264" y1="140" x2="336" y2="140"/></g>
+  <g fill="#fff" stroke="#475569" stroke-width="3"><circle cx="70" cy="140" r="34"/><circle cx="220" cy="140" r="34"/><circle cx="370" cy="140" r="34" stroke="#2563EB" stroke-width="4"/></g>
+  <text x="70" y="145" text-anchor="middle">4b8339b</text><text x="220" y="145" text-anchor="middle">89a563d</text><text x="370" y="145" text-anchor="middle">f0c4d46</text>
+  <g class="lb"><rect x="420" y="36" width="76" height="30" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text class="lb" x="458" y="57" text-anchor="middle" style="fill:#166534">main</text>
+  <rect x="352" y="196" width="140" height="30" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text class="lb" x="422" y="217" text-anchor="middle" style="fill:#166534">fix-mobile-nav</text>
+  <rect x="200" y="196" width="72" height="30" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text class="lb" x="236" y="217" text-anchor="middle" style="fill:#1D4ED8">HEAD</text></g>
+  <g stroke="#16A34A" stroke-width="2.5" fill="none"><path d="M440 68 L388 108"/><path d="M420 194 L394 172"/></g>
+  <path d="M274 211 L350 211" stroke="#2563EB" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/>
+ </svg>
+ <div class="cap">Створено лише нову «наліпку». Файли не копіюються, обидві гілки вказують на той самий коміт, а <b>HEAD</b> тепер вказує на нову гілку.</div></div>
+ <div class="p"><h5>2. git commit у fix-mobile-nav</h5>
+ <svg viewBox="0 0 560 230">
+  <g stroke="#475569" stroke-width="3"><line x1="104" y1="140" x2="136" y2="140"/><line x1="214" y1="140" x2="246" y2="140"/><line x1="324" y1="140" x2="356" y2="140"/></g>
+  <g fill="#fff" stroke="#475569" stroke-width="3"><circle cx="70" cy="140" r="34"/><circle cx="180" cy="140" r="34"/><circle cx="290" cy="140" r="34"/><circle cx="440" cy="140" r="34" stroke="#2563EB" stroke-width="4"/></g>
+  <line x1="324" y1="140" x2="406" y2="140" stroke="#475569" stroke-width="3"/>
+  <text x="70" y="145" text-anchor="middle">4b8339b</text><text x="180" y="145" text-anchor="middle">89a563d</text><text x="290" y="145" text-anchor="middle">f0c4d46</text><text x="440" y="145" text-anchor="middle">f4e669a</text>
+  <g class="lb"><rect x="252" y="36" width="76" height="30" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text class="lb" x="290" y="57" text-anchor="middle" style="fill:#166534">main</text>
+  <rect x="370" y="196" width="140" height="30" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text class="lb" x="440" y="217" text-anchor="middle" style="fill:#166534">fix-mobile-nav</text>
+  <rect x="250" y="196" width="72" height="30" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text class="lb" x="286" y="217" text-anchor="middle" style="fill:#1D4ED8">HEAD</text></g>
+  <g stroke="#16A34A" stroke-width="2.5"><path d="M290 68 L290 104"/><path d="M440 194 L440 176"/></g>
+  <path d="M324 211 L368 211" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="6 4"/>
+ </svg>
+ <div class="cap"><b>HEAD</b> вказує на гілку, а гілка на коміт: новий коміт додається до поточної гілки. Рухається лише <b>fix-mobile-nav</b>, а <b>main</b> лишається на <code>f0c4d46</code>.</div></div>
+</div></div></body></html>

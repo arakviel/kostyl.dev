@@ -1,0 +1,36 @@
+@sandbox dev-notes
+@size 92xauto
+@title Додатковий коміт оновлює відкритий PR
+@git-user
+% git config --global pack.threads 4
+% set +H
+@date 2026-03-02T10:05:00
+% git init -q
+% git add .
+% git commit -q -m "Add initial dev-notes"
+@date 2026-03-02T11:20:00
+% sed -i "s|<a href=\"articles.html\">Нотатки</a>|<a href=\"articles.html\">Статті</a>|" index.html
+% git commit -q -am "Rename navigation label"
+@date 2026-03-02T14:45:00
+% sed -i "s|--accent: #2563eb;|--accent: #1d4ed8;|" css/style.css
+% git commit -q -am "Darken primary accent"
+% git init -q --bare ~/github/dev-notes.git
+% git remote add origin ~/github/dev-notes.git
+% git push -q -u origin main
+@date 2026-03-03T09:30:00
+% git switch -q -c fix-mobile-nav
+% sed -i "s/top: 64px;/top: 60px;/" css/style.css
+% git commit -q -am "Fix mobile menu offset"
+@date 2026-03-03T10:15:00
+% echo "// close menu on Escape" >> js/main.js
+% git commit -q -am "Add Escape handler comment"
+@date 2026-03-03T10:40:00
+% echo "/* nav spacing */" >> css/style.css
+% git commit -q -am "Tidy nav spacing"
+% git push -q -u origin fix-mobile-nav
+$ git log --oneline origin/main..origin/fix-mobile-nav
+@date 2026-03-03T15:00:00
+$ echo "// review: handle Escape key" >> js/main.js
+$ git commit -am "Address review: handle Escape key"
+$ git push
+$ git log --oneline origin/main..origin/fix-mobile-nav

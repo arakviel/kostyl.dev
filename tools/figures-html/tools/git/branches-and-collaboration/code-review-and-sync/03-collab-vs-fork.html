@@ -1,0 +1,28 @@
+<!-- size: 1240x370 -->
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css">
+<style>
+ .g { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+ .p { border:2px solid #CBD5E1; border-radius:14px; background:#fff; padding:10px 14px 14px; }
+ .p h5 { margin:0 0 8px; font-size:18px; }
+ .box { border:2px solid #475569; border-radius:10px; padding:6px 10px; text-align:center; font-size:15px; font-weight:700; }
+ .gh { background:#FEF3C7; border-color:#D97706; color:#92400E; } .lc { background:#DBEAFE; border-color:#2563EB; color:#1E3A8A; } .fk { background:#DCFCE7; border-color:#16A34A; color:#166534; }
+ .ar { text-align:center; font-size:14px; color:#475569; margin:4px 0; }
+ .cap { font-size:15px; color:#334155; line-height:1.45; margin-top:10px; }
+ .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+</style></head><body>
+<div class="card"><p class="card-title">Дві моделі спільної роботи</p>
+<div class="g">
+<div class="p"><h5>Collaborators: один спільний репозиторій</h5>
+ <div class="box gh">GitHub: repo <code>team/dev-notes</code> (origin)</div>
+ <div class="ar">&uarr; <code>git push</code> гілки &nbsp; &darr; <code>git fetch</code> / <code>pull</code> &uarr;</div>
+ <div class="two"><div class="box lc">Ноутбук автора<br><small>гілка fix-mobile-nav</small></div><div class="box lc">Ноутбук рецензента<br><small>fetch і switch</small></div></div>
+ <div class="cap">Учасники додані в <b>Settings → Collaborators</b>. Гілки живуть у <b>тому самому</b> репозиторії, PR йде з гілки в <code>main</code>. Так працюють команди й навчальні пари.</div></div>
+<div class="p"><h5>Fork + PR: чужий репозиторій (open source)</h5>
+ <div class="box gh">GitHub: <code>upstream</code> (оригінал)</div>
+ <div class="ar">&uarr; <b>Pull request</b> &nbsp; &nbsp; &darr; Fork (копія на GitHub)</div>
+ <div class="box fk">GitHub: <code>your-name/dev-notes</code> (origin)</div>
+ <div class="ar">&uarr; <code>git push</code> &nbsp; &nbsp; &darr; <code>git clone</code></div>
+ <div class="box lc">Ваш комп'ютер: remote <code>origin</code> (fork) і <code>upstream</code> (оригінал)</div>
+ <div class="cap">Прав на запис в оригінал немає, тож працюєте у своїй копії й пропонуєте зміни через PR. Оновлення оригіналу підтягуєте з <code>upstream</code>.</div></div>
+</div></div></body></html>

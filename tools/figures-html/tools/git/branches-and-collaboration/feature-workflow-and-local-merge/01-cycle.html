@@ -1,0 +1,23 @@
+<!-- size: 1240x250 -->
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css">
+<style>
+ .row { display:grid; grid-template-columns: repeat(7, 1fr); gap:8px; }
+ .s { border:2px solid #CBD5E1; border-radius:12px; background:#fff; padding:10px 8px; text-align:center; position:relative; }
+ .s .n { display:inline-block; width:26px; height:26px; line-height:26px; border-radius:50%; background:#2563EB; color:#fff; font-weight:700; font-size:14px; margin-bottom:6px; }
+ .s code { display:block; font-size:13.5px; margin-bottom:6px; word-break:break-word; }
+ .s span { font-size:14px; color:#475569; line-height:1.3; display:block; }
+ .loc { border-color:#2563EB; } .net { border-color:#16A34A; background:#F0FDF4; } .net .n { background:#16A34A; }
+ .lg { margin-top:12px; font-size:15px; color:#475569; }
+</style></head><body>
+<div class="card"><p class="card-title">Цикл роботи над одним завданням</p>
+<div class="row">
+ <div class="s"><div class="n">1</div><code>git switch -c fix-mobile-nav</code><span>Нова гілка від актуального main</span></div>
+ <div class="s"><div class="n">2</div><code>редагування файлів</code><span>У редакторі, окремо від main</span></div>
+ <div class="s"><div class="n">3</div><code>git diff</code><span>Що змінено, але ще не додано</span></div>
+ <div class="s"><div class="n">4</div><code>git add &lt;файл&gt;</code><span>Обрати, що піде в коміт</span></div>
+ <div class="s"><div class="n">5</div><code>git diff --staged</code><span>Остання перевірка перед комітом</span></div>
+ <div class="s"><div class="n">6</div><code>git commit -m "..."</code><span>Коміт у поточну гілку</span></div>
+ <div class="s net"><div class="n">7</div><code>git push -u origin fix-mobile-nav</code><span>Гілка з'являється на GitHub</span></div>
+</div>
+<div class="lg">Кроки 3–6 повторюються для кожного логічного кроку роботи. Крок 7 робимо після першого коміту, далі достатньо <code>git push</code>.</div></div></body></html>

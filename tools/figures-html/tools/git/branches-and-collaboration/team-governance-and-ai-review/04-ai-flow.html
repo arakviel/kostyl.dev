@@ -1,0 +1,21 @@
+<!-- size: 1240x330 -->
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css">
+<style>
+ .row { display:grid; grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr; align-items:stretch; }
+ .s { border:2px solid; border-radius:14px; padding:12px 14px; font-size:15.5px; line-height:1.4; color:#334155; }
+ .s b { display:block; font-size:17px; color:#0F172A; margin-bottom:4px; } .s code { font-size:13.5px; }
+ .h { border-color:#2563EB; background:#EFF6FF; } .a { border-color:#D97706; background:#FFFBEB; } .g { border-color:#16A34A; background:#F0FDF4; }
+ .ar { display:flex; align-items:center; justify-content:center; font-size:24px; color:#64748B; }
+ .tag { display:inline-block; font-size:12.5px; font-weight:700; padding:1px 8px; border-radius:6px; margin-bottom:6px; }
+ .th { background:#DBEAFE; color:#1E3A8A; } .ta { background:#FEF3C7; color:#92400E; }
+ .note { margin-top:12px; font-size:15px; color:#475569; }
+</style></head><body>
+<div class="card"><p class="card-title">AI у командній роботі: людина відповідає за результат</p>
+<div class="row">
+ <div class="s h"><span class="tag th">Людина</span><b>1. Підготувати контекст</b><code>git log main..гілка</code>, <code>git diff main...гілка</code>. Прибрати секрети.</div><div class="ar">&rarr;</div>
+ <div class="s a"><span class="tag ta">AI</span><b>2. Чернетка</b>Опис PR, перелік підозрілих місць, пояснення зауваження.</div><div class="ar">&rarr;</div>
+ <div class="s h"><span class="tag th">Людина</span><b>3. Перевірити гіпотези</b>Відтворити проблему на сайті, звірити з реальним <code>diff</code>.</div><div class="ar">&rarr;</div>
+ <div class="s g"><span class="tag th">Людина</span><b>4. Рішення</b>Свій текст у PR, рев'ю колеги, зелений CI, лише потім <code>merge</code>.</div>
+</div>
+<div class="note">Агент працює в окремій гілці <code>ai/...</code>: його коміти видно в <code>git log</code>, а <code>main</code> лишається недоторканим, доки людина не злила PR.</div></div></body></html>

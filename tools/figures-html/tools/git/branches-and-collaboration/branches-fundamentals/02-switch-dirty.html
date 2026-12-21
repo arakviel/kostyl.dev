@@ -1,0 +1,21 @@
+<!-- size: 1240x330 -->
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css">
+<style>
+ .flow { display:grid; grid-template-columns: 1.1fr 40px 1fr 40px 1.1fr; align-items:stretch; }
+ .b { border:2px solid; border-radius:14px; padding:12px 14px; font-size:16px; line-height:1.45; color:#334155; }
+ .b h5 { margin:0 0 6px; font-size:17px; color:#0F172A; }
+ .q { border-color:#2563EB; background:#EFF6FF; } .ok { border-color:#16A34A; background:#F0FDF4; } .no { border-color:#DC2626; background:#FEF2F2; }
+ .ar { display:flex; align-items:center; justify-content:center; font-size:26px; color:#64748B; }
+ .col { display:grid; gap:12px; }
+ code { font-size:14.5px; }
+</style></head><body>
+<div class="card"><p class="card-title">Що буде, якщо перемкнути гілку з незакоміченими змінами</p>
+<div class="flow">
+ <div class="b q"><h5>git switch &lt;гілка&gt;</h5>Ви змінили файл, але не закомітили. Git дивиться, чи відрізняється <b>цей файл</b> між поточним і цільовим комітом.</div>
+ <div class="ar">&rarr;</div>
+ <div class="col"><div class="b ok"><h5>Файл однаковий</h5>Перемикання вдалося. Ваша правка «їде» разом із вами в нову гілку.</div>
+ <div class="b no"><h5>Файл різний</h5><code>error: Your local changes ... would be overwritten</code> Перемикання скасовано.</div></div>
+ <div class="ar">&rarr;</div>
+ <div class="b no" style="border-color:#D97706;background:#FFFBEB"><h5>Що робити при помилці</h5>1. <code>git commit</code>, якщо робота готова<br>2. <code>git stash</code>, якщо ні<br>3. <code>git restore &lt;файл&gt;</code>, якщо правка не потрібна</div>
+</div></div></body></html>

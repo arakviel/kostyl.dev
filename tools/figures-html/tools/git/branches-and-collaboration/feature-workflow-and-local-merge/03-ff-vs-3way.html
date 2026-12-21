@@ -1,0 +1,29 @@
+<!-- size: 1240x430 -->
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css">
+<style>
+ .g { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+ .p { border:2px solid #CBD5E1; border-radius:14px; background:#fff; padding:8px 12px 12px; }
+ .p h5 { margin:4px 0 0; font-size:17px; } svg { width:100%; display:block; }
+ text { font-family: ui-monospace, Menlo, monospace; font-size:12.5px; fill:#0F172A; }
+ .lb { font-family:-apple-system,"Helvetica Neue",Arial,sans-serif; font-weight:700; font-size:13.5px; }
+ .cap { font-size:15.5px; color:#334155; line-height:1.45; margin-top:4px; }
+</style></head><body>
+<div class="card"><p class="card-title">Два види злиття</p>
+<div class="g">
+<div class="p"><h5>Fast-forward: main просто «доганяє»</h5>
+<svg viewBox="0 0 520 190"><g transform="translate(0,30)"><g stroke="#475569" stroke-width="3"><line x1="80" y1="40" x2="130" y2="40"/><line x1="200" y1="40" x2="250" y2="40"/></g>
+<g fill="#fff" stroke="#475569" stroke-width="3"><circle cx="46" cy="40" r="32"/><circle cx="165" cy="40" r="32"/><circle cx="284" cy="40" r="32" stroke="#16A34A" stroke-width="4"/></g>
+<text x="46" y="44" text-anchor="middle">89a563d</text><text x="165" y="44" text-anchor="middle">f0c4d46</text><text x="284" y="44" text-anchor="middle">f4e669a</text>
+<rect x="125" y="86" width="80" height="26" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text class="lb" x="165" y="104" text-anchor="middle" style="fill:#166534">main</text><path d="M165 86 L165 74" stroke="#16A34A" stroke-width="2.5"/>
+<rect x="344" y="27" width="140" height="26" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text class="lb" x="414" y="45" text-anchor="middle" style="fill:#166534">fix-mobile-nav</text><path d="M344 40 L318 40" stroke="#16A34A" stroke-width="2.5"/>
+<path d="M205 99 L270 99" stroke="#D97706" stroke-width="3" stroke-dasharray="6 4"/><text class="lb" x="320" y="104" style="fill:#92400E">main переїде вперед</text></svg>
+<div class="cap">Якщо <b>main</b> не рухався, Git лише пересуває вказівник. Нового коміту немає, історія лишається прямою лінією.</div></div>
+<div class="p"><h5>3-way merge: коміт злиття з двома батьками</h5>
+<svg viewBox="0 0 520 190"><g stroke="#475569" stroke-width="3" fill="none"><line x1="76" y1="95" x2="102" y2="95"/><path d="M160 85 L196 45 L228 45"/><path d="M160 105 L196 145 L228 145"/><path d="M294 55 L340 85"/><path d="M294 135 L340 105"/></g>
+<g fill="#fff" stroke="#475569" stroke-width="3"><circle cx="46" cy="95" r="30"/><circle cx="132" cy="95" r="30"/><circle cx="262" cy="45" r="32" stroke="#16A34A" stroke-width="4"/><circle cx="262" cy="145" r="32"/><circle cx="372" cy="95" r="32" stroke="#2563EB" stroke-width="4"/></g>
+<text x="46" y="99" text-anchor="middle">89a563d</text><text x="132" y="99" text-anchor="middle">f0c4d46</text><text x="262" y="49" text-anchor="middle">f4e669a</text><text x="262" y="149" text-anchor="middle">e4e829a</text><text x="372" y="99" text-anchor="middle">9d7a8d6</text>
+<rect x="416" y="82" width="70" height="26" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text class="lb" x="451" y="100" text-anchor="middle" style="fill:#166534">main</text>
+<text class="lb" x="302" y="22" style="fill:#166534">fix-mobile-nav</text><text class="lb" x="302" y="186" style="fill:#475569">main (було)</text></svg>
+<div class="cap">Якщо <b>main</b> теж пішов уперед, Git створює <b>коміт злиття</b> (<code>9d7a8d6</code>) з двома батьками: головним і злитою гілкою.</div></div>
+</div></div></body></html>
