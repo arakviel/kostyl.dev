@@ -88,6 +88,7 @@ export default defineNuxtConfig({
   css: [
     '~/assets/css/content-images.css',
     '~/assets/css/code-line-numbers.css',
+    '~/assets/css/terminal-frame.css',
     '~/assets/css/content-width.css',
     '~/assets/css/zen-mode.css',
   ],

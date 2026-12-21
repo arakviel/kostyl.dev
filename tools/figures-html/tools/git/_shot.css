@@ -1,0 +1,17 @@
+/* Анотований скріншот: обрізане зображення + рамки + нумеровані бейджі + легенда */
+@import url("_git.css");
+body { padding: 20px 24px; }
+.shot { position: relative; border: 1.5px solid #cbd5e1; border-radius: 10px; overflow: hidden; background-repeat: no-repeat; }
+.mark { position: absolute; border: 3px solid #D97706; border-radius: 6px; box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
+.mark.b { border-color: #2563EB; }
+.mark.g { border-color: #16A34A; }
+.mark i { position: absolute; top: -15px; left: -15px; width: 28px; height: 28px; line-height: 28px; border-radius: 50%;
+  text-align: center; font: 700 16px/28px 'DejaVu Sans', Arial, sans-serif; color: #fff; background: #D97706; font-style: normal; box-shadow: 0 0 0 2px #fff; }
+.mark.b i { background: #2563EB; }
+.mark.g i { background: #16A34A; }
+.legend2 { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; font-size: 17px; line-height: 1.35; }
+.legend2 li { display: flex; gap: 10px; align-items: flex-start; }
+.legend2 b.n { flex: none; width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; color: #fff; background: #D97706; font-size: 15px; }
+.legend2 b.n.b { background: #2563EB; }
+.legend2 b.n.g { background: #16A34A; }
+.legend2 code { font-size: 15px; }

@@ -1,0 +1,111 @@
+/* Єдина рамка й палітра для ::terminal-preview і ::terminal-cast.
+   Світла тема за замовчуванням, темна — під класом .dark (Nuxt UI). */
+.term-frame {
+  --c-frame: #f8fafc;
+  --c-border: #cbd5e1;
+  --c-head: #eef2f7;
+  --c-text: #334155;
+  --c-muted: #64748b;
+  --c-strong: #0f172a;
+  --c-chip: rgba(37, 99, 235, 0.06);
+  --c-chip-border: rgba(37, 99, 235, 0.22);
+  --c-accent: #b45309;
+  --c-accent-bg: rgba(217, 119, 6, 0.12);
+
+  /* палітра самого терміналу */
+  --term-bg: #fcfdfe;
+  --term-fg: #1e293b;
+  --term-dim: #64748b;
+  --term-green: #15803d;
+  --term-red: #be123c;
+  --term-gold: #a16207;
+  --term-blue: #1d4ed8;
+  --term-cyan: #0e7490;
+  --term-purple: #a21caf;
+  --term-green-bg: rgba(22, 163, 74, 0.10);
+  --term-red-bg: rgba(225, 29, 72, 0.09);
+  --term-gold-bg: rgba(217, 119, 6, 0.12);
+  --term-blue-bg: rgba(37, 99, 235, 0.09);
+  --term-cyan-bg: rgba(8, 145, 178, 0.10);
+  --term-band: rgba(37, 99, 235, 0.06);
+
+  margin: 1.75rem 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--c-frame);
+  border: 1px solid var(--c-border);
+  box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.35);
+}
+.dark .term-frame {
+  --c-frame: #0a0b17;
+  --c-border: rgba(124, 134, 208, 0.25);
+  --c-head: #0f1120;
+  --c-text: #aeb6e8;
+  --c-muted: #8b90b0;
+  --c-strong: #edeff7;
+  --c-chip: rgba(124, 134, 208, 0.06);
+  --c-chip-border: rgba(124, 134, 208, 0.22);
+  --c-accent: #f2b230;
+  --c-accent-bg: rgba(242, 178, 48, 0.12);
+
+  --term-bg: #0a0b17;
+  --term-fg: #edeff7;
+  --term-dim: #8b90b0;
+  --term-green: #4ade9a;
+  --term-red: #ff6b85;
+  --term-gold: #f2b230;
+  --term-blue: #9aa5ec;
+  --term-cyan: #56c4d8;
+  --term-purple: #c586c0;
+  --term-green-bg: rgba(74, 222, 154, 0.12);
+  --term-red-bg: rgba(255, 77, 109, 0.14);
+  --term-gold-bg: rgba(242, 178, 48, 0.14);
+  --term-blue-bg: rgba(124, 134, 208, 0.16);
+  --term-cyan-bg: rgba(34, 211, 238, 0.12);
+  --term-band: rgba(255, 255, 255, 0.045);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7);
+}
+
+.term-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  color: var(--c-text);
+  font-size: 13px;
+  background: var(--c-head);
+  border-bottom: 1px solid var(--c-border);
+  user-select: none;
+}
+.term-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.term-badge {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  color: var(--c-text);
+  background: var(--c-chip);
+  border: 1px solid var(--c-chip-border);
+}
+.term-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--c-muted);
+  background: transparent;
+  border: 1px solid var(--c-border);
+  cursor: pointer;
+}
+.term-copy:hover { color: var(--c-strong); border-color: var(--c-accent); }
