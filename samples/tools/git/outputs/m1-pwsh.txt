@@ -23,3 +23,4 @@ ok=True
 dollar-q=True
 === Select-String & Measure-Object ===
 qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+time="2026-12-20T14:29:02+02:00" level=error msg="error waiting for container: unexpected EOF"
