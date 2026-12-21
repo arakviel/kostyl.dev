@@ -1,0 +1,14 @@
+@sandbox dev-notes
+@size 92xauto
+@title Усередині репозиторію: об'єкти коміт, дерево, blob
+@git-user
+@date 2026-03-02T10:05:00
+% git init -q
+% git add .
+% git commit -q -m "Add initial dev-notes"
+@date 2026-03-02T11:20:00
+$ git cat-file -t HEAD
+$ git cat-file -p HEAD
+$ git ls-tree HEAD
+$ git hash-object index.html
+$ git cat-file -p HEAD:css/style.css | head -n 3

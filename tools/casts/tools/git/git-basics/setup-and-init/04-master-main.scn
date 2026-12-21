@@ -1,0 +1,7 @@
+@sandbox dev-notes
+@size 92xauto
+@title Гілка master проти main
+$ git init
+$ git status
+$ git branch -m main
+$ git status

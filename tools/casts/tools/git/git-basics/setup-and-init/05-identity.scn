@@ -1,0 +1,10 @@
+@sandbox dev-notes
+@size 92xauto
+@title Без особистих даних коміт неможливий
+% export GIT_PAGER=cat
+% git init -q
+$ git commit --allow-empty -m "Test"
+$ git config --global user.name "Iryna Shevchenko"
+$ git config --global user.email "iryna@example.com"
+$ git commit --allow-empty -m "Test"
+$ git log --oneline

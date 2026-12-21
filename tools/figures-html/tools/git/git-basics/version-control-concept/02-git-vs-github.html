@@ -1,0 +1,48 @@
+<!-- size: 1240x400 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .cols { display: grid; grid-template-columns: 1fr 120px 1fr; align-items: stretch; }
+    .col { border: 2px solid; border-radius: 14px; padding: 14px 18px; }
+    .git { border-color: #2563EB; background: #EFF6FF; }
+    .hub { border-color: #7C3AED; background: #F5F3FF; }
+    h4 { margin: 0; font-size: 22px; }
+    .sub { font-size: 15px; color: #475569; margin: 2px 0 10px; }
+    ul { margin: 0; padding-left: 20px; font-size: 16.5px; line-height: 1.55; }
+    .mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-family: var(--mono); font-size: 15px; font-weight: 700; color: #92400E; }
+    .mid div { background: #FFFBEB; border: 2px solid #D97706; border-radius: 8px; padding: 2px 10px; }
+    .mid span { font-size: 26px; line-height: 1; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Git і GitHub: різні речі</p>
+    <div class="cols">
+      <div class="col git">
+        <h4>Git</h4>
+        <div class="sub">програма на вашому комп'ютері</div>
+        <ul>
+          <li>Зберігає історію в папці <code>.git</code></li>
+          <li>Працює без інтернету</li>
+          <li>Керується командами <code>git ...</code></li>
+          <li>Не потребує акаунта</li>
+        </ul>
+      </div>
+      <div class="mid"><div>push</div><span>&harr;</span><div>pull</div></div>
+      <div class="col hub">
+        <h4>GitHub</h4>
+        <div class="sub">веб-сервіс для репозиторіїв</div>
+        <ul>
+          <li>Зберігає копію репозиторію в мережі</li>
+          <li>Потребує акаунта й інтернету</li>
+          <li>Додає Pull Requests, Issues, Pages</li>
+          <li>Є альтернативи: GitLab, Bitbucket, Codeberg</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+@sandbox dev-notes
+@size 92xauto
+@title Закінчення рядків: CRLF проти LF
+@git-user
+% git init -q
+$ git config --global core.autocrlf input
+$ printf "line one\r\nline two\r\n" > crlf.txt
+$ file crlf.txt
+$ git add crlf.txt
+$ echo "* text=auto eol=lf" > .gitattributes
+$ cat .gitattributes
+$ git add .gitattributes crlf.txt
+$ git status -s

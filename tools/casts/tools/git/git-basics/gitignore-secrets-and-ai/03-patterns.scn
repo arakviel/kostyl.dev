@@ -1,0 +1,21 @@
+@sandbox dev-notes
+% set +H
+@size 92xauto
+@title Шаблони: ігнорування, виняток через ! та каталоги
+@git-user
+@date 2026-03-02T10:05:00
+% git init -q
+% git add .
+% git commit -q -m "Add initial dev-notes"
+@date 2026-03-02T11:20:00
+% printf "FORM_API_KEY=demo-not-a-real-key\n" > .env
+% printf "debug\n" > server.log
+% mkdir -p node_modules/pkg
+% printf "x\n" > node_modules/pkg/index.js
+$ printf "*.log\n!important.log\nbuild/\n/TODO.txt\n.env*\n!.env.example\n" > .gitignore
+$ printf "k\n" > important.log
+$ printf "t\n" > TODO.txt
+$ mkdir build
+$ printf "b\n" > build/app.js
+$ git status -s
+$ git check-ignore -v --no-index server.log important.log .env.example build/app.js

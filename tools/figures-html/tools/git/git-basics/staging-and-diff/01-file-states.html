@@ -1,0 +1,35 @@
+<!-- size: 1240x290 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .flow { display: grid; grid-template-columns: 1fr 170px 1fr 170px 1fr; align-items: stretch; }
+    .zone { border: 2px solid; border-radius: 14px; padding: 14px 16px; }
+    .z1 { border-color: #94A3B8; background: #F1F5F9; }
+    .z2 { border-color: #D97706; background: #FFFBEB; }
+    .z3 { border-color: #16A34A; background: #F0FDF4; }
+    .zone b { font-size: 20px; display: block; }
+    .zone .en { font-size: 15px; color: #64748B; display: block; margin-bottom: 6px; }
+    .zone span.d { font-size: 15.5px; line-height: 1.4; color: #334155; display: block; }
+    .st { font-family: var(--mono); font-size: 15px; margin-top: 8px; display: block; color: #0F172A; }
+    .cmd { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-family: var(--mono); font-size: 15px; color: #B45309; font-weight: 700; text-align: center; }
+    .cmd i { font-style: normal; font-size: 22px; }
+    .back { margin-top: 12px; font-size: 15.5px; color: #475569; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Три зони Git і команди переходу між ними</p>
+    <div class="flow">
+      <div class="zone z1"><b>Робоче дерево</b><span class="en">working tree</span><span class="d">Звичайні файли, які ви редагуєте.</span><span class="st">?? untracked<br>&nbsp;M modified</span></div>
+      <div class="cmd"><i>&rarr;</i>git add<br><br><i>&larr;</i>git restore</div>
+      <div class="zone z2"><b>Індекс</b><span class="en">staging area</span><span class="d">Те, що потрапить у наступний коміт.</span><span class="st">A&nbsp; added<br>M&nbsp; staged</span></div>
+      <div class="cmd"><i>&rarr;</i>git commit<br><br><i>&larr;</i>restore --staged</div>
+      <div class="zone z3"><b>Репозиторій</b><span class="en">.git</span><span class="d">Збережена історія комітів.</span><span class="st">clean<br>(нічого не змінено)</span></div>
+    </div>
+    <div class="back"><code>git restore --staged</code> лише прибирає файл з індексу: зміни у файлі лишаються. <code>git restore</code> без прапорця <b>відкидає зміни у файлі</b> (повертає вміст з індексу або останнього коміту).</div>
+  </div>
+</body>
+</html>

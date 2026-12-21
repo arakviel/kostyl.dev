@@ -1,0 +1,36 @@
+<!-- size: 1240x395 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .top { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .os { border: 2px solid; border-radius: 14px; padding: 12px 16px; }
+    .w { border-color: #2563EB; background: #EFF6FF; } .u { border-color: #16A34A; background: #F0FDF4; }
+    .os b { font-size: 19px; }
+    .os .code { font-family: var(--mono); font-size: 17px; margin: 6px 0; }
+    .os span { font-size: 15.5px; color: #475569; }
+    .tbl th, .tbl td { font-size: 15.5px; }
+    h5 { margin: 16px 0 6px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Закінчення рядків у текстових файлах</p>
+    <div class="top">
+      <div class="os w"><b>Windows</b><div class="code">рядок<span style="color:#B91C1C;font-weight:700">\r\n</span></div><span>CRLF: два службові символи в кінці кожного рядка</span></div>
+      <div class="os u"><b>Linux і macOS</b><div class="code">рядок<span style="color:#15803D;font-weight:700">\n</span></div><span>LF: один службовий символ</span></div>
+    </div>
+    <h5>Значення core.autocrlf</h5>
+    <table class="tbl">
+      <thead><tr><th>Значення</th><th>У коміт потрапляє</th><th>У робочій папці</th><th>Для кого</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">true</td><td>LF</td><td>CRLF</td><td>Windows (типова поведінка інсталятора Git for Windows)</td></tr>
+        <tr><td class="mono">input</td><td>LF</td><td>без змін</td><td>Linux і macOS</td></tr>
+        <tr><td class="mono">false</td><td>без змін</td><td>без змін</td><td>Коли про це дбає <code>.gitattributes</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

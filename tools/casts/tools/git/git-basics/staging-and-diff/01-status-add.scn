@@ -1,0 +1,13 @@
+@sandbox dev-notes
+@size 92xauto
+@title Від невідстежуваних файлів до першого коміту
+@git-user
+% git init -q
+$ git status
+$ git add index.html
+$ git status
+$ git add .
+$ git status -s
+@date 2026-03-02T10:05:00
+$ git commit -m "Add initial dev-notes"
+$ git status

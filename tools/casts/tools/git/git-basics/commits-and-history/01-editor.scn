@@ -1,0 +1,14 @@
+@sandbox dev-notes
+@size 92xauto
+@title Коміт через редактор: vi, збереження й порожнє повідомлення
+@git-user
+% git init -q
+% git add .
+% git config --global core.editor vi
+$ git commit
+@keys i
+@keys Add initial dev-notes\r\r- HTML pages\r- base styles
+@keys \x1b
+@keys :wq\r
+@pause 1
+$ git log -n 1

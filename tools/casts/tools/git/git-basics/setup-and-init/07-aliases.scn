@@ -1,0 +1,19 @@
+@sandbox dev-notes
+@size 92xauto
+@title Псевдоніми Git
+@git-user
+@date 2026-03-02T10:05:00
+% git init -q
+% git add .
+% git commit -q -m "Add initial dev-notes"
+@date 2026-03-02T11:20:00
+% sed -i "s|<a href=\"articles.html\">Нотатки</a>|<a href=\"articles.html\">Статті</a>|" index.html
+% git commit -q -am "Rename navigation label"
+@date 2026-03-02T14:45:00
+% sed -i "s|--accent: #2563eb;|--accent: #1d4ed8;|" css/style.css
+% git commit -q -am "Darken primary accent"
+$ git config --global alias.st status
+$ git config --global alias.hist "log --pretty=tformat:'%h %ad | %s%d [%an]' --graph --date=short"
+$ git st
+$ git hist
+$ git config --global --get-regexp alias

@@ -1,0 +1,29 @@
+<!-- size: 1240x325 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .b { border: 2px solid; border-radius: 14px; padding: 12px 18px; }
+    .bad { border-color: #DC2626; background: #FEF2F2; } .good { border-color: #16A34A; background: #F0FDF4; }
+    .b h4 { margin: 0 0 8px; font-size: 19px; }
+    .b div { font-family: var(--mono); font-size: 16.5px; padding: 4px 0; }
+    .rules { margin-top: 14px; font-size: 16.5px; color: #334155; line-height: 1.55; }
+    .rules b { color: #0F172A; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Повідомлення коміту</p>
+    <div class="cols">
+      <div class="b bad"><h4>Погано</h4><div>fix</div><div>changes</div><div>updated files</div><div>asdf</div></div>
+      <div class="b good"><h4>Добре</h4><div>Fix about page menu</div><div>Add print styles placeholder</div><div>Rename navigation label</div><div>feat: add contacts page</div></div>
+    </div>
+    <div class="rules"><b>1.</b> Перший рядок: до 50–72 символів, наказовий спосіб англійською («Add», «Fix»).
+    <b>2.</b> Без крапки в кінці. <b>3.</b> Порожній рядок, потім за потреби пояснення <b>чому</b> змінено.
+    <b>4.</b> Один коміт — одна логічна зміна.</div>
+  </div>
+</body>
+</html>

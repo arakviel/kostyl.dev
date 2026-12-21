@@ -1,0 +1,19 @@
+@sandbox dev-notes
+@size 92x20
+@panel
+@title Git відстежує зміни, а не файли
+@git-user
+@date 2026-03-02T10:05:00
+% git init -q
+% git add .
+% git commit -q -m "Add initial dev-notes"
+@date 2026-03-02T11:20:00
+$ sed -i "s/Нотатки<\/a>/Статті<\/a>/" index.html
+$ git add index.html
+$ sed -i "s/Про журнал<\/a>/Про нас<\/a>/" index.html
+$ git status
+$ git diff --staged
+$ git diff
+$ git commit -m "Rename Notes menu item"
+$ git status -s
+$ git diff

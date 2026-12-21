@@ -1,0 +1,21 @@
+@sandbox dev-notes
+@size 92xauto
+@panel
+@title Без .gitignore: сміття й секрет у status; з .gitignore: чисто
+@git-user
+@date 2026-03-02T10:05:00
+% git init -q
+% git add .
+% git commit -q -m "Add initial dev-notes"
+@date 2026-03-02T11:20:00
+% printf "FORM_API_KEY=demo-not-a-real-key\n" > .env
+% printf "debug\n" > server.log
+% mkdir -p node_modules/pkg
+% printf "x\n" > node_modules/pkg/index.js
+$ git status -s
+$ printf ".env\n*.log\nnode_modules/\n" > .gitignore
+$ git status -s
+$ git check-ignore -v .env server.log
+$ git add .gitignore
+$ git commit -m "Add .gitignore"
+$ git status -s --ignored

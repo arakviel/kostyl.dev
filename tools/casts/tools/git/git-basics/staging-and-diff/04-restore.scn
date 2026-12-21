@@ -1,0 +1,19 @@
+@sandbox dev-notes
+@size 92xauto
+@panel
+@title Скасування: restore --staged та restore
+@git-user
+@date 2026-03-02T10:05:00
+% git init -q
+% git add .
+% git commit -q -m "Add initial dev-notes"
+@date 2026-03-02T11:20:00
+$ sed -i "s/Нотатки<\/a>/Статті<\/a>/" index.html
+$ echo "/* draft */" >> css/style.css
+$ git add index.html css/style.css
+$ git status -s
+$ git restore --staged css/style.css
+$ git status -s
+$ git restore css/style.css
+$ git status -s
+$ git diff --staged --stat

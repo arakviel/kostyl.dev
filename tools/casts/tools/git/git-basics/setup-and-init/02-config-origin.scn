@@ -1,0 +1,11 @@
+@sandbox dev-notes
+@size 92xauto
+@title Рівні налаштувань і звідки береться значення
+% export GIT_PAGER=cat
+$ git config --global user.name "Iryna Shevchenko"
+$ git config --global user.email "iryna@example.com"
+$ git config --list --show-origin
+$ git config --global core.editor "code --wait"
+$ git var GIT_EDITOR
+$ git config --global --unset core.editor
+$ git var GIT_EDITOR

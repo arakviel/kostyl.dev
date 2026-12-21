@@ -1,0 +1,14 @@
+@sandbox dev-notes
+@size 92xauto
+@title Ручні копії папки: що з цього актуальне?
+$ cd ..
+$ cp -r dev-notes dev-notes-new
+$ echo '<!-- nav -->' >> dev-notes-new/index.html
+$ cp -r dev-notes-new dev-notes-final
+$ echo '<!-- colors -->' >> dev-notes-final/css/style.css
+$ cp -r dev-notes-final dev-notes-final-2
+$ echo '<!-- footer -->' >> dev-notes-final-2/index.html
+$ ls
+$ du -sh *
+$ diff -rq dev-notes-final dev-notes-final-2
+$ diff -rq dev-notes dev-notes-new

@@ -1,0 +1,28 @@
+@sandbox dev-notes
+@size 92xauto
+@title Теги: легкі й анотовані
+@git-user
+@date 2026-03-02T10:05:00
+% git init -q
+% git add .
+% git commit -q -m "Add initial dev-notes"
+@date 2026-03-02T11:20:00
+% sed -i "s|<a href=\"articles.html\">Нотатки</a>|<a href=\"articles.html\">Статті</a>|" index.html
+% git commit -q -am "Rename navigation label"
+@date 2026-03-02T14:45:00
+% sed -i "s|--accent: #2563eb;|--accent: #1d4ed8;|" css/style.css
+% git commit -q -am "Darken primary accent"
+@date 2026-03-03T09:30:00
+% sed -i "s|Про журнал</a>|Про нас</a>|" about.html
+% git commit -q -am "Fix about page menu" --author="Oleh Koval <oleh@example.com>"
+@date 2026-03-03T12:10:00
+% echo "/* print styles */" >> css/style.css
+% git add css/style.css
+% git commit -q -m "Add print styles placeholder"
+$ git tag v0.1
+$ git tag -a v1.0 -m "First public release" HEAD~1
+$ git tag
+$ git log --oneline --decorate
+$ git show v1.0 --stat
+$ git log --oneline v0.1^..v0.1
+$ git describe --tags

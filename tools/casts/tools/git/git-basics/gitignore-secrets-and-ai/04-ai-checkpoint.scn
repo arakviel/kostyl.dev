@@ -1,0 +1,26 @@
+@sandbox dev-notes
+@size 92xauto
+@title Контрольна точка перед змінами AI та перевірка результату
+@git-user
+@date 2026-03-02T10:05:00
+% git init -q
+% git add .
+% git commit -q -m "Add initial dev-notes"
+@date 2026-03-02T11:20:00
+% printf "FORM_API_KEY=demo-not-a-real-key\n" > .env
+% printf "debug\n" > server.log
+% mkdir -p node_modules/pkg
+% printf "x\n" > node_modules/pkg/index.js
+% printf ".env\nnode_modules/\n*.log\n" > .gitignore
+% git add .gitignore
+% git commit -q -m "Add .gitignore"
+% sed -i "s|Про журнал</a>|Про проєкт</a>|" about.html
+$ git status -s
+$ git commit -am "Checkpoint before AI refactor"
+$ sed -i "s/Нотатки<\/a>/Статті<\/a>/; s/Контакти<\/a>/Зв'язок<\/a>/" index.html
+$ echo "/* generated */" >> css/style.css
+$ git status -s
+$ git diff --stat
+$ git diff index.html
+$ git restore css/style.css
+$ git status -s

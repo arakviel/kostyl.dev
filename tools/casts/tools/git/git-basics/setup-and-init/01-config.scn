@@ -1,0 +1,11 @@
+@sandbox dev-notes
+@size 92xauto
+@title Перевірка версії та налаштування особистих даних
+% export GIT_PAGER=cat
+$ git --version
+$ git config --global user.name "Iryna Shevchenko"
+$ git config --global user.email "iryna@example.com"
+$ git config --global init.defaultBranch main
+$ git config --global --list
+$ cat ~/.gitconfig
+$ git config user.name

@@ -1,0 +1,24 @@
+@sandbox dev-notes
+@size 92xauto
+@title Секрет уже в історії: git rm --cached і межі цього способу
+@git-user
+@date 2026-03-02T10:05:00
+% git init -q
+% git add .
+% git commit -q -m "Add initial dev-notes"
+@date 2026-03-02T11:20:00
+% printf "FORM_API_KEY=demo-not-a-real-key\n" > .env
+% printf "debug\n" > server.log
+% mkdir -p node_modules/pkg
+% printf "x\n" > node_modules/pkg/index.js
+$ git add .env
+$ git commit -m "Add env file"
+$ echo ".env" > .gitignore
+$ echo "FORM_API_KEY=changed" > .env
+$ git status -s
+$ git rm --cached .env
+$ git add .gitignore
+$ git commit -m "Stop tracking .env"
+$ git ls-files | grep env
+$ git status -s
+$ git show HEAD~1:.env

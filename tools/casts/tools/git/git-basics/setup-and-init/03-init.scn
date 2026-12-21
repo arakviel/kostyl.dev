@@ -1,0 +1,9 @@
+@sandbox dev-notes
+@size 92xauto
+@title git init: від status поза репозиторієм до першого status
+@git-user
+$ git status
+$ git init
+$ ls -a
+$ git status
+$ ls .git

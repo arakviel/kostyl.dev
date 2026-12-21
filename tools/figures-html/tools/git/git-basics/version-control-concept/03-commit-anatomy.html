@@ -1,0 +1,35 @@
+<!-- size: 1240x320 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: start; }
+    .code { font-family: var(--mono); font-size: 18px; line-height: 1.7; background: #0F172A; color: #E2E8F0; border-radius: 12px; padding: 14px 18px; white-space: pre; }
+    .code .h { color: #FBBF24; } .code .d { color: #93C5FD; } .code .m { color: #86EFAC; font-weight: 700; }
+    .legend { display: grid; gap: 8px; }
+    .l { border: 2px solid; border-radius: 10px; padding: 6px 12px; font-size: 16px; line-height: 1.4; background: #fff; }
+    .l b { font-family: var(--mono); }
+    .l1 { border-color: #F59E0B; } .l2 { border-color: #3B82F6; } .l3 { border-color: #22C55E; } .l4 { border-color: #A855F7; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">З чого складається коміт</p>
+    <div class="wrap">
+      <div class="code"><span class="h">commit f0c4d46...</span> (HEAD -&gt; main)
+<span class="d">Author: Iryna Shevchenko &lt;iryna@example.com&gt;
+Date:   Mon Mar 2 14:45:00 2026</span>
+
+    <span class="m">Darken primary accent</span></div>
+      <div class="legend">
+        <div class="l l1"><b>Ідентифікатор</b> (хеш): унікальний відбиток коміту. Зазвичай пишуть перші 7 символів.</div>
+        <div class="l l2"><b>Автор і дата</b>: хто та коли зберіг цей стан.</div>
+        <div class="l l3"><b>Повідомлення</b>: коротко, навіщо зроблено зміну.</div>
+        <div class="l l4"><b>Знімок і батько</b>: стан усіх файлів на момент коміту та посилання на попередній коміт (їх не видно в цьому виводі).</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
