@@ -1,0 +1,27 @@
+<!-- size: 1240x395 -->
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css">
+<style>
+ .g2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+ .p { border:2px solid #CBD5E1; border-radius:14px; background:#fff; padding:12px 16px; font-size:15.5px; color:#334155; line-height:1.45; }
+ .p h5 { margin:0 0 6px; font-size:18px; color:#0F172A; }
+ pre { margin:6px 0; background:#0F172A; color:#E2E8F0; border-radius:10px; padding:10px 14px; font-size:14px; line-height:1.5; }
+ .o { color:#4ADE80; } .t { color:#FBBF24; } .m { color:#94A3B8; }
+ table { border-collapse:collapse; width:100%; font-size:15px; } td,th { border:1px solid #CBD5E1; padding:5px 8px; text-align:left; } th { background:#F1F5F9; }
+</style></head><body>
+<div class="card"><p class="card-title">Хто «наш», а хто «чужий» (ours / theirs)</p>
+<div class="g2">
+<div class="p"><h5>У конфліктному файлі</h5>
+<pre><span class="m">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span>
+<span class="o">    Про нас</span>            <span class="m">&larr; ours: поточна гілка</span>
+<span class="m">=======</span>
+<span class="t">    Про проєкт</span>         <span class="m">&larr; theirs: що зливаєте</span>
+<span class="m">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feat-label</span></pre>
+Після <code>HEAD</code> іде ваша гілка, після <code>=======</code> гілка, яку приєднуєте.</div>
+<div class="p"><h5>Що значить у різних командах</h5>
+<table><tr><th>Команда</th><th>ours</th><th>theirs</th></tr>
+<tr><td><code>git merge feat</code></td><td>поточна гілка</td><td><code>feat</code></td></tr>
+<tr><td><code>git pull</code></td><td>ваш локальний коміт</td><td>коміт із сервера</td></tr>
+<tr><td><code>git rebase</code></td><td><b>навпаки</b>: гілка, на яку переносите</td><td>ваші переносимі коміти</td></tr></table>
+<div style="margin-top:8px">Швидкий вибір усього файлу: <code>git checkout --ours файл</code> або <code>--theirs</code>.</div></div>
+</div></div></body></html>

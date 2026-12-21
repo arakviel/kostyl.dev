@@ -1,0 +1,16 @@
+<!-- size: 1240x280 -->
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css">
+<style>
+ .rw { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+ .s { box-sizing:border-box; border:2px solid #CBD5E1; border-radius:14px; background:#fff; padding:12px 16px; font-size:15.5px; line-height:1.45; color:#334155; }
+ .s b { display:block; font-size:18px; color:#0F172A; margin-bottom:6px; } .s code { font-size:14px; }
+ .n { display:inline-block; width:28px; height:28px; line-height:28px; text-align:center; border-radius:50%; background:#2563EB; color:#fff; font-weight:700; margin-right:8px; }
+ .ok { color:#166534; font-weight:700; } .no { color:#991B1B; font-weight:700; }
+</style></head><body>
+<div class="card"><p class="card-title">Три питання перед командою, що змінює або видаляє</p>
+<div class="rw">
+ <div class="s"><b><span class="n">1</span>Що змінить?</b>Робочі файли, staging, локальну історію чи сервер? Команда, що чіпає сервер, найнебезпечніша.</div>
+ <div class="s"><b><span class="n">2</span>Чи скасовується?</b><span class="ok">Так:</span> <code>merge --abort</code>, <code>restore --staged</code>, <code>revert</code>.<br><span class="no">Ні:</span> <code>restore файл</code>, <code>reset --hard</code>, <code>clean -f</code>, <code>push --force</code>.</div>
+ <div class="s"><b><span class="n">3</span>Робота збережена?</b>Закомітьте, <code>git stash -u</code> або створіть <code>git branch backup-...</code> до того, як натискати Enter.</div>
+</div></div></body></html>

@@ -1,0 +1,21 @@
+<!-- size: 1240x300 -->
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css">
+<style>
+ .row { align-items:stretch; display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+ .s { box-sizing:border-box; border:2px solid #CBD5E1; border-radius:14px; background:#fff; padding:10px 12px; font-size:15px; line-height:1.4; color:#334155; }
+ .s b { display:block; font-size:16.5px; color:#0F172A; margin-bottom:4px; } .s code { font-size:13px; }
+ .n { display:inline-block; width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:#2563EB; color:#fff; font-weight:700; font-size:14px; margin-bottom:6px; }
+ .r { border-color:#DC2626; background:#FEF2F2; } .r .n { background:#DC2626; }
+ .g { border-color:#16A34A; background:#F0FDF4; } .g .n { background:#16A34A; }
+ .note { margin-top:12px; font-size:15px; color:#475569; }
+</style></head><body>
+<div class="card"><p class="card-title">Розв'язання конфлікту: п'ять кроків</p>
+<div class="row">
+ <div class="s r"><span class="n">1</span><b>Зупинка</b><code>CONFLICT (content)</code>. <code>git status</code>: файл <code>both modified</code>. Нічого не втрачено.</div>
+ <div class="s"><span class="n">2</span><b>Прочитати</b>Знайти <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. Зрозуміти обидві версії.</div>
+ <div class="s"><span class="n">3</span><b>Вибрати</b>Своя, чужа, обидві або нова. Видалити <b style="display:inline">усі три</b> рядки-маркери.</div>
+ <div class="s"><span class="n">4</span><b>Перевірити</b><code>grep</code> на маркери, <code>git diff --check</code>, відкрити сайт у браузері.</div>
+ <div class="s g"><span class="n">5</span><b>Завершити</b><code>git add</code> файл, <code>git status</code>, <code>git commit</code>, <code>git push</code>.</div>
+</div>
+<div class="note">Передумали на будь-якому кроці до коміту: <code>git merge --abort</code> повертає все до стану перед злиттям.</div></div></body></html>

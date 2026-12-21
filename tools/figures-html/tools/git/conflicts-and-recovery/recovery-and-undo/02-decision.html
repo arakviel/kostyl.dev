@@ -1,0 +1,19 @@
+<!-- size: 1240x335 -->
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css">
+<style>
+ .g { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+ .c { border:2px solid; border-radius:14px; padding:12px 16px; font-size:15.5px; color:#334155; line-height:1.45; }
+ .c h5 { margin:0 0 4px; font-size:18px; color:#0F172A; }
+ .c code { font-size:14px; background:rgba(255,255,255,.7); padding:1px 5px; border-radius:5px; }
+ .a { background:#FEF2F2; border-color:#DC2626; } .b { background:#FFFBEB; border-color:#D97706; }
+ .d { background:#EFF6FF; border-color:#2563EB; } .e { background:#F0FDF4; border-color:#16A34A; }
+ .w { font-weight:700; color:#991B1B; }
+</style></head><body>
+<div class="card"><p class="card-title">Що сталося: яку команду обрати</p>
+<div class="g">
+ <div class="c a"><h5>1. Правка у файлі, ще не додана</h5><code>git restore файл</code><br>Правки зникнуть <span class="w">назавжди</span>: спершу <code>git diff</code>.</div>
+ <div class="c b"><h5>2. Файл помилково доданий (staging)</h5><code>git restore --staged файл</code><br>Файл на диску не змінюється, лише знімається з індексу.</div>
+ <div class="c d"><h5>3. Коміт є тільки у вас</h5><code>git commit --amend</code> (дрібна правка), <code>git reset --soft HEAD~1</code> (повернути в staging), <code>--mixed</code> (у робочі файли).<br>Якщо «зник» коміт: <code>git reflog</code>.</div>
+ <div class="c e"><h5>4. Коміт уже надіслано</h5><code>git revert &lt;хеш&gt;</code>: новий коміт, що скасовує старий. Історію не переписуємо, колеги нічого не ламають.</div>
+</div></div></body></html>

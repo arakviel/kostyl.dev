@@ -1,0 +1,19 @@
+<!-- size: 1240x290 -->
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../_git.css">
+<style>
+ table { width:100%; border-collapse:separate; border-spacing:0; font-size:16px; background:#fff; border:2px solid #CBD5E1; border-radius:14px; overflow:hidden; }
+ th,td { padding:10px 14px; text-align:left; border-bottom:1px solid #E2E8F0; color:#334155; }
+ th { background:#F1F5F9; color:#0F172A; font-size:15px; } tr:last-child td { border-bottom:0; }
+ code { font-size:14.5px; }
+ .y { color:#166534; font-weight:700; } .n { color:#64748B; } .x { color:#991B1B; font-weight:700; }
+ .note { margin-top:10px; font-size:15px; color:#475569; }
+</style></head><body>
+<div class="card"><p class="card-title">git reset: що змінюється в кожному режимі</p>
+<table>
+<tr><th>Режим</th><th>HEAD (коміт)</th><th>Staging (індекс)</th><th>Робочі файли</th><th>Для чого</th></tr>
+<tr><td><code>--soft</code></td><td class="y">відсувається</td><td class="n">не чіпає</td><td class="n">не чіпає</td><td>Переробити коміт: усе лишається підготовленим</td></tr>
+<tr><td><code>--mixed</code> (типовий)</td><td class="y">відсувається</td><td class="y">скидається</td><td class="n">не чіпає</td><td>Розкласти зміни по інших комітах</td></tr>
+<tr><td><code>--hard</code></td><td class="y">відсувається</td><td class="y">скидається</td><td class="x">стирає правки</td><td>Викинути все; лише якщо певні</td></tr>
+</table>
+<div class="note">Після <code>reset --hard</code> втрачені коміти ще 30–90 днів (залежно від налаштувань) живуть у <code>git reflog</code>, а втрачені <b>незакомічені</b> правки не повертаються нізвідки.</div></div></body></html>
