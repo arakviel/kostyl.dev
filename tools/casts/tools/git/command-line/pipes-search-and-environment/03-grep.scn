@@ -1,0 +1,13 @@
+@sandbox dev-notes
+@size 92xauto
+@title grep: пошук тексту у файлах
+$ grep "site-nav" index.html
+$ grep -n "site-nav" index.html
+$ grep -i "STYLESHEET" index.html
+$ grep -c "<a " index.html
+$ grep -rn "css/style.css" .
+$ grep -rl "contacts.html" .
+$ grep -v "^#" .env.example
+$ grep -n "TODO" index.html
+$ echo $?
+$ grep -n -A 1 "<h1>" index.html

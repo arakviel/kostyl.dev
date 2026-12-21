@@ -1,0 +1,10 @@
+@sandbox dev-notes
+@size 92xauto
+@title Помилка з неправильної папки: збір контексту
+$ cd
+$ cat index.html
+$ echo $?
+$ echo $0
+$ pwd
+$ ls
+$ ls projects

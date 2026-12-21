@@ -1,0 +1,12 @@
+@sandbox dev-notes
+@size 92xauto
+@title Опції та аргументи
+$ ls css
+$ ls -l css
+$ ls -a
+$ ls -l -a
+$ ls -la
+$ ls --almost-all
+$ git status -h
+$ git --version
+$ git -- version

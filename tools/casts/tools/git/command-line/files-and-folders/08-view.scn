@@ -1,0 +1,9 @@
+@sandbox dev-notes
+@size 92xauto
+@title head, tail, wc та file
+$ head -n 5 index.html
+$ tail -n 3 css/style.css
+$ wc -l index.html css/style.css js/main.js
+$ file index.html images/logo.svg
+$ which git
+$ type cat

@@ -1,0 +1,30 @@
+<!-- size: 1240x300 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .st { border: 2px solid #94a3b8; border-radius: 12px; padding: 12px 14px; background: #fff; }
+    .st .n { display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; background: #2563EB; color: #fff; font-weight: 700; margin-bottom: 6px; }
+    .st h4 { margin: 0 0 4px; font-size: 18px; }
+    .st p { margin: 0; font-size: 14.5px; line-height: 1.35; color: #334155; }
+    .st.ok { border-color: #16A34A; background: #DCFCE7; }
+    .st.err { border-color: #DC2626; background: #FEE2E2; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Що робить shell після Enter у рядку <code>ls -l css</code></p>
+    <div class="steps">
+      <div class="st"><span class="n">1</span><h4>Розбір</h4><p>Рядок ділиться по пробілах: <code>ls</code>, <code>-l</code>, <code>css</code></p></div>
+      <div class="st"><span class="n">2</span><h4>Пошук</h4><p>Перше слово: builtin, alias чи файл у папках зі списку <code>PATH</code></p></div>
+      <div class="st"><span class="n">3</span><h4>Запуск</h4><p>Знайдену програму запущено, їй передано <code>-l</code> і <code>css</code></p></div>
+      <div class="st ok"><span class="n">4</span><h4>Вивід</h4><p>Результат іде в stdout, повідомлення про помилки — в stderr</p></div>
+      <div class="st ok"><span class="n">5</span><h4>Код і prompt</h4><p>Програма повертає код завершення, shell друкує новий prompt</p></div>
+    </div>
+  </div>
+  <p class="caption">Якщо на кроці 2 програму не знайдено, кроки 3–4 не виконуються: shell сам повідомляє <code>command not found</code> і повертає код <code>127</code>.</p>
+</body>
+</html>

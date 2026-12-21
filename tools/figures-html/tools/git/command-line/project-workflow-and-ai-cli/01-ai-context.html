@@ -1,0 +1,46 @@
+<!-- size: 1240x335 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+    .col { border: 2px solid; border-radius: 14px; padding: 14px 18px; }
+    .ok { border-color: #16A34A; background: #F0FDF4; }
+    .no { border-color: #DC2626; background: #FEF2F2; }
+    .col h4 { margin: 0 0 10px; font-size: 20px; }
+    .col ol, .col ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+    .col li { font-size: 17px; line-height: 1.4; display: flex; gap: 10px; align-items: baseline; }
+    .n { flex: none; width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; background: #16A34A; color: #fff; font-weight: 700; font-size: 14px; }
+    .x { flex: none; width: 26px; height: 26px; line-height: 24px; text-align: center; border-radius: 50%; background: #DC2626; color: #fff; font-weight: 700; font-size: 16px; }
+    code { font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Запит до AI про помилку в терміналі</p>
+    <div class="cols">
+      <div class="col ok">
+        <h4>Що передати</h4>
+        <ol>
+          <li><span class="n">1</span><span><b>Середовище:</b> ОС і shell (<code>echo $0</code>, Git Bash, PowerShell 7)</span></li>
+          <li><span class="n">2</span><span><b>Команду</b> дослівно, як ви її набрали</span></li>
+          <li><span class="n">3</span><span><b>Повний текст помилки</b> і код завершення (<code>echo $?</code>)</span></li>
+          <li><span class="n">4</span><span><b>Де ви:</b> вивід <code>pwd</code> і <code>ls</code></span></li>
+          <li><span class="n">5</span><span><b>Мету:</b> що ви хотіли отримати</span></li>
+        </ol>
+      </div>
+      <div class="col no">
+        <h4>Що не передавати</h4>
+        <ul>
+          <li><span class="x">×</span><span>Вміст <code>.env</code>, паролі, токени, приватні ключі</span></li>
+          <li><span class="x">×</span><span>Рядки підключення до бази з паролем</span></li>
+          <li><span class="x">×</span><span>Увесь довгий лог замість потрібного фрагмента</span></li>
+          <li><span class="x">×</span><span>Чужі персональні дані з файлів проєкту</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

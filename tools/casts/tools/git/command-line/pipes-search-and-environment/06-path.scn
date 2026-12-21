@@ -1,0 +1,13 @@
+@sandbox dev-notes
+@size 92xauto
+@title PATH: де shell шукає програми
+$ echo $PATH
+$ echo $PATH | tr ":" "\n"
+$ which git
+$ mkdir -p ~/bin
+$ echo 'echo Hello from my script' > ~/bin/hello
+$ chmod +x ~/bin/hello
+$ hello
+$ export PATH="$HOME/bin:$PATH"
+$ hello
+$ which hello

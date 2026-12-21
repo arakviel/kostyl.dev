@@ -1,0 +1,15 @@
+@sandbox dev-notes
+@size 92xauto
+@title Перенаправлення: >, >> та 2>
+$ ls > files.txt
+$ cat files.txt
+$ echo first > log.txt
+$ echo second > log.txt
+$ cat log.txt
+$ echo third >> log.txt
+$ cat log.txt
+$ ls nope
+$ ls nope 2> err.txt
+$ cat err.txt
+$ ls nope 2> /dev/null
+$ echo $?

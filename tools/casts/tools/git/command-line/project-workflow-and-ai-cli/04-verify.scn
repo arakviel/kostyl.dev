@@ -1,0 +1,9 @@
+@sandbox dev-notes
+@size 92xauto
+@title Перевірка команди від AI: спершу перегляд
+$ touch debug.log css/old.log
+$ ls --help | head -n 4
+$ find . -name "*.log"
+$ find . -name "*.log" -delete
+$ find . -name "*.log"
+$ ls

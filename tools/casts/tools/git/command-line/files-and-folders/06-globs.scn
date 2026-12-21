@@ -1,0 +1,15 @@
+@sandbox dev-notes
+@size 92xauto
+@title Шаблони *, ? та фігурні дужки
+$ ls *.html
+$ ls a*.html
+$ ls ?o*.html
+$ ls [ac]*.html
+$ ls images/*.svg
+$ ls *.png
+$ echo *.html
+$ echo "*.html"
+$ touch note-{1,2,3}.txt
+$ ls note-*
+$ mkdir -p assets/{icons,fonts,img}
+$ ls assets

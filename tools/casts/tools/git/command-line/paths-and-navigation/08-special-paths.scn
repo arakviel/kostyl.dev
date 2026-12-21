@@ -1,0 +1,17 @@
+@sandbox dev-notes
+@size 92xauto
+@title Службові шляхи ., .., ~ та /
+$ echo ~
+$ echo "~"
+$ cd css
+$ echo $PWD
+$ ls .
+$ ls ..
+$ cd ../..
+$ pwd
+$ cd /
+$ pwd
+$ cd ..
+$ pwd
+$ cd ~/projects/dev-notes
+$ pwd

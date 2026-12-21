@@ -1,25 +1,24 @@
-<!-- size: 1240x430 -->
+<!-- size: 1240x440 -->
 <!DOCTYPE html>
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="../../_git.css">
-</head>
+<style>.t,.mono{white-space:nowrap}</style></head>
 <body>
   <div class="card">
-    <p class="card-title">Відповідники файлових команд: bash / zsh та PowerShell</p>
+    <p class="card-title">Файлові команди: bash / zsh та PowerShell</p>
     <table class="tbl">
       <thead>
-        <tr><th>Дія</th><th>Git Bash / bash / zsh</th><th>PowerShell (Windows)</th><th>Увага</th></tr>
+        <tr><th>Дія</th><th>Git Bash / bash / zsh</th><th>PowerShell (Windows)</th><th>Нюанс</th></tr>
       </thead>
       <tbody>
-        <tr><td>Показати поточну папку</td><td class="mono"><span class="t blue">pwd</span></td><td class="mono">Get-Location (pwd)</td><td>Обидва показують шлях</td></tr>
-        <tr><td>Показати вміст (+ приховані)</td><td class="mono"><span class="t blue">ls -la</span></td><td class="mono">Get-ChildItem -Force</td><td><code>-a</code> ≠ <code>-Force</code></td></tr>
-        <tr><td>Створити вкладені папки</td><td class="mono"><span class="t green">mkdir -p assets/icons</span></td><td class="mono">New-Item -ItemType Directory -Force</td><td><code>mkdir -p</code> не ламає існуюче</td></tr>
-        <tr><td>Створити порожній файл</td><td class="mono"><span class="t green">touch draft.html</span></td><td class="mono">New-Item -ItemType File draft.html</td><td><code>touch</code> не затирає файл</td></tr>
-        <tr><td>Вивести текст файла</td><td class="mono"><span class="t grey">cat index.html</span></td><td class="mono">Get-Content index.html</td><td>Зручно для малих файлів</td></tr>
-        <tr><td>Копіювати / перемістити</td><td class="mono"><span class="t amber">cp -r / mv -i</span></td><td class="mono">Copy-Item -Recurse / Move-Item</td><td>Перезаписує без запиту</td></tr>
-        <tr><td>Видалити без кошика</td><td class="mono"><span class="t red">rm / rm -r</span></td><td class="mono">Remove-Item / -Recurse</td><td>Завжди <code>pwd</code> і <code>ls</code> перед тим</td></tr>
+        <tr><td>Створити вкладені папки</td><td class="mono"><span class="t green">mkdir -p a/b/c</span></td><td class="mono">New-Item -ItemType Directory -Force a/b/c</td><td>Без помилки, якщо папка вже є</td></tr>
+        <tr><td>Створити порожній файл</td><td class="mono"><span class="t green">touch draft.html</span></td><td class="mono">New-Item -ItemType File draft.html</td><td><code>-Force</code> у PowerShell затре наявний</td></tr>
+        <tr><td>Вивести текст файла</td><td class="mono"><span class="t grey">cat index.html</span></td><td class="mono">Get-Content index.html</td><td>Для малих файлів</td></tr>
+        <tr><td>Копіювати файл / папку</td><td class="mono"><span class="t amber">cp a b / cp -r d e</span></td><td class="mono">Copy-Item a b / -Recurse</td><td>Папку копіюють з <code>-r</code> / <code>-Recurse</code></td></tr>
+        <tr><td>Перемістити, перейменувати</td><td class="mono"><span class="t amber">mv a b</span></td><td class="mono">Move-Item a b</td><td>Одна команда на обидві дії</td></tr>
+        <tr><td>Видалити без кошика</td><td class="mono"><span class="t red">rm f / rm -r d</span></td><td class="mono">Remove-Item f / -Recurse</td><td>Перевірка: <code>rm -i</code> / <code>-WhatIf</code></td></tr>
       </tbody>
     </table>
   </div>

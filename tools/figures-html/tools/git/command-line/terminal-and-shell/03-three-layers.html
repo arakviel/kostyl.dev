@@ -1,0 +1,33 @@
+<!-- size: 1240x330 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .row3 { display: grid; grid-template-columns: 1fr 70px 1fr 70px 1fr; align-items: center; }
+    .box { border: 2px solid #94a3b8; border-radius: 12px; padding: 14px 16px; background: #fff; min-height: 150px; }
+    .box h3 { margin: 0 0 6px; font-size: 22px; }
+    .box p { margin: 0; font-size: 16px; line-height: 1.4; color: #334155; }
+    .box code { font-size: 15px; }
+    .b1 { border-color: #2563EB; background: #DBEAFE; }
+    .b2 { border-color: #D97706; background: #FEF3C7; }
+    .b3 { border-color: #16A34A; background: #DCFCE7; }
+    .arr { text-align: center; font-size: 15px; color: #475569; line-height: 1.3; }
+    .arr b { display: block; font-size: 28px; color: #1E293B; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Три різні програми між клавіатурою і результатом</p>
+    <div class="row3">
+      <div class="box b1"><h3>Термінал</h3><p>Вікно. Приймає натискання клавіш, малює текст і кольори. Команд не розуміє.</p><p><code>Terminal.app</code>, Windows Terminal, вікно VS Code</p></div>
+      <div class="arr">символи<b>&#8596;</b>текст</div>
+      <div class="box b2"><h3>Shell</h3><p>Читає рядок, розбиває на слова, шукає програму, запускає її і показує код завершення.</p><p><code>bash</code>, <code>zsh</code>, <code>pwsh</code></p></div>
+      <div class="arr">запуск<b>&#8596;</b>вивід</div>
+      <div class="box b3"><h3>Програма</h3><p>Робить роботу: читає stdin, пише в stdout і stderr, завершується з кодом.</p><p><code>ls</code>, <code>git</code>, <code>cat</code></p></div>
+    </div>
+  </div>
+  <p class="caption">Закрити вікно термінала означає завершити shell разом з усім, що в ньому запущено.</p>
+</body>
+</html>

@@ -1,0 +1,9 @@
+@sandbox dev-notes
+@size 92xauto
+@title Безпечний порядок перед rm
+$ touch tmp-1.log tmp-2.log keep.log
+$ pwd
+$ ls
+$ echo rm tmp-*.log
+$ rm tmp-*.log
+$ ls

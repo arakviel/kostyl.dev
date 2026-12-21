@@ -1,0 +1,8 @@
+@sandbox dev-notes
+@size 92xauto
+@title Перші команди в проєкті dev-notes
+$ echo $0
+$ whoami
+$ pwd
+$ ls
+$ git --version

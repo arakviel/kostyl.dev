@@ -1,0 +1,14 @@
+@sandbox dev-notes
+@size 92xauto
+@title Пробіли в іменах і регістр літер
+$ mkdir "my drafts"
+$ ls
+$ cd my drafts
+$ cd "my drafts"
+$ pwd
+$ cd ..
+$ cd my\ drafts
+$ pwd
+$ cd ..
+$ echo "$HOME"
+$ echo '$HOME'

@@ -1,0 +1,10 @@
+@sandbox dev-notes
+@size 92xauto
+@title find: пошук файлів за іменем і типом
+$ find . -type f
+$ find . -type d
+$ find . -name "*.html"
+$ find . -maxdepth 1 -name "*.html"
+$ find . -name *.html
+$ find . -type f -size +3k
+$ find . -name "*.svg" | wc -l

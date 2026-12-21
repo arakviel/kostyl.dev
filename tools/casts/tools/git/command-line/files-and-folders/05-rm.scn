@@ -1,0 +1,19 @@
+@sandbox dev-notes
+@size 92xauto
+@title rm і rmdir: видалення без кошика
+$ touch a.txt b.txt old.svg
+$ rm a.txt
+$ ls
+$ rm nope.txt
+$ rm -f nope.txt
+$ echo $?
+$& rm -i b.txt
+@pause 0.8
+@keys y\r
+$ rm images
+$ rmdir images
+$ mkdir empty
+$ rmdir empty
+$ cp -r css css-copy
+$ rm -rv css-copy
+$ ls

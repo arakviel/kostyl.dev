@@ -1,0 +1,12 @@
+@sandbox dev-notes
+@size 92xauto
+@title Змінні: звичайна й експортована
+$ echo $HOME
+$ GREETING=hello
+$ echo $GREETING
+$ bash -c 'echo [$GREETING]'
+$ export GREETING
+$ bash -c 'echo [$GREETING]'
+$ printenv GREETING
+$ unset GREETING
+$ echo "[$GREETING]"

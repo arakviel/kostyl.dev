@@ -1,0 +1,20 @@
+@sandbox dev-notes
+@size 92xauto
+@title mv: переміщення та перейменування
+$ touch draft.html
+$ mv draft.html notes-draft.html
+$ ls
+$ mkdir archive
+$ mv notes-draft.html archive
+$ ls archive
+$ mv -v archive/notes-draft.html .
+$ mv css styles
+$ ls
+$ mv styles css
+$ mv nope.html archive
+$ touch a.txt b.txt
+$& mv -i a.txt b.txt
+@pause 0.8
+@keys n\r
+$ mv -n a.txt b.txt
+$ ls

@@ -1,0 +1,17 @@
+@sandbox dev-notes
+@size 92xauto
+@title Автодоповнення Tab
+@mark cd cs + Tab
+$~ cd cs
+@keys \t
+@keys \r
+@mark ls ../im + Tab
+$~ ls ../im
+@keys \t
+@keys \r
+@mark ls ../a + Tab Tab
+$~ ls ../a
+@keys \t\t
+$~ b
+@keys \t
+@keys \r

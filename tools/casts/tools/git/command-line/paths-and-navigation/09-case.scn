@@ -1,0 +1,9 @@
+@sandbox dev-notes
+@size 92xauto
+@title Регістр літер у назвах
+$ ls index.html
+$ ls Index.html
+$ ls INDEX.HTML
+$ cd CSS
+$ cd css
+$ pwd

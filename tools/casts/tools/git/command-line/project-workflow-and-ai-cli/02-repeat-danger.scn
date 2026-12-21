@@ -1,0 +1,13 @@
+@sandbox dev-notes
+@size 92xauto
+@title Небезпека повтору: та сама команда в іншій папці
+$ mkdir temp
+$ rm -r temp
+$ cd css
+$ mkdir temp
+$ ls
+@mark Стрілка вгору ×4: повертається rm -r temp
+@keys \x1b[A\x1b[A\x1b[A\x1b[A
+@pause 1.5
+@keys \r
+$ ls

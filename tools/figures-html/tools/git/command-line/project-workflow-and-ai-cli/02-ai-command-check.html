@@ -1,0 +1,31 @@
+<!-- size: 1240x285 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .s { position: relative; border: 2px solid #2563EB; background: #EFF6FF; border-radius: 14px; padding: 16px 14px 12px; min-height: 170px; }
+    .s .n { position: absolute; top: -14px; left: 14px; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; color: #fff; font-weight: 700; font-size: 15px; background: #2563EB; }
+    .s h4 { margin: 4px 0 6px; font-size: 18px; }
+    .s p { margin: 0; font-size: 15px; line-height: 1.4; color: #475569; }
+    .s code { font-size: 14.5px; }
+    .y { border-color: #D97706; background: #FFFBEB; } .y .n { background: #D97706; }
+    .g { border-color: #16A34A; background: #F0FDF4; } .g .n { background: #16A34A; }
+    .r { border-color: #DC2626; background: #FEF2F2; } .r .n { background: #DC2626; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Перевірка команди від AI до запуску</p>
+    <div class="flow">
+      <div class="s"><span class="n">1</span><h4>Прочитати</h4><p>Кожен токен: команда, опції, шляхи, шаблони <code>*</code>.</p></div>
+      <div class="s y"><span class="n">2</span><h4>З'ясувати</h4><p>Незнайоме питайте в самої програми: <code>--help</code>, <code>type</code>, <code>which</code>.</p></div>
+      <div class="s r"><span class="n">3</span><h4>Знайти ризик</h4><p><code>rm</code>, <code>mv</code>, <code>-r</code>, <code>-f</code>, <code>*</code>, <code>&gt;</code>, <code>sudo</code>: усе, що змінює чи стирає.</p></div>
+      <div class="s y"><span class="n">4</span><h4>Подивитися, не змінюючи</h4><p>Замініть дію переглядом: <code>echo</code>, <code>ls</code>, <code>find</code> без <code>-delete</code>.</p></div>
+      <div class="s g"><span class="n">5</span><h4>Запустити й перевірити</h4><p><code>echo $?</code>, потім <code>ls</code> або <code>cat</code>: результат такий, як очікували?</p></div>
+    </div>
+  </div>
+</body>
+</html>

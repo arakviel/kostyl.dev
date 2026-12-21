@@ -1,0 +1,12 @@
+@sandbox dev-notes
+@size 92xauto
+@title touch і cat: створити та прочитати
+$ touch draft.html
+$ wc -c draft.html
+$ cat .env.example
+$ wc -c about.html
+$ touch about.html
+$ wc -c about.html
+$ touch note-1.txt note-2.txt note-3.txt
+$ cat nothing.txt
+$ cat -n .env.example

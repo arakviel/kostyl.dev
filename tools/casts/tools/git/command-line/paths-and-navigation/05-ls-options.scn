@@ -1,0 +1,10 @@
+@sandbox dev-notes
+@size 92xauto
+@title Корисні опції ls
+$ ls -1
+$ ls -lh
+$ ls -R css images
+$ echo 'edited' >> about.html
+$ ls -lt
+$ ls -d */
+$ ls -a ..

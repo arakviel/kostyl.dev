@@ -1,0 +1,18 @@
+@sandbox dev-notes
+@size 92xauto
+@title Той самий файл: відносний і абсолютний шлях
+$ cd
+$ pwd
+$ ls index.html
+$ ls projects/dev-notes/index.html
+$ ls /home/iryna/projects/dev-notes/index.html
+$ ls ~/projects/dev-notes/index.html
+$ cd projects/dev-notes
+$ ls index.html
+$ cd css
+$ ls style.css
+$ ls ../index.html
+$ ls ./style.css
+$ ls ../images
+$ cd -
+$ pwd

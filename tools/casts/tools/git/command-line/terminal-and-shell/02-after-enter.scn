@@ -1,0 +1,11 @@
+@sandbox dev-notes
+@size 92xauto
+@title Що shell знаходить за іменем команди
+$ type cd
+$ type ls
+$ type -a ls
+$ type git
+$ lss
+$ echo $?
+$ LS
+$ Git --version

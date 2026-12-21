@@ -1,0 +1,11 @@
+@sandbox dev-notes
+@size 92xauto
+@title mkdir: папки та прапорець -p
+$ mkdir drafts
+$ mkdir assets/icons
+$ mkdir -p assets/icons
+$ mkdir -p assets/icons
+$ mkdir -pv assets/fonts/web
+$ ls assets
+$ mkdir "my notes" backup
+$ ls -d */

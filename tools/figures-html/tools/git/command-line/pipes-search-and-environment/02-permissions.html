@@ -1,0 +1,40 @@
+<!-- size: 1240x345 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .line { font-family: var(--mono); font-size: 30px; font-weight: 700; letter-spacing: 1px; display: flex; gap: 14px; align-items: baseline; flex-wrap: nowrap; }
+    .seg { padding: 4px 10px; border-radius: 10px; border: 2px solid; }
+    .t { color: #475569; border-color: #94A3B8; background: #F1F5F9; }
+    .u { color: #1D4ED8; border-color: #2563EB; background: #EFF6FF; }
+    .g { color: #B45309; border-color: #D97706; background: #FFFBEB; }
+    .o { color: #B91C1C; border-color: #DC2626; background: #FEF2F2; }
+    .rest { font-weight: 400; color: #475569; font-size: 24px; letter-spacing: 0; white-space: nowrap; }
+    .legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+    .legend div { border: 2px solid; border-radius: 12px; padding: 10px 14px; font-size: 16px; line-height: 1.45; }
+    .legend b { display: block; font-size: 18px; margin-bottom: 4px; }
+    .bits { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; font-size: 16px; }
+    .bits div { border: 2px solid #CBD5E1; background: #fff; border-radius: 12px; padding: 10px 14px; line-height: 1.45; }
+    .bits code { font-size: 17px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Як читати перший стовпець ls -l</p>
+    <div class="line"><span class="seg t">-</span><span class="seg u">rwx</span><span class="seg g">r-x</span><span class="seg o">r-x</span><span class="rest">1 iryna iryna 11 Mar 2 09:59 hello.sh</span></div>
+    <div class="legend">
+      <div class="t"><b>Тип</b><code>-</code> файл, <code>d</code> папка, <code>l</code> посилання</div>
+      <div class="u"><b>Власник</b>користувач, якому належить файл</div>
+      <div class="g"><b>Група</b>інші учасники групи файлу</div>
+      <div class="o"><b>Решта</b>усі інші користувачі системи</div>
+    </div>
+    <div class="bits">
+      <div><code>r</code> — read: читати вміст (для папки: бачити список файлів)</div>
+      <div><code>w</code> — write: змінювати (для папки: створювати й видаляти файли в ній)</div>
+      <div><code>x</code> — execute: запускати як програму (для папки: заходити в неї через <code>cd</code>)</div>
+    </div>
+  </div>
+</body>
+</html>

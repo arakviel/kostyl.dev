@@ -1,0 +1,7 @@
+@sandbox dev-notes
+@size 92xauto
+@title Три папки й копіювання файлів: чотири команди
+$ mkdir drafts archive backup
+$ ls
+$ cp about.html contacts.html archive
+$ ls archive

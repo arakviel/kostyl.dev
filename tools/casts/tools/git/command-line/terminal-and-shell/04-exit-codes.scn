@@ -1,0 +1,13 @@
+@sandbox dev-notes
+@size 92xauto
+@title Код завершення
+$ git --version
+$ echo $?
+$ cat nothing.txt
+$ echo $?
+$ ls /nope
+$ echo $?
+$ git foo
+$ echo $?
+$ lss
+$ echo $?

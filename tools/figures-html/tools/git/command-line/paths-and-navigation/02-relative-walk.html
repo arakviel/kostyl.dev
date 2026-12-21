@@ -1,0 +1,43 @@
+<!-- size: 1240x360 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../_git.css">
+  <style>
+    .wrap { display: grid; grid-template-columns: 520px 1fr; gap: 28px; align-items: start; }
+    .files { white-space: normal; font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size: 20px; line-height: 1.75; }
+    .tree div { padding: 0 10px; border-radius: 6px; }
+    .ind1 { margin-left: 28px; } .ind2 { margin-left: 56px; }
+    .here { background: #FEF3C7; border: 2px solid #D97706; font-weight: 700; }
+    .up { background: #DBEAFE; border: 2px solid #2563EB; }
+    .goal { background: #DCFCE7; border: 2px solid #16A34A; font-weight: 700; }
+    .steps { display: grid; gap: 12px; }
+    .st { border: 2px solid #94a3b8; border-radius: 12px; padding: 10px 14px; background: #fff; font-size: 18px; line-height: 1.4; }
+    .st code { font-size: 17px; }
+    .st b.n { display:inline-block; width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; color:#fff; background:#2563EB; margin-right:8px; font-size:15px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="card-title">Як shell читає шлях <code>../images/logo.svg</code>, коли поточна папка — <code>css</code></p>
+    <div class="wrap">
+      <div class="files">
+        <div class="up">dev-notes/</div>
+        <div class="ind1">about.html</div>
+        <div class="ind1 here">css/  &larr; ви тут (pwd)</div>
+        <div class="ind2">style.css</div>
+        <div class="ind1 up">images/</div>
+        <div class="ind2 goal">logo.svg  &larr; ціль</div>
+        <div class="ind1">index.html</div>
+      </div>
+      <div class="steps">
+        <div class="st"><b class="n">1</b><code>..</code> — піднятися з <code>css/</code> на рівень вище, у <code>dev-notes/</code></div>
+        <div class="st"><b class="n">2</b><code>images</code> — зайти в папку <code>images/</code></div>
+        <div class="st"><b class="n">3</b><code>logo.svg</code> — взяти файл</div>
+        <div class="st">Той самий файл за абсолютним шляхом: <code>/home/iryna/projects/dev-notes/images/logo.svg</code></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

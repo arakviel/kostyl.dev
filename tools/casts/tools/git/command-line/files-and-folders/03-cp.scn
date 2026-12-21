@@ -1,0 +1,16 @@
+@sandbox dev-notes
+@size 92xauto
+@title cp: копіювання файлів і папок
+$ ls -l about.html contacts.html
+$ cp about.html about-backup.html
+$ cp -v about.html css
+$ ls css
+$ cp css images
+$ cp -r css css-backup
+$ ls css-backup
+$ cp about.html contacts.html
+$ ls -l about.html contacts.html
+$& cp -i about.html contacts.html
+@pause 0.8
+@keys n\r
+$ cp -rv images images-backup

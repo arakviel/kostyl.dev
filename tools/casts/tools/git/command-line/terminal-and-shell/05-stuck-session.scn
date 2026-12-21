@@ -1,0 +1,11 @@
+@sandbox dev-notes
+@size 92xauto
+@title Ctrl+C: незакриті лапки і довга команда
+$& echo "Hello, dev-notes
+@pause 1.2
+@keys \x03
+$ echo "Hello, dev-notes"
+$& sleep 30
+@pause 1.5
+@keys \x03
+$ echo $?

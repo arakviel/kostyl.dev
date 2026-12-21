@@ -1,0 +1,10 @@
+@sandbox dev-notes
+@size 92xauto
+@title Пайп: ланцюжок команд
+$ ls | wc -l
+$ ls | sort -r
+$ ls | grep html
+$ ls | grep html | wc -l
+$ cat css/style.css | head -n 3
+$ ls | grep html > pages.txt
+$ cat pages.txt

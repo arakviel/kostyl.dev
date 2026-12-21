@@ -1,0 +1,10 @@
+@sandbox dev-notes
+@size 92xauto
+@title Типові помилки зі шляхами
+$ cd styles
+$ cd about.html
+$ ls nope/css
+$ echo $?
+$ cd css/style.css
+$ cd ~/projects/dev-notes/css
+$ pwd

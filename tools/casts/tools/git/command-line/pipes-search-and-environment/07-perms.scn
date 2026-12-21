@@ -1,0 +1,12 @@
+@sandbox dev-notes
+@size 92xauto
+@title Права доступу: ls -l та chmod
+$ echo 'echo Hello' > hello.sh
+$ ls -l hello.sh
+$ ./hello.sh
+$ echo $?
+$ chmod +x hello.sh
+$ ls -l hello.sh
+$ ./hello.sh
+$ chmod 644 hello.sh
+$ ls -l hello.sh

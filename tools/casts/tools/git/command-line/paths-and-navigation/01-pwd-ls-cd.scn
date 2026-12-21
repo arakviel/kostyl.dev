@@ -1,0 +1,14 @@
+@sandbox dev-notes
+@size 92xauto
+@title pwd, ls і cd: рух деревом папок
+$ pwd
+$ ls
+$ cd css
+$ pwd
+$ ls
+$ cd ..
+$ pwd
+$ cd images
+$ pwd
+$ cd
+$ pwd

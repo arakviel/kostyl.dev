@@ -1,0 +1,10 @@
+@sandbox dev-notes
+@size 92xauto
+@title alias: власні скорочення
+$ alias ll='ls -la'
+$ ll css
+$ type ll
+$ unalias ll
+$ ll
+$ echo "alias ll='ls -la'" >> ~/.bashrc
+$ grep alias ~/.bashrc

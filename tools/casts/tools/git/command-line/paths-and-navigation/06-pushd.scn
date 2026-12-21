@@ -1,0 +1,9 @@
+@sandbox dev-notes
+@size 92xauto
+@title pushd і popd: стек папок
+$ pushd css
+$ pushd ../images
+$ dirs
+$ popd
+$ popd
+$ pwd

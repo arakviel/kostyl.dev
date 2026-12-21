@@ -1,0 +1,20 @@
+@sandbox dev-notes
+@size 92xauto
+@title Історія команд: history, !!, !$ і Ctrl+R
+$ ls css
+$ grep -n "site-nav" index.html
+$ wc -l index.html
+$ history
+$ ls images
+$ !!
+$ mkdir tmp
+$ cd !$
+$ pwd
+$ cd ..
+@mark Ctrl+R: пошук по історії
+@keys \x12
+@keys grep
+@pause 1
+@keys \r
+@pause 0.5
+@keys 
