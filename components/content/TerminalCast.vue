@@ -15,6 +15,23 @@ const props = defineProps({
 })
 
 const host = ref(null)
+// Масштаб тексту: плеєр підганяє шрифт під ширину (fit: 'width'), тому достатньо розширити його контейнер
+const ZOOMS = [1, 1.25, 1.5, 1.75, 2, 2.5]
+const zoom = ref(0)
+const scrollBox = ref(null)
+
+// Панель керування зсувається разом із прокруткою, щоб лишатися у видимій частині
+function onScroll() {
+  scrollBox.value.style.setProperty('--tcast-left', `${scrollBox.value.scrollLeft}px`)
+}
+
+function setZoom(i) {
+  zoom.value = Math.min(ZOOMS.length - 1, Math.max(0, i))
+  if (zoom.value === 0 && scrollBox.value) {
+    scrollBox.value.scrollLeft = 0
+    scrollBox.value.style.setProperty('--tcast-left', '0px')
+  }
+}
 const commands = ref([])
 const active = ref(-1)
 const copied = ref(false)
@@ -242,12 +259,23 @@ onBeforeUnmount(() => {
     <div class="term-head">
       <UIcon name="i-lucide-circle-play" class="w-4 h-4 opacity-80" />
       <span class="term-title">{{ title || 'Запис терміналу' }}</span>
+      <span class="tcast-zoom">
+        <button type="button" title="Зменшити текст" aria-label="Зменшити текст" :disabled="zoom === 0" @click="setZoom(zoom - 1)">
+          <UIcon name="i-lucide-zoom-out" class="w-3.5 h-3.5" />
+        </button>
+        <button type="button" class="pct" title="Скинути масштаб" aria-label="Скинути масштаб" @click="setZoom(0)">{{ Math.round(ZOOMS[zoom] * 100) }}%</button>
+        <button type="button" title="Збільшити текст" aria-label="Збільшити текст" :disabled="zoom === ZOOMS.length - 1" @click="setZoom(zoom + 1)">
+          <UIcon name="i-lucide-zoom-in" class="w-3.5 h-3.5" />
+        </button>
+      </span>
       <button v-if="commands.length" type="button" class="term-copy" @click="copyAll">
         <UIcon :name="copied ? 'i-lucide-check' : 'i-lucide-copy'" class="w-3.5 h-3.5" />
         {{ copied ? 'Скопійовано' : 'Копіювати команди' }}
       </button>
     </div>
-    <div ref="host" class="tcast-host" />
+    <div ref="scrollBox" class="tcast-scroll" :style="{ '--tcast-zoom': ZOOMS[zoom] }" @scroll="onScroll">
+      <div ref="host" class="tcast-host" :style="{ width: `${ZOOMS[zoom] * 100}%` }" />
+    </div>
     <p v-if="failed" class="tcast-fail">Запис не вдалося завантажити.</p>
     <div v-if="panel && snap" class="fpanel">
       <div class="fp-bar">
@@ -295,6 +323,14 @@ onBeforeUnmount(() => {
 
 <style>
 .tcast .tcast-host .ap-wrapper, .tcast .tcast-host .ap-player { margin: 0; }
+.tcast-scroll { overflow-x: auto; }
+/* Панель керування лишається у видимій частині, коли запис збільшений і гортається вбік */
+.tcast .tcast-scroll .ap-control-bar { position: relative; left: var(--tcast-left, 0px); width: calc(100% / var(--tcast-zoom, 1)) !important; box-sizing: border-box; }
+.tcast-zoom { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; margin-right: 8px; font-size: 12px; }
+.tcast-zoom button { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; border-radius: 6px; cursor: pointer; color: var(--c-text); }
+.tcast-zoom button:hover:not(:disabled) { background: var(--c-chip); }
+.tcast-zoom button:disabled { opacity: 0.35; cursor: default; }
+.tcast-zoom .pct { min-width: 40px; font-variant-numeric: tabular-nums; }
 .tcast-fail { color: #dc2626; padding: 12px 14px; margin: 0; font-size: 14px; }
 .tcast-steps {
   list-style: none; margin: 0; padding: 8px 10px 10px;
