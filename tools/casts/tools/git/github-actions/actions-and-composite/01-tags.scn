@@ -1,0 +1,9 @@
+@sandbox copy
+@image kostyl-actions-casts
+@size 110xauto
+@title Теги actions/checkout та коміти, на які вони вказують
+$ git ls-remote https://github.com/actions/checkout 'refs/tags/v7*'
+@pause 4
+# для порівняння: попередня велика версія
+$ git ls-remote https://github.com/actions/checkout refs/tags/v6 'refs/tags/v6.1.*'
+@pause 3

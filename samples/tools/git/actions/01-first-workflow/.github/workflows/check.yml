@@ -1,0 +1,19 @@
+name: Перевірка сайту
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Отримати файли репозиторію
+        uses: actions/checkout@v7
+
+      - name: Головна сторінка на місці
+        run: test -f index.html
+
+      - name: Немає маркерів конфлікту
+        run: |
+          ! grep -rnE '^(<<<<<<<|=======|>>>>>>>)' --include='*.html' --include='*.css' .

@@ -1,0 +1,24 @@
+<!-- size: 1240x300 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .g { display: grid; grid-template-columns: 270px 110px 300px 110px 1fr; grid-template-rows: 110px 110px; row-gap: 26px; align-items: stretch; }
+  .box { border: 2.5px solid var(--ink); border-radius: 10px; padding: 8px 12px; font-size: 18px; text-align: center; line-height: 1.45; display: flex; flex-direction: column; justify-content: center; }
+  .box b { font-family: var(--mono); font-size: 20px; }
+  .shared { grid-column: 3; grid-row: 1 / span 2; }
+  .arrow { align-self: center; position: relative; height: 3px; background: var(--ink); margin: 0 7px; }
+  .arrow::after { content: ""; position: absolute; right: -2px; top: -6px; border-left: 11px solid var(--ink); border-top: 7.5px solid transparent; border-bottom: 7.5px solid transparent; }
+  .arrow span { position: absolute; left: 0; right: 8px; top: -30px; text-align: center; font-family: var(--mono); font-size: 16px; color: var(--muted); }
+</style>
+<div class="g">
+  <div class="box blue" style="grid-column:1;grid-row:1"><b>pull_request</b>перед злиттям</div>
+  <div class="arrow" style="grid-column:2;grid-row:1"></div>
+  <div class="box amber shared"><b>check.yml</b>Файли, сторінки, HTML,<br>посилання, збірка _site,<br>Підсумок</div>
+  <div class="arrow" style="grid-column:4;grid-row:1"></div>
+  <div class="box grey" style="grid-column:5;grid-row:1"><b>статуси в PR</b>дозволяють або блокують merge</div>
+
+  <div class="box blue" style="grid-column:1;grid-row:2"><b>push у main</b>запускає deploy.yml</div>
+  <div class="arrow" style="grid-column:2;grid-row:2"><span>uses</span></div>
+  <div class="arrow" style="grid-column:4;grid-row:2"><span>needs</span></div>
+  <div class="box green" style="grid-column:5;grid-row:2"><b>publish</b>environment github-pages → сайт</div>
+</div>

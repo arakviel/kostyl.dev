@@ -1,0 +1,22 @@
+<!-- size: 1240x300 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .g { display: grid; grid-template-columns: 330px 130px 340px 1fr; grid-template-rows: 112px 112px; row-gap: 30px; column-gap: 0; align-items: stretch; }
+  .box { border: 2.5px solid var(--ink); border-radius: 10px; padding: 8px 12px; font-size: 18px; text-align: center; line-height: 1.45; display: flex; flex-direction: column; justify-content: center; }
+  .box b { font-family: var(--mono); font-size: 19px; }
+  .arrow { align-self: center; position: relative; height: 3px; background: var(--ink); margin: 0 8px; }
+  .arrow::after { content: ""; position: absolute; right: -2px; top: -6px; border-left: 11px solid var(--ink); border-top: 7.5px solid transparent; border-bottom: 7.5px solid transparent; }
+  .note { align-self: center; font-size: 18px; padding-left: 22px; line-height: 1.45; }
+</style>
+<div class="g">
+  <div class="box blue"><b>uses: scan@v1</b>посилання на тег</div>
+  <div class="arrow"></div>
+  <div class="box red"><b>commit 9f2c…</b>тег переставлено<br>на шкідливий код</div>
+  <div class="note">наступний запуск виконає чужий код із вашими секретами</div>
+
+  <div class="box blue"><b>uses: scan@4b71…e0</b>посилання на commit SHA</div>
+  <div class="arrow"></div>
+  <div class="box green"><b>commit 4b71…</b>той самий код,<br>що й під час перевірки</div>
+  <div class="note">переставлений тег нічого не змінює</div>
+</div>

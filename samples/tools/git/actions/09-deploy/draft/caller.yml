@@ -1,0 +1,17 @@
+# Навчальна чернетка з помилками виклику reusable workflow.
+on: workflow_dispatch
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+    with:
+      retention-days: тиждень
+      node-version: 26
+    secrets:
+      TOKEN: ${{ secrets.TOKEN }}
+
+  report:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ needs.check.outputs.url }}"

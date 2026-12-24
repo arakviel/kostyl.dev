@@ -1,0 +1,13 @@
+@sandbox copy
+@image kostyl-actions-casts
+@size 110xauto
+@copy samples/tools/git/dev-notes projects/dev-notes
+@copy samples/tools/git/actions/04-actions l4
+@cd projects/dev-notes
+@title actionlint перевіряє параметри власної action
+% cp -r ~/l4/.github . && git init -q
+% clear
+# у назві параметра пропущено літеру
+$ sed -i 's|page: \$|pge: $|' .github/workflows/check.yml
+$ actionlint -no-color
+@pause 4

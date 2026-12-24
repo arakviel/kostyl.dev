@@ -1,0 +1,19 @@
+<!-- size: 1240x310 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .g { display: grid; grid-template-columns: 290px 1fr 290px; row-gap: 18px; grid-template-rows: 72px 72px 72px; align-items: center; }
+  .box { border: 2.5px solid var(--ink); border-radius: 10px; padding: 14px 12px; font-size: 19px; text-align: center; line-height: 1.4; }
+  .box b { display: block; font-size: 20px; }
+  .mid { text-align: center; font-size: 18px; margin: 0 14px; padding-bottom: 8px; border-bottom: 3px solid var(--ink); position: relative; }
+  .mid.r::after { content: ""; position: absolute; right: -3px; bottom: -9px; border-left: 12px solid var(--ink); border-top: 7.5px solid transparent; border-bottom: 7.5px solid transparent; }
+  .mid.l::after { content: ""; position: absolute; left: -3px; bottom: -9px; border-right: 12px solid var(--ink); border-top: 7.5px solid transparent; border-bottom: 7.5px solid transparent; }
+</style>
+<div class="g">
+  <div class="box blue" style="grid-column:1; grid-row:1 / 4; align-self:stretch; display:flex; flex-direction:column; justify-content:center"><b>Job на runner</b>permissions:<br>id-token: write</div>
+  <div class="mid r" style="grid-column:2; grid-row:1">1. запит токена з репозиторієм і гілкою запуску</div>
+  <div class="box grey" style="grid-column:3; grid-row:1"><b>GitHub</b>підписує OIDC-токен</div>
+  <div class="mid r" style="grid-column:2; grid-row:2">2. job пред'являє токен хмарі</div>
+  <div class="box amber" style="grid-column:3; grid-row:2 / 4; align-self:stretch; display:flex; flex-direction:column; justify-content:center"><b>Хмара</b>перевіряє підпис<br>і умови довіри</div>
+  <div class="mid l" style="grid-column:2; grid-row:3">3. тимчасовий ключ лише на цей job</div>
+</div>

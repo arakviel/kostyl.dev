@@ -1,0 +1,26 @@
+<!-- size: 1240x296 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .g { display: grid; grid-template-columns: 250px 80px 1fr 80px 250px; align-items: center; }
+  .box { border: 2.5px solid var(--ink); border-radius: 10px; padding: 12px 14px; font-size: 19px; line-height: 1.45; text-align: center; }
+  .box b { display: block; font-family: var(--mono); font-size: 20px; }
+  .matrix { border: 2.5px dashed var(--ink); border-radius: 12px; padding: 12px; }
+  .matrix p { margin: 0 0 6px; text-align: center; font-size: 19px; font-weight: 700; }
+  .m { border: 2px solid var(--ink); border-radius: 8px; padding: 7px 12px; margin-top: 8px; font-family: var(--mono); font-size: 18px; text-align: center; }
+  .arrow { height: 3px; background: var(--ink); position: relative; margin: 0 8px; }
+  .arrow::after { content: ""; position: absolute; right: -2px; top: -6px; border-left: 12px solid var(--ink); border-top: 7.5px solid transparent; border-bottom: 7.5px solid transparent; }
+</style>
+<div class="g">
+  <div class="box blue"><b>files</b>структура сайту</div>
+  <div class="arrow"></div>
+  <div class="matrix">
+    <p>pages: matrix, чотири машини одночасно</p>
+    <div class="m amber">Сторінка (index.html)</div>
+    <div class="m amber">Сторінка (articles.html)</div>
+    <div class="m amber">Сторінка (about.html)</div>
+    <div class="m amber">Сторінка (contacts.html)</div>
+  </div>
+  <div class="arrow"></div>
+  <div class="box green"><b>summary</b>один підсумковий результат</div>
+</div>

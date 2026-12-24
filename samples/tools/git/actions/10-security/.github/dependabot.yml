@@ -1,0 +1,9 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # не брати версію, якій менше тижня
+    cooldown:
+      default-days: 7

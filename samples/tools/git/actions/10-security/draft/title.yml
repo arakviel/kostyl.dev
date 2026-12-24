@@ -1,0 +1,14 @@
+# Навчальна чернетка: вразливий до script injection workflow.
+name: Назва pull request
+
+on: pull_request
+
+permissions: {}
+
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Показати назву
+        run: |
+          echo "Назва: ${{ github.event.pull_request.title }}"

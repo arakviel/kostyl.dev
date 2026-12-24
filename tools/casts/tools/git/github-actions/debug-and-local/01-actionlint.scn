@@ -1,0 +1,11 @@
+@sandbox copy
+@image kostyl-actions-casts
+@size 110xauto
+@copy samples/tools/git/dev-notes projects/dev-notes
+@copy samples/tools/git/actions/08-debug l8
+@cd projects/dev-notes
+@title actionlint і shellcheck у одному запуску
+% mkdir -p .github/workflows && cp ~/l8/draft/broken.yml .github/workflows/check.yml && git init -q
+% clear
+$ actionlint -no-color -oneline
+@pause 4

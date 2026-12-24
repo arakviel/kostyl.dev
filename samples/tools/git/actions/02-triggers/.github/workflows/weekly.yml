@@ -1,0 +1,24 @@
+name: Щотижневий огляд
+
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+      timezone: Europe/Kyiv
+  workflow_dispatch:
+    inputs:
+      word:
+        description: Яке слово шукати
+        type: string
+        default: TODO
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Знайти примітки
+        env:
+          # за розкладом inputs порожні, тому є значення за замовчуванням
+          WORD: ${{ inputs.word || 'TODO' }}
+        run: grep -rn "$WORD" --include='*.html' . || echo "Нічого не знайдено"

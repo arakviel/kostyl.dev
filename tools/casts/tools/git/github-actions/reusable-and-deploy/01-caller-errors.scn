@@ -1,0 +1,11 @@
+@sandbox copy
+@image kostyl-actions-casts
+@size 100xauto
+@copy samples/tools/git/dev-notes projects/dev-notes
+@copy samples/tools/git/actions/09-deploy l9
+@cd projects/dev-notes
+@title Помилки виклику reusable workflow
+% mkdir -p .github/workflows && cp ~/l9/.github/workflows/check.yml .github/workflows/ && cp ~/l9/draft/caller.yml .github/workflows/ && git init -q
+% clear
+$ actionlint -no-color -oneline .github/workflows/caller.yml
+@pause 4

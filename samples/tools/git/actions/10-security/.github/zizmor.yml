@@ -1,0 +1,4 @@
+rules:
+  # запис $/ ще не розуміють actionlint і act, тому лишаємо ./
+  self-repository:
+    disable: true

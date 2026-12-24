@@ -1,0 +1,27 @@
+<!-- size: 1240x270 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .g { display: grid; grid-template-columns: 230px 1fr 40px 1fr 40px 1fr; row-gap: 22px; align-items: center; }
+  .label { font-size: 19px; font-weight: 700; line-height: 1.35; }
+  .label code { font-family: var(--mono); }
+  .box { border: 2.5px solid var(--ink); border-radius: 10px; padding: 14px 10px; font-size: 18px; text-align: center; line-height: 1.45; min-height: 58px; display: flex; flex-direction: column; justify-content: center; }
+  .box b { font-family: var(--mono); font-size: 19px; }
+  .arrow { height: 3px; background: var(--ink); position: relative; margin: 0 5px; }
+  .arrow::after { content: ""; position: absolute; right: -2px; top: -6px; border-left: 11px solid var(--ink); border-top: 7.5px solid transparent; border-bottom: 7.5px solid transparent; }
+</style>
+<div class="g">
+  <div class="label">Без <code>if: always()</code></div>
+  <div class="box red"><b>files</b>не пройшов</div>
+  <div class="arrow"></div>
+  <div class="box grey"><b>summary</b>пропущений: GitHub рахує це успіхом</div>
+  <div class="arrow"></div>
+  <div class="box red"><b>Merge дозволено</b>у main потрапляє помилка</div>
+
+  <div class="label">З <code>if: always()</code></div>
+  <div class="box red"><b>files</b>не пройшов</div>
+  <div class="arrow"></div>
+  <div class="box red"><b>summary</b>виконується і падає з exit 1</div>
+  <div class="arrow"></div>
+  <div class="box green"><b>Merge заблоковано</b>помилка лишається в гілці PR</div>
+</div>

@@ -1,0 +1,17 @@
+# Навчальна чернетка з помилками для actionlint.
+on: push
+
+jobs:
+  check:
+    runs-on: ubunto-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Сторінки без заголовка
+        env:
+          SHA: ${{ github.shaa }}
+        run: |
+          echo "Перевіряємо $SHA"
+          for page in $(ls *.html); do
+            grep -q '<title>' $page || echo $page
+          done

@@ -1,0 +1,15 @@
+@sandbox copy
+@image kostyl-actions-casts
+@size 110xauto
+@copy samples/tools/git/dev-notes projects/dev-notes
+@copy samples/tools/git/actions/02-triggers l2
+@cd projects/dev-notes
+@title actionlint: помилки в подіях і фільтрах
+% mkdir -p .github/workflows && cp ~/l2/draft/broken.yml .github/workflows/check.yml && git init -q
+% clear
+$ actionlint -no-color
+@pause 3
+# шаблон, що починається з *, потрібно взяти в лапки
+$ sed -i 's|- \*\*\.html|- "**.html"|' .github/workflows/check.yml
+$ actionlint -no-color
+@pause 3

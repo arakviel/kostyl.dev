@@ -21,9 +21,9 @@ description: "Практичний курс із командного рядка
 
 ::card{title="Як влаштований курс" icon="i-lucide-layers"}
 
-- **5 модулів × 5 компактних лекцій** (25 матеріалів)
+- **5 модулів × 5 компактних лекцій** і модуль **GitHub Actions** з 10 лекцій (35 матеріалів)
 - У кожній лекції: **записи терміналу** з реальними командами (їх можна поставити на паузу й копіювати), схеми та знімки екрана, міні-завдання «Спробуйте», самоперевірка, шпаргалка і практичні завдання
-- Розширені інженерні теми (внутрішня будова `.git`, `rebase`, `reset`, `reflog`, `bisect`, `GitHub Actions`, `Rulesets`) винесено в фіолетові рамки **«Поглиблено»**
+- Розширені інженерні теми (внутрішня будова `.git`, `rebase`, `reset`, `reflog`, `bisect`) винесено в фіолетові рамки **«Поглиблено»**; GitHub Actions і rulesets розібрані в окремому модулі
 
 ::
 
@@ -165,6 +165,54 @@ AI для PR і review; у «Поглиблено» — Rulesets, `CODEOWNERS`, 
 
 ::card{title="AI-діагностика і підсумок" to="/tools/git/conflicts-and-recovery/ai-troubleshooting-and-capstone" icon="i-lucide-check-check"}
 Безпечний розбір конфліктів з AI, три питання перед незворотною командою та наскрізна перевірка `dev-notes`.
+::
+
+::
+
+---
+
+## Модуль: GitHub Actions
+
+::card-group
+
+::card{title="CI/CD і перший workflow" to="/tools/git/github-actions/ci-cd-and-first-workflow" icon="i-lucide-play"}
+CI, CD і будова workflow: події, jobs, кроки; перший запуск перевірки `dev-notes` на вкладці Actions.
+::
+
+::card{title="Події та фільтри" to="/tools/git/github-actions/triggers-and-filters" icon="i-lucide-filter"}
+`push`, `pull_request`, ручний запуск і розклад, фільтри гілок та шляхів, `concurrency`, `actionlint`.
+::
+
+::card{title="Jobs, runners і matrix" to="/tools/git/github-actions/jobs-and-matrix" icon="i-lucide-layout-grid"}
+Паралельні jobs, `needs`, `matrix`, runners, умови `if` та підсумковий job.
+::
+
+::card{title="Готові actions і власна composite action" to="/tools/git/github-actions/actions-and-composite" icon="i-lucide-package"}
+Marketplace, `uses` і `with`, версії та commit SHA, lockfile, власна composite action.
+::
+
+::card{title="Contexts, outputs, артефакти й кеш" to="/tools/git/github-actions/data-and-caching" icon="i-lucide-database"}
+Contexts і вирази, `outputs`, звіт запуску, артефакти та кеш залежностей.
+::
+
+::card{title="Секрети, GITHUB_TOKEN і OIDC" to="/tools/git/github-actions/secrets-and-tokens" icon="i-lucide-key-round"}
+`secrets` і `vars`, маскування, `GITHUB_TOKEN` і `permissions`, коментар у PR, OIDC.
+::
+
+::card{title="Перевірки pull request і rulesets" to="/tools/git/github-actions/pr-checks-and-rulesets" icon="i-lucide-shield-check"}
+Обов'язкові перевірки, rulesets гілки `main`, пастка пропущених job, auto-merge.
+::
+
+::card{title="Налагодження та локальний запуск" to="/tools/git/github-actions/debug-and-local" icon="i-lucide-bug"}
+Журнали й анотації, debug logging, `actionlint` із shellcheck, локальний запуск через `act`.
+::
+
+::card{title="Reusable workflows і публікація на GitHub Pages" to="/tools/git/github-actions/reusable-and-deploy" icon="i-lucide-rocket"}
+Reusable workflows з inputs і secrets, публікація на GitHub Pages, environments.
+::
+
+::card{title="Безпека pipeline" to="/tools/git/github-actions/pipeline-security" icon="i-lucide-lock"}
+Закріплення actions, script injection, `pull_request_target`, аналіз `zizmor`.
 ::
 
 ::

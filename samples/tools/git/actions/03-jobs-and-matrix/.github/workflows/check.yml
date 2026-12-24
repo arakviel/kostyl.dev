@@ -1,0 +1,65 @@
+name: Перевірка сайту
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.css'
+      - '**.js'
+      - '.github/workflows/check.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  files:
+    name: Файли
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Отримати файли репозиторію
+        uses: actions/checkout@v7
+
+      - name: Головна сторінка на місці
+        run: test -f index.html
+
+      - name: Немає маркерів конфлікту
+        run: |
+          ! grep -rnE '^(<<<<<<<|=======|>>>>>>>)' --include='*.html' --include='*.css' .
+
+  pages:
+    name: Сторінка
+    needs: files
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        page: [index.html, articles.html, about.html, contacts.html]
+    env:
+      PAGE: ${{ matrix.page }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Є заголовок
+        run: grep -q '<title>' "$PAGE"
+
+      - name: Вказана мова
+        run: grep -q 'lang="uk"' "$PAGE"
+
+  summary:
+    name: Підсумок
+    needs: [files, pages]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Хоча б одна перевірка не пройшла
+        if: needs.files.result != 'success' || needs.pages.result != 'success'
+        run: exit 1
+
+      - run: echo "Усі перевірки пройшли"

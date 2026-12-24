@@ -1,0 +1,7 @@
+{
+  "name": "dev-notes",
+  "private": true,
+  "devDependencies": {
+    "html-validate": "11.30.0"
+  }
+}

@@ -1,0 +1,11 @@
+@sandbox copy
+@image kostyl-actions-casts
+@size 116xauto
+@copy samples/tools/git/dev-notes projects/dev-notes
+@copy samples/tools/git/actions/10-security l10
+@cd projects/dev-notes
+@title zizmor знаходить script injection
+% mkdir -p .github/workflows && cp ~/l10/draft/title.yml .github/workflows/ && git init -q
+% clear
+$ zizmor --offline --no-progress --quiet --render-links never .github/workflows/title.yml
+@pause 5

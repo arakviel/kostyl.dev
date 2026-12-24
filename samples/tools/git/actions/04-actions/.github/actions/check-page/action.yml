@@ -1,0 +1,26 @@
+name: Перевірка сторінки
+description: Перевіряє заголовок і мову сторінки
+
+inputs:
+  page:
+    description: Файл сторінки
+    required: true
+  lang:
+    description: Очікувана мова
+    default: uk
+
+runs:
+  using: composite
+  steps:
+    - name: Є заголовок
+      shell: bash
+      env:
+        PAGE: ${{ inputs.page }}
+      run: grep -q '<title>' "$PAGE"
+
+    - name: Вказана мова
+      shell: bash
+      env:
+        PAGE: ${{ inputs.page }}
+        PAGE_LANG: ${{ inputs.lang }}
+      run: grep -q "lang=\"$PAGE_LANG\"" "$PAGE"
