@@ -1,0 +1,7 @@
+# Образ для кастів модуля GitHub Actions: образ курсу Git плюс actionlint, shellcheck і zizmor.
+# Спершу потрібен kostyl-git-casts (tools/casts/Dockerfile).
+FROM kostyl-git-casts
+USER root
+COPY --from=rhysd/actionlint:1.7.12 /usr/local/bin/actionlint /usr/local/bin/actionlint
+RUN apk add --no-cache shellcheck py3-pip && pip install --break-system-packages --no-cache-dir zizmor==1.33.1
+USER iryna

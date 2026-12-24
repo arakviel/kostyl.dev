@@ -1,0 +1,27 @@
+# Образ для запису терміналу з .NET: той самий SDK, що й у global.json прикладів.
+# Збірка: docker build -t kostyl-dotnet-casts -f tools/casts/Dockerfile.dotnet tools/casts
+FROM mcr.microsoft.com/dotnet/sdk:10.0.404
+# сканери секретів для лекції про безпеку
+COPY --from=ghcr.io/gitleaks/gitleaks:v8.30.1 /usr/bin/gitleaks /usr/local/bin/gitleaks
+COPY --from=ghcr.io/betterleaks/betterleaks:v2.0.3 /usr/bin/betterleaks /usr/local/bin/betterleaks
+# лінтер Dockerfile і сканер уразливостей для лекції про контейнер; версії закріплені за digest
+COPY --from=hadolint/hadolint:v2.17.0@sha256:fcfb13bca1f605f3eb57d6afe57feb3451d1d4cbdfee1d3bdeeb3e7275b0f569 /bin/hadolint /usr/local/bin/hadolint
+COPY --from=aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 /usr/local/bin/trivy /usr/local/bin/trivy
+# jq читає SARIF-звіти, psql показує блокування в лекції про міграції
+RUN apt-get update && apt-get install -y --no-install-recommends jq postgresql-client && rm -rf /var/lib/apt/lists/*
+# лінтер SQL-міграцій PostgreSQL
+RUN arch=$(uname -m | sed 's/x86_64/x64/; s/aarch64/arm64/') \
+ && curl -fsSL -o /usr/local/bin/squawk https://github.com/sbdchd/squawk/releases/download/v2.76.0/squawk-linux-$arch \
+ && chmod +x /usr/local/bin/squawk
+# Node.js і oasdiff для лекції про контракт API
+COPY --from=node:26-bookworm-slim /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:26-bookworm-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+ && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
+ && curl -fsSL https://github.com/oasdiff/oasdiff/releases/download/v1.46.0/oasdiff_1.46.0_linux_$(dpkg --print-architecture).tar.gz \
+    | tar -xz -C /usr/local/bin oasdiff
+RUN userdel -r ubuntu 2>/dev/null; useradd -m -u 1000 -s /bin/bash iryna \
+ && mkdir /nuget && chown iryna:iryna /nuget
+ENV NUGET_PACKAGES=/nuget DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_SKIP_WORKLOAD_INTEGRITY_CHECK=1
+USER iryna
+WORKDIR /home/iryna

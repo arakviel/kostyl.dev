@@ -23,6 +23,13 @@
                                 для панелі файлів поруч із плеєром (файли, статуси Git, коміти)
     # текст                     коментар сценарію (ігнорується)
 
+Для інших курсів (типово не потрібні):
+    @image kostyl-dotnet-casts  інший Docker-образ (без faketime: час і дати справжні)
+    @timeout 180                скільки секунд чекати завершення команди
+    @sandbox copy               порожній HOME, файли додає @copy
+    @copy <шлях у репозиторії> <куди в HOME>   копія папки без bin/obj
+    @cd <шлях у HOME>           прихований перехід перед початком запису
+
 Запуск:
     python3 tools/casts/record.py tools/casts/<шлях>/NN-name.scn
 Результат: public/casts/<шлях>/NN-name.cast
@@ -30,6 +37,7 @@
 from __future__ import annotations
 
 import calendar
+import codecs
 import json
 import os
 import pty
@@ -163,8 +171,10 @@ def parse_snapshot(raw: str) -> dict:
 
 
 class Session:
-    def __init__(self, home: Path, cols: int, rows: int, seed: int):
+    def __init__(self, home: Path, cols: int, rows: int, seed: int, image: str = IMAGE, timeout: float = 30):
         self.home = home
+        self.timeout = timeout
+        faketime = image == IMAGE
         self.snaps: list[dict] = []
         self.panel = False
         self.dirty = False
@@ -174,6 +184,8 @@ class Session:
         self.events: list[list] = []
         self.buf = b""
         self.pending = b""
+        # шматок виводу може обірватися посередині багатобайтового символу
+        self.utf8 = codecs.getincrementaldecoder("utf-8")("replace")
         (home / ".inputrc").write_text("set enable-bracketed-paste off\nset bell-style none\n")
         # як у стандартному .bashrc Ubuntu/Debian: кольори для ls і grep через псевдоніми
         (home / ".bashrc").write_text(
@@ -195,19 +207,19 @@ class Session:
         }
         # Домашня папка — tmpfs усередині контейнера (нативна для Linux, чутлива до регістру);
         # файли з хоста лише копіюються як початковий стан (bind-mount macOS регістронечутливий).
-        launch = (
-            "cp -a /seed/. /home/iryna/ && exec env "
-            f"LD_PRELOAD={env_args.pop('LD_PRELOAD')} FAKETIME='{env_args.pop('FAKETIME')}' "
-            f"FAKETIME_NO_CACHE=1 bash --noprofile --rcfile /home/iryna/.bashrc -i"
-        )
+        preload, fake = env_args.pop("LD_PRELOAD"), env_args.pop("FAKETIME")
         env_args.pop("FAKETIME_NO_CACHE", None)
+        prefix = f"env LD_PRELOAD={preload} FAKETIME='{fake}' FAKETIME_NO_CACHE=1 " if faketime else ""
+        launch = f"cp -a /seed/. /home/iryna/ && exec {prefix}bash --noprofile --rcfile /home/iryna/.bashrc -i"
         self.name = f"cast-{os.getpid()}"
         cmd = ["docker", "run", "--rm", "-it", "--name", self.name, "-u", "1000:1000",
                "--tmpfs", "/home/iryna:rw,exec,uid=1000,gid=1000,mode=0755",
                "-v", f"{home}:/seed:ro", "-w", "/home/iryna"]
         for k, v in env_args.items():
             cmd += ["-e", f"{k}={v}"]
-        cmd += [IMAGE, "bash", "-c", launch]
+        if image != IMAGE:
+            cmd[2:2] = ["-v", "kostyl-nuget:/nuget"]
+        cmd += [image, "bash", "-c", launch]
         pid, fd = pty.fork()
         if pid == 0:
             set_winsize(0, cols, rows)
@@ -226,13 +238,13 @@ class Session:
                 self.pending = data[-n:]
                 data = data[:-n]
                 break
-        text = data.decode("utf-8", "replace")
+        text = self.utf8.decode(data)
         return text.replace(str(self.home), "/home/iryna")
 
-    def read_until_prompt(self, emit: bool, step: float = 0.04, timeout: float = 30) -> bytes:
+    def read_until_prompt(self, emit: bool, step: float = 0.04, timeout: float | None = None) -> bytes:
         """Читає вивід до маркера підказки. Повертає все прочитане."""
         collected = b""
-        deadline = time.time() + timeout
+        deadline = time.time() + (timeout or self.timeout)
         while time.time() < deadline:
             r, _, _ = select.select([self.fd], [], [], 0.2)
             if not r:
@@ -388,7 +400,7 @@ def build_sandbox(kind: str, root: Path) -> Path:
         for p in [home, home / "projects", *(home / "projects" / "dev-notes").rglob("*"),
                   home / "projects" / "dev-notes"]:
             os.utime(p, (fixed, fixed))
-    elif kind != "empty":
+    elif kind not in ("empty", "copy"):
         sys.exit(f"невідомий sandbox: {kind}")
     return home
 
@@ -404,6 +416,7 @@ def run(scn: Path) -> Path:
 
     cols, rows, title, sandbox = 100, 26, scn.stem, "empty"
     auto_rows = False
+    image, timeout, copies, start_dir = IMAGE, 30.0, [], ""
     lines = scn.read_text(encoding="utf-8").splitlines()
     for ln in lines:
         if ln.startswith("@size "):
@@ -415,22 +428,34 @@ def run(scn: Path) -> Path:
             title = ln[7:].strip()
         elif ln.startswith("@sandbox "):
             sandbox = ln[9:].strip()
+        elif ln.startswith("@image "):
+            image = ln[7:].strip()
+        elif ln.startswith("@timeout "):
+            timeout = float(ln[9:])
+        elif ln.startswith("@copy "):
+            copies.append(ln[6:].split())
+        elif ln.startswith("@cd "):
+            start_dir = ln[4:].strip()
 
     tmp = Path(tempfile.mkdtemp(prefix="cast-")).resolve()
     try:
         home = build_sandbox(sandbox, tmp)
-        start = home / "projects" / "dev-notes" if sandbox == "dev-notes" else home
-        s = Session(start if False else home, cols, rows, seed=abs(hash(scn.name)) % 1000 or 7)
+        for src, dest in copies:
+            shutil.copytree(ROOT / src, home / dest, dirs_exist_ok=True,
+                            ignore=shutil.ignore_patterns("bin", "obj", ".DS_Store"))
+        s = Session(home, cols, rows, seed=7, image=image, timeout=timeout)
 
         s.rng = random.Random(sum(map(ord, str(rel))))
         s.panel = any(ln.strip() == "@panel" for ln in lines)
         if sandbox == "dev-notes":
             s.hidden("cd ~/projects/dev-notes")
+        if start_dir:
+            s.hidden(f"cd ~/{start_dir}")
         s.t = 0.0
         s.snapshot()
         s.t = 0.4
         for ln in lines:
-            if not ln.strip() or ln.startswith("#") or ln.startswith(("@sandbox", "@size", "@title", "@panel")):
+            if not ln.strip() or ln.startswith("#") or ln.startswith(("@sandbox", "@size", "@title", "@panel", "@image", "@timeout", "@copy", "@cd")):
                 continue
             if ln.startswith("@pause "):
                 s.t += float(ln[7:])

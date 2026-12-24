@@ -1,0 +1,35 @@
+{
+  "files.autoSave": "off",
+  "editor.cursorBlinking": "solid",
+  "workbench.colorTheme": "Light Modern",
+  "workbench.startupEditor": "none",
+  "workbench.tips.enabled": false,
+  "editor.fontSize": 17,
+  "editor.lineHeight": 1.6,
+  "editor.minimap.enabled": false,
+  "editor.stickyScroll.enabled": false,
+  "window.zoomLevel": 0,
+  "breadcrumbs.enabled": false,
+  "security.workspace.trust.enabled": false,
+  "telemetry.telemetryLevel": "off",
+  "update.mode": "none",
+  "extensions.autoUpdate": "off",
+  "extensions.autoCheckUpdates": false,
+  "chat.commandCenter.enabled": false,
+  "chat.disableAIFeatures": true,
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "problems.showCurrentInStatus": false,
+  "dotnet.backgroundAnalysis.analyzerDiagnosticsScope": "fullSolution",
+  "dotnet.backgroundAnalysis.compilerDiagnosticsScope": "fullSolution",
+  "csharp.inlayHints.enableInlayHintsForImplicitVariableTypes": false,
+  "git.enabled": false,
+  "dotnetAcquisitionExtension.existingDotnetPath": [
+    {
+      "extensionId": "ms-dotnettools.csharp",
+      "path": "/Users/arakviel/.local/share/mise/installs/dotnet/10.0.404/dotnet"
+    }
+  ],
+  "extensions.ignoreRecommendations": true,
+  "terminal.integrated.fontSize": 15,
+  "terminal.integrated.gpuAcceleration": "off"
+}
