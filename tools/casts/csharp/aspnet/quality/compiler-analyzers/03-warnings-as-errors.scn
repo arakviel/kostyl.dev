@@ -1,0 +1,14 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 180
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@copy samples/aspnet/quality/03-compiler lecture
+@cd projects/taskmanager
+@title TreatWarningsAsErrors: build зупиняється
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp ~/lecture/Directory.Build.props . && sed -i '/<Nullable>/d; /<TargetFramework>/d; /<ImplicitUsings>/d' src/*/*.csproj
+% dotnet restore -v q && clear
+$ grep -n TreatWarningsAsErrors Directory.Build.props
+$ dotnet build

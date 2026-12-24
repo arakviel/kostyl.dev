@@ -1,0 +1,14 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 900
+@size 110x32
+@copy samples/aspnet/quality/13-container l13
+@cd projects/taskmanager
+@git-user
+@title Hadolint: чернетка та виправлений Dockerfile
+% mkdir -p draft && cp ~/l13/Dockerfile ~/l13/.trivyignore . && cp ~/l13/draft/Dockerfile draft/
+% clear
+$ hadolint draft/Dockerfile; echo "код виходу: $?"
+@pause 3
+$ hadolint Dockerfile; echo "код виходу: $?"
+@pause 2

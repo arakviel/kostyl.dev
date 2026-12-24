@@ -1,0 +1,14 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 240
+@size 110x30
+@title Вразливість у залежності, яку ви не підключали
+% mkdir -p ~/projects && cd ~/projects && clear
+$ dotnet new console -n Reports -o Reports > /dev/null && cd Reports
+$ dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL --version 8.0.2 > /dev/null
+$ dotnet package list --vulnerable --include-transitive | grep -E 'Package|^ +>'
+@pause 2
+$ dotnet nuget why Reports.csproj Npgsql
+@pause 2
+$ dotnet package update --vulnerable
+$ grep PackageReference Reports.csproj

@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/analyzers/">
+    <Project Path="analyzers/TaskManager.Analyzers.CodeFixes/TaskManager.Analyzers.CodeFixes.csproj" />
+    <Project Path="analyzers/TaskManager.Analyzers/TaskManager.Analyzers.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/TaskManager.Api/TaskManager.Api.csproj" />
+    <Project Path="src/TaskManager.Domain/TaskManager.Domain.csproj" />
+    <Project Path="src/TaskManager.Infrastructure/TaskManager.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TaskManager.Analyzers.Tests/TaskManager.Analyzers.Tests.csproj" />
+  </Folder>
+</Solution>

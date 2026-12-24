@@ -1,0 +1,14 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 180
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@copy samples/aspnet/quality/03-compiler lecture
+@cd projects/taskmanager
+@title Стартовий стан: build успішний, три попередження
+% cp -r ~/l2/. . && rm apply.sh README.md
+% dotnet restore -v q && clear
+$ dotnet --version
+@pause 0.8
+$ dotnet build

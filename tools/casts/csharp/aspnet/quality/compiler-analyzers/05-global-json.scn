@@ -1,0 +1,16 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 180
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@copy samples/aspnet/quality/03-compiler lecture
+@cd projects/taskmanager
+@title global.json: фіксація версії SDK
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp ~/lecture/global.json . && clear
+$ cat global.json
+$ dotnet --version
+@pause 1
+$ sed -i 's/10.0.404/11.0.100/' global.json
+$ dotnet build

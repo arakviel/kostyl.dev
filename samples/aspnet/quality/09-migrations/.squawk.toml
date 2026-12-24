@@ -1,0 +1,3 @@
+# EF Core записує застосовані міграції в __EFMigrationsHistory і не запускає їх удруге
+excluded_rules = ["prefer-robust-stmts"]
+pg_version = "18.0"

@@ -1,0 +1,16 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 900
+@size 110x32
+@copy samples/aspnet/quality/13-container l13
+@cd projects/taskmanager
+@git-user
+@title trivy config: небезпечна конфігурація
+% mkdir -p draft && cp ~/l13/Dockerfile ~/l13/.trivyignore . && cp ~/l13/draft/Dockerfile draft/
+% trivy config --quiet Dockerfile >/dev/null 2>&1
+% clear
+$ trivy config --quiet --severity HIGH draft
+@pause 3
+$ cat .trivyignore
+$ trivy config --quiet --table-mode summary Dockerfile
+@pause 2

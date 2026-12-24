@@ -1,0 +1,24 @@
+<!-- size: 1240x420 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .flow { display: grid; grid-template-columns: 1fr 36px 1fr 36px 1fr 36px 1fr; gap: 8px; align-items: stretch; }
+  .box { border: 2px solid var(--ink); border-radius: 10px; padding: 16px; font-size: 19px; line-height: 1.45; }
+  .box b { display: block; font-size: 22px; margin-bottom: 10px; }
+  .box code { font-family: var(--mono); font-size: 17px; }
+  .arrow { align-self: center; text-align: center; font-size: 34px; }
+  .fix { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+</style>
+<div class="flow">
+  <div class="box grey"><b>1. Ваш код</b>файли <code>.cs</code> проєкту та його посилання</div>
+  <div class="arrow">&rarr;</div>
+  <div class="box blue"><b>2. Компілятор</b>будує синтаксичне дерево й семантичну модель (що означає кожне ім'я)</div>
+  <div class="arrow">&rarr;</div>
+  <div class="box amber"><b>3. Аналізатор</b>отримує вузли, які замовив, і перевіряє правило</div>
+  <div class="arrow">&rarr;</div>
+  <div class="box red"><b>4. Зауваження</b><code>TM0001</code> з рядком і стовпцем: у build та в редакторі</div>
+</div>
+<div class="fix">
+  <div class="box green"><b>Виправлення (code fix)</b>окремий клас отримує зауваження і пропонує нову версію документа</div>
+  <div class="box grey"><b>Тест</b>маленький фрагмент коду та перелік очікуваних зауважень, без запуску всього проєкту</div>
+</div>

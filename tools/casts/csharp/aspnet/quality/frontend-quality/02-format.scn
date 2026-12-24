@@ -1,0 +1,25 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 900
+@size 110x32
+@copy samples/aspnet/quality/10-contract l10
+@copy samples/aspnet/quality/11-frontend l11
+@cd projects/taskmanager
+@git-user
+@title oxfmt і згенеровані типи
+% cp -r ~/l10/web ~/l10/openapi.json . && cp -r ~/l11/web ~/l11/.gitignore . && rm web/src/tasks.ts
+% cp -r ~/l11/draft/web/. web/
+% git init -q -b main . && git add -A && git commit -qm "Frontend"
+% export npm_config_cache=/tmp/npm npm_config_update_notifier=false
+% cd web && npm ci --no-audit --no-fund >/dev/null 2>&1; clear
+% rm .oxfmtrc.json
+# oxfmt без конфігурації форматує все, зокрема згенеровані типи
+$ npx oxfmt
+$ npm run api -- --check
+@pause 2
+$ git checkout -q . && cat .oxfmtrc.json
+@pause 1.5
+$ npx oxfmt --check
+$ npx oxfmt && npm run api -- --check
+$ git diff --stat
+@pause 2

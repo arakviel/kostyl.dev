@@ -1,0 +1,18 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 240
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@copy samples/aspnet/quality/03-compiler l3
+@copy samples/aspnet/quality/04-analyzers l4
+@copy samples/aspnet/quality/05-security l5
+@cd projects/taskmanager
+@title Правила безпеки та SonarAnalyzer на тому самому коді
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% dotnet restore -v q && clear
+# підключаємо нові налаштування з лекції: SonarAnalyzer і всі правила безпеки
+$ cp ~/l5/Directory.Build.props ~/l5/Directory.Packages.props .
+$ dotnet build -p:TreatWarningsAsErrors=false | grep -oE '[A-Za-z]+\.cs\([0-9,]+\): warning [A-Z]+[0-9]+: [^[]{0,56}' | sort -u

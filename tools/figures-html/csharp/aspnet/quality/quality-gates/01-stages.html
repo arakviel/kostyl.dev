@@ -1,0 +1,25 @@
+<!-- size: 1240x265 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .s { position: relative; border: 2.5px solid var(--ink); border-radius: 11px; padding: 14px 8px; text-align: center; min-height: 118px; }
+  .s b { display: block; font-size: 21px; margin-bottom: 7px; }
+  .s span { display: block; font-size: 16px; line-height: 1.4; color: var(--muted); }
+  .s:not(:last-child)::after { content: ""; position: absolute; right: -16px; top: 50%; margin-top: -7px; border-left: 11px solid var(--ink); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+  .t { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 12px; }
+  .t div { text-align: center; font-family: var(--mono); font-size: 17px; }
+  .axis { margin-top: 22px; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444); }
+  .lbl { display: flex; justify-content: space-between; font-size: 18px; margin-top: 8px; }
+</style>
+<div class="row">
+  <div class="s green"><b>Редактор</b><span>аналізатори, формат під час збереження</span></div>
+  <div class="s green"><b>Build і тести</b><span>на комп'ютері розробника</span></div>
+  <div class="s blue"><b>Git hooks</b><span>перед комітом і push</span></div>
+  <div class="s amber"><b>CI</b><span>кожен pull request</span></div>
+  <div class="s amber"><b>Review і merge</b><span>людина та ruleset</span></div>
+  <div class="s red"><b>Production</b><span>помилку знаходить користувач</span></div>
+</div>
+<div class="t"><div>секунди</div><div>хвилини</div><div>хвилини</div><div>хвилини</div><div>години, дні</div><div>дні, місяці</div></div>
+<div class="axis"></div>
+<div class="lbl"><span>виправити дешево</span><span>виправити дорого</span></div>

@@ -1,0 +1,21 @@
+<!-- size: 1240x400 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+  .box { border: 2px solid var(--ink); border-radius: 10px; padding: 18px 20px; font-size: 19px; line-height: 1.5; }
+  .box b { display: block; font-size: 23px; margin-bottom: 8px; }
+  .label { font-size: 16px; text-transform: uppercase; letter-spacing: .06em; opacity: .65; margin-top: 14px; }
+  .tool { font-family: var(--mono); font-size: 18px; }
+</style>
+<div class="cols">
+  <div class="box blue"><b>Ваш код</b>SQL-запит, склеєний із тексту користувача; слабкий хеш
+    <div class="label">Хто перевіряє</div>аналізатори під час build
+    <div class="tool">CA2100, CA5351, EF1002, S2077</div></div>
+  <div class="box amber"><b>Чужі пакети</b>у підключеній бібліотеці знайшли вразливість, часто вже після того, як ви її додали
+    <div class="label">Хто перевіряє</div>NuGet під час restore
+    <div class="tool">NU1901 ... NU1904</div></div>
+  <div class="box red"><b>Репозиторій</b>ключ API чи пароль у закоміченому файлі, навіть якщо його потім видалили
+    <div class="label">Хто перевіряє</div>сканер секретів по історії Git
+    <div class="tool">gitleaks, betterleaks</div></div>
+</div>

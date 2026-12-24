@@ -1,0 +1,264 @@
+# Усі перевірки модуля на сервері. Кожен job запускає ту саму команду, що й локально.
+name: Quality gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+  # з чим порівнювати: гілка, у яку зливають
+  BASE: origin/${{ github.base_ref || github.ref_name }}
+
+# у кожній назві job є унікальна латинська частина: act відкидає кирилицю, називаючи контейнери
+jobs:
+  build:
+    name: Build і формат
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - run: dotnet tool restore
+      - run: dotnet csharpier check .
+      # restore з NuGet audit, аналізатори та попередження як помилки
+      - run: dotnet build --tl:off
+
+  tests:
+    name: Тести й покриття
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - run: dotnet tool restore
+      # PostgreSQL піднімає Testcontainers: Docker на runner уже є
+      - run: dotnet run tools/test.cs
+
+      - name: Зберегти звіт покриття
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: TestResults/report
+
+  inspection:
+    name: InspectCode
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - run: dotnet tool restore
+      - run: dotnet run tools/inspect.cs
+
+      - name: Зберегти звіт SARIF
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: inspect
+          path: artifacts/inspect.sarif
+
+  migrations:
+    name: Міграції EF Core
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # потрібна гілка, у яку зливають
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Встановити Squawk
+        run: |
+          pipx install squawk-cli==2.76.0
+          pipx environment --value PIPX_BIN_DIR >> "$GITHUB_PATH"
+      - run: dotnet tool restore
+      # dotnet ef сам пакети не відновлює
+      - run: dotnet restore
+
+      - name: Модель і SQL нових міграцій
+        run: |
+          # остання міграція з цільової гілки вважається випущеною
+          last=$(git ls-tree --name-only "$BASE" src/TaskManager.Infrastructure/Migrations/ |
+            grep -E '/[0-9]{14}_[A-Za-z0-9]+\.cs$' | tail -1)
+          dotnet run tools/migrations.cs -- "$(basename "${last:-0}" .cs)"
+
+  contract:
+    name: Контракт API
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - run: npm ci --prefix web
+
+      - name: Встановити oasdiff з перевіркою хешу
+        run: |
+          file=oasdiff_1.46.0_linux_amd64.tar.gz
+          curl -fsSLO "https://github.com/oasdiff/oasdiff/releases/download/v1.46.0/$file"
+          echo "f426537c8798109d096d2b72e63b02bfcc1de03f3b732c215032b872f76b39c9  $file" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf "$file" -C "$HOME/.local/bin" oasdiff
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          rm "$file"
+
+      - run: dotnet run tools/contract.cs -- "$BASE"
+
+  frontend:
+    name: Фронтенд web
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+
+  secrets:
+    name: Секрети gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # уся історія: секрет міг з'явитися й зникнути в межах PR
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: gitleaks по всій історії
+        run: >-
+          docker run --rm -v "$PWD:/repo:ro"
+          ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git /repo --redact --no-banner
+
+  commits:
+    name: Повідомлення комітів
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+
+      # без --ignore-scripts спрацював би lefthook install
+      - run: npm ci --ignore-scripts
+
+      - name: Усі коміти pull request
+        env:
+          FROM: ${{ github.event.pull_request.base.sha }}
+          TO: ${{ github.event.pull_request.head.sha }}
+        run: npx --no-install commitlint --from "$FROM" --to "$TO" --verbose
+
+      - name: Назва pull request
+        env:
+          # назву пише автор PR, тому лише через змінну
+          TITLE: ${{ github.event.pull_request.title }}
+        run: echo "$TITLE" | npx --no-install commitlint --verbose
+
+  container:
+    name: Контейнер Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      # Hadolint, build образу та Trivy
+      - run: dotnet run tools/container.cs
+
+  workflows:
+    name: Workflow
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: actionlint
+        uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+        with:
+          args: -color
+
+      - name: zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: 1.33.1
+          advanced-security: false
+          annotations: true
+
+  gate:
+    # єдина обов'язкова перевірка в ruleset
+    name: Quality gate
+    needs:
+      [build, tests, inspection, migrations, contract, frontend, secrets, commits, container, workflows]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      # пропущений commits на push дозволений: інші job не залежать один від одного
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
+      - run: echo "Усі перевірки пройшли"

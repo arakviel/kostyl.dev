@@ -1,0 +1,22 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 600
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager 
+@copy samples/aspnet/quality/02-format l2 
+@copy samples/aspnet/quality/03-compiler l3 
+@copy samples/aspnet/quality/04-analyzers l4 
+@copy samples/aspnet/quality/05-security l5 
+@copy samples/aspnet/quality/06-analyzer l6 
+@copy samples/aspnet/quality/07-inspection l7 
+@cd projects/taskmanager
+@title jb inspectcode: перший звіт
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md
+% cp -r ~/l6/. . && rm apply.sh README.md
+% dotnet tool install JetBrains.ReSharper.GlobalTools --version 2026.3.2 >/dev/null && dotnet build -v q >/dev/null && clear
+$ dotnet jb inspectcode TaskManager.slnx --format=Text --output=report.txt --verbosity=WARN
+@pause 1.5
+$ cat report.txt

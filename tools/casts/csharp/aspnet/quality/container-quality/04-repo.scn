@@ -1,0 +1,36 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 900
+@size 110x32
+@copy samples/aspnet/quality/13-container l13
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@copy samples/aspnet/quality/03-compiler l3
+@copy samples/aspnet/quality/04-analyzers l4
+@copy samples/aspnet/quality/05-security l5
+@copy samples/aspnet/quality/06-analyzer l6
+@copy samples/aspnet/quality/07-inspection l7
+@copy samples/aspnet/quality/08-tests l8
+@copy samples/aspnet/quality/09-migrations l9
+@copy samples/aspnet/quality/10-contract l10
+@copy samples/aspnet/quality/11-frontend l11
+@copy samples/aspnet/quality/12-hooks l12
+@cd projects/taskmanager
+@git-user
+@title trivy fs: залежності, секрети та конфігурація репозиторію
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md
+% cp -r ~/l6/. . && rm apply.sh README.md
+% cp -r ~/l7/. . && rm apply.sh README.md src/TaskManager.Infrastructure/ApiKeys.cs
+% cp -r ~/l8/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l9/. . && rm apply.sh README.md
+% cp -r ~/l10/. . && rm apply.sh README.md
+% cp -r ~/l11/. . && rm -rf apply.sh README.md draft web/src/tasks.ts
+% cp -r ~/l12/. . && rm apply.sh README.md
+% cp -r ~/l13/. . && rm -rf apply.sh README.md draft
+% trivy fs --download-db-only --quiet >/dev/null 2>&1
+% clear
+$ trivy fs --quiet --scanners vuln,secret,misconfig --table-mode summary .
+@pause 3

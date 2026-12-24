@@ -1,0 +1,16 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 240
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@cd projects/taskmanager
+@git-user
+@title Один змінений рядок і весь файл у diff
+% printf 'bin/\nobj/\n' >> .gitignore && git init -q . && git add -A && git commit -qm "Initial commit"
+% f=src/TaskManager.Api/Endpoints/TaskEndpoints.cs; sed -E -e ':a' -e 's/^((  )*)    /\1  /; ta' -e 's/Unknown project/Project not found/' $f > t && mv t $f && clear
+$ git diff --stat
+@pause 2
+$ git diff --stat --ignore-all-space
+@pause 2
+$ git diff --ignore-all-space

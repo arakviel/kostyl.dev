@@ -1,0 +1,37 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 900
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager 
+@copy samples/aspnet/quality/02-format l2 
+@copy samples/aspnet/quality/03-compiler l3 
+@copy samples/aspnet/quality/04-analyzers l4 
+@copy samples/aspnet/quality/05-security l5 
+@copy samples/aspnet/quality/06-analyzer l6 
+@copy samples/aspnet/quality/07-inspection l7 
+@copy samples/aspnet/quality/08-tests l8 
+@copy samples/aspnet/quality/09-migrations l9 
+@copy samples/aspnet/quality/10-contract l10 
+@cd projects/taskmanager
+@git-user
+@title Контрактні тести
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md
+% cp -r ~/l6/. . && rm apply.sh README.md
+% cp -r ~/l7/. . && rm apply.sh README.md src/TaskManager.Infrastructure/ApiKeys.cs
+% cp -r ~/l8/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l9/. . && rm apply.sh README.md
+% export TEST_DATABASE="Host=host.docker.internal;Port=54329;Database=cast10;Username=taskmanager;Password=taskmanager"
+% cp -r ~/l10/. . && rm apply.sh README.md
+% git init -q -b main . && git add -A && git commit -qm "Contract"
+% dotnet build -v q >/dev/null 2>&1; clear
+$ T="dotnet test --project tests/TaskManager.Api.Tests --filter-class *OpenApiContractTests"
+$ $T 2>&1 | grep -E "total:|failed:|succeeded:"
+@pause 2
+# без двох налаштувань JSON запит без title знову доходить до коду
+$ sed -i '/SerializerOptions.Respect/d' src/TaskManager.Api/Program.cs
+$ $T 2>&1 | grep -E "^failed|Expected|total:|failed:" | cut -c1-105
+@pause 2
+$ git checkout -q src

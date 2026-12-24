@@ -1,0 +1,20 @@
+<!-- size: 1240x340 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .flow { display: grid; grid-template-columns: 1fr 36px 1fr 36px 1fr 36px 1fr; gap: 8px; align-items: stretch; }
+  .box { border: 2px solid var(--ink); border-radius: 10px; padding: 16px; font-size: 19px; line-height: 1.45; }
+  .box b { display: block; font-size: 22px; margin-bottom: 10px; }
+  .arrow { align-self: center; text-align: center; font-size: 34px; }
+  .note { margin-top: 24px; text-align: center; font-size: 21px; padding: 14px; border-radius: 10px; }
+</style>
+<div class="flow">
+  <div class="box blue"><b>1. Розбір</b>код перетворюється на дерево: класи, методи, вирази</div>
+  <div class="arrow">&rarr;</div>
+  <div class="box amber"><b>2. Друк заново</b>дерево записується за правилами CSharpier; старі пробіли відкидаються</div>
+  <div class="arrow">&rarr;</div>
+  <div class="box green"><b>3. Звірка</b>дерево нового тексту порівнюється з початковим</div>
+  <div class="arrow">&rarr;</div>
+  <div class="box grey"><b>4. Результат</b>дерева збіглися: файл готовий. Різні: CSharpier повідомляє про свою помилку</div>
+</div>
+<div class="note grey">Змінюється тільки оформлення: програма після форматування <b>та сама</b></div>

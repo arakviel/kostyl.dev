@@ -1,0 +1,14 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 240
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@copy samples/aspnet/quality/03-compiler l3
+@copy samples/aspnet/quality/04-analyzers l4
+@cd projects/taskmanager
+@title Виправлений проєкт із трьома пакетами
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft && dotnet restore -v q && clear
+$ dotnet build

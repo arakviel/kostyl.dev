@@ -1,0 +1,44 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 900
+@size 100x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@copy samples/aspnet/quality/03-compiler l3
+@copy samples/aspnet/quality/04-analyzers l4
+@copy samples/aspnet/quality/05-security l5
+@copy samples/aspnet/quality/06-analyzer l6
+@copy samples/aspnet/quality/07-inspection l7
+@copy samples/aspnet/quality/08-tests l8
+@copy samples/aspnet/quality/09-migrations l9
+@copy samples/aspnet/quality/10-contract l10
+@copy samples/aspnet/quality/11-frontend l11
+@copy samples/aspnet/quality/12-hooks l12
+@cd projects/taskmanager
+@git-user
+@title pre-push перевіряє весь проєкт
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md
+% cp -r ~/l6/. . && rm apply.sh README.md
+% cp -r ~/l7/. . && rm apply.sh README.md src/TaskManager.Infrastructure/ApiKeys.cs
+% cp -r ~/l8/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l9/. . && rm apply.sh README.md
+% cp -r ~/l10/. . && rm apply.sh README.md
+% cp -r ~/l11/. . && rm -rf apply.sh README.md draft web/src/tasks.ts
+% cp -r ~/l12/. . && rm apply.sh README.md
+% export npm_config_cache=/tmp/npm npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false
+% git init -q -b main . && git add -A && git commit -qm "chore: project after frontend checks"
+% npm --prefix web ci >/dev/null 2>&1; dotnet tool restore >/dev/null 2>&1; dotnet restore -v q >/dev/null 2>&1
+% npm install >/dev/null 2>&1
+% git init -q --bare ../remote.git && git remote add origin ../remote.git && git push -q -u origin main --no-verify >/dev/null 2>&1
+% dotnet build --tl:off -v q >/dev/null 2>&1
+% sed -i 's|<title>TaskManager</title>|<title>TaskManager: задачі</title>|' web/index.html
+% clear
+# разом зі зміною назви потрапив файл, який ніхто не імпортує
+$ printf 'export const draft = 1;\n' > web/src/draft.ts
+$ git add -A && git commit -qm "feat: заготовка" && git push
+@pause 2.5
+$ git rm -q web/src/draft.ts && git commit -qm "chore: прибрати заготовку" && git push
+@pause 2

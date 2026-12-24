@@ -1,0 +1,42 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 900
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager 
+@copy samples/aspnet/quality/02-format l2 
+@copy samples/aspnet/quality/03-compiler l3 
+@copy samples/aspnet/quality/04-analyzers l4 
+@copy samples/aspnet/quality/05-security l5 
+@copy samples/aspnet/quality/06-analyzer l6 
+@copy samples/aspnet/quality/07-inspection l7 
+@copy samples/aspnet/quality/08-tests l8 
+@copy samples/aspnet/quality/09-migrations l9 
+@copy samples/aspnet/quality/10-contract l10 
+@copy tools/casts/csharp/aspnet/quality/api-contract/guard guard
+@cd projects/taskmanager
+@git-user
+@title openapi.json під час build
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md
+% cp -r ~/l6/. . && rm apply.sh README.md
+% cp -r ~/l7/. . && rm apply.sh README.md src/TaskManager.Infrastructure/ApiKeys.cs
+% cp -r ~/l8/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l9/. . && rm apply.sh README.md
+% export TEST_DATABASE="Host=host.docker.internal;Port=54329;Database=cast10;Username=taskmanager;Password=taskmanager"
+% git init -q -b main . && git add -A && git commit -qm "After migrations"
+# підключаємо генерацію специфікації під час build
+% cp ~/l10/Directory.Packages.props . && cp ~/l10/src/TaskManager.Api/TaskManager.Api.csproj src/TaskManager.Api/
+$ git diff src/TaskManager.Api/TaskManager.Api.csproj | grep '^+'
+@pause 2
+$ dotnet build src/TaskManager.Api 2>&1 | grep -m1 -o "Failed to connect to [0-9.:]*"
+@pause 2
+# генератор запускає Program.cs, тому міграції пропускаємо під час build
+% cp ~/guard/Program.cs src/TaskManager.Api/
+$ grep -B3 -A10 "GetDocument" src/TaskManager.Api/Program.cs
+@pause 1
+$ dotnet build src/TaskManager.Api 2>&1 | grep -E "Writing|Error\(s\)"
+@pause 1.5
+$ jq -c '.paths."/tasks".post.responses' openapi.json
+$ jq -c '.components.schemas.TaskItem.properties.id' openapi.json

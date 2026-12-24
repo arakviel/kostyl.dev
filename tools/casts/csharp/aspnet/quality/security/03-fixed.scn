@@ -1,0 +1,22 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 240
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@copy samples/aspnet/quality/03-compiler l3
+@copy samples/aspnet/quality/04-analyzers l4
+@copy samples/aspnet/quality/05-security l5
+@cd projects/taskmanager
+@title Той самий запит після виправлення
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md
+% export ConnectionStrings__Default='Host=host.docker.internal;Port=54329;Database=taskmanager;Username=taskmanager;Password=taskmanager'
+% dotnet build -v q >/dev/null 2>&1; set +m; dotnet run --no-build --project src/TaskManager.Api >/tmp/api.log 2>&1 &
+% until curl -s -o /dev/null http://localhost:5197/tasks/; do sleep 1; done; clear
+$ api=http://localhost:5197/tasks/search
+$ curl -s -w '\n' "$api?q=land"
+@pause 1.5
+$ curl -sG -w '\n' $api --data-urlencode "q=' UNION SELECT \"Email\" FROM \"Users\" --"

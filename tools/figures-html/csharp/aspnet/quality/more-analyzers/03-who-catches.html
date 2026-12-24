@@ -1,0 +1,26 @@
+<!-- size: 1240x580 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  th, td { border: 1.5px solid #94A3B8; padding: 0 10px; height: 52px; text-align: center; font-size: 19px; }
+  th { font-size: 20px; background: var(--grey); }
+  td:first-child, th:first-child { width: 390px; text-align: left; }
+  td code { font-family: var(--mono); font-size: 18px; }
+  td.hit { font-family: var(--mono); font-size: 18px; font-weight: bold; }
+  .sdk { background: var(--blue); } .ma { background: var(--amber); } .rcs { background: var(--green); } .rs { background: var(--red); }
+  tr.none td { background: #fff; border-color: #94A3B8; }
+  tr.none td[colspan] { font-size: 20px; font-weight: bold; background: repeating-linear-gradient(135deg, #fff 0 10px, var(--grey) 10px 20px); }
+</style>
+<table>
+  <tr><th>Що не так у DigestEndpoints.cs</th><th>SDK</th><th>Meziantou</th><th>Roslynator</th><th>BannedApi</th></tr>
+  <tr><td><code>.Result</code> блокує потік</td><td></td><td></td><td></td><td class="hit rs">RS0030</td></tr>
+  <tr><td><code>DateTime.Now</code> замість UTC</td><td></td><td></td><td></td><td class="hit rs">RS0030</td></tr>
+  <tr><td><code>Console.WriteLine</code> замість логера</td><td></td><td></td><td></td><td class="hit rs">RS0030</td></tr>
+  <tr><td><code>t.IsDone == false</code></td><td></td><td></td><td class="hit rcs">RCS1049</td><td></td></tr>
+  <tr><td>два вкладені <code>if</code></td><td></td><td></td><td class="hit rcs">RCS1061</td><td></td></tr>
+  <tr><td><code>ToString()</code> без культури</td><td class="hit sdk">CA1305</td><td></td><td></td><td></td></tr>
+  <tr><td><code>Where(…).Count() &gt; 0</code></td><td class="hit sdk">CA1827</td><td></td><td class="hit rcs">RCS1077 (2)</td><td></td></tr>
+  <tr><td><code>ToLower().Contains(…)</code></td><td class="hit sdk">CA1304 CA1311<br>CA1862</td><td class="hit ma">MA0011</td><td class="hit rcs">RCS1155</td><td></td></tr>
+  <tr class="none"><td><code>text += line</code> у циклі</td><td colspan="4">не помітив жоден із чотирьох</td></tr>
+</table>

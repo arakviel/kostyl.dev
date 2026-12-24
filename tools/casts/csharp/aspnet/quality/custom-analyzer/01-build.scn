@@ -1,0 +1,19 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 300
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager 
+@copy samples/aspnet/quality/02-format l2 
+@copy samples/aspnet/quality/03-compiler l3 
+@copy samples/aspnet/quality/04-analyzers l4 
+@copy samples/aspnet/quality/05-security l5 
+@copy samples/aspnet/quality/06-analyzer l6 
+@cd projects/taskmanager
+@title Нове правило TM0001 спрацьовує під час build
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md
+% cp -r ~/l6/analyzers ~/l6/tests ~/l6/TaskManager.slnx ~/l6/Directory.Packages.props ~/l6/.editorconfig ~/l6/global.json . && cp ~/l6/src/TaskManager.Api/TaskManager.Api.csproj src/TaskManager.Api/
+% dotnet restore -v q && clear
+$ dotnet build | grep -oE '[A-Za-z]+\.cs\([0-9,]+\): error TM[0-9]+: Endpoint [A-Z]+ "[^"]*"' | sort -u

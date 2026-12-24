@@ -1,0 +1,17 @@
+<!-- size: 1240x452 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .g { display: grid; grid-template-columns: 330px 230px 330px 1fr; gap: 18px 14px; align-items: stretch; }
+  .box { border: 2.5px solid var(--ink); border-radius: 10px; padding: 14px 16px; font-size: 20px; line-height: 1.35; }
+  .box code { font-family: var(--mono); font-size: 19px; display: block; }
+  .mid { display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 19px; font-weight: 600; text-align: center; }
+  .mid::after { content: ""; display: block; width: 100%; height: 3px; background: var(--ink); margin-top: 8px; }
+  .why { font-size: 19px; color: var(--muted); display: flex; align-items: center; padding-left: 8px; }
+</style>
+<div class="g">
+  <div class="box blue"><code>openapi.json</code>щойно згенерований build</div><div class="mid">git diff</div><div class="box"><code>openapi.json</code>у коміті</div><div class="why">контракт не відстав від коду</div>
+  <div class="box blue"><code>openapi.json</code>у гілці з новим кодом</div><div class="mid">oasdiff</div><div class="box"><code>openapi.json</code>у main</div><div class="why">старі клієнти не зламаються</div>
+  <div class="box green">Відповіді запущеного<br>API в тестах</div><div class="mid">контрактні тести</div><div class="box"><code>openapi.json</code>що обіцяно</div><div class="why">код робить те, що обіцяє</div>
+  <div class="box amber">Код фронтенду<br><code>tasks.ts</code></div><div class="mid">tsc</div><div class="box"><code>schema.d.ts</code>типи з openapi.json</div><div class="why">фронтенд бачить зміну</div>
+</div>

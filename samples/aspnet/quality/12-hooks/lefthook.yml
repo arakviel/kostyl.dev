@@ -1,0 +1,39 @@
+# перевірки, які Git запускає перед комітом і перед push
+# без Lefthook коміт має впасти, а не пройти без перевірок
+assert_lefthook_installed: true
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: csharpier
+      glob: "*.{cs,csproj,props}"
+      run: dotnet csharpier format {staged_files}
+      stage_fixed: true
+
+    - name: oxfmt
+      root: web/
+      glob: "*.{ts,tsx,json,css,html}"
+      run: npx oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+
+    - name: oxlint
+      root: web/
+      glob: "*.{ts,tsx}"
+      run: npx oxlint --no-error-on-unmatched-pattern {staged_files}
+
+    - name: secrets
+      run: gitleaks git --pre-commit --staged --redact --no-banner --no-color
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: npx --no-install commitlint --edit {1}
+
+pre-push:
+  jobs:
+    - name: build
+      run: dotnet build --tl:off --verbosity quiet
+
+    - name: frontend
+      root: web/
+      run: npm run check

@@ -1,0 +1,16 @@
+<!-- size: 1240x440 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .row { border: 2px solid var(--ink); border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
+  .row b { display: block; font-size: 21px; margin-bottom: 10px; }
+  code { font-family: var(--mono); font-size: 19px; line-height: 1.9; white-space: pre-wrap; }
+  .in { border-radius: 5px; padding: 2px 5px; border: 2px solid var(--ink); }
+  .dead { opacity: .4; text-decoration: line-through; }
+</style>
+<div class="row grey"><b>Код: запит склеюється з трьох частин</b>
+  <code>"SELECT \"Title\" FROM \"Tasks\" WHERE \"Title\" ILIKE '%" + <span class="in amber">query</span> + "%'"</code></div>
+<div class="row green"><b>query = land: користувач передав текст</b>
+  <code>SELECT "Title" FROM "Tasks" WHERE "Title" ILIKE '%<span class="in green">land</span>%'</code></div>
+<div class="row red"><b>query = ' UNION SELECT "Email" FROM "Users" --: користувач передав частину запиту</b>
+  <code>SELECT "Title" FROM "Tasks" WHERE "Title" ILIKE '%<span class="in red">' UNION SELECT "Email" FROM "Users" --</span><span class="dead">%'</span></code></div>

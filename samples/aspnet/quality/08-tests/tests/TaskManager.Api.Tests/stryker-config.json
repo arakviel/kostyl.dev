@@ -1,0 +1,9 @@
+{
+  "stryker-config": {
+    "project": "TaskManager.Api.csproj",
+    "test-runner": "mtp",
+    "reporters": ["html", "cleartext"],
+    "ignore-methods": ["WithName", "LogInformation"],
+    "thresholds": { "high": 80, "low": 70, "break": 70 }
+  }
+}

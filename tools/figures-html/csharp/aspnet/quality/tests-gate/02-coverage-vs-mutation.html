@@ -1,0 +1,25 @@
+<!-- size: 1240x328 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  h3 { font-size: 24px; margin: 0 0 12px; }
+  pre { font-family: var(--mono); font-size: 20px; line-height: 1.7; margin: 0; border: 2px solid var(--ink); border-radius: 10px; padding: 12px 16px; }
+  pre span { display: block; padding: 0 6px; border-radius: 4px; }
+  .q { font-size: 19px; margin-top: 14px; line-height: 1.45; }
+  .res { margin-top: 10px; border: 2px solid var(--ink); border-radius: 8px; padding: 10px 14px; font-size: 20px; }
+</style>
+<div class="cols">
+  <div>
+    <h3>Покриття</h3>
+    <pre><span class="green">db.Tasks.Add(task);</span><span class="green">await db.SaveChangesAsync();</span><span class="green">return Results.Created(url, task);</span></pre>
+    <div class="q">Питання: чи виконувався рядок під час тестів?</div>
+    <div class="res green">Виконувався. Покриття 100 %.</div>
+  </div>
+  <div>
+    <h3>Мутаційне тестування</h3>
+    <pre><span class="green">db.Tasks.Add(task);</span><span class="red">;</span><span class="green">return Results.Created(url, task);</span></pre>
+    <div class="q">Питання: чи впаде хоч один тест, якщо рядок зламати?</div>
+    <div class="res red">Не впав. Мутант вижив: збереження ніхто не перевіряє.</div>
+  </div>
+</div>

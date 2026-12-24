@@ -1,0 +1,35 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 900
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager 
+@copy samples/aspnet/quality/02-format l2 
+@copy samples/aspnet/quality/03-compiler l3 
+@copy samples/aspnet/quality/04-analyzers l4 
+@copy samples/aspnet/quality/05-security l5 
+@copy samples/aspnet/quality/06-analyzer l6 
+@copy samples/aspnet/quality/07-inspection l7 
+@copy samples/aspnet/quality/08-tests l8 
+@cd projects/taskmanager
+@git-user
+@title Тести endpoint-ів знаходять дві помилки
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md
+% cp -r ~/l6/. . && rm apply.sh README.md
+% cp -r ~/l7/. . && rm apply.sh README.md src/TaskManager.Infrastructure/ApiKeys.cs
+% sed -i 's|<PackageVersion Include="xunit.v3"|<PackageVersion Include="TngTech.ArchUnitNET.xUnitV3" Version="0.13.5" />\n    <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />\n    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />\n    <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />\n    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />\n    <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />\n    <PackageVersion Include="xunit.v3"|' Directory.Packages.props
+% cp ~/l8/src/TaskManager.Infrastructure/TaskManager.Infrastructure.csproj src/TaskManager.Infrastructure/
+% cp -r ~/l8/src/TaskManager.Domain/. src/TaskManager.Domain/
+% mkdir -p tests/TaskManager.Api.Tests && cp ~/l8/tests/TaskManager.Api.Tests/ApiFactory.cs ~/l8/tests/TaskManager.Api.Tests/*.csproj ~/l8/draft/TaskEndpointTests.cs tests/TaskManager.Api.Tests/
+% export TEST_DATABASE="Host=host.docker.internal;Port=54329;Database=taskmanager;Username=taskmanager;Password=taskmanager"
+% git init -q . && git add -A && git commit -qm "Add API tests"
+% dotnet build tests/TaskManager.Api.Tests -v q >/dev/null; clear
+$ dotnet test --project tests/TaskManager.Api.Tests 2>&1 | grep -E '^failed|^  Expected|^  (total|failed|succeeded):'
+@pause 3
+% cp ~/l8/src/TaskManager.Api/Endpoints/TaskEndpoints.cs src/TaskManager.Api/Endpoints/ && cp ~/l8/src/TaskManager.Infrastructure/AppDbContext.cs src/TaskManager.Infrastructure/
+# перевірку довжини додано в endpoint, межа 100 тепер одна константа
+$ git diff src/TaskManager.Api
+@pause 3
+$ dotnet test --project tests/TaskManager.Api.Tests 2>&1 | grep -E '^failed|^  Expected|^  (total|failed|succeeded):'

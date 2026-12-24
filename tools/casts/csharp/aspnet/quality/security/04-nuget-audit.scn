@@ -1,0 +1,17 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 240
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@copy samples/aspnet/quality/03-compiler l3
+@copy samples/aspnet/quality/04-analyzers l4
+@copy samples/aspnet/quality/05-security l5
+@cd projects/taskmanager
+@title NuGet audit зупиняє build
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md && dotnet restore -v q && clear
+$ dotnet add src/TaskManager.Domain package Newtonsoft.Json --version 12.0.3 > /dev/null
+$ dotnet build | grep -oE 'error NU[0-9]+: [^[]*' | sort -u

@@ -1,0 +1,27 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 300
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager 
+@copy samples/aspnet/quality/02-format l2 
+@copy samples/aspnet/quality/03-compiler l3 
+@copy samples/aspnet/quality/04-analyzers l4 
+@copy samples/aspnet/quality/05-security l5 
+@copy samples/aspnet/quality/06-analyzer l6 
+@cd projects/taskmanager
+@title Однакові імена: build із TM0002 і помилка під час роботи
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md
+% cp -r ~/l6/. . && rm apply.sh README.md
+% sed -i 's/WithName("GetTasksSearch")/WithName("GetTasks")/' src/TaskManager.Api/Endpoints/TaskEndpoints.cs
+% export ConnectionStrings__Default='Host=host.docker.internal;Port=54329;Database=taskmanager;Username=taskmanager;Password=taskmanager'
+% dotnet restore -v q && clear
+$ dotnet build -p:TreatWarningsAsErrors=false | grep -oE '[A-Za-z]+\.cs\([0-9,]+\): warning TM[0-9]+: [^[]*' | sort -u
+@pause 1.5
+# попередження не зупинило build: запускаємо застосунок
+% set +m; dotnet run --no-build --project src/TaskManager.Api >/tmp/api.log 2>&1 &
+% until grep -q 'Now listening' /tmp/api.log; do sleep 1; done
+$ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:5197/tasks/
+$ grep -m1 -oE 'InvalidOperationException: .*' /tmp/api.log

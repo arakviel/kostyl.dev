@@ -1,0 +1,18 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 240
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@cd projects/taskmanager
+@git-user
+@title git blame після масового форматування
+% printf 'bin/\nobj/\n' >> .gitignore && cp ~/l2/dotnet-tools.json ~/l2/.editorconfig . && git init -q . && git add -A && GIT_AUTHOR_DATE=2026-03-02T10:00:00 GIT_COMMITTER_DATE=2026-03-02T10:00:00 git -c user.name=Oleh -c user.email=oleh@example.com commit -qm "Add project report"
+% dotnet tool restore > /dev/null && dotnet csharpier format . > /dev/null && GIT_AUTHOR_DATE=2026-05-11T12:00:00 GIT_COMMITTER_DATE=2026-05-11T12:00:00 git commit -qam "Format with CSharpier" && clear
+$ git log --oneline
+@pause 1
+$ git blame --date=short -L 13,14 src/TaskManager.Api/Endpoints/ProjectEndpoints.cs | cut -c1-105
+@pause 2
+$ git rev-parse HEAD > .git-blame-ignore-revs
+$ git config blame.ignoreRevsFile .git-blame-ignore-revs
+$ git blame --date=short -L 13,14 src/TaskManager.Api/Endpoints/ProjectEndpoints.cs | cut -c1-105

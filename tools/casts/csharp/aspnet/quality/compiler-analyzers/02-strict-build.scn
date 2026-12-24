@@ -1,0 +1,20 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 180
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@copy samples/aspnet/quality/03-compiler lecture
+@cd projects/taskmanager
+@title Ті самі файли з суворішими налаштуваннями
+% cp -r ~/l2/. . && rm apply.sh README.md
+% grep -v TreatWarningsAsErrors ~/lecture/Directory.Build.props > ~/stage-b.props
+% dotnet restore -v q && clear
+$ cp ~/stage-b.props Directory.Build.props
+$ cat Directory.Build.props
+@pause 1
+$ sed -i '/<Nullable>/d; /<TargetFramework>/d; /<ImplicitUsings>/d' src/*/*.csproj
+$ dotnet build
+@pause 1
+$ clear
+$ dotnet build --no-incremental | grep ' warning ' | sort -u | grep -oE '(CA|CS)[0-9]+' | sort | uniq -c

@@ -1,0 +1,25 @@
+<!-- size: 1240x400 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .chart { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; align-items: end; height: 250px; border-bottom: 2px solid var(--ink); }
+  .col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+  .num { font: 700 30px var(--mono); margin-bottom: 8px; white-space: nowrap; }
+  .bar { width: 130px; border: 2px solid var(--ink); border-bottom: 0; border-radius: 8px 8px 0 0; }
+  .labels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; margin-top: 14px; text-align: center; font-size: 19px; line-height: 1.4; }
+  code { font-family: var(--mono); font-size: 17px; }
+</style>
+<div class="chart">
+  <div class="col"><div class="num">3</div><div class="bar amber" style="height:26px"></div></div>
+  <div class="col"><div class="num">9</div><div class="bar amber" style="height:78px"></div></div>
+  <div class="col"><div class="num">21</div><div class="bar amber" style="height:182px"></div></div>
+  <div class="col"><div class="num" style="color:#DC2626">6 errors</div><div class="bar red" style="height:52px"></div></div>
+  <div class="col"><div class="num" style="color:#16A34A">0</div><div class="bar green" style="height:6px"></div></div>
+</div>
+<div class="labels">
+  <div>стартовий<br>проєкт</div>
+  <div><code>Nullable</code><br>в усіх проєктах</div>
+  <div><code>AnalysisLevel</code><br>recommended</div>
+  <div><code>TreatWarnings</code><br><code>AsErrors</code></div>
+  <div>виправлений<br>код</div>
+</div>

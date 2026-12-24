@@ -1,0 +1,19 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 240
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@copy samples/aspnet/quality/03-compiler l3
+@copy samples/aspnet/quality/04-analyzers l4
+@cd projects/taskmanager
+@title Roslynator CLI: автоматичні виправлення
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp ~/l4/draft/DigestEndpoints.cs src/TaskManager.Api/Endpoints/ && cp ~/l4/Directory.Packages.props ~/l4/Directory.Build.props ~/l4/BannedSymbols.txt ~/l4/.editorconfig . && export GIT_PAGER=cat
+% printf 'bin/\nobj/\n' >> .gitignore; git init -q . && git add -A && git -c user.name=iryna -c user.email=iryna@example.com commit -qm base && dotnet restore -v q && clear
+$ dotnet tool install roslynator.dotnet.cli --version 1.0.2
+$ dotnet roslynator fix TaskManager.slnx
+@pause 2
+$ clear
+$ git diff

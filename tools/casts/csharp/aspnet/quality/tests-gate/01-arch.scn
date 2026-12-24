@@ -1,0 +1,34 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 900
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager 
+@copy samples/aspnet/quality/02-format l2 
+@copy samples/aspnet/quality/03-compiler l3 
+@copy samples/aspnet/quality/04-analyzers l4 
+@copy samples/aspnet/quality/05-security l5 
+@copy samples/aspnet/quality/06-analyzer l6 
+@copy samples/aspnet/quality/07-inspection l7 
+@copy samples/aspnet/quality/08-tests l8 
+@cd projects/taskmanager
+@git-user
+@title Правила залежностей: ArchUnitNET
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md
+% cp -r ~/l6/. . && rm apply.sh README.md
+% cp -r ~/l7/. . && rm apply.sh README.md src/TaskManager.Infrastructure/ApiKeys.cs
+% sed -i 's|<PackageVersion Include="xunit.v3"|<PackageVersion Include="TngTech.ArchUnitNET.xUnitV3" Version="0.13.5" />\n    <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />\n    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />\n    <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />\n    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />\n    <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />\n    <PackageVersion Include="xunit.v3"|' Directory.Packages.props
+% cp ~/l8/src/TaskManager.Infrastructure/TaskManager.Infrastructure.csproj src/TaskManager.Infrastructure/
+% mkdir -p tests && cp -r ~/l8/tests/TaskManager.ArchitectureTests tests/
+% git init -q . && git add -A && git commit -qm "Before tests"
+% dotnet build tests/TaskManager.ArchitectureTests -v q >/dev/null; clear
+$ dotnet test --project tests/TaskManager.ArchitectureTests 2>&1 | grep -v '^ *at '
+@pause 3
+# прибираємо залежність: індекс на ProjectId EF Core і так створює для зовнішнього ключа
+$ sed -i '/^using Microsoft.EntityFrameworkCore;/,+1d; /^\[Index/d' src/TaskManager.Domain/TaskItem.cs
+$ sed -i '/Microsoft.EntityFrameworkCore/d' src/TaskManager.Domain/TaskManager.Domain.csproj
+$ git diff --stat
+@pause 1.5
+$ dotnet test --project tests/TaskManager.ArchitectureTests 2>&1 | tail -6

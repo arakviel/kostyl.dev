@@ -1,0 +1,14 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 240
+@size 110x30
+@title Той самий репозиторій і Betterleaks
+@git-user
+% mkdir -p ~/projects/notify && cd ~/projects/notify && git init -q .
+% K=$(printf 'kostyl-demo-key' | sha1sum | cut -c1-40)
+@date 2026-03-02T10:00:00
+% printf '{\n  "Notifications": {\n    "ApiKey": "%s"\n  }\n}\n' "$K" > appsettings.json && git add -A && git commit -qm "Add email notifications"
+@date 2026-03-02T10:30:00
+% printf '{\n  "Notifications": {\n    "ApiKey": ""\n  }\n}\n' > appsettings.json && git commit -qam "Remove API key from settings"
+% clear
+$ betterleaks git . --no-banner --redact

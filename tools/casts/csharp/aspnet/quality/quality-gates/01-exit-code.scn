@@ -1,0 +1,17 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 180
+@size 110xauto
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@cd projects/taskmanager
+@title Той самий код: build із кодом 0 і gate із кодом 1
+% cp -r ~/l2/. . && rm apply.sh README.md
+% dotnet restore -v q && clear
+# звичайний build: попередження є, код виходу 0
+$ dotnet build --tl:off -v q
+$ echo $?
+@pause 1.5
+# той самий код, попередження заборонені
+$ dotnet build --tl:off -v q -warnaserror --no-incremental
+$ echo $?

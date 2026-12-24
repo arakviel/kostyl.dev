@@ -1,0 +1,12 @@
+# у контекст build не потрапляють результати збирання, залежності та локальні файли
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+artifacts/
+TestResults/
+StrykerOutput/
+.git/
+draft/
+**/*.Local.json
+**/.env*

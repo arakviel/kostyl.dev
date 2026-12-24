@@ -1,0 +1,18 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 240
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@cd projects/taskmanager
+@git-user
+@title CSharpier: встановлення і перевірка
+% printf 'bin/\nobj/\n' >> .gitignore && git init -q . && git add -A && git commit -qm "Initial commit" && clear
+$ dotnet tool install csharpier --version 1.4.3
+@pause 1
+$ cat dotnet-tools.json
+@pause 2
+$ clear
+$ dotnet csharpier check . 2>&1 | grep -E '^Error|^Checked'
+@pause 2
+$ dotnet csharpier check . > /dev/null 2>&1; echo $?

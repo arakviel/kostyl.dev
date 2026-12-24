@@ -1,0 +1,26 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 300
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager 
+@copy samples/aspnet/quality/02-format l2 
+@copy samples/aspnet/quality/03-compiler l3 
+@copy samples/aspnet/quality/04-analyzers l4 
+@copy samples/aspnet/quality/05-security l5 
+@copy samples/aspnet/quality/06-analyzer l6 
+@cd projects/taskmanager
+@title Виправлення всіх зауважень однією командою
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md
+% cp -r ~/l6/analyzers ~/l6/tests ~/l6/TaskManager.slnx ~/l6/Directory.Packages.props ~/l6/.editorconfig ~/l6/global.json . && cp ~/l6/src/TaskManager.Api/TaskManager.Api.csproj src/TaskManager.Api/
+@git-user
+% printf 'bin/\nobj/\n' >> .gitignore && git init -q . && git add -A && git commit -qm "Connect analyzer" && dotnet build -v q >/dev/null 2>&1; clear
+$ dotnet format analyzers TaskManager.slnx --diagnostics TM0001 > /dev/null 2>&1
+$ git diff --stat
+@pause 1.5
+$ git diff src/TaskManager.Api/Endpoints/ProjectEndpoints.cs
+@pause 2
+$ dotnet tool restore > /dev/null && dotnet csharpier format .
+$ dotnet build 2>&1 | grep -E 'Build succeeded|Warn|Error\(s\)'

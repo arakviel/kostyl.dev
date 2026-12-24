@@ -1,0 +1,27 @@
+using Microsoft.EntityFrameworkCore;
+using TaskManager.Domain;
+using TaskManager.Infrastructure;
+
+namespace TaskManager.Api.Endpoints;
+
+public static class ProjectEndpoints
+{
+    public static void MapProjectEndpoints(this WebApplication app)
+    {
+        app.MapGet("/projects/{id:int}/report", async (int id, AppDbContext db) =>
+        {
+            var tasks = await db.Tasks.Where(t => t.ProjectId == id).ToListAsync();
+            var open = tasks.Where(t => !t.IsDone).ToList();
+
+            return Results.Ok(
+                new
+                {
+                    total = tasks.Count(),
+                    open = open.Count(),
+                    hasHigh = open.Count(t => t.Priority == Priority.High) > 0,
+                    generatedAt = DateTime.Now.ToString("dd.MM.yyyy HH:mm"),
+                }
+            );
+        });
+    }
+}

@@ -1,0 +1,11 @@
+bin/
+obj/
+artifacts/
+TestResults/
+StrykerOutput/
+node_modules/
+dist/
+# спільні налаштування редактора для web/ мають бути в репозиторії
+!web/.vscode/
+# особисті налаштування Lefthook
+lefthook-local.yml

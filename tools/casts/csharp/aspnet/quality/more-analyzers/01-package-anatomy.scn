@@ -1,0 +1,16 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 240
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@copy samples/aspnet/quality/03-compiler l3
+@copy samples/aspnet/quality/04-analyzers l4
+@cd projects/taskmanager
+@title Що лежить у NuGet-пакеті аналізатора
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft && dotnet restore -v q && clear
+$ ls /nuget/meziantou.analyzer/3.0.362
+$ ls /nuget/meziantou.analyzer/3.0.362/analyzers/dotnet
+$ ls /nuget/meziantou.analyzer/3.0.362/configuration

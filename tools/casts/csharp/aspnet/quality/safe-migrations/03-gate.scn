@@ -1,0 +1,33 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 900
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager 
+@copy samples/aspnet/quality/02-format l2 
+@copy samples/aspnet/quality/03-compiler l3 
+@copy samples/aspnet/quality/04-analyzers l4 
+@copy samples/aspnet/quality/05-security l5 
+@copy samples/aspnet/quality/06-analyzer l6 
+@copy samples/aspnet/quality/07-inspection l7 
+@copy samples/aspnet/quality/08-tests l8 
+@copy samples/aspnet/quality/09-migrations l9 
+@cd projects/taskmanager
+@git-user
+@title Перевірка міграцій однією командою
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md
+% cp -r ~/l6/. . && rm apply.sh README.md
+% cp -r ~/l7/. . && rm apply.sh README.md src/TaskManager.Infrastructure/ApiKeys.cs
+% cp -r ~/l8/. . && rm -rf apply.sh README.md draft
+% git init -q . && git add -A && git commit -qm "Before due date"
+% cp ~/l9/src/TaskManager.Domain/TaskItem.cs src/TaskManager.Domain/ && cp ~/l9/src/TaskManager.Api/Endpoints/*.cs src/TaskManager.Api/Endpoints/
+% export TEST_DATABASE="Host=host.docker.internal;Port=54329;Database=cast9;Username=taskmanager;Password=taskmanager"
+% cp -r ~/l9/. . && rm apply.sh README.md
+% dotnet tool restore >/dev/null && dotnet build -v q >/dev/null && dotnet run tools/migrations.cs -- RequireTaskText >/dev/null 2>&1; rm artifacts/migration.sql; clear
+$ ls src/TaskManager.Infrastructure/Migrations/*DueDate*.cs
+@pause 1.5
+$ dotnet run tools/migrations.cs -- RequireTaskText; echo "код виходу: $?"
+@pause 2
+$ cat artifacts/migration.sql

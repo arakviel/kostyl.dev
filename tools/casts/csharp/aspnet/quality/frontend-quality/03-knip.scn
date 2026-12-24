@@ -1,0 +1,24 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 900
+@size 110x32
+@copy samples/aspnet/quality/10-contract l10
+@copy samples/aspnet/quality/11-frontend l11
+@cd projects/taskmanager
+@git-user
+@title knip: невикористане
+% cp -r ~/l10/web ~/l10/openapi.json . && cp -r ~/l11/web ~/l11/.gitignore . && rm web/src/tasks.ts
+% cp -r ~/l11/draft/web/. web/
+% git init -q -b main . && git add -A && git commit -qm "Frontend"
+% export npm_config_cache=/tmp/npm npm_config_update_notifier=false
+% cd web && npm ci --no-audit --no-fund >/dev/null 2>&1; clear
+# пакет встановили, але так і не використали
+$ npm install axios >/dev/null
+$ npx knip; echo "код виходу: $?"
+@pause 2.5
+$ npx knip --fix --allow-remove-files
+@pause 1.5
+$ git status --short
+# knip прибрав лише export: тепер про функцію скаже лінтер
+$ npx oxlint src/api/client.ts
+@pause 2

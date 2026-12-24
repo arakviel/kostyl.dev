@@ -1,0 +1,25 @@
+<!-- size: 1240x380 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .grid { display: grid; grid-template-columns: 340px 120px 1fr; align-items: center; gap: 0 10px; }
+  .file { border: 2px solid var(--ink); border-radius: 12px; padding: 20px 22px; }
+  .file b { display: block; font-family: var(--mono); font-size: 25px; margin-bottom: 12px; }
+  .file code { display: block; font-family: var(--mono); font-size: 17px; line-height: 1.7; }
+  .arrow { text-align: center; font-size: 46px; }
+  .readers { display: grid; gap: 12px; }
+  .r { border: 2px solid var(--ink); border-radius: 10px; padding: 12px 18px; display: grid; grid-template-columns: 290px 1fr; align-items: center; font-size: 19px; }
+  .r b { font-size: 21px; }
+</style>
+<div class="grid">
+  <div class="file amber"><b>.editorconfig</b>
+    <code>indent_style = space</code><code>indent_size = 4</code><code>max_line_length = 100</code><code>end_of_line = lf</code>
+  </div>
+  <div class="arrow">&rarr;</div>
+  <div class="readers">
+    <div class="r blue"><b>Редактор (IDE)</b><span>вставляє відступи, коли ви набираєте код</span></div>
+    <div class="r green"><b>dotnet format</b><span>виправляє пробіли, відступи, розташування дужок</span></div>
+    <div class="r green"><b>CSharpier</b><span>бере ширину рядка, відступ і закінчення рядків</span></div>
+    <div class="r grey"><b>Компілятор</b><span>читає ті самі файли для правил аналізаторів</span></div>
+  </div>
+</div>

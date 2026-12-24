@@ -1,0 +1,35 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 900
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager 
+@copy samples/aspnet/quality/02-format l2 
+@copy samples/aspnet/quality/03-compiler l3 
+@copy samples/aspnet/quality/04-analyzers l4 
+@copy samples/aspnet/quality/05-security l5 
+@copy samples/aspnet/quality/06-analyzer l6 
+@copy samples/aspnet/quality/07-inspection l7 
+@copy samples/aspnet/quality/08-tests l8 
+@cd projects/taskmanager
+@git-user
+@title Покриття та поріг
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md
+% cp -r ~/l6/. . && rm apply.sh README.md
+% cp -r ~/l7/. . && rm apply.sh README.md src/TaskManager.Infrastructure/ApiKeys.cs
+% cp -r ~/l8/. . && rm -rf apply.sh README.md draft
+% export TEST_DATABASE="Host=host.docker.internal;Port=54329;Database=taskmanager;Username=taskmanager;Password=taskmanager"
+% cp ~/l8/draft/TaskEndpointTests.cs tests/TaskManager.Api.Tests/
+% rm tests/TaskManager.Api.Tests/ReportEndpointTests.cs
+% dotnet tool restore >/dev/null && dotnet build -v q >/dev/null; clear
+$ dotnet test --project tests/TaskManager.Api.Tests --coverage --coverage-settings $PWD/coverage.config --coverage-output-format cobertura --coverage-output $PWD/TestResults/api.cobertura.xml 2>&1 | tail -6
+@pause 1.5
+$ dotnet reportgenerator -reports:TestResults/api.cobertura.xml -targetdir:TestResults/report -reporttypes:TextSummary -verbosity:Warning minimumCoverageThresholds:lineCoverage=80; echo "код виходу: $?"
+@pause 2
+$ grep -E 'Line coverage|Endpoints' TestResults/report/Summary.txt
+@pause 3
+# два endpoint-и без тестів: додаємо їх і запускаємо все разом
+$ cp ~/l8/draft/ReportEndpointTests.cs tests/TaskManager.Api.Tests/
+$ dotnet run tools/test.cs 2>&1 | grep -v '^ *$' | tail -8; echo "код виходу: ${PIPESTATUS[0]}"

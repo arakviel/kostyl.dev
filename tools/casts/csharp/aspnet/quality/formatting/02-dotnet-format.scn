@@ -1,0 +1,20 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 240
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@cd projects/taskmanager
+@git-user
+@title dotnet format: перевірка і виправлення
+% printf 'bin/\nobj/\n' >> .gitignore && cp ~/l2/.editorconfig . && git init -q . && git add -A && git commit -qm "Initial commit" && dotnet restore -v q && clear
+$ dotnet format --verify-no-changes > report.txt 2>&1
+$ echo $?
+@pause 1
+$ head -n 3 report.txt | cut -c1-105
+@pause 2
+$ wc -l < report.txt
+$ rm report.txt && dotnet format
+$ git diff --stat
+@pause 2
+$ grep -n '.\{101,\}' src/*/*.cs src/*/*/*.cs | grep -v Migrations | cut -c1-105

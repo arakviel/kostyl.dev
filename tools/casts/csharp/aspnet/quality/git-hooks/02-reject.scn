@@ -1,0 +1,45 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 900
+@size 100x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@copy samples/aspnet/quality/03-compiler l3
+@copy samples/aspnet/quality/04-analyzers l4
+@copy samples/aspnet/quality/05-security l5
+@copy samples/aspnet/quality/06-analyzer l6
+@copy samples/aspnet/quality/07-inspection l7
+@copy samples/aspnet/quality/08-tests l8
+@copy samples/aspnet/quality/09-migrations l9
+@copy samples/aspnet/quality/10-contract l10
+@copy samples/aspnet/quality/11-frontend l11
+@copy samples/aspnet/quality/12-hooks l12
+@cd projects/taskmanager
+@git-user
+@title pre-commit відхиляє коміт
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md
+% cp -r ~/l6/. . && rm apply.sh README.md
+% cp -r ~/l7/. . && rm apply.sh README.md src/TaskManager.Infrastructure/ApiKeys.cs
+% cp -r ~/l8/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l9/. . && rm apply.sh README.md
+% cp -r ~/l10/. . && rm apply.sh README.md
+% cp -r ~/l11/. . && rm -rf apply.sh README.md draft web/src/tasks.ts
+% cp -r ~/l12/. . && rm apply.sh README.md
+% export npm_config_cache=/tmp/npm npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false
+% git init -q -b main . && git add -A && git commit -qm "chore: project after frontend checks"
+% npm --prefix web ci >/dev/null 2>&1; dotnet tool restore >/dev/null 2>&1; dotnet restore -v q >/dev/null 2>&1
+% npm install >/dev/null 2>&1
+% printf '{\n  "Notifications": {\n    "ApiKey": "%s"\n  }\n}\n' "$(printf 'kostyl-demo-key' | sha1sum | cut -c1-40)" > src/TaskManager.Api/appsettings.Local.json
+% clear
+# помилка, яку бачить лінтер
+$ printf '\nexport const same = (a: number, b: number) => a == b;\n' >> web/src/App.tsx
+$ git commit -am "feat: порівняння"
+@pause 2.5
+$ git reset --hard -q
+# у файлі налаштувань опинився API-ключ
+$ git add src/TaskManager.Api/appsettings.Local.json
+$ git commit -m "chore: локальні налаштування"; echo "код виходу: $?"
+@pause 2.5

@@ -1,0 +1,12 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 180
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@copy samples/aspnet/quality/03-compiler lecture
+@cd projects/taskmanager
+@title Виправлений код: нуль попереджень
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/lecture/. . && rm apply.sh README.md 2>/dev/null; dotnet restore -v q && clear
+$ dotnet build

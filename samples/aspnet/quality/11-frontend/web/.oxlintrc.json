@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "oxc", "unicorn", "react", "jsx-a11y", "import"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "options": { "typeAware": true },
+  "rules": {
+    "eslint/eqeqeq": "error",
+    // новий JSX-трансформ не потребує import React
+    "react/react-in-jsx-scope": "off",
+    // те саме зауваження, що й exhaustive-deps
+    "react/exhaustive-effect-dependencies": "off",
+    // форму відповідей перевіряють контрактні тести бекенду
+    "typescript/no-unsafe-type-assertion": "off"
+  },
+  "ignorePatterns": ["src/api/schema.d.ts"]
+}

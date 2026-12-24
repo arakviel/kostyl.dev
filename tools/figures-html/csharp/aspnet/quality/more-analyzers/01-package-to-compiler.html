@@ -1,0 +1,21 @@
+<!-- size: 1240x280 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .flow { display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr 40px 1fr; align-items: stretch; gap: 8px; }
+  .box { border: 2px solid var(--ink); border-radius: 10px; padding: 16px 16px; font-size: 19px; line-height: 1.4; }
+  .box b { display: block; font-size: 22px; margin-bottom: 10px; }
+  .box code { font-family: var(--mono); font-size: 16px; }
+  .arrow { align-self: center; text-align: center; font-size: 34px; }
+  .note { margin-top: 26px; text-align: center; font-size: 21px; padding: 14px; border-radius: 10px; }
+</style>
+<div class="flow">
+  <div class="box blue"><b>1. Props</b><code>GlobalPackageReference</code><br>у Directory.Packages.props</div>
+  <div class="arrow">&rarr;</div>
+  <div class="box amber"><b>2. NuGet-пакет</b>DLL з правилами в теці<br><code>analyzers/dotnet/</code></div>
+  <div class="arrow">&rarr;</div>
+  <div class="box green"><b>3. Компілятор</b>завантажує DLL і перевіряє кожен файл</div>
+  <div class="arrow">&rarr;</div>
+  <div class="box grey"><b>4. Діагностика</b>у <code>dotnet build</code> і в редакторі</div>
+</div>
+<div class="note grey">У зібраний застосунок ці DLL <b>не потрапляють</b>: пакет потрібен лише під час збірки</div>

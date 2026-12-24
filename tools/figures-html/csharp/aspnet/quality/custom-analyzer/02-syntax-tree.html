@@ -1,0 +1,20 @@
+<!-- size: 1240x560 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .code { font-family: var(--mono); font-size: 22px; text-align: center; margin-bottom: 18px; }
+  .tree { display: flex; flex-direction: column; gap: 8px; font-size: 19px; }
+  .n { border: 2px solid var(--ink); border-radius: 8px; padding: 7px 14px; display: flex; justify-content: space-between; gap: 20px; }
+  .n code { font-family: var(--mono); font-size: 18px; }
+  .l1 { margin-left: 56px; } .l2 { margin-left: 112px; } .l3 { margin-left: 168px; }
+</style>
+<div class="code">app.MapGet("/", handler).WithName("GetTasks")</div>
+<div class="tree">
+  <div class="n green"><span>InvocationExpression (зовнішній виклик)</span><code>app.MapGet(...).WithName("GetTasks")</code></div>
+  <div class="n green l1"><span>SimpleMemberAccessExpression (крапка й ім'я)</span><code>app.MapGet(...).WithName</code></div>
+  <div class="n amber l2"><span>InvocationExpression: тут стоїть аналізатор</span><code>app.MapGet("/", handler)</code></div>
+  <div class="n grey l3"><span>SimpleMemberAccessExpression</span><code>app.MapGet</code></div>
+  <div class="n grey l3"><span>ArgumentList</span><code>("/", handler)</code></div>
+  <div class="n grey l2"><span>IdentifierName</span><code>WithName</code></div>
+  <div class="n grey l1"><span>ArgumentList</span><code>("GetTasks")</code></div>
+</div>

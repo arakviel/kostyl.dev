@@ -1,0 +1,23 @@
+<!-- size: 1240x372 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .flow { display: grid; grid-template-columns: 150px 40px 270px 40px 250px 40px 1fr; gap: 14px 8px; align-items: center; }
+  .box { border: 2.5px solid var(--ink); border-radius: 10px; padding: 12px 14px; font-size: 20px; line-height: 1.4; }
+  .box b { display: block; font-family: var(--mono); font-size: 20px; }
+  .cmd { font-family: var(--mono); font-size: 21px; text-align: center; border: 2.5px dashed var(--muted); border-radius: 10px; padding: 12px 6px; }
+  .to { text-align: center; font-size: 28px; color: var(--muted); }
+  .note { font-size: 19px; color: var(--muted); }
+</style>
+<div class="flow">
+  <div class="cmd">git commit</div><div class="to">→</div>
+  <div class="box blue"><b>pre-commit</b>лише файли коміту:<br>формат, лінтер, секрети</div><div class="to">→</div>
+  <div class="box blue"><b>commit-msg</b>повідомлення:<br>commitlint</div><div class="to">→</div>
+  <div class="box grey">коміт створено</div>
+
+  <div class="cmd">git push</div><div class="to">→</div>
+  <div class="box amber"><b>pre-push</b>весь проєкт:<br>build, перевірка фронтенду</div><div class="to">→</div>
+  <div class="box grey">віддалений репозиторій</div><div class="to">→</div>
+  <div class="box green"><b>CI</b>усе ще раз: hooks можна обійти</div>
+</div>
+<p class="note">Ненульовий код виходу на будь-якому кроці зупиняє команду.</p>

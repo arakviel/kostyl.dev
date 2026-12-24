@@ -1,0 +1,23 @@
+<!-- size: 1240x352 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .t { display: grid; grid-template-columns: 250px 1fr; row-gap: 22px; align-items: center; }
+  .who { font-size: 21px; }
+  .who code { font-family: var(--mono); font-size: 18px; display: block; color: var(--muted); }
+  .lane { position: relative; height: 66px; }
+  .bar { position: absolute; top: 0; height: 66px; border: 2.5px solid var(--ink); border-radius: 8px; display: flex; align-items: center; padding: 0 14px; font-size: 19px; white-space: nowrap; overflow: hidden; }
+  .wait { background: repeating-linear-gradient(45deg, #fff, #fff 9px, #FEE2E2 9px, #FEE2E2 18px); }
+  .axis { position: relative; height: 34px; border-top: 2px solid var(--ink); font-size: 17px; color: var(--muted); }
+  .axis span { position: absolute; top: 8px; transform: translateX(-50%); }
+</style>
+<div class="t">
+  <div class="who">Довгий звіт<code>SELECT</code></div>
+  <div class="lane"><div class="bar blue" style="left:0; width:80%">читає таблицю 8 секунд</div></div>
+  <div class="who">Міграція<code>ALTER TABLE</code></div>
+  <div class="lane"><div class="bar wait" style="left:12%; width:68%">чекає на ACCESS EXCLUSIVE</div><div class="bar green" style="left:80%; width:12%">змінює</div></div>
+  <div class="who">Звичайний запит<code>SELECT</code></div>
+  <div class="lane"><div class="bar wait" style="left:24%; width:68%">чекає в черзі за міграцією, хоча звіту не заважав би</div><div class="bar blue" style="left:92%; width:8%"></div></div>
+  <div></div>
+  <div class="axis"><span style="left:1%">0 с</span><span style="left:12%">1 с</span><span style="left:24%">2 с</span><span style="left:80%">8 с</span></div>
+</div>

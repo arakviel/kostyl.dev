@@ -1,0 +1,32 @@
+<!-- size: 1240x430 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .g { display: grid; grid-template-columns: 200px 60px 1fr 60px 210px; align-items: center; column-gap: 0; }
+  .box { border: 2.5px solid var(--ink); border-radius: 10px; padding: 12px; font-size: 18px; text-align: center; line-height: 1.45; }
+  .box b { font-family: var(--mono); font-size: 20px; display: block; }
+  .jobs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .job { border: 2px solid var(--ink); border-radius: 9px; padding: 9px 12px; font-size: 18px; line-height: 1.35; }
+  .job b { font-size: 18px; display: block; }
+  .job span { font-family: var(--mono); font-size: 15px; color: var(--muted); }
+  .arrow { position: relative; height: 3px; background: var(--ink); margin: 0 9px; }
+  .arrow::after { content: ""; position: absolute; right: -2px; top: -6px; border-left: 11px solid var(--ink); border-top: 7.5px solid transparent; border-bottom: 7.5px solid transparent; }
+</style>
+<div class="g">
+  <div class="box blue"><b>pull_request</b>і push у main</div>
+  <div class="arrow"></div>
+  <div class="jobs">
+    <div class="job amber"><b>Build і формат</b><span>csharpier check, dotnet build</span></div>
+    <div class="job amber"><b>Тести й покриття</b><span>tools/test.cs</span></div>
+    <div class="job amber"><b>InspectCode</b><span>tools/inspect.cs</span></div>
+    <div class="job amber"><b>Міграції EF Core</b><span>tools/migrations.cs</span></div>
+    <div class="job amber"><b>Контракт API</b><span>tools/contract.cs</span></div>
+    <div class="job amber"><b>Фронтенд web</b><span>npm run check, build</span></div>
+    <div class="job amber"><b>Секрети gitleaks</b><span>gitleaks git</span></div>
+    <div class="job amber"><b>Коміти</b><span>commitlint (лише PR)</span></div>
+    <div class="job amber"><b>Контейнер Docker</b><span>tools/container.cs</span></div>
+    <div class="job amber"><b>Workflow</b><span>actionlint, zizmor</span></div>
+  </div>
+  <div class="arrow"></div>
+  <div class="box green"><b>Quality gate</b>одна обов'язкова перевірка в ruleset</div>
+</div>

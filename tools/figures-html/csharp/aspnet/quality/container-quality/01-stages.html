@@ -1,0 +1,21 @@
+<!-- size: 1240x348 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .g { display: grid; grid-template-columns: 430px 230px 1fr; grid-template-rows: auto auto; gap: 22px 0; align-items: stretch; }
+  .box { border: 2.5px solid var(--ink); border-radius: 10px; padding: 12px 18px; font-size: 20px; line-height: 1.45; }
+  .box b { display: block; font-family: var(--mono); font-size: 20px; }
+  .box span { color: var(--muted); font-size: 18px; }
+  .to { display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 18px; font-weight: 600; }
+  .to::after { content: ""; display: block; width: 100%; height: 3px; background: var(--ink); margin-top: 6px; }
+  .final { grid-column: 3; grid-row: 1 / span 2; display: flex; flex-direction: column; justify-content: center; }
+  .note { font-size: 19px; color: var(--muted); margin: 18px 0 0; }
+</style>
+<div class="g">
+  <div class="box blue" style="grid-column:1;grid-row:1"><b>web: node:26-alpine</b>npm ci, npm run build<br><span>Node.js, node_modules, код фронтенду</span></div>
+  <div class="to" style="grid-column:2;grid-row:1">лише dist/</div>
+  <div class="box amber" style="grid-column:1;grid-row:2"><b>build: dotnet/sdk</b>dotnet publish<br><span>SDK, вихідний код, пакети NuGet</span></div>
+  <div class="to" style="grid-column:2;grid-row:2">лише /out</div>
+  <div class="box green final"><b>final: aspnet chiseled</b>runtime, застосунок і фронтенд<br><span>без shell, пакетного менеджера, SDK і коду</span></div>
+</div>
+<p class="note">Перші два етапи не потрапляють в образ, тому не додають ні розміру, ні вразливостей.</p>

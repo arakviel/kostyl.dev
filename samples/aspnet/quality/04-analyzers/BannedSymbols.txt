@@ -1,0 +1,6 @@
+// Формат: ідентифікатор символу;повідомлення
+P:System.DateTime.Now;Час зберігаємо в UTC: використайте DateTime.UtcNow
+P:System.DateTime.Today;Час зберігаємо в UTC: використайте DateTime.UtcNow.Date
+P:System.Threading.Tasks.Task`1.Result;Блокує потік: використайте await
+M:System.Threading.Tasks.Task.Wait;Блокує потік: використайте await
+T:System.Console;Пишіть у лог через ILogger

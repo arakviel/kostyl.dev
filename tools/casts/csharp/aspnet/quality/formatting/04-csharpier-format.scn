@@ -1,0 +1,17 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 240
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@cd projects/taskmanager
+@git-user
+@title CSharpier: форматування
+% printf 'bin/\nobj/\n' >> .gitignore && cp ~/l2/dotnet-tools.json ~/l2/.editorconfig . && git init -q . && git add -A && git commit -qm "Initial commit" && dotnet tool restore > /dev/null && clear
+$ dotnet csharpier format .
+$ git diff --stat
+@pause 2
+$ clear
+$ git diff src/TaskManager.Api/Endpoints/ProjectEndpoints.cs
+@pause 3
+$ dotnet csharpier check .

@@ -1,0 +1,71 @@
+# commit-message: заголовки pull request на кшталт «chore(deps): bump …» проходять commitlint
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    commit-message:
+      prefix: chore
+      include: scope
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      analyzers:
+        patterns: ['*Analyzer*', 'Roslynator*']
+      microsoft:
+        patterns: ['Microsoft.*']
+
+  # версія SDK у global.json
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    commit-message:
+      prefix: chore
+      include: scope
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: npm
+    directories: [/, /web]
+    commit-message:
+      prefix: chore
+      include: scope
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      oxc:
+        patterns: ['oxlint*', 'oxfmt']
+
+  - package-ecosystem: docker
+    directory: /
+    commit-message:
+      prefix: chore
+      include: scope
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: docker-compose
+    directory: /
+    commit-message:
+      prefix: chore
+      include: scope
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: github-actions
+    directory: /
+    commit-message:
+      prefix: chore
+      include: scope
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

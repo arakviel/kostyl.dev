@@ -1,0 +1,16 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 240
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager
+@copy samples/aspnet/quality/02-format l2
+@copy samples/aspnet/quality/03-compiler l3
+@copy samples/aspnet/quality/04-analyzers l4
+@cd projects/taskmanager
+@title Заборонені API: RS0030
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp ~/l4/draft/DigestEndpoints.cs src/TaskManager.Api/Endpoints/ && cp ~/l4/Directory.Packages.props ~/l4/Directory.Build.props ~/l4/BannedSymbols.txt . && dotnet restore -v q && clear
+$ cat BannedSymbols.txt
+@pause 2
+$ dotnet build -p:TreatWarningsAsErrors=false | grep RS0030 | sort -u | sed -E 's| \(https.*||; s|.*/||'

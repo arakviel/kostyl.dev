@@ -1,0 +1,33 @@
+<!-- size: 1240x400 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../_style.css">
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  h3 { font-size: 24px; margin: 0 0 12px; }
+  .frame { border: 2px dashed var(--ink); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .whole { border-style: solid; border-width: 4px; }
+  .p { border: 2px solid var(--ink); border-radius: 8px; padding: 10px 14px; font-size: 19px; }
+  .single { border: 2px dashed var(--ink); border-radius: 12px; padding: 8px; }
+  code { font-family: var(--mono); font-size: 17px; }
+  .note { font-size: 18px; margin-top: 12px; line-height: 1.45; }
+</style>
+<div class="cols">
+  <div>
+    <h3>Аналізатори під час build</h3>
+    <div style="display:flex; flex-direction:column; gap:10px">
+      <div class="single"><div class="p blue">TaskManager.Domain: <code>public enum Priority</code></div></div>
+      <div class="single"><div class="p green">TaskManager.Infrastructure: <code>public class ApiKeys</code></div></div>
+      <div class="single"><div class="p amber">TaskManager.Api: endpoint-и</div></div>
+    </div>
+    <div class="note">Компіляція кожного проєкту окрема. <code>public</code>-клас може викликати будь-хто зовні, тому «не використовується» сказати не можна.</div>
+  </div>
+  <div>
+    <h3>InspectCode з аналізом усього рішення</h3>
+    <div class="frame whole">
+      <div class="p blue">TaskManager.Domain: <code>public enum Priority</code></div>
+      <div class="p green">TaskManager.Infrastructure: <code>public class ApiKeys</code></div>
+      <div class="p amber">TaskManager.Api: endpoint-и</div>
+    </div>
+    <div class="note">Видно всі посилання між проєктами: <code>ApiKeys</code> не викликає ніхто в рішенні, тому це <code>UnusedType.Global</code>.</div>
+  </div>
+</div>

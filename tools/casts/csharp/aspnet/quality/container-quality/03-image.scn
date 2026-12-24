@@ -1,0 +1,16 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 900
+@size 110x32
+@copy samples/aspnet/quality/13-container l13
+@cd projects/taskmanager
+@git-user
+@title trivy image: вразливості в образах
+% trivy image --download-db-only --quiet >/dev/null 2>&1
+% clear
+# рантайм версії 10.0.0: виправлення для нього вже вийшли
+$ trivy image --quiet --severity HIGH,CRITICAL --ignore-unfixed --table-mode summary --exit-code 1 mcr.microsoft.com/dotnet/aspnet:10.0.0; echo "код виходу: $?"
+@pause 3
+# свіжий chiseled-образ
+$ trivy image --quiet --severity HIGH,CRITICAL --ignore-unfixed --table-mode summary --exit-code 1 mcr.microsoft.com/dotnet/aspnet:10.0.16-noble-chiseled; echo "код виходу: $?"
+@pause 2

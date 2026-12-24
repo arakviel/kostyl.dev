@@ -1,0 +1,22 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 120
+@size 100x26
+@title Чому міграції потрібен lock_timeout
+% export PGHOST=host.docker.internal PGPORT=54329 PGUSER=taskmanager PGPASSWORD=taskmanager PGDATABASE=taskmanager PGOPTIONS="-c client_min_messages=warning"
+% set +m
+% psql -qc 'DROP TABLE IF EXISTS demo; CREATE TABLE demo (id int); INSERT INTO demo VALUES (1)'; clear
+# довгий звіт читає таблицю 8 секунд
+$ psql -qc 'SELECT count(*) FROM demo; SELECT pg_sleep(8)' >/dev/null &
+# міграція чекає, доки він закінчиться
+$ sleep 1; psql -qc 'ALTER TABLE demo ADD due date' &
+# а звичайний SELECT стає в чергу за міграцією
+$ sleep 1; time psql -Atc 'SELECT count(*) FROM demo'
+@pause 2
+% wait; psql -qc 'ALTER TABLE demo DROP COLUMN due'; clear
+# те саме, але міграція чекає не довше 2 секунд
+$ psql -qc 'SELECT count(*) FROM demo; SELECT pg_sleep(8)' >/dev/null &
+$ sleep 1; psql -qc "SET lock_timeout = '2s'" -c 'ALTER TABLE demo ADD due date' &
+$ sleep 1; time psql -Atc 'SELECT count(*) FROM demo'
+@pause 2
+% wait; psql -qc 'DROP TABLE demo'

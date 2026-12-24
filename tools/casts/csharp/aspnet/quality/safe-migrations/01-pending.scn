@@ -1,0 +1,37 @@
+@sandbox copy
+@image kostyl-dotnet-casts
+@timeout 900
+@size 110x30
+@copy samples/aspnet/quality/start projects/taskmanager 
+@copy samples/aspnet/quality/02-format l2 
+@copy samples/aspnet/quality/03-compiler l3 
+@copy samples/aspnet/quality/04-analyzers l4 
+@copy samples/aspnet/quality/05-security l5 
+@copy samples/aspnet/quality/06-analyzer l6 
+@copy samples/aspnet/quality/07-inspection l7 
+@copy samples/aspnet/quality/08-tests l8 
+@copy samples/aspnet/quality/09-migrations l9 
+@cd projects/taskmanager
+@git-user
+@title Забута міграція
+% cp -r ~/l2/. . && rm apply.sh README.md
+% cp -r ~/l3/. . && rm apply.sh README.md
+% cp -r ~/l4/. . && rm -rf apply.sh README.md draft
+% cp -r ~/l5/. . && rm apply.sh README.md
+% cp -r ~/l6/. . && rm apply.sh README.md
+% cp -r ~/l7/. . && rm apply.sh README.md src/TaskManager.Infrastructure/ApiKeys.cs
+% cp -r ~/l8/. . && rm -rf apply.sh README.md draft
+% git init -q . && git add -A && git commit -qm "Before due date"
+% cp ~/l9/src/TaskManager.Domain/TaskItem.cs src/TaskManager.Domain/ && cp ~/l9/src/TaskManager.Api/Endpoints/*.cs src/TaskManager.Api/Endpoints/
+% export TEST_DATABASE="Host=host.docker.internal;Port=54329;Database=cast9;Username=taskmanager;Password=taskmanager"
+% dotnet tool restore >/dev/null && dotnet build -v q >/dev/null; clear
+# до задачі додали дедлайн DueDate, а про міграцію забули
+$ git diff --stat
+@pause 1
+$ P="--project src/TaskManager.Infrastructure --startup-project src/TaskManager.Api"
+$ dotnet ef migrations has-pending-model-changes $P; echo "код виходу: $?"
+@pause 2
+$ dotnet test --project tests/TaskManager.Api.Tests 2>&1 | grep -m1 -o "An error was generated for warning.*before updating the database."
+@pause 2
+$ dotnet ef migrations add AddDueDate $P
+$ dotnet ef migrations has-pending-model-changes $P; echo "код виходу: $?"

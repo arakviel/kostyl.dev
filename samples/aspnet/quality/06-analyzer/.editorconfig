@@ -1,0 +1,38 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{csproj,props,targets,slnx,json,yml,yaml}]
+indent_size = 2
+
+[*.cs]
+indent_size = 4
+max_line_length = 100
+
+# Правила швидкодії логування важливі на гарячих шляхах; у цьому API їх немає
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA1873.severity = none
+
+# ASP.NET Core не має SynchronizationContext, тому ConfigureAwait(false) тут нічого не змінює
+dotnet_diagnostic.MA0004.severity = none
+
+# Метод лише реєструє маршрути; після форматування в ньому трохи більше за 60 рядків
+MA0051.maximum_lines_per_method = 80
+
+# Правила Roslynator за замовчуванням не видно в build
+dotnet_analyzer_diagnostic.category-roslynator.severity = warning
+
+[tests/**/*.cs]
+# RunAsync тестових бібліотек сам перевіряє очікування, а Sonar цього не бачить
+dotnet_diagnostic.S2699.severity = none
+
+[**/Migrations/*.cs]
+# dotnet ef створює файли з BOM, тому для них кодування інше
+charset = utf-8-bom
+# Згенерований код: аналізатори його не перевіряють
+generated_code = true

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "dotnet-ef": {
+      "version": "10.0.16",
+      "commands": [
+        "dotnet-ef"
+      ],
+      "rollForward": false
+    },
+    "csharpier": {
+      "version": "1.4.3",
+      "commands": [
+        "csharpier"
+      ],
+      "rollForward": false
+    },
+    "jetbrains.resharper.globaltools": {
+      "version": "2026.3.2",
+      "commands": [
+        "jb"
+      ],
+      "rollForward": false
+    }
+  }
+}

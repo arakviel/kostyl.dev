@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: taskmanager
+      POSTGRES_PASSWORD: taskmanager
+      POSTGRES_DB: taskmanager
+    ports:
+      - "54329:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "taskmanager"]
+      interval: 2s
+      retries: 15
+  app:
+    build: .
+    image: taskmanager:local
+    environment:
+      ConnectionStrings__Default: Host=db;Database=taskmanager;Username=taskmanager;Password=taskmanager;GSS Encryption Mode=Disable
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
