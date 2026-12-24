@@ -26,6 +26,7 @@ UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumab
 BLOCK = re.compile(r"^<video\b[^>]*>(?:(?!<video).)*?</video>", re.S | re.M)
 SOURCE = re.compile(r'src="(/videos/[^"]+\.mp4)"')
 POSTER = re.compile(r'poster="([^"]+)"')
+ZOOM = re.compile(r'^::zoom-video\{src="(/videos/[^"]+)"[^}]*\}\s*?\n::$', re.M)
 
 
 # ---------- OAuth (installed app, loopback redirect) ----------
@@ -166,11 +167,10 @@ def references():
     found, used = {}, collections.Counter()
     for md in sorted((REPO / "content").rglob("*.md")):
         text = md.read_text(encoding="utf-8")
-        for block in BLOCK.finditer(text):
-            src = SOURCE.search(block.group(0))
-            if not src:
-                continue
-            url = src.group(1)
+        blocks = [(b, SOURCE.search(b.group(0))) for b in BLOCK.finditer(text)]
+        found_urls = [(b, m.group(1)) for b, m in blocks if m]
+        found_urls += [(b, b.group(1) + ".mp4") for b in ZOOM.finditer(text)]
+        for block, url in sorted(found_urls, key=lambda pair: pair[0].start()):
             if url not in found:
                 title = clean(fit(plain(lecture_title(text)), heading_before(text, block.start())), 95)
                 used[title] += 1
@@ -190,7 +190,14 @@ def replace_in(md, url, video_id, title):
         poster = POSTER.search(m.group(0))
         return component(video_id, poster.group(1) if poster else "", title)
 
-    md.write_text(BLOCK.sub(swap, md.read_text(encoding="utf-8")), encoding="utf-8")
+    def swap_zoom(m):
+        if m.group(1) + ".mp4" != url:
+            return m.group(0)
+        poster = m.group(1) + ".png"
+        return component(video_id, poster if (REPO / "public" / poster.lstrip("/")).exists() else "", title)
+
+    text = BLOCK.sub(swap, md.read_text(encoding="utf-8"))
+    md.write_text(ZOOM.sub(swap_zoom, text), encoding="utf-8")
 
 
 def migrate(apply, limit, only):
