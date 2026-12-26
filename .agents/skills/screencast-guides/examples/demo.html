@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; font: 18px system-ui, sans-serif; background: #f6f7f9; color: #171923 }
+  main { max-width: 640px; margin: 80px auto; background: #fff; border-radius: 14px; padding: 32px; border: 1px solid #e3e6ec }
+  input, button { font: inherit; padding: 10px 14px; border-radius: 8px; border: 1px solid #c9ced8 }
+  button { background: #1d4ed8; color: #fff; border: 0; cursor: pointer }
+  label { display: block; margin-bottom: 8px }
+  ul { min-height: 24px; padding-left: 20px }
+</style>
+<main>
+  <h1>Нотатки</h1>
+  <form>
+    <label for="title">Назва нотатки</label>
+    <input id="title" size="28" autocomplete="off">
+    <button>Зберегти</button>
+  </form>
+  <ul></ul>
+</main>
+<script>
+  document.querySelector('form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const input = document.querySelector('input');
+    if (input.value) document.querySelector('ul').append(Object.assign(document.createElement('li'), { textContent: input.value }));
+    input.value = '';
+  });
+</script>

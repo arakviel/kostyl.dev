@@ -151,3 +151,8 @@ temp/*.partial
 # Lesson videos are hosted on YouTube (tools/youtube/); local copies stay out of git
 public/videos/**/*.mp4
 public/videos/**/*.webm
+
+# Screencast guides (.agents/skills/screencast-guides)
+tools/screencasts/**/build/
+tools/screencasts/**/out/
+tools/screencasts/**/raw.*

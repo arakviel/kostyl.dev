@@ -2,6 +2,8 @@
 
 ## Video Production (HyperFrames / HTML → MP4)
 
+> **Відео-інструкції (запис дій на екрані з голосом)** — окремий скіл [`.agents/skills/screencast-guides/SKILL.md`](.agents/skills/screencast-guides/SKILL.md); правила нижче (60 fps, 12–15 слів, палітра сцен) стосуються анімованих відео.
+
 Для всіх відео (`<!-- VIDEO … -->` у лекціях або окремих роликів) **обов'язково** дотримуйся дизайн-системи зі скіла [`.agents/skills/college-videos/SKILL.md`](.agents/skills/college-videos/SKILL.md).
 
 ### 1. Render Pipeline & Composition
