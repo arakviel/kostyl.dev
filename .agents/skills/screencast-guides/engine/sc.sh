@@ -19,7 +19,7 @@ in_box() {
 
 voice() {
   in_box lines.mjs
-  python3 -I "$HERE/narrate.py" "$PROJECT"
+  "${HIGGS_PY:-/Users/arakviel/Work/higgs-tts/.venv/bin/python}" -I "$HERE/narrate.py" "$PROJECT"
 }
 record() {
   cp "${SC_CLICK:-/Users/arakviel/Work/media-assets/sfx/ui-click-soft.wav}" "$PROJECT/build/click.wav" 2>/dev/null || true

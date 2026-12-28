@@ -2,14 +2,14 @@
 Synthesizes Ukrainian lines into <outdir>/l1.wav ... with the site's narrator voice on the local VoiceStudio
 backend (must be running). Each line gets TAKES takes; every take is transcribed back and the closest one is kept.
 The voice profile is created from .agents/skills/college-videos/voice/ if it does not exist yet.
-Env: VOICESTUDIO_URL (http://127.0.0.1:3900), VS_TAKES (3), VS_SPEED (1.0).
+Env: VOICESTUDIO_URL (http://127.0.0.1:3900), VS_TAKES (3), VS_SPEED (1.25).
 """
 import difflib, json, os, re, sys, urllib.error, urllib.request, uuid
 from pathlib import Path
 
 URL = os.environ.get("VOICESTUDIO_URL", "http://127.0.0.1:3900")
 TAKES = int(os.environ.get("VS_TAKES", "3"))
-SPEED = os.environ.get("VS_SPEED", "1.0")
+SPEED = os.environ.get("VS_SPEED", "1.25")
 NAME = "Kostyl UA Narrator"
 VOICE_DIR = Path(__file__).resolve().parents[3] / ".agents/skills/college-videos/voice"
 
