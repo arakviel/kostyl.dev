@@ -1,0 +1,11 @@
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090 # ім'я сервісу в мережі Compose
+    isDefault: true
+    jsonData:
+      timeInterval: 5s # такий самий, як scrape_interval

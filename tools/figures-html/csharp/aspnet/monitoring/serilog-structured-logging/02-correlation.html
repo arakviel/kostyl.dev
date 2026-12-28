@@ -1,0 +1,11 @@
+<!-- size: 1240x295 -->
+<link rel="stylesheet" href="_fig.css">
+<div class="flow">
+  <div class="box blue" style="flex:.8"><h3>Один запит</h3><div class="sample">POST /orders
+X-Correlation-Id:
+  demo-declined</div></div>
+  <div class="arrow">→</div>
+  <div class="box grey" style="flex:2.2"><h3>Кілька записів, один ідентифікатор</h3><div class="sample">DBG  Received order …               CorrelationId=<b>demo-declined</b>
+ERR  Payment failed for order 1003  CorrelationId=<b>demo-declined</b>
+ERR  POST /orders responded 502     CorrelationId=<b>demo-declined</b></div><p>Пошук за одним значенням повертає всю історію запиту серед тисяч чужих записів.</p></div>
+</div>

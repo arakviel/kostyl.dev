@@ -1,0 +1,12 @@
+<!-- size: 1240x420 -->
+<link rel="stylesheet" href="_fig.css">
+<pre class="code">.AddRedis(
+    services => services.GetRequiredService&lt;IConnectionMultiplexer&gt;(),
+    <span class="t blue">name: "cache"</span>,
+    <span class="t amber">failureStatus: HealthStatus.Degraded</span>,
+    <span class="t green">tags: ["ready"]</span>,
+    <span class="t grey">timeout: TimeSpan.FromSeconds(2)</span>)</pre>
+<div class="row" style="margin-top:18px; gap:40px">
+  <ul class="legend"><li><i class="blue"></i>назва у звіті</li><li><i class="amber"></i>стан, якщо перевірка не пройшла</li></ul>
+  <ul class="legend"><li><i class="green"></i>за тегом endpoint вибирає перевірки</li><li><i class="grey"></i>скільки чекати відповіді</li></ul>
+</div>

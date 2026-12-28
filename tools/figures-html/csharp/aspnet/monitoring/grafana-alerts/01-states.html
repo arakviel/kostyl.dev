@@ -1,0 +1,13 @@
+<!-- size: 1240x255 -->
+<link rel="stylesheet" href="_fig.css">
+<div class="flow">
+  <div class="box green"><h3>Normal</h3><p>Умова не виконується.</p></div>
+  <div class="arrow">→</div>
+  <div class="box amber"><h3>Pending</h3><p>Виконується, але ще не довше за pending period.</p></div>
+  <div class="arrow">→</div>
+  <div class="box red"><h3>Alerting</h3><p>Правило Firing: надсилаються повідомлення.</p></div>
+  <div class="arrow">→</div>
+  <div class="box blue"><h3>Recovering</h3><p>Умова зникла; чекаємо keep firing for.</p></div>
+  <div class="arrow">→</div>
+  <div class="box green"><h3>Normal</h3><p>Повідомлення Resolved.</p></div>
+</div>

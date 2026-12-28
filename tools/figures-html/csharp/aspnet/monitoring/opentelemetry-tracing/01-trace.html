@@ -1,0 +1,18 @@
+<!-- size: 1240x370 -->
+<link rel="stylesheet" href="_fig.css">
+<style>
+  .row { display: grid; grid-template-columns: 330px 1fr; align-items: center; margin: 9px 0; font-size: 19px; }
+  .row code { font-family: var(--mono); font-size: 17px; }
+  .bar { height: 26px; border-radius: 6px; border: 2px solid var(--ink); }
+  .a { background: #BFDBFE; } .b { background: #FDE68A; }
+</style>
+<div class="box">
+  <h3>Один trace: дерево spans із часом початку та тривалістю</h3>
+  <div class="row"><code>POST /orders</code><div class="bar a" style="width:100%"></div></div>
+  <div class="row"><code>&nbsp;&nbsp;validate order</code><div class="bar a" style="width:4%"></div></div>
+  <div class="row"><code>&nbsp;&nbsp;postgresql</code><div class="bar a" style="width:4%;margin-left:5%"></div></div>
+  <div class="row"><code>&nbsp;&nbsp;HTTP POST</code><div class="bar a" style="width:84%;margin-left:10%"></div></div>
+  <div class="row"><code>&nbsp;&nbsp;&nbsp;&nbsp;POST /charge (payment)</code><div class="bar b" style="width:82%;margin-left:11%"></div></div>
+  <div class="row"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call bank (payment)</code><div class="bar b" style="width:80%;margin-left:12%"></div></div>
+  <div class="row"><code>&nbsp;&nbsp;postgresql</code><div class="bar a" style="width:4%;margin-left:95%"></div></div>
+</div>

@@ -1,0 +1,64 @@
+name: health-demo
+
+x-api: &api
+  image: health-demo-api
+  depends_on:
+    db:
+      condition: service_healthy
+    cache:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/health/ready"]
+    interval: 5s
+    timeout: 3s
+    retries: 3
+    start_period: 10s
+
+x-settings: &settings
+  ConnectionStrings__Database: "Host=db;Database=shop;Username=shop;Password=shop;Timeout=2"
+  ConnectionStrings__Cache: "cache:6379,abortConnect=false,connectTimeout=1000,asyncTimeout=1000"
+
+services:
+  api1:
+    <<: *api
+    build: ./Api # образ збирається один раз, api2 використовує його ж
+    environment:
+      <<: *settings
+      INSTANCE: api-1
+
+  api2:
+    <<: *api
+    pull_policy: never
+    environment:
+      <<: *settings
+      INSTANCE: api-2
+
+  # Балансувальник: ділить запити між копіями й пропускає неготові.
+  lb:
+    image: haproxy:3.4-alpine
+    ports:
+      - "127.0.0.1:5090:8080"
+      - "127.0.0.1:8404:8404"
+    volumes:
+      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on:
+      - api1
+      - api2
+
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop # лише для локального демо
+      POSTGRES_DB: shop
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "shop"]
+      interval: 2s
+      retries: 30
+
+  cache:
+    image: redis:8.8-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 30

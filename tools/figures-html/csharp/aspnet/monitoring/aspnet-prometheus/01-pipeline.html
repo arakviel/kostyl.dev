@@ -1,0 +1,11 @@
+<!-- size: 1240x300 -->
+<link rel="stylesheet" href="_fig.css">
+<div class="flow">
+  <div class="box grey"><h3>Meter</h3><p><b>Ваші метрики</b><br>Shop.Orders<br><b>Вбудовані</b><br>Hosting, Kestrel, System.Runtime</p></div>
+  <div class="arrow">→</div>
+  <div class="box blue"><h3>OpenTelemetry SDK</h3><p>Вибирає Meter, накопичує значення, застосовує View.</p></div>
+  <div class="arrow">→</div>
+  <div class="box amber"><h3>Експортер</h3><p>Віддає текст у форматі Prometheus на <b>/metrics</b>, порт 9464.</p></div>
+  <div class="arrow">←</div>
+  <div class="box green"><h3>Prometheus</h3><p>Забирає кожні 5 секунд і зберігає.</p></div>
+</div>

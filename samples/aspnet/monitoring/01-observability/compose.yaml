@@ -1,0 +1,39 @@
+name: observability-demo
+
+services:
+  shop:
+    build: ./Shop
+    ports:
+      - "127.0.0.1:5080:8080"
+    environment:
+      ConnectionStrings__Shop: "Host=db;Database=shop;Username=shop;Password=shop"
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://lgtm:4317"
+      OTEL_METRIC_EXPORT_INTERVAL: "5000"
+    depends_on:
+      db:
+        condition: service_healthy
+      lgtm:
+        condition: service_started
+
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop # лише для локального демо
+      POSTGRES_DB: shop
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "shop"]
+      interval: 2s
+      retries: 30
+
+  # Grafana, Prometheus, Loki, Tempo і приймач OTLP в одному контейнері.
+  lgtm:
+    image: grafana/otel-lgtm:0.44.0
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_USERS_DEFAULT_THEME: light
+    volumes:
+      # Дашборд магазину з'являється в Grafana одразу після запуску.
+      - ./grafana/shop-dashboards.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/shop.yaml:ro
+      - ./grafana/shop-dashboard.json:/otel-lgtm/shop-dashboard.json:ro

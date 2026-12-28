@@ -1,0 +1,6 @@
+<!-- size: 1240x236 -->
+<link rel="stylesheet" href="_fig.css">
+<div class="cols" style="grid-template-columns: 1fr 1fr">
+  <div class="box blue"><h3>Liveness: /health/live</h3><p>Питання: процес завис чи відповідає?</p><p>Перевірок залежностей <b>немає</b>.</p><p>Не відповідає: контейнер <b>перезапускають</b>.</p></div>
+  <div class="box green"><h3>Readiness: /health/ready</h3><p>Питання: чи можна надсилати сюди запити?</p><p>Перевіряє базу, кеш, ручне виведення.</p><p>Не готовий: <b>забирають трафік</b>, не перезапускають.</p></div>
+</div>

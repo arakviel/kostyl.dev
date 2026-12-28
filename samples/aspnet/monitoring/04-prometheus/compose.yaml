@@ -1,0 +1,28 @@
+name: prometheus-demo
+
+services:
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --web.enable-lifecycle # дозволяє POST /-/reload
+    volumes:
+      # Монтуємо папку, а не файл: тоді перезавантаження бачить зміни після збереження в редакторі.
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  # Exporter: віддає метрики Linux у форматі Prometheus.
+  node:
+    image: prom/node-exporter:v1.13.1
+
+  # Приймає метрики від коротких задач, які не встигають дочекатися збору.
+  pushgateway:
+    image: prom/pushgateway:v1.11.4
+    ports:
+      - "127.0.0.1:9091:9091"
+
+volumes:
+  prometheus-data:

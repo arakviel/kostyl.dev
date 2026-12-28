@@ -1,0 +1,91 @@
+name: tempo-demo
+
+x-otel: &otel
+  # Тепер spans приймає Tempo (OTLP/gRPC).
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://tempo:4317
+
+services:
+  shop:
+    build: ./Shop
+    hostname: shop-1
+    environment:
+      <<: *otel
+      ConnectionStrings__Shop: Host=postgres;Database=shop;Username=shop;Password=shop;Gss Encryption Mode=Disable
+      Payment__Url: http://payment:8080
+    ports:
+      - "127.0.0.1:5115:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  payment:
+    build: ./Payment
+    hostname: payment-1
+    environment: *otel
+
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+      POSTGRES_DB: shop
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shop"]
+      interval: 2s
+      retries: 15
+
+  tempo:
+    image: grafana/tempo:3.1.2
+    command: -config.file=/etc/tempo/tempo.yaml
+    volumes:
+      - ./tempo:/etc/tempo:ro
+      - tempo-data:/var/tempo
+    ports:
+      - "127.0.0.1:3200:3200"
+
+  # Сюди Tempo записує метрики, пораховані з трас.
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --web.enable-remote-write-receiver
+      - --enable-feature=exemplar-storage
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  loki:
+    image: grafana/loki:3.7.11
+    command: -config.file=/etc/loki/local-config.yaml
+
+  alloy:
+    image: grafana/alloy:v1.23.0
+    command: run --storage.path=/var/lib/alloy/data /etc/alloy/config.alloy
+    volumes:
+      - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
+      # Доступ до сокета Docker рівносильний правам адміністратора на цій машині.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - alloy-data:/var/lib/alloy/data
+    depends_on:
+      - loki
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    environment:
+      GF_USERS_DEFAULT_THEME: light
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - tempo
+
+volumes:
+  tempo-data:
+  prometheus-data:
+  alloy-data:
+  grafana-data:

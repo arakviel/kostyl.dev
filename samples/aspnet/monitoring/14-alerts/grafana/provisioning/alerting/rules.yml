@@ -1,0 +1,122 @@
+# Правила сповіщень як код. Символ $ у цих файлах подвоюється: $values означає $values.
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: shop
+    folder: Shop
+    interval: 10s          # як часто обчислювати правила групи
+    rules:
+      - uid: high-error-rate
+        title: HighErrorRate
+        condition: B
+        for: 1m
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Частка помилок 5xx: {{ humanizePercentage $values.A.Value }}'
+          description: 'Перевірте логи магазину та останнє розгортання.'
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 300, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: |-
+                (sum(rate(http_server_request_duration_seconds_count{job="shop", http_response_status_code=~"5.."}[1m])) or vector(0))
+                  / sum(rate(http_server_request_duration_seconds_count{job="shop"}[1m]))
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: gt, params: [0.05] }
+      - uid: instance-down
+        title: InstanceDown
+        condition: B
+        for: 30s
+        noDataState: Alerting
+        execErrState: Error
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Prometheus не може опитати {{ $labels.instance }}'
+          description: 'Перевірте, чи працює контейнер: docker compose ps.'
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 300, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: |-
+                up{job="shop"}
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: lt, params: [1] }
+      - uid: slow-requests
+        title: SlowRequests
+        condition: B
+        for: 1m
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: warning
+        annotations:
+          summary: 'p95 тривалості запитів: {{ printf "%.1f" $values.A.Value }} с'
+          description: 'Знайдіть повільні траси та запити до бази.'
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 300, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: |-
+                histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_seconds_bucket{job="shop"}[1m])))
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: gt, params: [1] }
+      - uid: high-memory
+        title: HighMemory
+        condition: B
+        for: 1m
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Пам''ять процесу: {{ humanizePercentage $values.A.Value }} від межі контейнера'
+          description: 'Зніміть dump і перевірте, що тримає пам’ять.'
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 300, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: |-
+                dotnet_process_memory_working_set_bytes{job="shop"} / (256 * 1024 * 1024)
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: gt, params: [0.8] }

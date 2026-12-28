@@ -1,0 +1,12 @@
+apiVersion: 1
+
+providers:
+  - name: shop
+    folder: Магазин
+    type: file
+    # Зміни з інтерфейсу не зберігаються: джерело правди тут файл.
+    allowUiUpdates: false
+    # Понад 10 секунд означає опитування: події файлової системи з Docker-тому доходять не завжди.
+    updateIntervalSeconds: 15
+    options:
+      path: /var/lib/grafana/dashboards

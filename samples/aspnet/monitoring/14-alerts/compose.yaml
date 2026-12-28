@@ -1,0 +1,52 @@
+name: alerts-demo
+
+services:
+  shop:
+    build: ./Shop
+    hostname: shop-1
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080;9464"
+    # Межа пам'яті, щодо якої рахується сповіщення HighMemory.
+    mem_limit: 256m
+    ports:
+      - "127.0.0.1:5117:8080"
+
+  hooks:
+    build: ./Hooks
+
+  # Навчальний поштовий сервер: приймає листи й показує їх у браузері, нікуди не відправляючи.
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:8025:8025"
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    environment:
+      GF_USERS_DEFAULT_THEME: light
+      GF_SERVER_ROOT_URL: http://localhost:3000
+      GF_SMTP_ENABLED: "true"
+      GF_SMTP_HOST: mailpit:1025
+      GF_SMTP_FROM_ADDRESS: grafana@shop.example
+      GF_SMTP_FROM_NAME: Grafana
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+      - mailpit
+      - hooks
+
+volumes:
+  prometheus-data:
+  grafana-data:

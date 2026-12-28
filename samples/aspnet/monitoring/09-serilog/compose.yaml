@@ -1,0 +1,12 @@
+name: serilog-demo
+
+services:
+  api:
+    build: ./Shop
+    # Під цим іменем копію буде видно в полі MachineName.
+    hostname: shop-1
+    environment:
+      # ENVIRONMENT=Development docker compose up -d вмикає читабельний вивід і рівень Debug.
+      ASPNETCORE_ENVIRONMENT: ${ENVIRONMENT:-Production}
+    ports:
+      - "127.0.0.1:5111:8080"

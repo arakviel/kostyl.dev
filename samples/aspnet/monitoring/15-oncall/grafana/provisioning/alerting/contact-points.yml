@@ -1,0 +1,11 @@
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: goalert
+    receivers:
+      - uid: goalert
+        type: webhook
+        settings:
+          # Адресу з ключем інтеграції записує в .env скрипт setup.sh.
+          url: $GOALERT_WEBHOOK_URL

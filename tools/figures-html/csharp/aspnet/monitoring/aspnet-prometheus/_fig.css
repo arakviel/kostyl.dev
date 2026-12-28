@@ -1,0 +1,10 @@
+@import url("../../../../_style.css");
+.cols { display: grid; gap: 24px; }
+.box { border: 2px solid var(--ink); border-radius: 12px; padding: 18px 22px; }
+.box h3 { margin: 0 0 10px; font-size: 24px; }
+.box p { margin: 8px 0; font-size: 19px; line-height: 1.45; }
+.sample { font-family: var(--mono); font-size: 16px; background: #fff; border: 1px solid #94A3B8; border-radius: 8px; padding: 10px 12px; white-space: pre; line-height: 1.6; }
+.flow { display: flex; align-items: stretch; gap: 10px; }
+.flow .box { flex: 1; }
+.arrow { align-self: center; font-size: 36px; color: var(--muted); }
+.num { display: inline-block; width: 34px; height: 34px; line-height: 34px; border-radius: 50%; background: var(--ink); color: #fff; text-align: center; font-size: 18px; margin-right: 10px; }

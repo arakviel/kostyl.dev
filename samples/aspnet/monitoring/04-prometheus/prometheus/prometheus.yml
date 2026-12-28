@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 5s # як часто збирати (для демо; типове значення 1m)
+
+scrape_configs:
+  # Prometheus збирає метрики про самого себе.
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: node
+    static_configs:
+      - targets: ["node:9100"]

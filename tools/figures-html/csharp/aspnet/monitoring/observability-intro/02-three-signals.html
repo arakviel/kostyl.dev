@@ -1,0 +1,31 @@
+<!-- size: 1240x400 -->
+<link rel="stylesheet" href="_fig.css">
+<div class="cols" style="grid-template-columns: 1fr 1.15fr 1fr">
+  <div class="box blue">
+    <h3>Metrics</h3>
+    <p>Число, виміряне в часі.</p>
+    <div class="sample">http_server_request_
+duration_seconds
+  route="/checkout"
+  p95 = 0.85</div>
+    <p><b>Скільки? Відколи?</b></p>
+  </div>
+  <div class="box green">
+    <h3>Logs</h3>
+    <p>Окрема подія з полями.</p>
+    <div class="sample">severity = ERROR
+Checkout failed for customer 10
+CustomerId = 10
+trace_id = cb539285…</div>
+    <p><b>Що сталося і з ким?</b></p>
+  </div>
+  <div class="box amber">
+    <h3>Traces</h3>
+    <p>Шлях одного запиту.</p>
+    <div class="sample">POST /checkout   1.01 s
+ ├ postgresql   0.3 ms
+ ├ postgresql   4 ms
+ └ … ще сотні</div>
+    <p><b>Де пішов час?</b></p>
+  </div>
+</div>

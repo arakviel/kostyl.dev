@@ -1,0 +1,14 @@
+# Дерево маршрутизації. Файл замінює все дерево цілком.
+apiVersion: 1
+
+policies:
+  - orgId: 1
+    receiver: team-email          # усе, що не підійшло жодному маршруту
+    group_by: [grafana_folder, alertname]
+    group_wait: 10s               # скільки чекати інші сповіщення тієї самої групи
+    group_interval: 30s           # пауза перед повідомленням про зміни в групі
+    repeat_interval: 1h           # коли нагадати, якщо досі не вирішено
+    routes:
+      - receiver: oncall-webhook
+        object_matchers:
+          - [severity, "=", critical]

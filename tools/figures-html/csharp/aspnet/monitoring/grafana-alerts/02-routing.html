@@ -1,0 +1,13 @@
+<!-- size: 1240x300 -->
+<link rel="stylesheet" href="_fig.css">
+<style>.col { display:flex; flex-direction:column; gap:14px; justify-content:center; flex:1; } .col .box { min-height:0; }</style>
+<div class="flow">
+  <div class="box grey"><h3>Правило</h3><p>Створює сповіщення з мітками<br><code>alertname</code>, <code>severity</code>.</p></div>
+  <div class="arrow">→</div>
+  <div class="box blue"><h3>Notification policy</h3><p>Дивиться на мітки й вибирає отримувача. Групує однакові.</p></div>
+  <div class="arrow">→</div>
+  <div class="col">
+    <div class="box red"><h3>severity = critical</h3><p>Webhook черговому.</p></div>
+    <div class="box amber"><h3>усе інше</h3><p>Лист команді.</p></div>
+  </div>
+</div>

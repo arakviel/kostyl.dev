@@ -1,0 +1,74 @@
+// 1. Знайти контейнери цього проєкту Compose.
+discovery.docker "project" {
+  host = "unix:///var/run/docker.sock"
+
+  filter {
+    name   = "label"
+    values = ["com.docker.compose.project=tempo-demo"]
+  }
+}
+
+// 2. Залишити тільки сервіси shop і payment та назвати його в мітці service_name.
+discovery.relabel "shop" {
+  targets = discovery.docker.project.targets
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    regex         = "shop|payment"
+    action        = "keep"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "service_name"
+  }
+}
+
+// 3. Читати stdout цих контейнерів.
+loki.source.docker "shop" {
+  host       = "unix:///var/run/docker.sock"
+  targets    = discovery.relabel.shop.output
+  forward_to = [loki.process.shop.receiver]
+}
+
+// 4. Розібрати JSON від Serilog.
+loki.process "shop" {
+  stage.json {
+    expressions = {
+      time           = "\"@t\"",
+      level          = "\"@l\"",
+      trace_id       = "\"@tr\"",
+      correlation_id = "CorrelationId",
+    }
+  }
+
+  // Компактний JSON не пише рівень для Information.
+  stage.template {
+    source   = "level"
+    template = "{{ if .Value }}{{ .Value }}{{ else }}Information{{ end }}"
+  }
+
+  // Мітки: лише значення з малим набором варіантів.
+  stage.labels {
+    values = { level = "" }
+  }
+
+  // Унікальні ідентифікатори не мітки, а structured metadata.
+  stage.structured_metadata {
+    values = { trace_id = "", correlation_id = "" }
+  }
+
+  stage.timestamp {
+    source = "time"
+    format = "RFC3339Nano"
+  }
+
+  forward_to = [loki.write.default.receiver]
+}
+
+// 5. Відправити в Loki.
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

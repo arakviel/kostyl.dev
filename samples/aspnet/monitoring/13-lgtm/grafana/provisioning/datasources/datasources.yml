@@ -1,0 +1,50 @@
+apiVersion: 1
+
+datasources:
+  - name: Tempo
+    uid: tempo
+    type: tempo
+    access: proxy
+    url: http://tempo:3200
+    isDefault: true
+    jsonData:
+      # Зі span до логів того самого запиту.
+      tracesToLogsV2:
+        datasourceUid: loki
+        spanStartTimeShift: -5s
+        spanEndTimeShift: 5s
+        tags:
+          - key: service.name
+            value: service_name
+        customQuery: true
+        query: '{$${__tags}} | trace_id="$${__trace.traceId}"'
+      # Граф сервісів будується з метрик Tempo.
+      serviceMap:
+        datasourceUid: prometheus
+      nodeGraph:
+        enabled: true
+
+  - name: Loki
+    uid: loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    jsonData:
+      # Із запису логу до траси: значення беремо зі structured metadata.
+      derivedFields:
+        - name: Trace
+          matcherType: label
+          matcherRegex: trace_id
+          datasourceUid: tempo
+          url: '$${__value.raw}'
+
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    jsonData:
+      # Із точки на графіку (exemplar) до траси.
+      exemplarTraceIdDestinations:
+        - name: traceID
+          datasourceUid: tempo

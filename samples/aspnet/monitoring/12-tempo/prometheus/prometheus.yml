@@ -1,0 +1,3 @@
+# Prometheus тут лише приймає метрики від Tempo, сам нічого не опитує.
+global:
+  scrape_interval: 5s

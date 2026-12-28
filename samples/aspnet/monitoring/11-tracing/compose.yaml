@@ -1,0 +1,48 @@
+name: tracing-demo
+
+x-otel: &otel
+  # Куди відправляти spans (OTLP/gRPC).
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://dashboard:18889
+  # Частка трас, які зберігаються: TRACE_RATIO=0.1 docker compose up -d
+  OTEL_TRACES_SAMPLER: parentbased_traceidratio
+  OTEL_TRACES_SAMPLER_ARG: ${TRACE_RATIO:-1}
+  # TRACE_CONSOLE=true docker compose up -d друкує spans у консоль.
+  Tracing__Console: ${TRACE_CONSOLE:-false}
+
+services:
+  shop:
+    build: ./Shop
+    hostname: shop-1
+    environment:
+      <<: *otel
+      ConnectionStrings__Shop: Host=postgres;Database=shop;Username=shop;Password=shop;Gss Encryption Mode=Disable
+      Payment__Url: http://payment:8080
+    ports:
+      - "127.0.0.1:5114:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  payment:
+    build: ./Payment
+    hostname: payment-1
+    environment: *otel
+
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+      POSTGRES_DB: shop
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shop"]
+      interval: 2s
+      retries: 15
+
+  # Переглядач трас від .NET Aspire. Лише для розробки: дані в пам'яті, вхід без пароля.
+  dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:13.6.5
+    environment:
+      DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"
+    ports:
+      - "127.0.0.1:18888:18888"

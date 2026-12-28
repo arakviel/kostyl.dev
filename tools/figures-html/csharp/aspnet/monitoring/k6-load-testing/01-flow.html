@@ -1,0 +1,11 @@
+<!-- size: 1240x255 -->
+<link rel="stylesheet" href="_fig.css">
+<div class="flow">
+  <div class="box amber"><h3>k6</h3><p>Віртуальні користувачі шлють запити за сценарієм.</p></div>
+  <div class="arrow">→</div>
+  <div class="box blue"><h3>Застосунок і база</h3><p>Віддають метрики: запити, пул з'єднань, CPU.</p></div>
+  <div class="arrow">→</div>
+  <div class="box red"><h3>Prometheus</h3><p>Опитує застосунок і приймає метрики k6 (remote write).</p></div>
+  <div class="arrow">→</div>
+  <div class="box green"><h3>Grafana</h3><p>Обидва боки на одній осі часу.</p></div>
+</div>

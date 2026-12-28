@@ -1,0 +1,63 @@
+name: loki-demo
+
+services:
+  # Пише JSON у stdout; логи забирає Alloy.
+  api:
+    build: ./Shop
+    image: loki-demo-api
+    hostname: shop-1
+    ports:
+      - "127.0.0.1:5112:8080"
+
+  # Той самий образ, але відправляє логи в Loki сам: docker compose --profile direct up -d
+  api-direct:
+    image: loki-demo-api
+    pull_policy: never
+    hostname: shop-direct
+    profiles: [direct]
+    environment:
+      Loki__Url: http://loki:3100
+    ports:
+      - "127.0.0.1:5113:8080"
+    depends_on:
+      - api
+      - loki
+
+  loki:
+    image: grafana/loki:3.7.11
+    command: -config.file=/etc/loki/config.yaml
+    volumes:
+      - ./loki/config.yaml:/etc/loki/config.yaml:ro
+      - loki-data:/loki
+    ports:
+      - "127.0.0.1:3100:3100"
+
+  alloy:
+    image: grafana/alloy:v1.23.0
+    command: run --server.http.listen-addr=0.0.0.0:12345 --storage.path=/var/lib/alloy/data /etc/alloy/config.alloy
+    volumes:
+      - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
+      # Доступ до сокета Docker рівносильний правам адміністратора на цій машині.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - alloy-data:/var/lib/alloy/data
+    ports:
+      - "127.0.0.1:12345:12345"
+    depends_on:
+      - loki
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    environment:
+      GF_USERS_DEFAULT_THEME: light
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - loki
+
+volumes:
+  loki-data:
+  alloy-data:
+  grafana-data:

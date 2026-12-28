@@ -1,0 +1,9 @@
+<!-- size: 1240x420 -->
+<link rel="stylesheet" href="_fig.css">
+<div class="cols" style="grid-template-columns: 1fr 1fr 1fr 1fr">
+  <div class="box blue"><h3>Counter</h3><div class="sample">1 → 2 → 3 → 7</div><p>Лише росте. Скільки замовлень прийнято.</p></div>
+  <div class="box amber"><h3>UpDownCounter</h3><div class="sample">+1 +1 −1 +1</div><p>Росте і спадає. Скільки замовлень у роботі.</p></div>
+  <div class="box green"><h3>Gauge</h3><div class="sample">10 … 15 … 0</div><p>Останнє значення. Поточна знижка.</p></div>
+  <div class="box red"><h3>Histogram</h3><div class="sample">38, 120, 61, 190 мс</div><p>Розподіл значень. Тривалість обробки.</p></div>
+</div>
+<div class="box grey" style="margin-top:18px"><p><b>Observable</b>-варіанти (Counter, UpDownCounter, Gauge) нічого не записують самі: значення беруть із вашої функції тоді, коли слухач його запитує.</p></div>

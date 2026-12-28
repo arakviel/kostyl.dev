@@ -1,0 +1,17 @@
+<!-- size: 1240x390 -->
+<link rel="stylesheet" href="_fig.css">
+<style>.flow .box p { font-size: 17px }</style>
+<div class="flow">
+  <div class="box grey" style="flex:.9"><h3>shop (.NET 10)</h3><p>OpenTelemetry SDK відправляє три сигнали за протоколом <b>OTLP</b>.</p></div>
+  <div class="arrow">→</div>
+  <div class="box" style="flex:.8"><h3>Collector</h3><p>Приймає OTLP на портах 4317 і 4318 та розподіляє дані.</p></div>
+  <div class="arrow">→</div>
+  <div class="cols" style="flex:1; gap:10px">
+    <div class="box blue" style="padding:10px 16px"><p><b>Prometheus</b>: метрики</p></div>
+    <div class="box green" style="padding:10px 16px"><p><b>Loki</b>: логи</p></div>
+    <div class="box amber" style="padding:10px 16px"><p><b>Tempo</b>: traces</p></div>
+    <div class="box red" style="padding:10px 16px"><p><b>Pyroscope</b>: профілі</p></div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="box grey" style="flex:.7"><h3>Grafana</h3><p>Один вебінтерфейс для всіх сховищ. Порт 3000.</p></div>
+</div>

@@ -1,0 +1,5 @@
+
+  - job_name: pushgateway
+    honor_labels: true # зберегти мітку job, з якою задача надіслала метрики
+    static_configs:
+      - targets: ["pushgateway:9091"]

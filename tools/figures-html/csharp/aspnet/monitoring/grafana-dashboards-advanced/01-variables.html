@@ -1,0 +1,11 @@
+<!-- size: 1240x270 -->
+<link rel="stylesheet" href="_fig.css">
+<div class="flow">
+  <div class="box blue"><h3>Випадайка</h3><p>Користувач вибирає копію <b>api2:9464</b>.</p><div class="sample">instance: api2:9464</div></div>
+  <div class="arrow">→</div>
+  <div class="box grey" style="flex:1.7"><h3>Запит у панелі</h3><p>Написаний один раз, зі змінною.</p><div class="sample">rate(..._count{
+  instance=~"<b>$instance</b>"}[...])</div></div>
+  <div class="arrow">→</div>
+  <div class="box green" style="flex:1.7"><h3>Запит у Prometheus</h3><p>Grafana підставляє значення перед відправленням.</p><div class="sample">rate(..._count{
+  instance=~"<b>api2:9464</b>"}[...])</div></div>
+</div>

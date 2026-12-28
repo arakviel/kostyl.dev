@@ -1,0 +1,155 @@
+name: lgtm-demo
+
+# Спільне для .NET-сервісів.
+x-dotnet: &dotnet
+  restart: unless-stopped
+  environment: &dotnet-env
+    # 8080 для запитів, 9464 лише для /metrics.
+    ASPNETCORE_HTTP_PORTS: "8080;9464"
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://tempo:4317
+
+services:
+  shop:
+    <<: *dotnet
+    build: ./Shop
+    hostname: shop-1
+    environment:
+      <<: *dotnet-env
+      ConnectionStrings__Shop: Host=postgres;Database=shop;Username=shop;Password=${POSTGRES_PASSWORD:?задайте в .env};Gss Encryption Mode=Disable
+      Payment__Url: http://payment:8080
+    ports:
+      - "127.0.0.1:5116:8080"
+    networks: [edge, backend]
+    healthcheck:
+      # В образі aspnet немає curl, тому запит надсилає сам bash.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080; printf 'GET /health/ready HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3; grep -q ' 200 ' <&3"]
+      interval: 5s
+      retries: 10
+    depends_on:
+      postgres:
+        condition: service_healthy
+      payment:
+        condition: service_healthy
+
+  payment:
+    <<: *dotnet
+    build: ./Payment
+    hostname: payment-1
+    environment:
+      <<: *dotnet-env
+      # BANK_SLOW_ABOVE=3000 docker compose up -d payment  — так відтворюється інцидент.
+      Bank__SlowAbove: ${BANK_SLOW_ABOVE:-0}
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080; printf 'GET /health/ready HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3; grep -q ' 200 ' <&3"]
+      interval: 5s
+      retries: 10
+
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте в .env}
+      POSTGRES_DB: shop
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shop"]
+      interval: 2s
+      retries: 15
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+      - --web.enable-remote-write-receiver
+      - --enable-feature=exemplar-storage
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:9090/-/ready"]
+      interval: 5s
+      retries: 10
+
+  loki:
+    image: grafana/loki:3.7.11
+    restart: unless-stopped
+    command: -config.file=/etc/loki/config.yaml
+    volumes:
+      - ./loki/config.yaml:/etc/loki/config.yaml:ro
+      - loki-data:/loki
+    networks: [backend]
+    # В образі немає ні shell, ні wget, тому перевірку зсередини не зробити.
+
+  tempo:
+    image: grafana/tempo:3.1.2
+    restart: unless-stopped
+    command: -config.file=/etc/tempo/tempo.yaml
+    volumes:
+      - ./tempo:/etc/tempo:ro
+      - tempo-data:/var/tempo
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "/tempo", "-health"]
+      interval: 5s
+      retries: 10
+
+  alloy:
+    image: grafana/alloy:v1.23.0
+    restart: unless-stopped
+    command: run --server.http.listen-addr=0.0.0.0:12345 --storage.path=/var/lib/alloy/data /etc/alloy/config.alloy
+    volumes:
+      - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
+      # Доступ до сокета Docker рівносильний правам адміністратора на цій машині.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - alloy-data:/var/lib/alloy/data
+    networks: [backend]
+    depends_on:
+      - loki
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?задайте в .env}
+      GF_USERS_DEFAULT_THEME: light
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [edge, backend]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 5s
+      retries: 20
+    depends_on:
+      prometheus:
+        condition: service_healthy
+      tempo:
+        condition: service_healthy
+      loki:
+        condition: service_started
+
+networks:
+  # Звідси є порти на машину: лише магазин і Grafana.
+  edge:
+  # Внутрішня мережа: без доступу назовні й ззовні.
+  backend:
+    internal: true
+
+volumes:
+  postgres-data:
+  prometheus-data:
+  loki-data:
+  tempo-data:
+  alloy-data:
+  grafana-data:

@@ -1,0 +1,7 @@
+apiVersion: 1
+
+providers:
+  - name: shop
+    type: file
+    options:
+      path: /otel-lgtm/shop-dashboard.json

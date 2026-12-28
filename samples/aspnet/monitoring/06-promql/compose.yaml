@@ -1,0 +1,39 @@
+name: promql-demo
+
+x-api: &api
+  image: promql-demo-api
+  environment: &env
+    Urls: "http://+:8080;http://+:9464"
+
+services:
+  # Справна копія.
+  api1:
+    <<: *api
+    build: ./Shop
+    ports:
+      - "127.0.0.1:5106:8080"
+
+  # Копія з проблемами: помиляється і гальмує частіше.
+  api2:
+    <<: *api
+    pull_policy: never
+    environment:
+      <<: *env
+      Faults__ErrorRate: "0.08"
+      Faults__SlowRate: "0.15"
+    ports:
+      - "127.0.0.1:5107:8080"
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+
+volumes:
+  prometheus-data:

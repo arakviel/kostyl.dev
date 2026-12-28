@@ -1,0 +1,6 @@
+<!-- size: 1240x300 -->
+<link rel="stylesheet" href="_fig.css">
+<div class="cols" style="grid-template-columns: 1fr 1fr">
+  <div class="box green"><h3>Порт 8080: API</h3><div class="sample">localhost:5105/orders → 202<br>localhost:5105/metrics → 404</div><p>Опублікований назовні. Метрик тут немає.</p></div>
+  <div class="box blue"><h3>Порт 9464: метрики</h3><div class="sample">api:9464/metrics → 200</div><p>Доступний лише в мережі Compose, звідки ходить Prometheus.</p></div>
+</div>

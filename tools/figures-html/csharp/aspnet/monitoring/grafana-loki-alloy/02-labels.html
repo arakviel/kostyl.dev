@@ -1,0 +1,10 @@
+<!-- size: 1240x300 -->
+<link rel="stylesheet" href="_fig.css">
+<div class="flow">
+  <div class="box blue"><h3>Мітки</h3><div class="sample">service_name="api"
+level="Error"</div><p>Індексуються. Кожна унікальна комбінація — окремий потік.</p></div>
+  <div class="box amber"><h3>Structured metadata</h3><div class="sample">correlation_id="demo-declined"
+trace_id="c438aad1…"</div><p>Зберігається поруч із записом без індексу. Фільтрується після вибору потоку.</p></div>
+  <div class="box grey"><h3>Рядок</h3><div class="sample">{"@m":"Payment failed for
+order 1003", ...}</div><p>Стиснутий текст. Шукається перебором і розбирається під час запиту.</p></div>
+</div>

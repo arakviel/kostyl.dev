@@ -1,0 +1,41 @@
+name: grafana-demo
+
+services:
+  api:
+    build: ./Shop
+    environment:
+      Urls: "http://+:8080;http://+:9464"
+      # Трохи помилок і повільних відповідей, щоб на графіках було що бачити.
+      Faults__ErrorRate: "0.05"
+      Faults__SlowRate: "0.1"
+    ports:
+      - "127.0.0.1:5108:8080"
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    environment:
+      GF_USERS_DEFAULT_THEME: light
+    volumes:
+      # Джерело даних описане файлом, тому з'являється одразу після запуску.
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      # Тут Grafana зберігає дашборди, створені в інтерфейсі.
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+
+volumes:
+  prometheus-data:
+  grafana-data:

@@ -1,0 +1,76 @@
+name: k6-demo
+
+services:
+  shop:
+    build: ./Shop
+    hostname: shop-1
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080;9464"
+      ConnectionStrings__Shop: "Host=postgres;Database=shop;Username=shop;Password=shop;Maximum Pool Size=${POOL_SIZE:-5};Timeout=2"
+    ports:
+      - "127.0.0.1:5120:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+      POSTGRES_DB: shop
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      # По TCP: під час ініціалізації сервер слухає лише локальний сокет.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U shop"]
+      interval: 2s
+      retries: 30
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      # Приймати метрики, які k6 надсилає сам (OTLP).
+      - --web.enable-otlp-receiver
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    environment:
+      GF_USERS_DEFAULT_THEME: light
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+
+  # Не запускається разом зі стеком: docker compose run --rm k6 run /scripts/load.js
+  k6:
+    image: grafana/k6:2.4.0
+    profiles: [load]
+    environment:
+      # Метрики k6 ідуть у Prometheus за протоколом OTLP (OpenTelemetry).
+      K6_OTEL_EXPORTER_PROTOCOL: http/protobuf
+      K6_OTEL_HTTP_EXPORTER_ENDPOINT: prometheus:9090
+      K6_OTEL_HTTP_EXPORTER_URL_PATH: /api/v1/otlp/v1/metrics
+      K6_OTEL_HTTP_EXPORTER_INSECURE: "true"
+      K6_OTEL_METRIC_PREFIX: k6_
+      K6_OTEL_EXPORT_INTERVAL: 5s
+    volumes:
+      - ./k6:/scripts:ro
+    # Без depends_on: інакше `run` перестворив би shop з типовими налаштуваннями.
+
+volumes:
+  postgres-data:
+  prometheus-data:
+  grafana-data:

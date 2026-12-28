@@ -1,0 +1,14 @@
+<!-- size: 1240x330 -->
+<link rel="stylesheet" href="_fig.css">
+<style>
+  .fg { font: 600 22px/1 -apple-system, sans-serif; color: #1f2937; width: 1180px; margin: 0 auto; }
+  .row { display: flex; gap: 4px; margin-bottom: 4px; }
+  .b { padding: 16px 14px; border-radius: 6px; border: 2px solid #1f2937; box-sizing: border-box; white-space: nowrap; overflow: hidden; }
+  p.cap { font-weight: 400; font-size: 21px; margin: 14px 0 0; }
+</style>
+<div class="fg">
+  <div class="row"><div class="b" style="width:100%;background:#e2e8f0">GET /report — 100%</div></div>
+  <div class="row"><div class="b" style="width:100%;background:#dbeafe">Reports.Slow — 100%</div></div>
+  <div class="row"><div class="b" style="width:83%;background:#fef3c7">власний час Reports.Slow (пошук перебором) — 83%</div><div class="b" style="width:17%;background:#fee2e2">Memmove</div></div>
+  <p class="cap">Зверху вниз — хто кого викликав. Ширина — частка витраченого ресурсу, а не порядок у часі.</p>
+</div>

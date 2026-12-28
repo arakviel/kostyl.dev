@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: apps
+    static_configs:
+      - targets: [shop:9464]
+        labels:
+          service: shop
+      - targets: [payment:9464]
+        labels:
+          service: payment
+
+  # Сам моніторинг теж треба моніторити.
+  - job_name: stack
+    static_configs:
+      - targets: [localhost:9090, grafana:3000, loki:3100, tempo:3200, alloy:12345]

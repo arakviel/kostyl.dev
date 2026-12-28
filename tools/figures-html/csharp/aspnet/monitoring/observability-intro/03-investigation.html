@@ -1,0 +1,9 @@
+<!-- size: 1240x250 -->
+<link rel="stylesheet" href="_fig.css">
+<div class="flow">
+  <div class="box blue"><h3><span class="num">1</span>Metrics</h3><p>Повільний <b>/checkout</b>, p95 майже секунда, є помилки 5xx.</p></div>
+  <div class="arrow">→</div>
+  <div class="box green"><h3><span class="num">2</span>Logs</h3><p>Падають запити постійних клієнтів. У записі є <b>trace_id</b>.</p></div>
+  <div class="arrow">→</div>
+  <div class="box amber"><h3><span class="num">3</span>Trace</h3><p>Сотні однакових SQL-запитів один за одним: <b>N+1</b>.</p></div>
+</div>

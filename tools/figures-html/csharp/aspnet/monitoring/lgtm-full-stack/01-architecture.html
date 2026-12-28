@@ -1,0 +1,19 @@
+<!-- size: 1240x420 -->
+<link rel="stylesheet" href="_fig.css">
+<style>
+  .grid { display: grid; grid-template-columns: 250px 50px 1fr 50px 250px; gap: 10px; align-items: stretch; }
+  .col { display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+  .col .box { min-height: 0; }
+  .arrow { display: flex; align-items: center; justify-content: center; }
+</style>
+<div class="grid">
+  <div class="col"><div class="box grey"><h3>shop, payment</h3><p>.NET-сервіси.<br>Один із них пише в PostgreSQL.</p></div></div>
+  <div class="arrow">→</div>
+  <div class="col">
+    <div class="box amber"><h3>Метрики</h3><p><b>Prometheus</b> сам забирає /metrics з порту 9464.</p></div>
+    <div class="box green"><h3>Логи</h3><p><b>Alloy</b> читає stdout контейнерів і передає в <b>Loki</b>.</p></div>
+    <div class="box blue"><h3>Траси</h3><p>Сервіси шлють spans за OTLP у <b>Tempo</b>.</p></div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="col"><div class="box grey"><h3>Grafana</h3><p>Одна точка входу: дашборди, Explore, переходи між сигналами.</p></div></div>
+</div>
