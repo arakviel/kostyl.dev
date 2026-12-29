@@ -32,14 +32,14 @@ export default {
       speak: 'У файлі компоуз є навчальна пошта й отримувач вебхуків. Листи нікуди назовні не йдуть.',
       async run(s) {
         await file(s, 'compose.yaml');
-        await lines(s, 'hooks:', 'GF_SMTP_FROM_NAME');
+        await lines(s, 'hooks:', 'GF_SMTP_HOST');
       },
     },
     {
       say: 'Правила лежать у файлі: запит, поріг, скільки чекати та текст повідомлення.',
       async run(s) {
         await file(s, 'grafana/provisioning/alerting/rules.yml');
-        await lines(s, '- uid: high-error-rate', 'params: [0.05]');
+        await lines(s, 'annotations:', 'params: [0.05]');
       },
     },
     {

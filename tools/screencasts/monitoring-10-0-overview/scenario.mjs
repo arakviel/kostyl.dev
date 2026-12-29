@@ -29,14 +29,14 @@ export default {
       say: 'Конфігурація агента це ланцюжок компонентів: знайти контейнер, прочитати, розібрати, відправити.',
       async run(s) {
         await file(s, 'alloy/config.alloy');
-        await lines(s, 'discovery.docker "project"', 'forward_to = [loki.process.shop.receiver]');
+        await lines(s, 'discovery.relabel "shop"', 'forward_to = [loki.process.shop.receiver]');
       },
     },
     {
       say: 'Тут із JSON дістаються рівень та ідентифікатори. Міткою стає лише рівень.',
       speak: 'Тут із запису дістаються рівень та ідентифікатори. Міткою стає лише рівень.',
       async run(s) {
-        await lines(s, 'loki.process "shop"', 'format = "RFC3339Nano"');
+        await lines(s, 'expressions = {', 'values = { trace_id');
       },
     },
     {

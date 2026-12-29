@@ -25,7 +25,7 @@ export default {
       speak: 'Назовні відкриті тільки магазин і графана. Усе інше живе у внутрішній мережі.',
       async run(s) {
         await file(s, 'compose.yaml');
-        await lines(s, 'networks:\n  # Звідси', 'internal: true');
+        await lines(s, '# Звідси є порти на машину', 'internal: true');
       },
     },
     {

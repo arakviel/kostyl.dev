@@ -1,5 +1,11 @@
 import { login, profile, CPU, INUSE } from '../monitoring-17-common.mjs';
 
+// Курсор стає праворуч від назви методу в таблиці, хоч би де був цей рядок.
+async function point(s, page, name) {
+  const box = await page.getByText(name, { exact: true }).first().boundingBox();
+  await s.move({ x: box.x + box.width + 12, y: box.y + box.height / 2 });
+}
+
 export default {
   title: 'Шукаємо повільний метод і витік',
   subtitle: 'CPU та жива пам’ять у Pyroscope',
@@ -19,15 +25,15 @@ export default {
     {
       say: 'Майже весь процесорний час забирає метод звіту.',
       async run(s, page) {
-        await s.move({ x: 250, y: 815 });
+        await point(s, page, 'Reports.Slow');
         await s.wait(2500);
       },
       pause: 2500,
     },
     {
       say: 'Нижче копіювання пам’яті: це рядок, який щоразу створюється наново.',
-      async run(s) {
-        await s.move({ x: 250, y: 880 });
+      async run(s, page) {
+        await point(s, page, 'System!Buffer.MemmoveInternal');
         await s.wait(2500);
       },
       pause: 2500,
@@ -37,7 +43,9 @@ export default {
       async run(s, page) {
         await page.goto(profile(INUSE, 'now-2m'));
         await page.getByText('Pages.Render').first().waitFor();
-        await s.wait(3000);
+        await s.wait(1500);
+        await point(s, page, 'Pages.Render');
+        await s.wait(1500);
       },
       pause: 3500,
     },

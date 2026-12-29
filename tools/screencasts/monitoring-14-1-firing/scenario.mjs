@@ -78,6 +78,7 @@ export default {
         await page.goto(`${GRAFANA}/alerting/silence/new?alertmanager=grafana&matcher=alertname%3DSlowRequests`);
         await s.wait(4000);
         await s.click(page.getByRole('textbox', { name: 'Comment' }));
+        await page.keyboard.press('Control+A');
         await page.keyboard.type('Планові роботи з базою даних', { delay: 40 });
         await s.click(page.getByRole('button', { name: 'Save silence' }));
         await s.wait(3000);

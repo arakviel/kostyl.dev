@@ -43,7 +43,7 @@ export default {
     {
       say: 'На графіку це видно одразу. Кожен двадцятий клієнт другої копії чекає понад пів секунди.',
       async run(s, page) {
-        await graph(page, quantile(0.95));
+        await graph(page, quantile(0.95), 0.75);
       },
       pause: 3000,
     },

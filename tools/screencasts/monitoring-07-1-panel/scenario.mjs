@@ -12,6 +12,8 @@ export default {
     await login(page);
     await page.goto(`${GRAFANA}/connections/datasources`);
     await page.getByText('http://prometheus:9090').waitFor();
+    // банер про Advisor з'являється пізніше й зсуває картку з-під підсвічування
+    await page.getByText('Try the new Advisor').waitFor({ timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(2000);
   },
   steps: [

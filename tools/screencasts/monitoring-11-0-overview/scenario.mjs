@@ -38,7 +38,7 @@ export default {
     {
       say: 'Далі сам сценарій замовлення: перевірка, запис у базу, оплата, ще один запис.',
       async run(s) {
-        await lines(s, 'app.MapPost("/orders"', 'Status402PaymentRequired);');
+        await lines(s, 'using (var validation', 'order.Status = paid');
       },
     },
     {

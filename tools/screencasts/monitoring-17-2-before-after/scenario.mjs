@@ -33,8 +33,10 @@ export default {
     {
       say: 'Угорі видно абсолютні значення: процесора стало приблизно в чотири рази менше.',
       async run(s) {
-        await s.move({ x: 330, y: 560 });
-        await s.wait(2500);
+        await s.move({ x: 225, y: 405 });
+        await s.wait(1200);
+        await s.move({ x: 1230, y: 425 });
+        await s.wait(1300);
       },
       pause: 2500,
     },
@@ -42,6 +44,8 @@ export default {
       say: 'Нижче порівняння часток: зелений повільний звіт майже зник.',
       async run(s, page) {
         await page.mouse.wheel(0, 500);
+        await s.wait(1000);
+        await s.move({ x: 1140, y: 344 });
         await s.wait(2000);
       },
       pause: 3000,
@@ -49,7 +53,7 @@ export default {
     {
       say: 'Червоне не означає, що цей код подорожчав: його частка зросла лише тому, що решта зменшилася.',
       async run(s) {
-        await s.move({ x: 330, y: 700 });
+        await s.move({ x: 882, y: 405 });
         await s.wait(2500);
       },
       pause: 3000,

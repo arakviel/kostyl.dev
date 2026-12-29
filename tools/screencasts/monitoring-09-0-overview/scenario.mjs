@@ -21,7 +21,7 @@ export default {
       say: 'Замовлення може мати чотири наслідки: прийняте, на перевірку, відмова картки або некоректна сума.',
       async run(s) {
         await file(s, 'Shop/Program.cs');
-        await lines(s, 'app.MapPost("/orders"', 'return Results.Created(');
+        await lines(s, 'if (order.Total <= 0)', 'Order {OrderId} created for customer');
       },
     },
     {

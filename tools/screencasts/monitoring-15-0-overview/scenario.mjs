@@ -25,7 +25,7 @@ export default {
       speak: 'До магазину й графани додаються гоалерт зі своєю базою та отримувач, який замінює телефони.',
       async run(s) {
         await file(s, 'compose.yaml');
-        await lines(s, 'hooks:', 'condition: service_healthy');
+        await lines(s, 'hooks:', 'GOALERT_DB_URL');
       },
     },
     {
