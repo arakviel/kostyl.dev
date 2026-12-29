@@ -304,5 +304,11 @@
   "/videos/csharp/aspnet/monitoring/opentelemetry-tracing/11-0-overview.mp4": "Z4Yt1tPjd4k",
   "/videos/csharp/aspnet/monitoring/opentelemetry-tracing/11-1-traces.mp4": "NDJolrc4IkU",
   "/videos/csharp/aspnet/monitoring/grafana-tempo/12-0-overview.mp4": "yW_Ev8h-HC4",
-  "/videos/csharp/aspnet/monitoring/grafana-tempo/12-1-traceql.mp4": "f1949gHiKAw"
+  "/videos/csharp/aspnet/monitoring/grafana-tempo/12-1-traceql.mp4": "f1949gHiKAw",
+  "/videos/csharp/aspnet/monitoring/grafana-tempo/12-2-correlation.mp4": "zNU7CiNVcGE",
+  "/videos/csharp/aspnet/monitoring/lgtm-full-stack/13-0-overview.mp4": "4TGq8qkp3T0",
+  "/videos/csharp/aspnet/monitoring/lgtm-full-stack/13-1-incident.mp4": "ITAN3uMwW3U",
+  "/videos/csharp/aspnet/monitoring/grafana-alerts/14-0-overview.mp4": "JN0lmyys0wI",
+  "/videos/csharp/aspnet/monitoring/grafana-alerts/14-1-firing.mp4": "xmZPSMehInE",
+  "/videos/csharp/aspnet/monitoring/on-call/15-0-overview.mp4": "lb04nDl7Jjs"
 }
